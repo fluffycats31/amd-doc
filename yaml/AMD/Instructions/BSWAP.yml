@@ -1,0 +1,22 @@
+- name: BSWAP
+  type: instruction
+  short_description: Byte Swap
+  description: Reverses the byte order of the specified register. This action converts the contents of the register from little endian to big endian or vice versa. In a doubleword, bits 7:0 are exchanged with bits 31:24, and bits 15:8 are exchanged with bits 23:16. In a quadword, bits 7:0 are exchanged with bits 63:56, bits 15:8 with bits 55:48, bits 23:16 with bits 47:40, and bits 31:24 with bits 39:32. A subsequent use of the BSWAP instruction with the same operand restores the original value of the operand. The result of applying the BSWAP instruction to a 16-bit register is undefined. To swap the bytes of a 16-bit register, use the XCHG instruction and specify the respective byte halves of the 16-bit register as the two operands. For example, to swap the bytes of AX, use XCHG AL, AH.
+  forms:
+  - mnemonic: BSWAP reg32
+    opcode: 0F C8 +rd
+    description: Reverse the byte order of reg32.
+    volume: 3
+    page: 163
+  - mnemonic: BSWAP reg64
+    opcode: 0F C8 +rq
+    description: Reverse the byte order of reg64.
+    volume: 3
+    page: 163
+  sources:
+  - volume: 3
+    pages:
+    - 163
+    title: BSWAP
+  reference: Vol3[p. 163]
+  related: XCHG

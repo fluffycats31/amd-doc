@@ -1,0 +1,12 @@
+- name: FN00000008_0000000A
+  type: definition
+  children_name_with_prefix: FN00000008_0000000A
+  short_description: Reserved
+  description: |-
+    Reserved
+
+    Applies to CPUID functions 0x00000008-0x0000000A.
+  reference: Vol3[p. 674]
+  fields: []
+  value: 8
+  remarks: Function range 0x00000008-0x0000000A.

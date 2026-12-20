@@ -1,0 +1,31 @@
+- name: VPROLQ
+  type: instruction
+  short_description: Rotate Left Quadwords
+  description: 'Set each quadword in the result to the corresponding quadword in source 1 rotated left (up) by a number of bits specified by the lower 6 bits of the immediate byte. Bits rotated above bit 63 are rotated back into bit 0. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a second XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a second YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a second
+    ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPROLQ xmm1 {k}{z}, xmm2/mem128/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.00.b.V'.aaa 72 /1 ib
+    volume: 4
+    page: 1605
+  - mnemonic: VPROLQ ymm1 {k}{z}, ymm2/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.01.b.V'.aaa 72 /1 ib
+    volume: 4
+    page: 1605
+  - mnemonic: VPROLQ zmm1 {k}{z}, zmm2/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.10.b.V'.aaa 72 /1 ib
+    volume: 4
+    page: 1605
+  support:
+  - form: EVEX VPROLQ 128-bit EVEX VPROLQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPROLQ 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1605
+    - 1606
+    title: VPROLQ
+  reference: Vol4[pp. 1605-1606]
+  related: VPROLD, VPROLVQ, VPRORQ

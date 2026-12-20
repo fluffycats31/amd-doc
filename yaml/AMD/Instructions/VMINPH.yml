@@ -1,0 +1,39 @@
+- name: VMINPH
+  type: instruction
+  short_description: Minimum Packed Half-Precision Floating-Point
+  description: 'Compares each packed half-precision floating-point value of the first source operand to the corresponding value of the second source operand and writes the numerically lesser value into the corresponding location of the destination. If both source operands are equal to zero, the value of the second source operand is returned. If either operand is a NaN (SNaN or QNaN), and invalid-operation exceptions are masked, the second source operand is written to the destination. There are only extended forms of the instruction: VMINPH The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Compares eight pairs of packed half-precision floating-point values. The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination
+    are cleared. YMM Encoding Compares sixteen pairs of packed half-precision floating-point values. The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Compares thirty-two pairs of packed half-precision floating-point values. The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VMINPH zmm1 {k}{z}, zmm2, zmm3 {sae}
+    opcode: 62 RXBR'.5 0.vvvv.00 z.rc.1.V'.aaa 5d /r
+    volume: 4
+    page: 1274
+  - mnemonic: VMINPH xmm1 {k}{z}, xmm2, xmm3/mem128/mem16bcst
+    opcode: 62 RXBR'.5 0.vvvv.00 z.00.b.V'.aaa 5d /r
+    volume: 4
+    page: 1274
+  - mnemonic: VMINPH ymm1 {k}{z}, ymm2, ymm3/mem256/mem16bcst
+    opcode: 62 RXBR'.5 0.vvvv.00 z.01.b.V'.aaa 5d /r
+    volume: 4
+    page: 1274
+  - mnemonic: VMINPH zmm1 {k}{z}, zmm2, zmm3/mem512/mem16bcst
+    opcode: 62 RXBR'.5 0.vvvv.00 z.10.b.V'.aaa 5d /r
+    volume: 4
+    page: 1274
+  support:
+  - form: VMINPH 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VMINPH 512
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1274
+    - 1275
+    title: VMINPH
+  reference: Vol4[pp. 1274-1275]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)MAXPD, (V)MAXPS, (V)MAXSD, (V)MAXSS, (V)MINPD, (V)MINSD, (V)MINSS, VMINPS

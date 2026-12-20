@@ -1,0 +1,19 @@
+- name: KANDW
+  type: instruction
+  short_description: AND Mask Register Word
+  description: Performs a bitwise AND of the low word value in the first source mask register with the corresponding value in the second source mask register and write the results to the low word of the destination register. Bits above the low word are set to zero.
+  forms:
+  - mnemonic: KANDW k1, k2, k3
+    opcode: C4 RXB.1 0.vvvv.1.00 41 /r
+    volume: 4
+    page: 262
+  support:
+  - form: VEX KANDW
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 262
+    title: KANDW
+  reference: Vol4[p. 262]
+  related: KANDB, KANDD, KANDQ

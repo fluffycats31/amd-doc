@@ -1,0 +1,82 @@
+- name: VPABSB
+  type: instruction
+  short_description: Packed Absolute Value Signed Byte
+  description: 'Computes the absolute value of sixteen, thirty-two, or sixty-four packed 8-bit signed integers in the source operand. Each byte of the destination receives an unsigned 8-bit integer that is the absolute value of the signed 8-bit integer in the corresponding byte of the source operand. There are legacy and extended forms of the instruction: PABSB The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPABSB The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register or a 256-bit memory location. The destination is a YMM register. All 32 bytes of the destination
+    are written. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register or a 512-bit memory location. The destination is a ZMM register. All 32 bytes of the destination are written. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPABSB xmm1, xmm2/mem128
+    opcode: C4 RXB.02 X.1111.0.01 1C /r
+    volume: 4
+    page: 428
+  - mnemonic: VPABSB ymm1, ymm2/mem256
+    opcode: C4 RXB.02 X.1111.1.01 1C /r
+    volume: 4
+    page: 428
+  - mnemonic: VPABSB xmm1 {k}{z}, xmm2/mem128
+    opcode: 62 RXBR'.2 x.1111.01 z.00.0.1.aaa 1C /r
+    volume: 4
+    page: 428
+  - mnemonic: VPABSB ymm1 {k}{z}, ymm2/mem256
+    opcode: 62 RXBR'.2 x.1111.01 z.01.0.1.aaa 1C /r
+    volume: 4
+    page: 428
+  - mnemonic: VPABSB zmm1 {k}{z}, zmm2/mem512
+    opcode: 62 RXBR'.2 x.1111.01 z.10.0.1.aaa 1C /r
+    volume: 4
+    page: 428
+  support:
+  - form: VEX VPABSB 128-bit
+    subset: AVX
+  - form: VEX VPABSB 256-bit
+    subset: AVX2
+  - form: EVEX VPABSB 128-bit EVEX VPABSB 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPABSB 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PABSB
+  sources:
+  - volume: 4
+    pages:
+    - 428
+    - 429
+    - 430
+    title: PABSB VPABSB
+  reference: Vol4[pp. 428-430]
+  related: (V)PABSW, (V)PABSD, VPABSQ

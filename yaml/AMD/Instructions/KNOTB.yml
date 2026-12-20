@@ -1,0 +1,19 @@
+- name: KNOTB
+  type: instruction
+  short_description: NOT Mask Register Byte
+  description: Performs a bitwise NOT of the low byte value in the source mask register and write the results to the low byte of the destination register. Bits above the low byte are set to zero.
+  forms:
+  - mnemonic: KNOTB k1, k2
+    opcode: C4 RXB.1 0.1111.0.01 44 /r
+    volume: 4
+    page: 267
+  support:
+  - form: VEX KNOTB
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 267
+    title: KNOTB
+  reference: Vol4[p. 267]
+  related: KNOTQ, KNOTD, KNOTW

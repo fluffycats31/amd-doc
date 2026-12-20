@@ -1,0 +1,64 @@
+- name: CMPXCHG
+  type: instruction
+  short_description: Compare and Exchange
+  description: Compares the value in the AL, AX, EAX, or RAX register with the value in a register or a memory location (first operand). If the two values are equal, the instruction copies the value in the second operand to the first operand and sets the ZF flag in the rFLAGS register to 1. Otherwise, it copies the value in the first operand to the AL, AX, EAX, or RAX register and clears the ZF flag to 0. The OF, SF, AF, PF, and CF flags are set to reflect the results of the compare. When the first operand is a memory operand, CMPXCHG always does a read-modify-write on the memory operand. If the compared operands were unequal, CMPXCHG writes the same value to the memory operand that was read. The forms of the CMPXCHG instruction that write to memory support the LOCK prefix. For details about the LOCK prefix, see "Lock Prefix" on page 11.
+  forms:
+  - mnemonic: CMPXCHG reg/mem8, reg8
+    opcode: 0F B0 /r
+    description: Compare AL register with an 8-bit register or memory location. If equal, copy the second operand to the first operand. Otherwise, copy the first operand to AL.
+    volume: 3
+    page: 205
+  - mnemonic: CMPXCHG reg/mem16, reg16
+    opcode: 0F B1 /r
+    description: Compare AX register with a 16-bit register or memory location. If equal, copy the second operand to the first operand. Otherwise, copy the first operand to AX.
+    volume: 3
+    page: 205
+  - mnemonic: CMPXCHG reg/mem32, reg32
+    opcode: 0F B1 /r
+    description: Compare EAX register with a 32-bit register or memory location. If equal, copy the second operand to the first operand. Otherwise, copy the first operand to EAX.
+    volume: 3
+    page: 205
+  - mnemonic: CMPXCHG reg/mem64, reg64
+    opcode: 0F B1 /r
+    description: Compare RAX register with a 64-bit register or memory location. If equal, copy the second operand to the first operand. Otherwise, copy the first operand to RAX.
+    volume: 3
+    page: 205
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 205
+    - 206
+    title: CMPXCHG
+  reference: Vol3[pp. 205-206]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M
+  related: CMPXCHG8B, CMPXCHG16B

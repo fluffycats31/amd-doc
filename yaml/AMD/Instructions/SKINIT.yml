@@ -1,0 +1,27 @@
+- name: SKINIT
+  type: instruction
+  short_description: Secure Init and Jump with Attestation
+  description: 'Securely reinitializes the CPU, allowing for the startup of trusted software (such as a VMM). The code to be executed after reinitialization can be verified based on a secure hash comparison. SKINIT takes the physical base address of the SLB as its only input operand, in EAX. The SLB must be structured as described in"Secure Loader Block" in APM Volume 2, and is assumed to contain the code for a Secure Loader (SL). This is a Secure Virtual Machine (SVM) instruction. Support for the SVM architecture and the SVM instructions is indicated by CPUID Fn8000_0001_ECX[SVM] = 1. For more information on using the CPUID instruction, see the reference page for the CPUID instruction on page 171. This instruction generates a #UD exception if SVM is not enabled. See "Enabling SVM" in APM Volume 2.'
+  forms:
+  - mnemonic: SKINIT EAX
+    opcode: 0F 01 DE
+    description: Secure initialization and jump, with attestation.
+    volume: 3
+    page: 512
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: 'Secure Virtual Machine was not enabled (EFER.SVME=0) and both of the following conditions were true: • SVM-Lock is not available, as indicated by CPUID Fn8000 000A EDX[SVML] = 0. • DEV is not available, as indicated by CPUID Fn8000 0001 ECX[SKINIT] = 0.'
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: CPL was not 0.
+  sources:
+  - volume: 3
+    pages:
+    - 512
+    - 513
+    title: SKINIT
+  reference: Vol3[pp. 512-513]
+  related: None.

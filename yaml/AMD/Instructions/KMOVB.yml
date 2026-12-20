@@ -1,0 +1,31 @@
+- name: KMOVB
+  type: instruction
+  short_description: Move Mask Register Byte
+  description: Move (i.e., copy) a byte from the low byte of a k mask register, a general-purpose register, or a memory location to k mask register, a general purpose register, or a memory location. At least one of the source and destination must be a k mask register. When the destination is a register, the data is zero extended to fill the register.
+  forms:
+  - mnemonic: KMOVB k1, k2/mem8
+    opcode: C4 RXB.1 0.1111.0.01 90 /r
+    volume: 4
+    page: 263
+  - mnemonic: KMOVB mem8, k2
+    opcode: C4 RXB.1 0.1111.0.01 91 /r
+    volume: 4
+    page: 263
+  - mnemonic: KMOVB k1, reg32
+    opcode: C4 RXB.1 0.1111.0.01 92 /r
+    volume: 4
+    page: 263
+  - mnemonic: KMOVB reg32, k2
+    opcode: C4 RXB.1 0.1111.0.01 93 /r
+    volume: 4
+    page: 263
+  support:
+  - form: VEX KMOVB
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 263
+    title: KMOVB
+  reference: Vol4[p. 263]
+  related: KMOVD, KMOVQ, KMOVW

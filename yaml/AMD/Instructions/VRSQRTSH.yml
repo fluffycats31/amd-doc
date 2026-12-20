@@ -1,0 +1,21 @@
+- name: VRSQRTSH
+  type: instruction
+  short_description: Reciprocal Square Root Scalar Half-Precision Floating-Point
+  description: 'Computes the approximate reciprocal of the square root of the scalar half-precision floating-point value in a source operand and writes the result to the low-order word of the destination. MXCSR.RC as no effect on the result. The maximum error is less than or equal to 1.5 * 2-12 times the true reciprocal square root. A source value that is ±zero or denormal returns an infinity of the source value''s sign. Negative source values other than -zero and -denormal return a QNaN floating-point indefinite value. For both SNaN and QNaN source operands, a QNaN is returned. There are only extended forms of the instruction: VRSQRTSH The extended form of the instruction has a 128-bit encoding only. The first source operand and the destination are XMM registers. The second source operand is an XMM register or a 32-bit memory location. Bits [31:0] of the destination contain the reciprocal square root of the half-precision floating-point value held in bits [31:0] of the second source operand;
+    bits [127:32] of the destination are copied from the first source register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VRSQRTSH xmm1 {k}{z}, xmm2, xmm3/mem16
+    opcode: 62 RXBR'.6 0.vvvv.01 z.xx.0.V'.aaa 4f /r
+    volume: 4
+    page: 1771
+  support:
+  - form: VRSQRTSH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1771
+    - 1772
+    title: VRSQRTSH
+  reference: Vol4[pp. 1771-1772]
+  related: (V)RSQRTPS, (V)SQRTPD, (V)SQRTPS, (V)SQRTSD, (V)SQRTSS, VRSQRTSS

@@ -1,0 +1,54 @@
+- name: FNSTSW
+  type: instruction
+  short_description: Floating-Point Store Status Word
+  description: 'Stores the current state of the x87 status word register in either the AX register or a specified two-byte memory location. The image of the status word placed in the AX register always reflects the result after the execution of the previous x87 instruction. The AX form of the instruction is useful for performing conditional branching operations based on the values of x87 condition flags. The FNSTSW instruction does not check for possible floating-point exceptions before storing the x87 status word. Assemblers usually provide an FSTSW macro that expands into the instruction sequence: WAIT ; Opcode 9B FNSTSW destination ; Opcode DD /7 or DF E0 The WAIT (9Bh) instruction checks for pending x87 exceptions and calls an exception handler if necessary. The FNSTSW instruction then stores the state of the x87 status register to the desired destination.'
+  forms:
+  - mnemonic: FNSTSW AX
+    opcode: DF E0
+    description: Copy the x87 status word to the AX register without checking for pending floating-point exceptions.
+    volume: 5
+    page: 338
+  - mnemonic: FNSTSW mem2env
+    opcode: DD /7
+    description: Copy the x87 status word to mem12byte without checking for pending floating-point exceptions.
+    volume: 5
+    page: 338
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - FSTSW
+  sources:
+  - volume: 5
+    pages:
+    - 338
+    - 339
+    title: FSTSW (FNSTSW)
+  reference: Vol5[pp. 338-339]
+  related: FSTCW, FNSTCW, FSTENV, FNSTENV

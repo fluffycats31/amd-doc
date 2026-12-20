@@ -1,0 +1,405 @@
+- name: X87
+  type: group
+  description: x87 floating-point control, status, tag, pointer, and opcode state, plus x87 enumerations and the FXSAVE/FXRSTOR save area.
+  reference: Vol1[pp. 328, 331, 333, 334, 335]
+  fields:
+  - name: FCW
+    type: bitfield
+    size: 16
+    description: x87 Control Word Register (FCW). Reset value is 037Fh (round to nearest, all exceptions masked, double-extended precision). Bits 7:6 and 15:13 are reserved.
+    reference: Vol1[pp. 330-332]
+    fields:
+    - name: IM
+      bit: 0
+      description: Invalid-Operation Exception Mask.
+    - name: DM
+      bit: 1
+      description: Denormalized-Operand Exception Mask.
+    - name: ZM
+      bit: 2
+      description: Zero-Divide Exception Mask.
+    - name: OM
+      bit: 3
+      description: Overflow Exception Mask.
+    - name: UM
+      bit: 4
+      description: Underflow Exception Mask.
+    - name: PM
+      bit: 5
+      description: Precision Exception Mask.
+    - name: PC
+      bit: 8-9
+      description: 'Precision Control: 00b=single precision, 10b=double precision, 11b=double-extended precision (default); 01b is reserved.'
+    - name: RC
+      bit: 10-11
+      description: 'Rounding Control: 00b=round to nearest (default), 01b=round down, 10b=round up, 11b=round toward zero.'
+    - name: Y
+      bit: 12
+      description: Infinity Bit (80287 compatibility). Read/write but has no meaning on AMD64, which uses only affine infinity.
+  - name: FSW
+    type: bitfield
+    size: 16
+    description: x87 Status Word Register (FSW). Reset value is 0000h. Writes to B and ES are ignored.
+    reference: Vol1[pp. 328-330]
+    fields:
+    - name: IE
+      bit: 0
+      description: Invalid-Operation Exception flag.
+    - name: DE
+      bit: 1
+      description: Denormalized-Operand Exception flag.
+    - name: ZE
+      bit: 2
+      description: Zero-Divide Exception flag.
+    - name: OE
+      bit: 3
+      description: Overflow Exception flag.
+    - name: UE
+      bit: 4
+      description: Underflow Exception flag.
+    - name: PE
+      bit: 5
+      description: Precision Exception flag.
+    - name: SF
+      bit: 6
+      description: Stack Fault flag.
+    - name: ES
+      bit: 7
+      description: Exception Status; set when one or more unmasked floating-point exceptions are pending.
+    - name: C0
+      bit: 8
+      description: Condition Code 0.
+    - name: C1
+      bit: 9
+      description: Condition Code 1.
+    - name: C2
+      bit: 10
+      description: Condition Code 2.
+    - name: TOP
+      bit: 11-13
+      description: 'Top-of-Stack Pointer: physical register index of ST(0), 000b=FPR0 through 111b=FPR7.'
+    - name: C3
+      bit: 14
+      description: Condition Code 3.
+    - name: B
+      bit: 15
+      description: x87 Floating-Point Unit Busy; mirrors ES. Writes are ignored.
+  - name: FTW
+    type: bitfield
+    size: 16
+    description: 'x87 Tag Word Register (FTW): eight 2-bit tags, one for each physical data register FPR0-FPR7. FINIT/FNINIT set all tags to empty (FFFFh).'
+    reference: Vol1[pp. 332-333]
+    fields:
+    - name: TAG0
+      bit: 0-1
+      description: '2-bit tag field for x87 physical data register FPR0: 00b=valid, 01b=zero, 10b=special, 11b=empty.'
+    - name: TAG1
+      bit: 2-3
+      description: '2-bit tag field for x87 physical data register FPR1: 00b=valid, 01b=zero, 10b=special, 11b=empty.'
+    - name: TAG2
+      bit: 4-5
+      description: '2-bit tag field for x87 physical data register FPR2: 00b=valid, 01b=zero, 10b=special, 11b=empty.'
+    - name: TAG3
+      bit: 6-7
+      description: '2-bit tag field for x87 physical data register FPR3: 00b=valid, 01b=zero, 10b=special, 11b=empty.'
+    - name: TAG4
+      bit: 8-9
+      description: '2-bit tag field for x87 physical data register FPR4: 00b=valid, 01b=zero, 10b=special, 11b=empty.'
+    - name: TAG5
+      bit: 10-11
+      description: '2-bit tag field for x87 physical data register FPR5: 00b=valid, 01b=zero, 10b=special, 11b=empty.'
+    - name: TAG6
+      bit: 12-13
+      description: '2-bit tag field for x87 physical data register FPR6: 00b=valid, 01b=zero, 10b=special, 11b=empty.'
+    - name: TAG7
+      bit: 14-15
+      description: '2-bit tag field for x87 physical data register FPR7: 00b=valid, 01b=zero, 10b=special, 11b=empty.'
+  - name: FOP
+    type: bitfield
+    size: 16
+    description: 'Last x87 Opcode (FOP): 11-bit opcode from the last non-control x87 instruction; bits 15:11 are reserved when stored as a 16-bit value.'
+    reference: Vol1[p. 334]; Vol2[p. 428]
+    fields:
+    - name: OPCODE
+      bit: 0-10
+      description: Last x87 opcode. Bits 10:8 = first x87 opcode byte[2:0]; bits 7:0 = second x87 opcode byte[7:0].
+  - name: FIP
+    type: bitfield
+    size: 64
+    description: Last x87 Instruction Pointer (FIP), 64-bit format. Cleared by FINIT/FNINIT.
+    reference: Vol1[p. 334]; Vol2[p. 429]
+    fields:
+    - name: OFFSET
+      bit: 0-63
+      description: Last x87 instruction pointer offset (64-bit RIP in 64-bit mode; legacy modes use the offset together with FCS).
+  - name: FDP
+    type: bitfield
+    size: 64
+    description: Last x87 Data Pointer (FDP), 64-bit format. Cleared by FINIT/FNINIT.
+    reference: Vol1[p. 335]; Vol2[p. 429]
+    fields:
+    - name: OFFSET
+      bit: 0-63
+      description: Last x87 data pointer offset (64-bit offset in 64-bit mode; legacy modes use the offset together with FDS).
+  - name: FCS
+    type: bitfield
+    size: 16
+    description: x87 Code-Segment Selector (FCS), stored with EIP in the 32-bit pointer format of the FXSAVE/FSAVE image.
+    reference: Vol2[p. 429]
+    fields:
+    - name: SELECTOR
+      bit: 0-15
+      description: Code-segment selector portion of the 32-bit-format x87 instruction pointer.
+  - name: FDS
+    type: bitfield
+    size: 16
+    description: x87 Data-Segment Selector (FDS), stored with DP in the 32-bit pointer format of the FXSAVE/FSAVE image.
+    reference: Vol2[p. 429]
+    fields:
+    - name: SELECTOR
+      bit: 0-15
+      description: Data-segment selector portion of the 32-bit-format x87 data pointer.
+  - name: EIP
+    type: bitfield
+    size: 32
+    description: 32-bit format of the x87 instruction pointer (EIP), stored at FXSAVE image bytes 0Bh-08h with FCS at bytes 0Dh-0Ch.
+    reference: Vol2[pp. 428-429]
+    fields:
+    - name: OFFSET
+      bit: 0-31
+      description: 32-bit offset into the code segment for the last non-control x87 instruction.
+  - name: DP
+    type: bitfield
+    size: 32
+    description: 32-bit format of the x87 data pointer (DP), stored at FXSAVE image bytes 13h-10h with FDS at bytes 15h-14h.
+    reference: Vol2[pp. 428-429]
+    fields:
+    - name: OFFSET
+      bit: 0-31
+      description: 32-bit offset into the data segment for the last non-control x87 memory operand.
+  - name: X87_TAG
+    type: enum
+    description: x87 tag word register tag values (2-bit per physical data register).
+    reference: Vol1[p. 333]
+    fields:
+    - value: 0
+      name: VALID
+      description: Valid (00b).
+    - value: 1
+      name: ZERO
+      description: Zero (01b).
+    - value: 2
+      name: SPECIAL
+      description: 'Special: NaN, infinity, denormal, or unsupported (10b).'
+    - value: 3
+      name: EMPTY
+      description: Empty (11b).
+  - name: X87_ROUNDING
+    type: enum
+    description: x87 rounding control modes (FCW.RC).
+    reference: Vol1[p. 332]
+    fields:
+    - value: 0
+      name: NEAREST
+      description: Round to nearest; ties to even (default).
+    - value: 1
+      name: DOWN
+      description: Round down (toward negative infinity).
+    - value: 2
+      name: UP
+      description: Round up (toward positive infinity).
+    - value: 3
+      name: TRUNCATE
+      description: Round toward zero.
+  - name: X87_PRECISION
+    type: enum
+    description: x87 precision control modes (FCW.PC).
+    reference: Vol1[p. 332]
+    fields:
+    - value: 0
+      name: X87_PRECISION_SINGLE
+      description: Single precision (32-bit).
+    - value: 1
+      name: X87_PRECISION_RESERVED
+      description: Reserved encoding.
+    - value: 2
+      name: X87_PRECISION_DOUBLE
+      description: Double precision (64-bit).
+    - value: 3
+      name: X87_PRECISION_EXTENDED
+      description: Double-extended precision (80-bit, default).
+  - name: FXSAVE_AREA
+    type: struct
+    size: 4096
+    tag: Packed
+    description: FXSAVE/FXRSTOR memory image (512 bytes = 4096 bits) in 64-bit mode layout (Figure 11-9). For 32-bit operand-size format, FIP and FDP are replaced by EIP+FCS and DP+FDS as shown in Figure 11-10.
+    reference: Vol2[pp. 427-429]
+    fields:
+    - name: FCW
+      type: struct_field
+      size: 16
+      description: x87 control word (offset 00h).
+    - name: FSW
+      type: struct_field
+      size: 16
+      description: x87 status word (offset 02h).
+    - name: FTW
+      type: struct_field
+      size: 8
+      description: 'x87 tag word encoded as one byte: 1 = register holds a value, 0 = empty (offset 04h).'
+    - name: RESERVED
+      type: struct_field
+      size: 8
+      description: Reserved; byte 05h contains 00h.
+    - name: FOP
+      type: struct_field
+      size: 16
+      description: Last x87 opcode, bits 10:0 defined (offset 06h).
+    - name: FIP
+      type: struct_field
+      size: 64
+      description: Last x87 instruction pointer, 64-bit RIP offset (RIP, offset 08h). In 32-bit format this area is EIP[31:0], FCS[47:32], reserved[63:48].
+    - name: FDP
+      type: struct_field
+      size: 64
+      description: Last x87 data pointer, 64-bit offset (RDP, offset 10h). In 32-bit format this area is DP[31:0], FDS[47:32], reserved[63:48].
+    - name: MXCSR
+      type: struct_field
+      size: 32
+      description: MXCSR (offset 18h); saved only if CR4.OSFXSR=1.
+    - name: MXCSR_MASK
+      type: struct_field
+      size: 32
+      description: MXCSR feature mask (offset 1Ch).
+    - name: ST0
+      type: struct_field
+      size: 80
+      description: x87 stack register ST(0) in 80-bit extended precision (offset 20h).
+    - name: ST0_RESERVED
+      type: struct_field
+      size: 48
+      description: Reserved, ignored upper 6 bytes of the ST(0) slot (offset 2Ah).
+    - name: ST1
+      type: struct_field
+      size: 80
+      description: x87 stack register ST(1) in 80-bit extended precision (offset 30h).
+    - name: ST1_RESERVED
+      type: struct_field
+      size: 48
+      description: Reserved, ignored upper 6 bytes of the ST(1) slot (offset 3Ah).
+    - name: ST2
+      type: struct_field
+      size: 80
+      description: x87 stack register ST(2) in 80-bit extended precision (offset 40h).
+    - name: ST2_RESERVED
+      type: struct_field
+      size: 48
+      description: Reserved, ignored upper 6 bytes of the ST(2) slot (offset 4Ah).
+    - name: ST3
+      type: struct_field
+      size: 80
+      description: x87 stack register ST(3) in 80-bit extended precision (offset 50h).
+    - name: ST3_RESERVED
+      type: struct_field
+      size: 48
+      description: Reserved, ignored upper 6 bytes of the ST(3) slot (offset 5Ah).
+    - name: ST4
+      type: struct_field
+      size: 80
+      description: x87 stack register ST(4) in 80-bit extended precision (offset 60h).
+    - name: ST4_RESERVED
+      type: struct_field
+      size: 48
+      description: Reserved, ignored upper 6 bytes of the ST(4) slot (offset 6Ah).
+    - name: ST5
+      type: struct_field
+      size: 80
+      description: x87 stack register ST(5) in 80-bit extended precision (offset 70h).
+    - name: ST5_RESERVED
+      type: struct_field
+      size: 48
+      description: Reserved, ignored upper 6 bytes of the ST(5) slot (offset 7Ah).
+    - name: ST6
+      type: struct_field
+      size: 80
+      description: x87 stack register ST(6) in 80-bit extended precision (offset 80h).
+    - name: ST6_RESERVED
+      type: struct_field
+      size: 48
+      description: Reserved, ignored upper 6 bytes of the ST(6) slot (offset 8Ah).
+    - name: ST7
+      type: struct_field
+      size: 80
+      description: x87 stack register ST(7) in 80-bit extended precision (offset 90h).
+    - name: ST7_RESERVED
+      type: struct_field
+      size: 48
+      description: Reserved, ignored upper 6 bytes of the ST(7) slot (offset 9Ah).
+    - name: XMM0
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM0 (offset 0A0h); saved only if CR4.OSFXSR=1.
+    - name: XMM1
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM1 (offset 0B0h); saved only if CR4.OSFXSR=1.
+    - name: XMM2
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM2 (offset 0C0h); saved only if CR4.OSFXSR=1.
+    - name: XMM3
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM3 (offset 0D0h); saved only if CR4.OSFXSR=1.
+    - name: XMM4
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM4 (offset 0E0h); saved only if CR4.OSFXSR=1.
+    - name: XMM5
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM5 (offset 0F0h); saved only if CR4.OSFXSR=1.
+    - name: XMM6
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM6 (offset 100h); saved only if CR4.OSFXSR=1.
+    - name: XMM7
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM7 (offset 110h); saved only if CR4.OSFXSR=1.
+    - name: XMM8
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM8 (offset 120h); saved only if CR4.OSFXSR=1.
+    - name: XMM9
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM9 (offset 130h); saved only if CR4.OSFXSR=1.
+    - name: XMM10
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM10 (offset 140h); saved only if CR4.OSFXSR=1.
+    - name: XMM11
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM11 (offset 150h); saved only if CR4.OSFXSR=1.
+    - name: XMM12
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM12 (offset 160h); saved only if CR4.OSFXSR=1.
+    - name: XMM13
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM13 (offset 170h); saved only if CR4.OSFXSR=1.
+    - name: XMM14
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM14 (offset 180h); saved only if CR4.OSFXSR=1.
+    - name: XMM15
+      type: struct_field
+      size: 128
+      description: 128-bit media register XMM15 (offset 190h); saved only if CR4.OSFXSR=1.
+    - name: RESERVED_TAIL
+      type: struct_field
+      size: 768
+      description: Reserved, ignored (bytes 1A0h-1FFh).

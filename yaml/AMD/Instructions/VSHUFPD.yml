@@ -1,0 +1,80 @@
+- name: VSHUFPD
+  type: instruction
+  short_description: Shuffle Packed Double-Precision Floating-Point
+  description: 'Copies packed double-precision floating-point values from either of two sources to quadwords in the destination, as specified by bit fields of an immediate byte operand. Each bit corresponds to a quadword destination. The 128-bit legacy and extended versions of the instruction use bits [1:0]; the 256-bit extended version uses bits [3:0]; the 512-bit extended version uses bits [7:0], as shown. Destination Immediate-Byte Value of Source 1 Source 2 Quadword Bit Field Bit Field Bits Copied Bits Copied Used by 128-bit, 256-bit, and 512-bit encoding [63:0] [0] [63:0] - [127:64] - [127:64] [1] - [63:0] - ]127:64] Used by 256-bit and 512-bit encoding [191:128] [2] [191:128] - [255:192] - [255:192] [3] - [191:128] - [255:192] Used only by 512-bit encoding [319:256] [4] [319:256] [383:320] [383:320] [5] [319:256] [383:320] [447:384] [6] [447:384] [511:448] [511:448] [7] [447:384] [511:448] There are legacy and extended forms of the instruction: SHUFPD Selects from four source values.
+    The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. There is a third 8-bit immediate operand. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VSHUFPD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Selects from four source values. The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit'
+  forms:
+  - mnemonic: VSHUFPD xmm1, xmm2, xmm3/mem128, imm8
+    opcode: C4 RXB.01 X.src1.0.01 C6 /r
+    volume: 4
+    page: 814
+  - mnemonic: VSHUFPD ymm1, ymm2, ymm3/mem256, imm8
+    opcode: C4 RXB.01 X.src1.1.01 C6 /r
+    volume: 4
+    page: 814
+  - mnemonic: VSHUFPD xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.00.b.V'.aaa C6 /r ib
+    volume: 4
+    page: 814
+  - mnemonic: VSHUFPD ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.01.b.V'.aaa C6 /r ib
+    volume: 4
+    page: 814
+  - mnemonic: VSHUFPD zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.10.b.V'.aaa C6 /r ib
+    volume: 4
+    page: 814
+  support:
+  - form: VEX VSHUFPD
+    subset: AVX
+  - form: EVEX VSHUFPD 128-bit EVEX VSHUFPD 25-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VSHUFPD 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - SHUFPD
+  sources:
+  - volume: 4
+    pages:
+    - 814
+    - 815
+    - 816
+    title: SHUFPD VSHUFPD
+  reference: Vol4[pp. 814-816]
+  related: (V)SHUFPS

@@ -1,0 +1,29 @@
+- name: VPBROADCASTMW2D
+  type: instruction
+  short_description: Broadcast Word Mask to Doublewords
+  description: 'Zero extend the low word of the source k register and broadcast it to each doubleword element of the destination. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is a k register. The destination is an XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a k register. The destination is an YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a k register. The destination is an ZMM register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPBROADCASTMW2D xmm1, k2
+    opcode: 62 RXBR'.2 0.1111.10 0.00.0.1.000 3A /r
+    volume: 4
+    page: 1315
+  - mnemonic: VPBROADCASTMW2D ymm1, k2
+    opcode: 62 RXBR'.2 0.1111.10 0.01.0.1.000 3A /r
+    volume: 4
+    page: 1315
+  - mnemonic: VPBROADCASTMW2D zmm1, k2
+    opcode: 62 RXBR'.2 0.1111.10 0.10.0.1.000 3A /r
+    volume: 4
+    page: 1315
+  support:
+  - form: EVEX VPBROADCASTMW2D 128-bit EVEX VPBROADCASTMW2D 256-bit
+    subset: AVX512VL, AVX512CD
+  - form: EVEX VPBROADCASTMW2D 512-bit
+    subset: AVX512CD
+  sources:
+  - volume: 4
+    pages:
+    - 1315
+    title: VPBROADCASTMW2D
+  reference: Vol4[p. 1315]
+  related: VPBROADCASTMB2Q

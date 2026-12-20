@@ -1,0 +1,57 @@
+- name: SHA1RNDS4
+  type: instruction
+  short_description: Four Rounds of SHA1
+  description: 'Execute 4 rounds of a SHA1 operation using the 4 double words (A, B, C, D) from the first source operand, and value E from the second operand. The lower two bits of the immediate are used to specify the function and constant appropriate for the current round of processing. The resulting (A, B, C, D) is placed in the destination register which is the same as the first source register. The following function is performed: A ← SRC1[127:96]; B ← SRC1[95:64]; C ← SRC1[63:32]; D ← SRC1[31:0]; W0E ← SRC2[127:96]; W1 ← SRC2[95:64]; W2 ← SRC2[63:32]; W3 ← SRC2[31:0]; i=imm[1:0] which determines f_i and K_i First Round operation: A_1 ← f_ 0(B, C, D) + (A Rotate Left 5) +W0E +K_0; B_1 ← A; C_1 ← B Rotate Left 30; D_1 ← C; E_1 ← D; FOR j = 1 to 3 { A_(j+1) ← f_j(B_j, C_j, D_j) + (A_j Rotate Left 5) +Wj+ E_j +K_i; B_(j+1) ← A_j; C_(j+1) ← B_j Rotate Left 30; D_(j+1) ← C_j; E_(j+1) ← D_j; } DEST[127:96] ← A_4; DEST[95:64] ← B_4; DEST[63:32] ← C_4; DEST[31:0] ← D_4;'
+  forms:
+  - mnemonic: SHA1RNDS4 xmm1, xmm2/m128, imm8
+    opcode: 0F 3A CC /r ib
+    description: Executes 4 Rounds of SHA1
+    volume: 4
+    page: 806
+  support:
+  - form: SHA1RNDS4
+    subset: SHA
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported by CPUID
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page Fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: A page fault resulted from the execution of the instruction
+  sources:
+  - volume: 4
+    pages:
+    - 806
+    - 807
+    title: SHA1RNDS4
+  reference: Vol4[pp. 806-807]
+  related: SHA1NEXTE, SHA1MSG1, SHA1MSG2

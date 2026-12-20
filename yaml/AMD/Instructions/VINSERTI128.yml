@@ -1,0 +1,46 @@
+- name: VINSERTI128
+  type: instruction
+  short_description: Insert Packed Integer Values 128-bit
+  description: 'Combines 128 bits of data from a YMM register with 128-bit packed-value data from an XMM register or a 128-bit memory location, as specified by an immediate byte operand, and writes the combined data to the destination. Bit [0] of the immediate operand controls how the 128-bit values from the source operands are merged into the destination. The operation is as follows. • When imm8[0] = 0, copy bits [255:128] of the first source to bits [255:128] of the destination and copy bits [127:0] of the second source to bits [127:0] of the destination. • When imm8[0] = 1, copy bits [127:0] of the first source to bits [127:0] of the destination and copy bits [127:0] of the second source to bits [255:128] of the destination. This instruction has a single 256-bit encoding: The first source operand is a YMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a YMM register. The immediate byte is encoded in the instruction. Bits above bit
+    255 of the ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VINSERTI128 ymm1, ymm2, xmm3/mem128, imm8
+    opcode: C4 RXB.03 0.src1.1.01 38 /r ib
+    volume: 4
+    page: 1260
+  support:
+  - form: VEX VINSERTI128
+    subset: AVX2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1260
+    - 1261
+    title: VINSERTI128
+  reference: Vol4[pp. 1260-1261]
+  related: VBROADCASTF128, VBROADCASTI128, VEXTRACTF128, VEXTRACTI128, VINSERTF128

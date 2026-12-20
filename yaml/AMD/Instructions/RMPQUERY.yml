@@ -1,0 +1,49 @@
+- name: RMPQUERY
+  type: instruction
+  short_description: Read RMP Permissions
+  description: 'Reads an RMP permission mask for a guest page. The guest virtual address is specified in the RAX register. The target VMPL is specified in RDX[7:0]. RMP permissions for the specified VMPL are returned in RDX[63:8] and the RCX register as shown below. RDX Bits Field Description [63:18] RESERVED RMP entry has not been written since it was marked not- [17] NOT_DIRTY dirty This field is always set to 0 unless the current VMPL is 0 VMSA flag [16] VMSA This field is always set to 0 unless the current VMPL is 0 [15:8] TARGET_PERM_MASK Target VMPL permission mask [7:0] TARGET_VMPL Target VMPL RCX Bits Field Description [63:1] RESERVED [0] PAGE_SIZE Page Size The RMPQUERY instruction is used by an SNP-active guest to read RMP permissions of a lesser-privileged VMPL. The RMPQUERY instruction will attempt to access the specified page and can take a #VMEXIT(NPF) if a nested translation error occurs or the translated address is outside the range of memory covered by the RMP. Assuming
+    no such error is detected and the target VMPL is numerically higher than the current VMPL, the RMPQUERY instruction will read RMP permissions from the RMP entry and return them in RDX and RCX registers. Upon completion, a return code is stored in EAX. rFLAGS bits OF, ZF, AF, PF and SF are set based on return code. RMPQUERY performs the same segmentation and paging checks as a 1-byte read at the current VMPL. This is a privileged instruction. Attempted execution at a privilege level other than CPL0 will result in a #GP(0) exception. In addition, this instruction is only valid in 64-bit mode in an SNP-active guest; in all other modes a #UD exception will be generated. Support for this instruction is indicated by CPUID Fn8000_001F_EAX[RMPQUERY] (bit 6) = 1.'
+  forms:
+  - mnemonic: RMPQUERY
+    opcode: F3 0F 01 FD
+    description: Reads RMP permissions.
+    volume: 3
+    page: 492
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The RMPQUERY instruction is not supported as indicated by CPUID Fn8000 001F EAX[RMPQUERY](bit 6)=0
+  - exception: 'General Protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: CPL was not zero
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction
+  - exception: 'VMM Communication, #VC'
+    modes:
+      protected: X
+    cause: RMP.VALIDATED was not set to 1
+  sources:
+  - volume: 3
+    pages:
+    - 492
+    - 493
+    - 494
+    title: RMPQUERY
+  reference: Vol3[pp. 492-494]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+  related: PVALIDATE, PSMASH, RMPADJUST

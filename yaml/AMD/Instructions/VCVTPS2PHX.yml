@@ -1,0 +1,93 @@
+- name: VCVTPS2PHX
+  type: instruction
+  short_description: Convert Packed Single-Precision Floating-Point to 16-Bit Floating-Point
+  description: 'Converts packed single-precision floating-point values to packed 16-bit floating-point values and writes the converted values to the destination register or to memory. The operation of this instruction is illustrated in the following diagram. VCVTPS2PH 128-Bit src = xmm2 convert convert mxcsr.rc convert round / imm8 convert 48 47 16 15 0s 0s dest = xmm1/mem64 VCVTPS2PH 256-Bit src = ymm2 convert convert convert convert convert convert mxcsr.rc convert round convert / imm8 80 79 48 47 0s dest = xmm1/mem128 The differences between the VCVTPS2PH and VCVTPS2PHX instructions are as follows: • VCVTPS2PH has store forms, not load forms. VCVTPS2PHX does not have store forms, but does have load forms, including broadcasting forms. • VCVTPS2PH has an immediate operand that may be used for the rounding control. VCVTPS2PHX will always use MXCSR.RC for the rounding control.'
+  forms:
+  - mnemonic: VCVTPS2PHX ymm1 {k}{z}, zmm2 {er}
+    opcode: 62 RXBR'.5 0.1111.01 z.rc.1.1.aaa 1D /r
+    volume: 4
+    page: 956
+  - mnemonic: VCVTPS2PHX xmm1 {k}{z}, xmm2/mem128/mem32bcst
+    opcode: 62 RXBR'.5 0.1111.01 z.00.b.1.aaa 1D /r
+    volume: 4
+    page: 956
+  - mnemonic: VCVTPS2PHX xmm1 {k}{z}, ymm2/mem256/mem32bcst
+    opcode: 62 RXBR'.5 0.1111.01 z.01.b.1.aaa 1D /r
+    volume: 4
+    page: 956
+  - mnemonic: VCVTPS2PHX ymm1 {k}{z}, zmm2/mem512/mem32bcst
+    opcode: 62 RXBR'.5 0.1111.01 z.10.b.1.aaa 1D /r
+    volume: 4
+    page: 956
+  support:
+  - form: VCVTPS2PHX
+    subset: AVX512VL, AVX512 FP16
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: F
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: F
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: F
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: F
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: F
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: F
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD Floating-Point Exception, #XF'
+    modes:
+      protected: F
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid-operation exception (IE)
+    modes:
+      protected: F
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      protected: F
+    cause: A source operand was a denormal value.
+  - exception: Overflow exception (OE)
+    modes:
+      protected: F
+    cause: Rounded result too large to fit into the format of the destination operand.
+  - exception: Underflow exception (UE)
+    modes:
+      protected: F
+    cause: Rounded result too small to fit into the format of the destination operand.
+  - exception: Precision exception (PE)
+    modes:
+      protected: F
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - VCVTPS2PH
+  sources:
+  - volume: 4
+    pages:
+    - 956
+    - 957
+    - 958
+    - 959
+    - 960
+    title: VCVTPS2PH VCVTPS2PHX
+  reference: Vol4[pp. 956-960]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: VCVTPH2PS

@@ -1,0 +1,64 @@
+- name: NEG
+  type: instruction
+  short_description: Two's Complement Negation
+  description: Performs the two's complement negation of the value in the specified register or memory location by subtracting the value from 0. Use this instruction only on signed integer numbers. If the value is 0, the instruction clears the CF flag to 0; otherwise, it sets CF to 1. The OF, SF, ZF, AF, and PF flag settings depend on the result of the operation. The forms of the NEG instruction that write to memory support the LOCK prefix. For details about the LOCK prefix, see "Lock Prefix" on page 11.
+  forms:
+  - mnemonic: NEG reg/mem8
+    opcode: F6 /3
+    description: Performs a two’s complement negation on an 8-bit register or memory operand.
+    volume: 3
+    page: 308
+  - mnemonic: NEG reg/mem16
+    opcode: F7 /3
+    description: Performs a two’s complement negation on a 16-bit register or memory operand.
+    volume: 3
+    page: 308
+  - mnemonic: NEG reg/mem32
+    opcode: F7 /3
+    description: Performs a two’s complement negation on a 32-bit register or memory operand.
+    volume: 3
+    page: 308
+  - mnemonic: NEG reg/mem64
+    opcode: F7 /3
+    description: Performs a two’s complement negation on a 64-bit register or memory operand.
+    volume: 3
+    page: 308
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 308
+    - 309
+    title: NEG
+  reference: Vol3[pp. 308-309]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M
+  related: AND, NOT, OR, XOR

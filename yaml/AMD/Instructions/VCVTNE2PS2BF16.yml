@@ -1,0 +1,29 @@
+- name: VCVTNE2PS2BF16
+  type: instruction
+  short_description: Convert Packed Single Precision Floating Point to Packed BFloat16 Floating Point
+  description: 'Converts 8, 16, or 32 packed single precision floating point values from two source registers to packed BFloat16 floating point values and writes the converted values to the destination. The first half of the elements (lower lanes) come from the second source operand. The second half of the elements (higher lanes) come from the first source operand. Individual elements are written or not based on the value in the K mask register. This instruction executes as if MXCSR is 9fc0h, and MXCSR is not updated (that is, rounding uses round-to-nearest rounding mode, input denormals are treated as zero, output denormals are flushed to zero, exceptions are all masked, and no exception bits are generated). There are only extended forms of this instruction: VCVTNE2PS2BF16 The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts packed single precision floating point values in an XMM register, a 128-bit memory location, or (for EVEX encodings)
+    a broadcast 32-bit memory location to XMM register values and writes the converted values to an XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding Converts packed single precision floating point values in a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location to YMM register values, and writes the converted values to a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Converts packed single precision floating point values in a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location to ZMM register values and writes the converted values to a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTNE2PS2BF16 xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.10 z.00.b.V'.aaa 72 /r
+    volume: 4
+    page: 916
+  - mnemonic: VCVTNE2PS2BF16 ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.10 z.01.b.V'.aaa 72 /r
+    volume: 4
+    page: 916
+  - mnemonic: VCVTNE2PS2BF16 zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.10 z.10.b.V'.aaa 72 /r
+    volume: 4
+    page: 916
+  support:
+  - form: EVEX VCVTNE2PS2BF16
+    subset: AVX512VL, AVX512 BF16
+  sources:
+  - volume: 4
+    pages:
+    - 916
+    - 917
+    title: VCVTNE2PS2BF16
+  reference: Vol4[pp. 916-917]
+  related: VCVTNEPS2BF16, VDPBF16PS

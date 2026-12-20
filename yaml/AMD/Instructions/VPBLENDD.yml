@@ -1,0 +1,52 @@
+- name: VPBLENDD
+  type: instruction
+  short_description: Blend Packed Doublewords
+  description: 'Copies packed doublewords from either of two sources to a destination, as specified by an immediate 8-bit mask operand. Each bit of the mask selects a doubleword from one of the source operands to be copied to the destination. The least-significant bit controls the selection of the doubleword to be copied to the lowest doubleword of the destination. For each doubleword i of the destination: • When mask bit [i] = 0, doubleword i of the first source operand is copied to the corresponding doubleword of the destination. • When mask bit [i] = 1, doubleword i of the second source operand is copied to the corresponding doubleword of the destination. VPBLENDD The instruction has 128-bit and 256-bit encoding: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding
+    The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VPBLENDD xmm1, xmm2, xmm3/mem128, imm8
+    opcode: C4 RXB.03 0.src1.0.01 02 /r /ib
+    volume: 4
+    page: 1297
+  - mnemonic: VPBLENDD ymm1, ymm2, ymm3/mem256, imm8
+    opcode: C4 RXB.03 0.src1.1.01 02 /r /ib
+    volume: 4
+    page: 1297
+  support:
+  - form: VEX VPBLENDD
+    subset: AVX2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: 'Alignment checking enabled and: 256-bit memory operand not 32-byte aligned or 128-bit memory operand not 16-byte aligned.'
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1297
+    - 1298
+    title: VPBLENDD
+  reference: Vol4[pp. 1297-1298]
+  related: VPBLENDW, VPBLENDMD

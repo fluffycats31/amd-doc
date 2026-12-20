@@ -1,0 +1,23 @@
+- name: RDPRU
+  type: instruction
+  short_description: Read Processor Register
+  description: 'RDPRU instruction is used to give access to some processor registers that are typically only accessible when the privilege level is zero. ECX is used as the implicit register to specify which register to read. RDPRU places the specified register''s value into EDX:EAX. The RDPRU instruction normally can be executed at any privilege level. When CR4.TSD=1, RDPRU can only be used when the privilege level is zero. When the CPL>0 with CR4.TSD=1, the RDPRU instruction will generate a #UD fault. The RDPRU instruction is supported if the feature flag CPUID Fn8000_0008 EBX[4]=1. The 16-bit field in CPUID Fn8000_0008-EDX[31:16] returns the largest ECX value that returns a valid register. Any unsupported ECX values return zero. Registers currently supported by ECX values are: • ECX Value 0 = Register MPERF • ECX Value 1 = Register APERF'
+  forms:
+  - mnemonic: RDPRU
+    opcode: 0F 01 FD
+    description: Copy register specified by ECX into EDX:EAX
+    volume: 3
+    page: 346
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported by CPUID Fn8000 0008 EBX[RDPRU] = 0 or CPL>0 and CR4.TSD=1.
+  sources:
+  - volume: 3
+    pages:
+    - 346
+    title: RDPRU
+  reference: Vol3[p. 346]

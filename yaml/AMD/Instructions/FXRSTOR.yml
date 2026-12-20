@@ -1,0 +1,73 @@
+- name: FXRSTOR
+  type: instruction
+  short_description: Restore XMM, MMX™, and x87 State
+  description: 'Restores the XMM, MMX, and x87 state from a 16-byte aligned area in memory pointed to by the source operand. The data loaded from memory is the state information previously saved using the FXSAVE instruction. Restoring data with FXRSTOR that had been previously saved with an FSAVE (rather than FXSAVE) instruction results in an incorrect restoration. If the source pointer is not 16-byte aligned, execution may be inhibited either by an #AC exception at CPL=3 if alignment checking is enabled, otherwise by a #GP(0) exception. If FXRSTOR results in set exception flags in the loaded x87 status word register, and these exceptions are unmasked in the x87 control word register, a floating-point exception occurs when the next floating-point instruction is executed (except for the no-wait floating-point instructions). If the restored MXCSR register contains a set bit in an exception status flag, and the corresponding exception mask bit is cleared (indicating an unmasked exception),
+    loading the MXCSR register does not cause a SIMD floating-point exception (#XF). FXRSTOR does not restore the x87 error pointers (last instruction pointer, last data pointer, and last opcode), except when FXRSTOR sets FSW.ES=1 after recomputing it from the error mask bits in FCW and error status bits in FSW. The architecture supports two 512-bit memory formats for FXRSTOR, a 64-bit format that loads XMM0-XMM15, and a 32-bit legacy format that loads only XMM0-XMM7. If FXRSTOR is executed in 64-bit mode, the 64-bit format is used, otherwise the 32-bit format is used. When the 64-bit format is used, if the operand-size is 64-bit, FXRSTOR loads the x87 pointer registers as offset64, otherwise it loads them as sel:offset32. For details about the memory format used by FXRSTOR, see "Saving Media and x87 Processor State" in Volume 2. If the fast-FXSAVE/FXRSTOR (FFXSR) feature is enabled in EFER, FXRSTOR does not restore the XMM registers (XMM0-XMM15) when executed in 64-bit mode at CPL 0. MXCSR
+    is restored whether fast-FXSAVE/FXRSTOR is enabled or not. Support for the fast-FXSAVE/FXRSTOR feature is indicated by CPUID Fn8000_0001_EDX[FFXSR] = 1. If the operating-system FXSAVE/FXRSTOR support bit (OSFXSR) of CR4 is cleared to 0, the saved image of XMM0-XMM15 and MXCSR is not loaded into the processor. A general-protection exception occurs if the FXRSTOR instruction attempts to load non-zero values into reserved MXCSR bits. Software can use MXCSR_MASK to determine which bits of MXCSR are reserved. For details on the MXCSR_MASK, see "SSE, MMX, and x87 Programming" in Volume 2. Support for this instruction is implementation-specific. CPUID Fn8000_0001_EDX[FXSR] = 1 or CPUID Fn0000_0001_EDX[FXSR] = 1 indicates support for the FXSAVE and FXRSTOR instructions. See "CPUID" in Volume 3 for more information about the CPUID instruction.'
+  forms:
+  - mnemonic: FXRSTOR mem512env
+    opcode: 0F AE /1
+    description: Restores XMM, MMX™, and x87 state from 512-byte memory location.
+    volume: 5
+    page: 54
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The FXSAVE/FXRSTOR instructions are not supported, as indicated by EDX[FXSR] = 0, returned by CPUID Fn0000 0001 or CPUID Fn8000 0001.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit, or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment Check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 5
+    pages:
+    - 54
+    - 55
+    title: FXRSTOR
+  reference: Vol5[pp. 54-55]
+  flags:
+    mxcsr:
+      MM: M
+      FZ: M
+      RC: M
+      PM: M
+      UM: M
+      OM: M
+      ZM: M
+      DM: M
+      IM: M
+      DAZ: M
+      PE: M
+      UE: M
+      OE: M
+      ZE: M
+      DE: M
+      IE: M
+  related: FWAIT, FXSAVE

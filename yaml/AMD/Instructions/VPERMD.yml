@@ -1,0 +1,67 @@
+- name: VPERMD
+  type: instruction
+  short_description: Packed Permute Doubleword
+  description: Copies selected doublewords from a 256/512-bit value located either in memory or a YMM/ZMM register to specific doublewords of the destination YMM/ZMM register. The first source operand provides 3-bit selectors for 256-bit values or 4-bit selectors for 512-bit values. Each selector occupies the least-significant bits of a doubleword and specifies the index of the doubleword of the second source operand to be copied to the destination. The position of the doubleword containing the selector in the first source operand corresponds to the doubleword it controls in the destination. The index value may be the same in multiple selectors. This results in multiple copies of the same source doubleword being copied to the destination. This instruction has 256-bit and 512-bit forms. There is no 128-bit form. YMM Encoding The destination is a YMM register. The first source operand is a YMM register and the second source operand is either a YMM register, a 256-bit memory location, or (for
+    EVEX encodings) a broadcast 32-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The destination is a ZMM register. The first source operand is a ZMM register and the second source operand is either a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and do not support memory fault suppression.
+  forms:
+  - mnemonic: VPERMD ymm1, ymm2, ymm3/mem256 C4 RXB.02 0.src1.1.01
+    opcode: 36 /r
+    volume: 4
+    page: 1394
+  - mnemonic: VPERMD ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.01.b.V'.aaa 36 /r
+    volume: 4
+    page: 1394
+  - mnemonic: VPERMD zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.10.b.V'.aaa 36 /r
+    volume: 4
+    page: 1394
+  support:
+  - form: VEX VPERMD
+    subset: AVX2
+  - form: EVEX VPERMD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPERMD 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: A
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1394
+    - 1395
+    title: VPERMD
+  reference: Vol4[pp. 1394-1395]
+  related: VPERMB, VPERMW, VPERMQ, VPERMPD, VPERMPS

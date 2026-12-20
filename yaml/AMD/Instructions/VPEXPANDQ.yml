@@ -1,0 +1,32 @@
+- name: VPEXPANDQ
+  type: instruction
+  short_description: Expand Compressed Quadwords
+  description: 'Select compressed quadword elements from the least significant elements of the source operand. The number of elements selected is determined by the number of "1" bits in the K mask register. Expand the selected elements starting at the least significant bit and element, one source element assigned to an element in the destination if the associated mask register bit is "1". Note that the K mask register specified by EVEX.aaa does not operate exactly as it normally does for most instructions. Instead it is used to select and expand elements of the source as mentioned above, and then the original mask value is used to write the destination. When the source operand is memory, the number of "1" bits in the K mask is used to read only the selected elements as one block and memory fault suppression is supported. The effective mask for the memory read is a compressed version of the K mask, with all of the "1" bits shifted down to the lowest bits. Normal merge masking and zero masking
+    are supported when writing the destination register. See the VPEXPANDB instruction for an example of how the VPEXPANDx instructions work. The VPCOMPRESSQ instruction is effectively the opposite of the VPEXPANDQ instruction. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a third ZMM register. The EVEX encoded
+    versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPEXPANDQ xmm1 {k}{z}, xmm2/mem128
+    opcode: 62 RXBR'.2 1.1111.01 z.00.0.1.aaa 89 /r
+    volume: 4
+    page: 1447
+  - mnemonic: VPEXPANDQ ymm1 {k}{z}, ymm2/mem256
+    opcode: 62 RXBR'.2 1.1111.01 z.01.0.1.aaa 89 /r
+    volume: 4
+    page: 1447
+  - mnemonic: VPEXPANDQ zmm1 {k}{z}, zmm2/mem512
+    opcode: 62 RXBR'.2 1.1111.01 z.10.0.1.aaa 89 /r
+    volume: 4
+    page: 1447
+  support:
+  - form: EVEX VPEXPANDQ 128-bit EVEX VPEXPANDQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPEXPANDQ 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1447
+    - 1448
+    title: VPEXPANDQ
+  reference: Vol4[pp. 1447-1448]
+  related: VEXPANDPS, VEXPANDPD, VPEXPANDB, VPEXPANDD, VPEXPANDW, VPCOMPRESSW, VPCOMPRESSQ, VPCOMPRESS

@@ -1,0 +1,55 @@
+- name: ADOX
+  type: instruction
+  short_description: Unsigned ADD with Overflow Flag
+  description: Adds the value in a register (first operand) with a register or memory (second operand) and the overflow flag, and stores the result in the first operand location. This instruction sets the OF based on the unsigned addition and whether there is a carry out. This instruction is useful in multi-precision addition algorithms. This is an ADX instructions. Support for this instruction is indicated by CPUID Fn0000_0007_EBX[ADX]=1.
+  forms:
+  - mnemonic: ADOX reg32, reg/mem32
+    opcode: F3 0F 38 F6 /r
+    description: Unsigned add with overflow flag
+    volume: 3
+    page: 129
+  - mnemonic: ADOX reg64, reg/mem64
+    opcode: F3 0F 38 F6 /r
+    description: Unsigned add with overflow flag.
+    volume: 3
+    page: 129
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported by CPUID Fn0000 0007 EBX[ADX] = 0.
+  sources:
+  - volume: 3
+    pages:
+    - 129
+    - 130
+    title: ADOX
+  reference: Vol3[pp. 129-130]
+  flags:
+    rflags:
+      OF: M
+  related: ADCX

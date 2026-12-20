@@ -1,0 +1,64 @@
+- name: VPERMIL2PD
+  type: instruction
+  short_description: Permute Two-Source Double-Precision Floating-Point
+  description: 'Copies a selected quadword from one of two source operands to a selected quadword of the destination or clears the selected quadword of the destination. Values in a third source operand and an immediate two-bit operand control the operation. There are 128-bit and 256-bit versions of this instruction. Both versions have five operands: VPERMIL2PD dest, src1, src2, src3, m2z. The first four operands are either 128 bits or 256 bits wide, as determined by VEX.L. When the destination is an XMM register, bits above bit 127 of the corresponding ZMM/YMM register are cleared. The third source operand is a selector that specifies how quadwords are copied or cleared in the destination. The selector contains one selector element for each quadword of the destination register. Selector for 128-bit Instruction Form 64 63 S1 S0 The selector for the 128-bit instruction form is an octword composed of two quadword selector elements S0 and S1. S0 (the lower quadword) controls the value written
+    to destination quadword 0 (bits [63:0]) and S1 (the upper quadword) controls the destination quadword 1 (bits [127:64]). Selector for 256-bit Instruction Form 192191 S3 S2 64 63 S1 S0 The selector for the 256-bit instruction form is a double octword and adds two more selector elements S2 and S3. S0 controls the value written to the destination quadword 0 (bits [63:0]), S1 controls the destination quadword 1 (bits [127:64]), S2 controls the destination quadword 2 (bits [191:128]), and S3 controls the destination quadword 3 (bits [255:192]). The layout of each selector element is as follows: Reserved, IGN M Sel Bits'
+  forms:
+  - mnemonic: VPERMIL2PD xmm1, xmm2, xmm3/mem128, xmm4, m2z C4 RXB.03 0.src1.0.01
+    opcode: 49 /r
+    description: is5
+    volume: 4
+    page: 1408
+  - mnemonic: VPERMIL2PD xmm1, xmm2, xmm3, xmm4/mem128, m2z C4 RXB.03 1.src1.0.01
+    opcode: 49 /r
+    description: is5
+    volume: 4
+    page: 1408
+  - mnemonic: VPERMIL2PD ymm1, ymm2, ymm3/mem256, ymm4, m2z C4 RXB.03 0.src1.1.01
+    opcode: 49 /r
+    description: is5
+    volume: 4
+    page: 1408
+  - mnemonic: VPERMIL2PD ymm1, ymm2, ymm3, ymm4/mem256, m2z C4 RXB.03 1.src1.1.01
+    opcode: 49 /r
+    description: is5
+    volume: 4
+    page: 1408
+  support:
+  - form: VPERMIL2PD
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1408
+    - 1409
+    - 1410
+    - 1411
+    title: VPERMIL2PD
+  reference: Vol4[pp. 1408-1411]
+  related: VPERM2F128, VPERMIL2PS, VPERMILPD, VPERMILPS, VPPERM

@@ -1,0 +1,58 @@
+- name: VRSQRTSS
+  type: instruction
+  short_description: Reciprocal Square Root Scalar Single-Precision Floating-Point
+  description: 'Computes the approximate reciprocal of the square root of the scalar single-precision floating-point value in a source operand and writes the result to the low-order doubleword of the destination. MXCSR.RC as no effect on the result. The maximum error is less than or equal to 1.5 * 2-12 times the true reciprocal square root. A source value that is ±zero or denormal returns an infinity of the source value''s sign. Negative source values other than -zero and -denormal return a QNaN floating-point indefinite value. For both SNaN and QNaN source operands, a QNaN is returned. There are legacy and extended forms of the instruction: RSQRTSS The source operand is an XMM register or a 32-bit memory location. The destination is an XMM register. Bits [127:32] of the destination are not affected. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VRSQRTSS The extended form of the instruction has a 128-bit encoding only. The first source operand
+    and the destination are XMM registers. The second source operand is an XMM register or a 32-bit memory location. Bits [31:0] of the destination contain the reciprocal square root of the single-precision floating-point value held in bits [31:0] of the second source operand; bits [127:32] of the destination are copied from the first source register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VRSQRTSS xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.X.10 52 /r
+    volume: 4
+    page: 798
+  support:
+  - form: VEX VRSQRTSS
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - RSQRTSS
+  sources:
+  - volume: 4
+    pages:
+    - 798
+    - 799
+    title: RSQRTSS VRSQRTSS
+  reference: Vol4[pp. 798-799]
+  related: (V)RSQRTPS, (V)SQRTPD, (V)SQRTPS, (V)SQRTSD, (V)SQRTSS

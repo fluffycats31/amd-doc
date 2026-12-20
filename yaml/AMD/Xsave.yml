@@ -1,0 +1,397 @@
+- name: XSAVE
+  type: group
+  description: 'Processor extended state (XSAVE/XRSTOR): XCR0 and XSS control registers, XSTATE_BV/XCOMP_BV header bitmaps, AMD64 state component numbers, the 64-byte XSAVE header, the 512-byte legacy FPU/SSE area, and the base 576-byte XSAVE area.'
+  reference: Vol2[pp. 421-431]; Vol2[p. 131]; Vol2[pp. 538-541]; Vol4[pp. 1824-1830]
+  fields:
+  - name: XCR0
+    type: bitfield
+    size: 64
+    description: 'Extended Control Register 0 (XCR0, XFEATURE_ENABLED_MASK). Accessed with XGETBV/XSETBV. Hardware initializes XCR0 to 0000_0000_0000_0001h. Software must ensure MBZ bits (3-4, 8, 10-61, 63) are clear and that XCR0[7:5,2:0] is one of 000_001b, 000_011b, 000_111b, or 111_111b; otherwise XSETBV causes #GP.'
+    reference: Vol2[p. 422]
+    fields:
+    - name: X87
+      bit: 0
+      description: 'x87 FPU state management is supported by XSAVE/XRSTOR; must be set to 1. (Access: R/W)'
+    - name: SSE
+      bit: 1
+      description: '128-bit SSE state management (XMM registers and MXCSR) is supported by XSAVE/XRSTOR. Must be set if YMM is set; must be set to enable AVX extensions. (Access: R/W)'
+    - name: YMM
+      bit: 2
+      description: '256-bit SSE state management is supported by XSAVE/XRSTOR; must be set to enable AVX extensions. (Access: R/W)'
+    - name: K
+      bit: 5
+      description: 'K0-K7 opmask register state management is supported by XSAVE/XRSTOR; must be set to enable AVX-512 extensions. (Access: R/W)'
+    - name: ZMM_HI256
+      bit: 6
+      description: 'ZMM0-ZMM15 upper-half register state management is supported by XSAVE/XRSTOR; must be set to enable AVX-512 extensions. (Access: R/W)'
+    - name: HI16_ZMM
+      bit: 7
+      description: 'ZMM16-ZMM31 register state management is supported by XSAVE/XRSTOR; must be set to enable AVX-512 extensions. (Access: R/W)'
+    - name: MPK
+      bit: 9
+      description: 'When set, PKRU state management is supported by XSAVE/XRSTOR. (Access: R/W)'
+    - name: LWP
+      bit: 62
+      description: 'When set, Lightweight Profiling (LWP) extensions are enabled and XSAVE/XRSTOR supports LWP state management. (Access: R/W)'
+    - name: X
+      bit: 63
+      description: 'Reserved specifically for XCR0 bit vector expansion; MBZ. (Access: MBZ)'
+  - name: XSS_REGISTER
+    type: bitfield
+    size: 64
+    description: 'Supervisor extended-state bitmap (XSS register, MSR 0DA0h). System software sets bits to enable management of the corresponding state component by XSAVES/XRSTORS. Bits 63:13 and 10:0 are reserved MBZ. Note: Figure 3-12 transposes the CET_U and CET_S descriptions; the bitmap bits and state component assignments are per CPUID Fn0000_000D_ECX_x1 and Section 18.13.'
+    reference: Vol2[pp. 131, 787]
+    fields:
+    - name: CET_U
+      bit: 11
+      description: 'Enables the CET_U (user-mode shadow stack) state component, state component 11. (Access: R/W)'
+    - name: CET_S
+      bit: 12
+      description: 'Enables the CET_S (supervisor-mode shadow stack) state component, state component 12. (Access: R/W)'
+  - name: XSTATE_BV
+    type: bitfield
+    size: 64
+    description: 'XSTATE_BV: first 64-bit field of the XSAVE header (bytes 512-519 of the XSAVE/XRSTOR save area). A set bit indicates that the corresponding state component is present in the save area; a clear bit means the component is in the hardware-specified initial state (Table 11-7). Bit order matches XCR0; supervisor components 11 and 12 correspond to XSS bits. Undefined bits are reserved MBZ.'
+    reference: Vol2[pp. 425-426]
+    fields:
+    - name: X87
+      bit: 0
+      description: 'Bit 0: x87 state component is present in the save area.'
+    - name: SSE
+      bit: 1
+      description: 'Bit 1: SSE (XMM/MXCSR) state component is present in the save area.'
+    - name: YMM
+      bit: 2
+      description: 'Bit 2: AVX YMM state component is present in the save area.'
+    - name: K
+      bit: 5
+      description: 'Bit 5: AVX-512 opmask K0-K7 state component is present in the save area.'
+    - name: ZMM_HI256
+      bit: 6
+      description: 'Bit 6: AVX-512 ZMM_Hi256 (upper halves of ZMM0-ZMM15) state component is present.'
+    - name: HI16_ZMM
+      bit: 7
+      description: 'Bit 7: AVX-512 Hi16_ZMM (ZMM16-ZMM31) state component is present.'
+    - name: MPK
+      bit: 9
+      description: 'Bit 9: PKRU state component is present in the save area.'
+    - name: CET_U
+      bit: 11
+      description: 'Bit 11: CET_U (user-mode shadow stack) supervisor state component is present (enabled via XSS[11], managed by XSAVES/XRSTORS).'
+    - name: CET_S
+      bit: 12
+      description: 'Bit 12: CET_S (supervisor-mode shadow stack) supervisor state component is present (enabled via XSS[12], managed by XSAVES/XRSTORS).'
+    - name: LWP
+      bit: 62
+      description: 'Bit 62: LWP state component is present in the save area.'
+  - name: XCOMP_BV
+    type: bitfield
+    size: 64
+    description: 'XCOMP_BV: second 64-bit field of the XSAVE header (bytes 520-527 of the XSAVE/XRSTOR save area). Bit 63 selects the compacted save-area format. For XSAVEC/XSAVES, XCOMP_BV[63] = 1 and XCOMP_BV[62:0] contain the requested feature bitmap (RFBM). Undefined bits are reserved MBZ.'
+    reference: Vol4[pp. 1824, 1825, 1830]; Vol2[p. 425]
+    fields:
+    - name: X87
+      bit: 0
+      description: 'Bit 0: x87 component is included in the requested feature bitmap.'
+    - name: SSE
+      bit: 1
+      description: 'Bit 1: SSE component is included in the requested feature bitmap.'
+    - name: YMM
+      bit: 2
+      description: 'Bit 2: AVX YMM component is included in the requested feature bitmap.'
+    - name: K
+      bit: 5
+      description: 'Bit 5: AVX-512 opmask K component is included.'
+    - name: ZMM_HI256
+      bit: 6
+      description: 'Bit 6: AVX-512 ZMM_Hi256 component is included.'
+    - name: HI16_ZMM
+      bit: 7
+      description: 'Bit 7: AVX-512 Hi16_ZMM component is included.'
+    - name: MPK
+      bit: 9
+      description: 'Bit 9: PKRU (MPK) component is included.'
+    - name: CET_U
+      bit: 11
+      description: 'Bit 11: CET_U supervisor state component is included.'
+    - name: CET_S
+      bit: 12
+      description: 'Bit 12: CET_S supervisor state component is included.'
+    - name: LWP
+      bit: 62
+      description: 'Bit 62: LWP component is included.'
+    - name: COMPACTED_FORMAT
+      bit: 63
+      description: '1 = compacted format; 0 = standard format. XSAVEC and XSAVES write 1. XRSTORS requires 1; XRSTOR accepts either form. (Access: R/W)'
+  - name: XSAVE_STATE_COMPONENT
+    type: enum
+    description: 'AMD64 processor extended state component numbers and their XCR0/XSTATE_BV/XCOMP_BV bit positions. Components defined by AMD64: 0, 1, 2, 5, 6, 7, 9, 11, 12, and 62. Bits 3-4, 8, 10, 13-61, and 63 are not defined state components in AMD64 (XCR0 marks them reserved MBZ); MPX BNDREGS/BNDCSR (3-4) and PT (8) are not defined by the AMD64 manual.'
+    reference: Vol2[pp. 422, 538, 787]; Vol3[pp. 676, 678, 680, 681]
+    fields:
+    - value: 0
+      name: XSAVE_STATE_COMPONENT_X87
+      description: x87 FPU state (XCR0/XSTATE_BV bit 0).
+    - value: 1
+      name: XSAVE_STATE_COMPONENT_SSE
+      description: 'SSE state: XMM registers and MXCSR (bit 1).'
+    - value: 2
+      name: XSAVE_STATE_COMPONENT_YMM
+      description: 'AVX YMM state: upper 128 bits of YMM0-YMM15 (bit 2).'
+    - value: 5
+      name: XSAVE_STATE_COMPONENT_K
+      description: AVX-512 opmask registers K0-K7 (bit 5).
+    - value: 6
+      name: XSAVE_STATE_COMPONENT_ZMM_HI256
+      description: AVX-512 upper halves of ZMM0-ZMM15 (bit 6).
+    - value: 7
+      name: XSAVE_STATE_COMPONENT_HI16_ZMM
+      description: AVX-512 ZMM16-ZMM31 registers (bit 7).
+    - value: 9
+      name: XSAVE_STATE_COMPONENT_MPK
+      description: PKRU protection-key state (bit 9).
+    - value: 11
+      name: XSAVE_STATE_COMPONENT_CET_U
+      description: 'CET user-mode shadow stack state: U_CET and PL3_SSP (state component 11; enabled via XSS[11], managed by XSAVES/XRSTORS).'
+    - value: 12
+      name: XSAVE_STATE_COMPONENT_CET_S
+      description: 'CET supervisor-mode shadow stack state: PL0_SSP, PL1_SSP, PL2_SSP (state component 12; enabled via XSS[12], managed by XSAVES/XRSTORS).'
+    - value: 62
+      name: XSAVE_STATE_COMPONENT_LWP
+      description: Lightweight Profiling state (bit 62; CPUID Fn0000_000D ECX=3Eh / 62).
+  - name: XSAVE_HEADER
+    type: struct
+    size: 512
+    tag: Packed
+    description: 'XSAVE header: 64-byte (512-bit) structure starting at byte offset 512 of the XSAVE/XRSTOR save area. Contains XSTATE_BV, XCOMP_BV, and 48 reserved bytes that must be zero.'
+    reference: Vol2[pp. 423, 425]; Vol4[pp. 1825, 1830]
+    fields:
+    - name: XSTATE_BV
+      type: struct_field
+      size: 64
+      description: 'Bytes 512-519 of the save area (offset 0 in header): bitmap of state components present in the save area; see XSTATE_BV.'
+    - name: XCOMP_BV
+      type: struct_field
+      size: 64
+      description: 'Bytes 520-527 of the save area (offset 8 in header): bit 63 selects compacted format; bits 62:0 are the requested feature bitmap when compacted; see XCOMP_BV.'
+    - name: RESERVED
+      type: struct_field
+      size: 384
+      description: 'Bytes 528-575 of the save area (header bytes 16-63, 48 bytes). Must be zero; XRSTOR/XRSTORS cause #GP if bytes 63:16 of the header are non-zero.'
+  - name: XSAVE_LEGACY_AREA
+    type: struct
+    size: 4096
+    tag: Packed
+    description: Legacy 512-byte (4096-bit) FPU/SSE save area occupying bytes 0-511 of the XSAVE/XRSTOR area. It has the same layout as the 512-byte FXSAVE/FXRSTOR image. Pointer layout shown is the 32-bit operand-size format (Figure 11-10); in 64-bit mode the bytes at offsets 08h-0Fh and 10h-17h hold 64-bit RIP and RDP offsets, respectively (Figure 11-9).
+    reference: Vol2[pp. 423, 427, 428, 429]
+    fields:
+    - name: FCW
+      type: struct_field
+      size: 16
+      description: x87 control word, bytes 01h-00h.
+    - name: FSW
+      type: struct_field
+      size: 16
+      description: x87 status word, bytes 03h-02h.
+    - name: FTW
+      type: struct_field
+      size: 8
+      description: x87 tag word (encoded), byte 04h.
+    - name: RESERVED_05
+      type: struct_field
+      size: 8
+      description: Reserved byte 05h; contains 00h.
+    - name: FOP
+      type: struct_field
+      size: 16
+      description: Last x87 opcode, bytes 07h-06h.
+    - name: FIP
+      type: struct_field
+      size: 32
+      description: x87 instruction pointer offset, bytes 0Bh-08h (EIP in 32-bit format). In 64-bit mode bytes 0Fh-08h hold the 64-bit RIP offset (used without a CS selector), overlaying the FIP/FCS/RESERVED_0E fields.
+    - name: FCS
+      type: struct_field
+      size: 16
+      description: x87 instruction pointer CS selector, bytes 0Dh-0Ch (32-bit format only; not stored in 64-bit format, where bytes 0Dh-0Ch are RIP[47:32]).
+    - name: RESERVED_0E
+      type: struct_field
+      size: 16
+      description: Reserved bytes 0Fh-0Eh in 32-bit format (RIP[63:48] in 64-bit format).
+    - name: FDP
+      type: struct_field
+      size: 32
+      description: x87 data pointer offset, bytes 13h-10h (DP in 32-bit format). In 64-bit mode bytes 17h-10h hold the 64-bit RDP offset (used without a DS selector), overlaying the FDP/FDS/RESERVED_16 fields.
+    - name: FDS
+      type: struct_field
+      size: 16
+      description: x87 data pointer DS selector, bytes 15h-14h (32-bit format only; not stored in 64-bit format, where bytes 15h-14h are RDP[47:32]).
+    - name: RESERVED_16
+      type: struct_field
+      size: 16
+      description: Reserved bytes 17h-16h in 32-bit format (RDP[63:48] in 64-bit format).
+    - name: MXCSR
+      type: struct_field
+      size: 32
+      description: MXCSR register, bytes 1Bh-18h.
+    - name: MXCSR_MASK
+      type: struct_field
+      size: 32
+      description: MXCSR_MASK, bytes 1Fh-1Ch.
+    - name: ST0
+      type: struct_field
+      size: 80
+      description: x87/MMX register ST(0) / MMX0, bytes 29h-20h (80-bit value in the low 10 bytes of the 16-byte slot).
+    - name: RESERVED_ST0
+      type: struct_field
+      size: 48
+      description: Reserved upper 6 bytes of the ST(0) 16-byte slot, bytes 2Fh-2Ah.
+    - name: ST1
+      type: struct_field
+      size: 80
+      description: x87/MMX register ST(1) / MMX1, bytes 39h-30h (80-bit value in the low 10 bytes of the 16-byte slot).
+    - name: RESERVED_ST1
+      type: struct_field
+      size: 48
+      description: Reserved upper 6 bytes of the ST(1) 16-byte slot, bytes 3Fh-3Ah.
+    - name: ST2
+      type: struct_field
+      size: 80
+      description: x87/MMX register ST(2) / MMX2, bytes 49h-40h (80-bit value in the low 10 bytes of the 16-byte slot).
+    - name: RESERVED_ST2
+      type: struct_field
+      size: 48
+      description: Reserved upper 6 bytes of the ST(2) 16-byte slot, bytes 4Fh-4Ah.
+    - name: ST3
+      type: struct_field
+      size: 80
+      description: x87/MMX register ST(3) / MMX3, bytes 59h-50h (80-bit value in the low 10 bytes of the 16-byte slot).
+    - name: RESERVED_ST3
+      type: struct_field
+      size: 48
+      description: Reserved upper 6 bytes of the ST(3) 16-byte slot, bytes 5Fh-5Ah.
+    - name: ST4
+      type: struct_field
+      size: 80
+      description: x87/MMX register ST(4) / MMX4, bytes 69h-60h (80-bit value in the low 10 bytes of the 16-byte slot).
+    - name: RESERVED_ST4
+      type: struct_field
+      size: 48
+      description: Reserved upper 6 bytes of the ST(4) 16-byte slot, bytes 6Fh-6Ah.
+    - name: ST5
+      type: struct_field
+      size: 80
+      description: x87/MMX register ST(5) / MMX5, bytes 79h-70h (80-bit value in the low 10 bytes of the 16-byte slot).
+    - name: RESERVED_ST5
+      type: struct_field
+      size: 48
+      description: Reserved upper 6 bytes of the ST(5) 16-byte slot, bytes 7Fh-7Ah.
+    - name: ST6
+      type: struct_field
+      size: 80
+      description: x87/MMX register ST(6) / MMX6, bytes 89h-80h (80-bit value in the low 10 bytes of the 16-byte slot).
+    - name: RESERVED_ST6
+      type: struct_field
+      size: 48
+      description: Reserved upper 6 bytes of the ST(6) 16-byte slot, bytes 8Fh-8Ah.
+    - name: ST7
+      type: struct_field
+      size: 80
+      description: x87/MMX register ST(7) / MMX7, bytes 99h-90h (80-bit value in the low 10 bytes of the 16-byte slot).
+    - name: RESERVED_ST7
+      type: struct_field
+      size: 48
+      description: Reserved upper 6 bytes of the ST(7) 16-byte slot, bytes 9Fh-9Ah.
+    - name: XMM0
+      type: struct_field
+      size: 128
+      description: XMM0 register, bytes AFh-A0h.
+    - name: XMM1
+      type: struct_field
+      size: 128
+      description: XMM1 register, bytes BFh-B0h.
+    - name: XMM2
+      type: struct_field
+      size: 128
+      description: XMM2 register, bytes CFh-C0h.
+    - name: XMM3
+      type: struct_field
+      size: 128
+      description: XMM3 register, bytes DFh-D0h.
+    - name: XMM4
+      type: struct_field
+      size: 128
+      description: XMM4 register, bytes EFh-E0h.
+    - name: XMM5
+      type: struct_field
+      size: 128
+      description: XMM5 register, bytes FFh-F0h.
+    - name: XMM6
+      type: struct_field
+      size: 128
+      description: XMM6 register, bytes 10Fh-100h.
+    - name: XMM7
+      type: struct_field
+      size: 128
+      description: XMM7 register, bytes 11Fh-110h.
+    - name: XMM8
+      type: struct_field
+      size: 128
+      description: XMM8 register, bytes 12Fh-120h. Saved/restored only in 64-bit mode.
+    - name: XMM9
+      type: struct_field
+      size: 128
+      description: XMM9 register, bytes 13Fh-130h. Saved/restored only in 64-bit mode.
+    - name: XMM10
+      type: struct_field
+      size: 128
+      description: XMM10 register, bytes 14Fh-140h. Saved/restored only in 64-bit mode.
+    - name: XMM11
+      type: struct_field
+      size: 128
+      description: XMM11 register, bytes 15Fh-150h. Saved/restored only in 64-bit mode.
+    - name: XMM12
+      type: struct_field
+      size: 128
+      description: XMM12 register, bytes 16Fh-160h. Saved/restored only in 64-bit mode.
+    - name: XMM13
+      type: struct_field
+      size: 128
+      description: XMM13 register, bytes 17Fh-170h. Saved/restored only in 64-bit mode.
+    - name: XMM14
+      type: struct_field
+      size: 128
+      description: XMM14 register, bytes 18Fh-180h. Saved/restored only in 64-bit mode.
+    - name: XMM15
+      type: struct_field
+      size: 128
+      description: XMM15 register, bytes 19Fh-190h. Saved/restored only in 64-bit mode.
+    - name: RESERVED_TAIL
+      type: struct_field
+      size: 768
+      description: Reserved/IGN bytes 1FFh-1A0h (96 bytes). Bytes 1FFh-1D0h (464-511) are available for software use and are ignored by XRSTOR (Table 11-6 note).
+  - name: XSAVE_AREA
+    type: struct
+    size: 4608
+    tag: Packed
+    description: 'Base XSAVE/XRSTOR save area: 512-byte FPU/SSE legacy area followed by the 64-byte XSAVE header at byte offset 512 (576 bytes / 4608 bits total). Additional processor-state component areas follow at offsets/sizes enumerated by CPUID Fn0000_000D.'
+    reference: Vol2[pp. 423, 425]
+    fields:
+    - name: LEGACY_AREA
+      type: struct_field
+      size: 4096
+      description: 'Bytes 0-511 of the save area: FPU/SSE legacy area; see XSAVE_LEGACY_AREA.'
+    - name: HEADER
+      type: struct_field
+      size: 512
+      description: 'Bytes 512-575 of the save area: XSAVE header; see XSAVE_HEADER.'
+  - name: XCR0_INITIAL_VALUE
+    type: definition
+    value: 1
+    short_description: Hardware reset value of XCR0
+    description: Hardware initializes XCR0 to 0000_0000_0000_0001h (only x87 bit 0 set).
+    reference: Vol2[p. 422]
+  - name: MXCSR_MASK_DEFAULT
+    type: definition
+    value: 65471
+    short_description: Default MXCSR mask when MXCSR_MASK reads zero
+    description: Default mask value 0000_FFBFh used when the processor writes zero into MXCSR_MASK (DAZ mode/flag not supported); clear bits 31:16 and bit 6 per MXCSR_MASK.
+    reference: Vol2[p. 429]

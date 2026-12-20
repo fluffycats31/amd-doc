@@ -1,0 +1,182 @@
+- name: FN0000000D
+  type: definition
+  children_name_with_prefix: FN0000000D
+  short_description: Processor Extended State Enumeration
+  description: Processor Extended State Enumeration
+  reference: Vol3[p. 676]
+  fields:
+  - name: X0_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: XFeatureSupportedMask_31_0
+      bit: 0-31
+      description: Reports the valid bit positions for the lower 32 bits of the XFeatureEnabledMask register. If a bit is set, the corresponding feature is supported. See “XSAVE/XRSTOR Instructions” in APM Volume 2.
+  - name: X0_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: XFeatureEnabledSizeMax
+      bit: 0-31
+      description: Size in bytes of XSAVE/XRSTOR area for the currently enabled features in XCR0.
+  - name: X0_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: XFeatureSupportedSizeMax
+      bit: 0-31
+      description: Size in bytes of XSAVE/XRSTOR area for all features that the logical processor supports. See XFeatureEnabledSizeMax.
+  - name: X0_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: XFeatureSupportedMask_63_32
+      bit: 0-31
+      description: Reports the valid bit positions for the upper 32 bits of the XFeatureEnabledMask register. If a bit is set, the corresponding feature is supported.
+  - name: X1_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: XSAVEOPT
+      bit: 0
+      description: XSAVEOPT is available.
+    - name: XSAVEC
+      bit: 1
+      description: XSAVEC and compact XRSTOR supported.
+    - name: XGETBV
+      bit: 2
+      description: XGETBV with ECX = 1 supported.
+    - name: XSAVES
+      bit: 3
+      description: XSAVES, XRSTOR, and XSS are supported.
+  - name: X1_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CET_U
+      bit: 11
+      description: CET user state.
+    - name: CET_S
+      bit: 12
+      description: CET supervisor.
+  - name: X2_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: YmmSaveStateSize
+      bit: 0-31
+      description: YMM state save size. The state save area size in bytes for The YMM registers.
+  - name: X2_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: YmmSaveStateOffset
+      bit: 0-31
+      description: YMM state save offset. The offset in bytes from the base of the extended state save area of the YMM register state save area.
+  - name: X0B_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CetUserSize
+      bit: 0-31
+      description: CET user state save size in bytes.
+  - name: X0B_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CetUserOffset
+      bit: 0-31
+      description: CET user state offset from the base of the extended state save area.
+  - name: X0B_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: U_S
+      bit: 0
+      description: Set to 1, indicating a user state component.
+  - name: X0C_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CetSupervisorSize
+      bit: 0-31
+      description: CET supervisor state save size in bytes.
+  - name: X0C_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CetSupervisorOffset
+      bit: 0-31
+      description: CET supervisor state offset from the base of the extended state save area.
+  - name: X0C_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: U_S
+      bit: 0
+      description: Set to 1, indicating a supervisor state component.
+  - name: X3E_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: LwpSaveStateSize
+      bit: 0-31
+      description: LWP state save area size. The size of the save area for LWP state in bytes. See “Lightweight Profiling” in APM Volume 2.
+  - name: X3E_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: LwpSaveStateOffset
+      bit: 0-31
+      description: LWP state save byte offset. The offset in bytes from the base of the extended state save area of the state save area for LWP. See “Lightweight Profiling” in APM Volume 2.
+  - name: SUBLEAF_X0
+    type: definition
+    value: 0
+    short_description: Processor extended state enumeration subleaf 0 (main leaf).
+    reference: Vol3[p. 676]
+  - name: SUBLEAF_X1
+    type: definition
+    value: 1
+    short_description: Processor extended state enumeration subleaf 1 (XSAVE features and state components).
+    reference: Vol3[p. 676]
+  - name: SUBLEAF_X2
+    type: definition
+    value: 2
+    short_description: YMM state save area size and offset.
+    reference: Vol3[p. 676]
+  - name: SUBLEAF_X0B
+    type: definition
+    value: 0x0B
+    short_description: CET user state save area size and offset (ECX subleaf 11, CET_U).
+    reference: Vol3[p. 676]
+  - name: SUBLEAF_X0C
+    type: definition
+    value: 0x0C
+    short_description: CET supervisor state save area size and offset (ECX subleaf 12, CET_S).
+    reference: Vol3[p. 676]
+  - name: SUBLEAF_X3E
+    type: definition
+    value: 0x3E
+    short_description: LWP state save area size and offset.
+    reference: Vol3[p. 676]
+  - name: SUBLEAF_X5
+    type: definition
+    value: 5
+    short_description: XCR0 state component 5 (K, AVX-512 opmask registers K0-K7); extended-state save area size and offset follow the standard APM Vol 2 Table 11-6 pattern, no dedicated field table in APM Vol 3.
+    reference: Vol2[pp. 418-419]; Vol3[pp. 676-681]
+  - name: SUBLEAF_X6
+    type: definition
+    value: 6
+    short_description: XCR0 state component 6 (ZMM_Hi256); extended-state save area size and offset follow the standard APM Vol 2 Table 11-6 pattern, no dedicated field table in APM Vol 3.
+    reference: Vol2[pp. 418-419]; Vol3[pp. 676-681]
+  - name: SUBLEAF_X7
+    type: definition
+    value: 7
+    short_description: XCR0 state component 7 (Hi16_ZMM); extended-state save area size and offset follow the standard APM Vol 2 Table 11-6 pattern, no dedicated field table in APM Vol 3.
+    reference: Vol2[pp. 418-419]; Vol3[pp. 676-681]
+  - name: SUBLEAF_X9
+    type: definition
+    value: 9
+    short_description: XCR0 state component 9 (MPK/PKRU); extended-state save area size and offset follow the standard APM Vol 2 Table 11-6 pattern, no dedicated field table in APM Vol 3.
+    reference: Vol2[pp. 418-419]; Vol3[pp. 676-681]
+  value: 13

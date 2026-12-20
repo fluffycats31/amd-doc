@@ -1,0 +1,55 @@
+- name: SLDT
+  type: instruction
+  short_description: Store Local Descriptor Table Register
+  description: Stores the local descriptor table (LDT) selector to a register or memory destination operand. If the destination is a register, the selector is zero-extended into a 16-, 32-, or 64-bit general purpose register, depending on operand size. If the destination operand is a memory location, the segment selector is written to memory as a 16-bit value, regardless of operand size. This SLDT instruction can only be used in protected mode, but it can be executed at any privilege level.
+  forms:
+  - mnemonic: SLDT reg16
+    opcode: 0F 00 /0
+    description: Store the segment selector from the local descriptor table register to a 16-bit register.
+    volume: 3
+    page: 514
+  - mnemonic: SLDT reg32
+    opcode: 0F 00 /0
+    description: Store the segment selector from the local descriptor table register to a 32-bit register.
+    volume: 3
+    page: 514
+  - mnemonic: SLDT reg64
+    opcode: 0F 00 /0
+    description: Store the segment selector from the local descriptor table register to a 64-bit register.
+    volume: 3
+    page: 514
+  - mnemonic: SLDT mem16
+    opcode: 0F 00 /0
+    description: Store the segment selector from the local descriptor table register to a 16-bit memory location.
+    volume: 3
+    page: 514
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: This instruction is only recognized in protected mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 514
+    - 515
+    title: SLDT
+  reference: Vol3[pp. 514-515]
+  related: SIDT, SGDT, STR, LIDT, LGDT, LLDT, LTR

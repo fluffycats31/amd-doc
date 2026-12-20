@@ -1,0 +1,72 @@
+- name: VMOVHPS
+  type: instruction
+  short_description: Move High Packed Single-Precision Floating-Point
+  description: 'Moves two packed single-precision floating-point value. Values can be moved from a 64-bit memory location to the high-order quadword of an XMM register, or from the high-order quadword of an XMM register to a 64-bit memory location. There are legacy and extended forms of the instruction: MOVHPS There are two encodings. • The source operand is a 64-bit memory location. The destination is bits [127:64] of an XMM register. • The source operand is bits [127:64] of an XMM register. The destination is a 64-bit memory location. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VMOVHPS The extended form of the instruction has two 128-bit encodings. • There are two source operands. The first source is an XMM register. The second source is a 64-bit memory location. The destination is an XMM register. Bits [63:0] of the source register are written to bits [63:0] of the destination; bits [63:0] of the source memory location are written to
+    bits [127:64] of the destination. • The source operand is bits [127:64] of an XMM register. The destination is a 64-bit memory location. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VMOVHPS xmm1, xmm2, mem64
+    opcode: C4 RXB.00001 X.src.0.00 16 /r
+    volume: 4
+    page: 360
+  - mnemonic: VMOVHPS mem64, xmm1
+    opcode: C4 RXB.00001 X.1111.0.00 17 /r
+    volume: 4
+    page: 360
+  - mnemonic: VMOVHPS xmm1, xmm2, mem64
+    opcode: 62 RXBR'.1 0.vvvv.00 0.00.0.V'.000 16 /r
+    volume: 4
+    page: 360
+  - mnemonic: VMOVHPS mem64, xmm2
+    opcode: 62 RXBR'.1 0.1111.00 0.00.0.1.000 17 /r
+    volume: 4
+    page: 360
+  support:
+  - form: VEX VMOVHPS
+    subset: AVX
+  - form: EVEX VMOVHPS
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - MOVHPS
+  sources:
+  - volume: 4
+    pages:
+    - 360
+    - 361
+    title: MOVHPS VMOVHPS
+  reference: Vol4[pp. 360-361]
+  related: (V)MOVAPS, (V)MOVHLPS, (V)MOVLHPS, (V)MOVLPS, (V)MOVMSKPS, (V)MOVSS, (V)MOVUPS

@@ -1,0 +1,49 @@
+- name: VCVTNEOBF162PS
+  type: instruction
+  short_description: Convert Odd Lanes of Packed BFloat16 Values to Packed Single Precision Floating Point Values
+  description: 'Convert each odd element of the source packed bfloat16 values to a single-precision floating point value. The destination lane corresponds to the source even/odd pair 32-bit lane. There are only extended forms of this instruction: VCVTNEOBF162PS The extended form of the instruction has 128-bit and 256-bit encodings: XMM Encoding The source is a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the YMM/ZMM register corresponding to the destination are cleared. YMM Encoding The source is a 256-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register corresponding to the destination are cleared.'
+  forms:
+  - mnemonic: VCVTNEOBF162PS xmm1, mem128
+    opcode: C4 RXB.2 0.1111.0.10 b0 /r
+    volume: 4
+    page: 924
+  - mnemonic: VCVTNEOBF162PS ymm1, mem256
+    opcode: C4 RXB.2 0.1111.1.10 b0 /r
+    volume: 4
+    page: 924
+  support:
+  - form: VCVTNEOBF162PS
+    subset: AVX NE CONVERT
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 924
+    - 925
+    title: VCVTNEOBF162PS
+  reference: Vol4[pp. 924-925]
+  related: VCVTNEEBF162PS VCVTNEOPH2PS VCVTNEPS2BF16 VCVTNE2PS2BF16

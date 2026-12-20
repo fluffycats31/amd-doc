@@ -1,0 +1,31 @@
+- name: KMOVW
+  type: instruction
+  short_description: Move Mask Register Word
+  description: Move (i.e., copy) a word from the low word of a k mask register, a general-purpose register, or a memory location to k mask register, a general purpose register, or a memory location. At least one of the source and destination must be a k mask register. When the destination is a register, the data is zero extended to fill the register.
+  forms:
+  - mnemonic: KMOVW k1, k2/mem16
+    opcode: C4 RXB.1 0.1111.0.00 90 /r
+    volume: 4
+    page: 266
+  - mnemonic: KMOVW mem16, k2
+    opcode: C4 RXB.1 0.1111.0.00 91 /r
+    volume: 4
+    page: 266
+  - mnemonic: KMOVW k1, reg32
+    opcode: C4 RXB.1 0.1111.0.00 92 /r
+    volume: 4
+    page: 266
+  - mnemonic: KMOVW reg32, k2
+    opcode: C4 RXB.1 0.1111.0.00 93 /r
+    volume: 4
+    page: 266
+  support:
+  - form: VEX KMOVW
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 266
+    title: KMOVW
+  reference: Vol4[p. 266]
+  related: KMOVB, KMOVQ, KMOVD

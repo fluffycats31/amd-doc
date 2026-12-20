@@ -1,0 +1,17 @@
+- name: STD
+  type: instruction
+  short_description: Set Direction Flag
+  description: Set the direction flag (DF) in the rFLAGS register to 1. If the DF flag is 0, each iteration of a string instruction increments the data pointer (index registers rSI or rDI). If the DF flag is 1, the string instruction decrements the pointer. Use the CLD instruction before a string instruction to make the data pointer increment.
+  forms:
+  - mnemonic: STD
+    opcode: FD
+    description: Set the direction flag (DF) to one.
+    volume: 3
+    page: 391
+  sources:
+  - volume: 3
+    pages:
+    - 391
+    title: STD
+  reference: Vol3[p. 391]
+  related: CLD, INSx, LODSx, MOVSx, OUTSx, SCASx, STOSx, CMPSx

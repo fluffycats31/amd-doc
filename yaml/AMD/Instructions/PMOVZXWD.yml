@@ -1,0 +1,60 @@
+- name: PMOVZXWD
+  type: instruction
+  short_description: Packed Move Word to Doubleword with Zero-Extension
+  description: 'Zero-extends four, eight, or sixteen packed 16-bit signed integers in the source operand to 32 bits and writes the packed doubleword positive unsigned integers to the destination. If the source operand is a register, the four 16-bit unsigned integers are taken from the lower half of the register. There are legacy and extended forms of the instruction: PMOVZXWD The source operand is an XMM register or a 64-bit memory location. The destination is an XMM register. Bits above 127 of the YMM/ZMM register that corresponds to the destination are not affected. VPMOVZXWD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register or a 64-bit memory location. The destination is an XMM register. Bits above 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The source operand is an XMM register or a 128-bit memory location. The destination is a YMM register. Bits above 255
+    of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a YMM register or a 256-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: PMOVZXWD xmm1, xmm2/mem64
+    opcode: 66 0F 38 33 /r
+    description: Zero-extends four packed unsigned 16-bit integers in the four low words of xmm2 or mem64 and writes four packed positive- signed 32-bit integers to xmm1.
+    volume: 4
+    page: 647
+  support:
+  - form: PMOVZXWD
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VPMOVZXWD
+  sources:
+  - volume: 4
+    pages:
+    - 647
+    - 648
+    - 649
+    title: PMOVZXWD VPMOVZXWD
+  reference: Vol4[pp. 647-649]
+  related: (V)PMOVZXBD, (V)PMOVZXBQ, (V)PMOVZXBW, (V)PMOVZXDQ, (V)PMOVZXWQ, (V)PMOVSXWD

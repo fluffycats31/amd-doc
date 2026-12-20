@@ -1,0 +1,297 @@
+- name: EXCEPTIONS
+  type: group
+  description: 'AMD64 exceptions and interrupts: vectors, classification, simultaneous priority groups, error-code bitfields, and long-mode interrupt/exception stack frames. Exceptions such as #DB, #DF, #MF, #AC, #MC, and #XF return no error code (#DB status is in DR6; #AC returns zero; #DF returns zero).'
+  reference: Vol2[pp. 312, 352]
+  fields:
+  - name: EXCEPTION_VECTOR
+    type: enum
+    description: Architectural interrupt/exception vectors 0-31. Vectors 0-255 may also be used for external maskable interrupts (#INTR) and software interrupts (INTn); vectors 32-255 are user-defined. Values are from Table 8-1.
+    reference: Vol2[p. 312]
+    fields:
+    - value: 0
+      name: EXCEPTION_VECTOR_DE
+      description: Divide-by-zero-error (#DE), vector 0.
+    - value: 1
+      name: EXCEPTION_VECTOR_DB
+      description: Debug exception (#DB), vector 1. No error code; status is in DR6.
+    - value: 2
+      name: EXCEPTION_VECTOR_NMI
+      description: Non-maskable interrupt (#NMI), vector 2.
+    - value: 3
+      name: EXCEPTION_VECTOR_BP
+      description: Breakpoint (#BP), INT3 instruction, vector 3.
+    - value: 4
+      name: EXCEPTION_VECTOR_OF
+      description: Overflow (#OF), INTO instruction, vector 4.
+    - value: 5
+      name: EXCEPTION_VECTOR_BR
+      description: Bound-range exceeded (#BR), BOUND instruction, vector 5.
+    - value: 6
+      name: EXCEPTION_VECTOR_UD
+      description: Invalid-opcode exception (#UD), vector 6.
+    - value: 7
+      name: EXCEPTION_VECTOR_NM
+      description: Device-not-available exception (#NM), vector 7.
+    - value: 8
+      name: EXCEPTION_VECTOR_DF
+      description: Double-fault exception (#DF), vector 8. Error code is zero.
+    - value: 9
+      name: EXCEPTION_VECTOR_COPROCESSOR_SEGMENT_OVERRUN
+      description: Coprocessor-segment-overrun vector 9; unsupported and reserved in AMD64.
+    - value: 10
+      name: EXCEPTION_VECTOR_TS
+      description: Invalid-TSS exception (#TS), vector 10.
+    - value: 11
+      name: EXCEPTION_VECTOR_NP
+      description: Segment-not-present exception (#NP), vector 11.
+    - value: 12
+      name: EXCEPTION_VECTOR_SS
+      description: Stack exception (#SS), vector 12.
+    - value: 13
+      name: EXCEPTION_VECTOR_GP
+      description: General-protection exception (#GP), vector 13.
+    - value: 14
+      name: EXCEPTION_VECTOR_PF
+      description: Page-fault exception (#PF), vector 14.
+    - value: 15
+      name: EXCEPTION_VECTOR_RESERVED_15
+      description: Reserved vector 15.
+    - value: 16
+      name: EXCEPTION_VECTOR_MF
+      description: x87 floating-point exception-pending (#MF), vector 16.
+    - value: 17
+      name: EXCEPTION_VECTOR_AC
+      description: Alignment-check exception (#AC), vector 17. Error code is zero.
+    - value: 18
+      name: EXCEPTION_VECTOR_MC
+      description: Machine-check exception (#MC), vector 18. No error code.
+    - value: 19
+      name: EXCEPTION_VECTOR_XM
+      description: SIMD floating-point exception (#XF), vector 19. No error code.
+    - value: 20
+      name: EXCEPTION_VECTOR_RESERVED_20
+      description: Reserved vector 20.
+    - value: 21
+      name: EXCEPTION_VECTOR_CP
+      description: Control-protection exception (#CP), vector 21.
+    - value: 22
+      name: EXCEPTION_VECTOR_RESERVED_22
+      description: Reserved vector 22.
+    - value: 23
+      name: EXCEPTION_VECTOR_RESERVED_23
+      description: Reserved vector 23.
+    - value: 24
+      name: EXCEPTION_VECTOR_RESERVED_24
+      description: Reserved vector 24.
+    - value: 25
+      name: EXCEPTION_VECTOR_RESERVED_25
+      description: Reserved vector 25.
+    - value: 26
+      name: EXCEPTION_VECTOR_RESERVED_26
+      description: Reserved vector 26.
+    - value: 27
+      name: EXCEPTION_VECTOR_RESERVED_27
+      description: Reserved vector 27.
+    - value: 28
+      name: EXCEPTION_VECTOR_HV
+      description: Hypervisor injection exception (#HV), vector 28.
+    - value: 29
+      name: EXCEPTION_VECTOR_VC
+      description: VMM communication exception (#VC), vector 29.
+    - value: 30
+      name: EXCEPTION_VECTOR_SX
+      description: Security exception (#SX), vector 30.
+    - value: 31
+      name: EXCEPTION_VECTOR_RESERVED_31
+      description: Reserved vector 31.
+  - name: EXCEPTION_CLASS
+    type: enum
+    description: 'Exception type and #DF class categories from Table 8-2. The numeric values are symbolic labels for these classification categories, not architectural encodings.'
+    reference: Vol2[pp. 313, 317, 318]
+    fields:
+    - value: 0
+      name: FAULT
+      description: Fault-type exception; saved RIP points to the faulting instruction.
+    - value: 1
+      name: TRAP
+      description: Trap-type exception; saved RIP points after the trapping instruction.
+    - value: 2
+      name: ABORT
+      description: Abort-type exception; saved RIP is undefined and restart is not reliable.
+    - value: 3
+      name: INTERRUPT
+      description: Interrupt (external or software initiated); recognized at an instruction boundary.
+    - value: 4
+      name: BENIGN
+      description: Benign class; does not impede handling of a second exception (Table 8-2).
+    - value: 5
+      name: CONTRIBUTORY
+      description: 'Contributory class; paired with another contributory exception or a page fault causes #DF (Table 8-2).'
+    - value: 6
+      name: PAGE_FAULT
+      description: Page-fault class; may be benign or contributory depending on the fault (Table 8-2).
+  - name: EXCEPTION_PRIORITY
+    type: enum
+    description: Simultaneous interrupt priority groups from Table 8-9 (0 is highest, 7 is lowest). Prioritization within a group is implementation dependent.
+    reference: Vol2[pp. 330-331]
+    fields:
+    - value: 0
+      name: EXCEPTION_PRIORITY_RESET
+      description: Processor reset (highest priority).
+    - value: 1
+      name: EXCEPTION_PRIORITY_MACHINE_CHECK_INIT_SMI_STPCLK
+      description: Machine-check exception, external processor initialization (INIT), SMI, external clock stop (Stpclk).
+    - value: 2
+      name: EXCEPTION_PRIORITY_DEBUG_BREAKPOINT_OR_SINGLE_STEP
+      description: Data and I/O breakpoint (debug register) or single-step execution instruction trap (RFLAGS.TF=1).
+    - value: 3
+      name: EXCEPTION_PRIORITY_NMI
+      description: Non-maskable interrupt (vector 2).
+    - value: 4
+      name: EXCEPTION_PRIORITY_EXTERNAL_INTERRUPT
+      description: Maskable external interrupt (INTR, vectors 32-255).
+    - value: 5
+      name: EXCEPTION_PRIORITY_INSTRUCTION_BREAKPOINT_OR_FETCH_FAULT
+      description: Instruction breakpoint (debug register), code-segment-limit violation (#GP), instruction-fetch page fault (#PF), or invalid-opcode exception (#UD).
+    - value: 6
+      name: EXCEPTION_PRIORITY_DATA_ACCESS_OR_INSTRUCTION_FAULT
+      description: Device-not-available (#NM), instruction-length violation >15 bytes (#GP), divide-by-zero (#DE), invalid-TSS (#TS), segment-not-present (#NP), stack (#SS), general-protection (#GP), or data-access page fault (#PF).
+    - value: 7
+      name: EXCEPTION_PRIORITY_FLOATING_POINT_OR_OTHER_FAULT
+      description: x87 floating-point pending (#MF), alignment-check (#AC), SIMD floating-point (#XF), control-protection (#CP), hypervisor injection (#HV), or VMM communication (#VC) (lowest priority).
+  - name: PAGE_FAULT_ERROR_CODE
+    type: bitfield
+    size: 32
+    description: 'Page-fault error code pushed on the stack for #PF (Figure 8-3). Bits 8-30 are reserved and not listed (generator fills the gap).'
+    reference: Vol2[p. 329]
+    fields:
+    - name: P
+      bit: 0
+      description: 0 = not-present page; 1 = page-protection violation.
+    - name: WR
+      bit: 1
+      description: 0 = memory read; 1 = memory write.
+    - name: US
+      bit: 2
+      description: 0 = supervisor mode (CPL=0, 1, or 2); 1 = user mode (CPL=3).
+    - name: RSVD
+      bit: 3
+      description: 1 = reserved bit violation in a page-translation-table entry (CR4.PSE=1 or CR4.PAE=1).
+    - name: ID
+      bit: 4
+      description: 1 = instruction fetch (defined when EFER.NXE=1 and CR4.PAE=1).
+    - name: PK
+      bit: 5
+      description: 1 = protection-key violation on a user-mode data access (CR4.PKE=1).
+    - name: SS
+      bit: 6
+      description: 1 = shadow-stack access (CR4.CET=1).
+    - name: GAAT
+      bit: 7
+      description: 1 = page fault during a GAAT table walk caused by a not-present page (P=0) or reserved-bit error (RSV=1).
+    - name: RMP
+      bit: 31
+      description: 1 = RMP violation (SYSCFG[SecureNestedPagingEn]=1). Bits 8-30 are reserved.
+  - name: GENERAL_PROTECTION_ERROR_CODE
+    type: bitfield
+    size: 32
+    description: 'Selector-error code format (Figure 8-2) returned by #GP when caused by a segment-descriptor access, and shared in format with #TS, #NP, and #SS selector errors. #GP returns 0 when the cause is not a selector reference. Bits 16-31 are reserved.'
+    reference: Vol2[pp. 321, 322, 328]
+    fields:
+    - name: EXT
+      bit: 0
+      description: 1 = exception source is external to the processor; 0 = internal.
+    - name: IDT
+      bit: 1
+      description: 1 = selector index references an IDT gate descriptor; 0 = GDT or LDT as selected by TI.
+    - name: TI
+      bit: 2
+      description: 1 = selector index references an LDT descriptor; 0 = GDT (relevant only when IDT=0).
+    - name: SELECTOR_INDEX
+      bit: 3-15
+      description: Index into the GDT, LDT, or IDT selected by the IDT and TI bits.
+  - name: CONTROL_PROTECTION_ERROR_CODE
+    type: bitfield
+    size: 32
+    description: Control-protection exception (#CP) error code pushed on the stack (Figure 8-4); bits 31-15 are reserved.
+    reference: Vol2[p. 330]
+    fields:
+    - name: ERROR_CODE
+      bit: 0-14
+      description: 'Control-protection error code: 1=NEAR-RET, 2=FAR-RET/IRET, 4=RSTORSSP, 5=SETSSBSY (Table 8-8).'
+  - name: VMM_COMMUNICATION_ERROR_CODE
+    type: bitfield
+    size: 32
+    description: 'VMM communication exception (#VC) error code; the error code is equal to the #VMEXIT code of the event that caused the NAE.'
+    reference: Vol2[p. 686]
+    fields:
+    - name: VMEXIT_CODE
+      bit: 0-31
+      description: 'Error code equal to the #VMEXIT code (Appendix C) of the NAE event that caused the #VC.'
+  - name: SECURITY_EXCEPTION_ERROR_CODE
+    type: bitfield
+    size: 32
+    description: Security exception (#SX) error code pushed on the stack. The only error code currently defined is 1 (INIT redirection via VM_CR.R_INIT).
+    reference: Vol2[p. 652]
+    fields:
+    - name: ERROR_CODE
+      bit: 0-31
+      description: Security exception error code; only value 1 is currently defined, indicating redirection of INIT.
+  - name: INTERRUPT_STACK_FRAME
+    type: struct
+    size: 320
+    tag: Packed
+    description: Long-mode interrupt/exception stack frame without an error code (40 bytes) as built on entry to the handler, same privilege or higher privilege (Figures 8-14/8-15). The frame is 16-byte aligned and the stack grows toward lower addresses.
+    reference: Vol2[pp. 349-351]
+    fields:
+    - name: RIP
+      type: struct_field
+      size: 64
+      description: Return RIP at RSP+0 (64-bit).
+    - name: CS
+      type: struct_field
+      size: 64
+      description: Return CS at RSP+8 (16-bit selector padded with six bytes to a quadword).
+    - name: RFLAGS
+      type: struct_field
+      size: 64
+      description: Return RFLAGS at RSP+16 (upper 32 bits written as zero).
+    - name: RSP
+      type: struct_field
+      size: 64
+      description: Return RSP at RSP+24 (always pushed in long mode).
+    - name: SS
+      type: struct_field
+      size: 64
+      description: Return SS at RSP+32 (16-bit selector padded/zeroed to a quadword; SS=0 if CPL changed).
+  - name: EXCEPTION_STACK_FRAME
+    type: struct
+    size: 384
+    tag: Packed
+    description: Long-mode exception/interrupt stack frame with an error code (48 bytes) as built on entry to the handler (Figure 8-14 with error code, Figure 8-15, Figure 8-16). The frame is 16-byte aligned and the stack grows toward lower addresses.
+    reference: Vol2[pp. 349-352]
+    fields:
+    - name: ERROR_CODE
+      type: struct_field
+      size: 64
+      description: Error code at RSP+0 (32-bit error code padded with four bytes to a quadword).
+    - name: RIP
+      type: struct_field
+      size: 64
+      description: Return RIP at RSP+8 (64-bit).
+    - name: CS
+      type: struct_field
+      size: 64
+      description: Return CS at RSP+16 (16-bit selector padded with six bytes to a quadword).
+    - name: RFLAGS
+      type: struct_field
+      size: 64
+      description: Return RFLAGS at RSP+24 (upper 32 bits written as zero).
+    - name: RSP
+      type: struct_field
+      size: 64
+      description: Return RSP at RSP+32 (always pushed in long mode).
+    - name: SS
+      type: struct_field
+      size: 64
+      description: Return SS at RSP+40 (16-bit selector padded/zeroed to a quadword; SS=0 if CPL changed).

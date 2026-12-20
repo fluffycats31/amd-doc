@@ -1,0 +1,16 @@
+- name: PAUSE
+  type: instruction
+  short_description: Pause
+  description: Improves the performance of spin loops, by providing a hint to the processor that the current code is in a spin loop. The processor may use this to optimize power consumption while in the spin loop. Architecturally, this instruction behaves like a NOP instruction. Processors that do not support PAUSE treat this opcode as a NOP instruction.
+  forms:
+  - mnemonic: PAUSE
+    opcode: F3 90
+    description: Provides a hint to processor that a spin loop is being executed.
+    volume: 3
+    page: 318
+  sources:
+  - volume: 3
+    pages:
+    - 318
+    title: PAUSE
+  reference: Vol3[p. 318]

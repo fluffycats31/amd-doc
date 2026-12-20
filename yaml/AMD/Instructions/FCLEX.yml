@@ -1,0 +1,27 @@
+- name: FCLEX
+  type: instruction
+  short_description: Floating-Point Clear Flags
+  description: 'Clears the following flags in the x87 status word: • Floating-point exception flags (PE, UE, OE, ZE, DE, and IE) • Stack fault flag (SF) • Exception summary status flag (ES) • Busy flag (B) It leaves the four condition-code bits undefined. It does not check for possible floating-point exceptions before clearing the flags. Assemblers usually provide an FCLEX macro that expands into the instruction sequence WAIT ; Opcode 9B FNCLEX destination ; Opcode DB E2 The WAIT (9Bh) instruction checks for pending x87 exceptions and calls an exception handler, if necessary. The FNCLEX instruction then clears all the relevant x87 exception flags.'
+  forms:
+  - mnemonic: FCLEX
+    opcode: 9B DB E2
+    description: Perform a WAIT (9B) to check for pending floating-point exceptions, and then clear the floating-point exception flags.
+    volume: 5
+    page: 260
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  aliases:
+  - FNCLEX
+  sources:
+  - volume: 5
+    pages:
+    - 260
+    - 261
+    title: FCLEX (FNCLEX)
+  reference: Vol5[pp. 260-261]
+  related: WAIT

@@ -1,0 +1,31 @@
+- name: VPSRLVW
+  type: instruction
+  short_description: VPSRLVW
+  description: 'Right-shifts each word in the first source operand by a count specified in the corresponding word of a second source operand and writes the shifted values to the destination. The second source operand is treated as an array of unsigned 16-bit integers. Each integer specifies the shift count of the corresponding word of the first source operand. Each word is shifted independently. Zero is shifted into the most-significant bit of the element on each right-shift. Low-order bits shifted out of each element are discarded. If the shift count for any word is greater than 15, that word is cleared in the destination. This instruction has 128-bit and 256-bit encodings: XMM Encoding The first source operand is an XMM register. The shift count array is specified by a second XMM Register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a
+    YMM register. The shift count array is specified by a second YMM register or a 256-bit memory location. The destination is a YMM register. ZMM Encoding The first source operand is a ZMM register. The shift count array is specified by a second ZMM register or a 512-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSRLVW xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.0.V'.aaa 10 /r
+    volume: 4
+    page: 1695
+  - mnemonic: VPSRLVW ymm1 {k}{z}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.0.V'.aaa 10 /r
+    volume: 4
+    page: 1695
+  - mnemonic: VPSRLVW zmm1 {k}{z}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.0.V'.aaa 10 /r
+    volume: 4
+    page: 1695
+  support:
+  - form: EVEX VPSRLVW 128-bit EVEX VPSRLVW 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPSRLVW 512-bit
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 1695
+    - 1696
+    title: VPSRLVW
+  reference: Vol4[pp. 1695-1696]
+  related: VPSRLVD, VPSRLVQ, VPSRLW, VPSRAW

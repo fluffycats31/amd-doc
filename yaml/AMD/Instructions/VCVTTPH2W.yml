@@ -1,0 +1,39 @@
+- name: VCVTTPH2W
+  type: instruction
+  short_description: Convert Packed Half-Precision Floating Point to Packed Signed Word Integers, Truncated
+  description: 'Converts packed half-precision floating-point values to packed signed word integer values and writes the converted values to the destination. When the result is an inexact value, it is truncated (rounded toward zero). When the floating-point value is a NaN, infinity, or the result of the conversion is larger than the maximum signed word (- 215 to +215-1), the instruction returns the 16-bit indefinite signed integer value (8000h) when the invalid-operation exception (IE) is masked. There are only extended forms of the instruction. VCVTTPH2W The extended forms of the instruction have 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts eight half-precision floating-point values in the source XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location to 16-bit signed integer values and writes the converted values to the destination XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are
+    cleared. YMM Encoding Converts sixteen half-precision floating-point values in second source YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location to 16-bit signed integer values and writes the converted values to the destination YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Converts thirty-two half-precision floating-point values in second source ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location to 16-bit signed integer values and writes the converted values to the destination ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTTPH2W zmm1 {k}{z}, zmm2 {sae}
+    opcode: 62 RXBR'.5 0.1111.01 z.rc.1.1.aaa 7c /r
+    volume: 4
+    page: 1005
+  - mnemonic: VCVTTPH2W xmm1 {k}{z}, xmm2/mem128/mem16bcst
+    opcode: 62 RXBR'.5 0.1111.01 z.00.b.1.aaa 7c /r
+    volume: 4
+    page: 1005
+  - mnemonic: VCVTTPH2W ymm1 {k}{z}, ymm2/mem256/mem16bcst
+    opcode: 62 RXBR'.5 0.1111.01 z.01.b.1.aaa 7c /r
+    volume: 4
+    page: 1005
+  - mnemonic: VCVTTPH2W zmm1 {k}{z}, zmm2/mem512/mem16bcst
+    opcode: 62 RXBR'.5 0.1111.01 z.10.b.1.aaa 7c /r
+    volume: 4
+    page: 1005
+  support:
+  - form: VCVTTPH2W 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VCVTTPH2W 512
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1005
+    - 1006
+    title: VCVTTPH2W
+  reference: Vol4[pp. 1005-1006]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: VCVTPH2W VCVTTPH2UW VCVTW2PH

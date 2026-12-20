@@ -1,0 +1,35 @@
+- name: VCOMISH
+  type: instruction
+  short_description: Compare Ordered Scalar Half-Precision Floating-Point
+  description: 'Compares a half-precision floating-point value in the low-order 16 bits of the first operand with a half-precision floating-point value in the low-order 16 bits of the second operand and sets rFLAGS.ZF, PF, and CF to show the result of the comparison: Comparison ZF PF CF NaN input operand 1 > operand 2 operand 1 < operand 2 operand 1 = operand 2 The result is unordered if one or both of the operand values is a NaN. The rFLAGS.OF, AF, and SF bits are cleared. If an #XF SIMD floating-point exception occurs the rFLAGS bits are not updated. There are only extended forms of the instruction: VCOMISH The extended form of the instruction has two 128-bit encodings. The first source operand is an XMM register. The second source operand is an XMM register or a 16-bit memory location. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VCOMISH xmm1, xmm2 {sae}
+    opcode: 62 RXBR'.5 0.1111.00 0.rc.1.1.000 2f /r
+    volume: 4
+    page: 908
+  - mnemonic: VCOMISH xmm1, xmm2/mem16
+    opcode: 62 RXBR'.5 0.1111.00 0.xx.0.1.000 2f /r
+    volume: 4
+    page: 908
+  support:
+  - form: VCOMISH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 908
+    - 909
+    title: VCOMISH
+  reference: Vol4[pp. 908-909]
+  flags:
+    rflags:
+      OF: '0'
+      SF: '0'
+      ZF: M
+      AF: '0'
+      PF: M
+      CF: M
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)CMPPD, (V)CMPPS, (V)CMPSD, (V)CMPSS, (V)COMISD, (V)UCOMISD, (V)UCOMISS, VCOMISS

@@ -1,0 +1,30 @@
+- name: VPBROADCASTMB2Q
+  type: instruction
+  short_description: Broadcast Byte Mask to Quadwords
+  description: 'Zero extend the low byte of the source k register and broadcast it to each quadword element of the destination. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is a k register. The destination is an XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a k register. The destination is an YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a k register. The destination is an ZMM register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPBROADCASTMB2Q xmm1, k2
+    opcode: 62 RXBR'.2 1.1111.10 0.00.0.1.000 2A /r
+    volume: 4
+    page: 1313
+  - mnemonic: VPBROADCASTMB2Q ymm1, k2
+    opcode: 62 RXBR'.2 1.1111.10 0.01.0.1.000 2A /r
+    volume: 4
+    page: 1313
+  - mnemonic: VPBROADCASTMB2Q zmm1, k2
+    opcode: 62 RXBR'.2 1.1111.10 0.10.0.1.000 2A /r
+    volume: 4
+    page: 1313
+  support:
+  - form: EVEX VPBROADCASTMB2Q 128-bit EVEX VPBROADCASTMB2Q 256-bit
+    subset: AVX512VL, AVX512CD
+  - form: EVEX VPBROADCASTMB2Q 512-bit
+    subset: AVX512CD
+  sources:
+  - volume: 4
+    pages:
+    - 1313
+    - 1314
+    title: VPBROADCASTMB2Q
+  reference: Vol4[pp. 1313-1314]
+  related: VPBROADCASTMW2D

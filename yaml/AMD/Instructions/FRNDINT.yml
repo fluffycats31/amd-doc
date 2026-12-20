@@ -1,0 +1,56 @@
+- name: FRNDINT
+  type: instruction
+  short_description: Floating-Point Round to Integer
+  description: Rounds the value in ST(0) to an integer, depending on the setting of the rounding control (RC) field of the x87 control word, and stores the result in ST(0). If the initial value in ST(0) is ∞, the instruction does not change ST(0). If the value in ST(0) is not an integer, it sets the precision exception (PE) bit of the x87 status word to 1.
+  forms:
+  - mnemonic: FRNDINT
+    opcode: D9 FC
+    description: Round the contents of ST(0) to an integer.
+    volume: 5
+    page: 318
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) is set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The source operand was not an integral value.
+  sources:
+  - volume: 5
+    pages:
+    - 318
+    - 319
+    title: FRNDINT
+  reference: Vol5[pp. 318-319]
+  related: FABS, FPREM, FXTRACT, FCHS

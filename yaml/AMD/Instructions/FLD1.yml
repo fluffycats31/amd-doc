@@ -1,0 +1,37 @@
+- name: FLD1
+  type: instruction
+  short_description: Floating-Point Load +1.0
+  description: Pushes the floating-point value +1.0 onto the register stack.
+  forms:
+  - mnemonic: FLD1
+    opcode: D9 E8
+    description: Push +1.0 onto the x87 register stack.
+    volume: 5
+    page: 295
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) is set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack overflow occurred.
+  sources:
+  - volume: 5
+    pages:
+    - 295
+    title: FLD1
+  reference: Vol5[p. 295]
+  related: FLD, FLDZ, FLDPI, FLDL2T, FLDL2E, FLDLG2, FLDLN2

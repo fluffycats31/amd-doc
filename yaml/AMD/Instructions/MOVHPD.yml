@@ -1,0 +1,64 @@
+- name: MOVHPD
+  type: instruction
+  short_description: Move High Packed Double-Precision Floating-Point
+  description: 'Moves a packed double-precision floating-point value. Values can be moved from a 64-bit memory location to the high-order quadword of an XMM register, or from the high-order quadword of an XMM register to a 64-bit memory location. There are legacy and extended forms of the instruction: MOVHPD There are two encodings. • The source operand is a 64-bit memory location. The destination is bits [127:64] of an XMM register. • The source operand is bits [127:64] of an XMM register. The destination is a 64-bit memory location. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VMOVHPD The extended form of the instruction has two 128-bit, 256-bit, and 512-bit encodings: • There are two source operands. The first source is an XMM register. The second source is a 64-bit memory location. The destination is an XMM register. Bits [63:0] of the source register are written to bits [63:0] of the destination; bits [63:0] of the source memory location
+    are written to bits [127:64] of the destination. • The source operand is bits [127:64] of an XMM register. The destination is a 64-bit memory location. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: MOVHPD xmm1, mem64
+    opcode: 66 0F 16 /r
+    description: Moves a packed double-precision floating-point value from mem64 to xmm1[127:64].
+    volume: 4
+    page: 358
+  - mnemonic: MOVHPD mem64, xmm1
+    opcode: 66 0F 17 /r
+    description: Moves a packed double-precision floating-point value from xmm1[127:64] to mem64.
+    volume: 4
+    page: 358
+  support:
+  - form: MOVHPD
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VMOVHPD
+  sources:
+  - volume: 4
+    pages:
+    - 358
+    - 359
+    title: MOVHPD VMOVHPD
+  reference: Vol4[pp. 358-359]
+  related: (V)MOVAPD, (V)MOVLPD, (V)MOVMSKPD, (V)MOVSD, (V)MOVUPD

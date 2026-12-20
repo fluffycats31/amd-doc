@@ -1,0 +1,39 @@
+- name: VCVTPH2PD
+  type: instruction
+  short_description: Convert Packed Half-Precision Floating-Point to Packed Double-Precision Floating-Point
+  description: 'Converts packed half-precision floating-point values to packed double-precision floating-point values and writes the converted values to the destination. There are only extended forms of the instruction: VCVTPH2PD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts two packed half-precision floating-point values in the two low order word elements of an XMM register, a 32-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location to two double-precision floating-point values, and writes the converted values to an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Converts four packed half-precision floating-point values in an XMM register, a 64-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location to four double-precision floating-point values, and writes the converted values to a YMM register. Bits above bit
+    255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Converts eight packed half-precision floating-point values in an XMM register or a 128-bit memory location to eight packed double-precision floating-point values and writes the converted values to a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTPH2PD zmm1 {k}{z}, xmm2 {sae}
+    opcode: 62 RXBR'.5 0.1111.00 z.rc.1.1.aaa 5a /r
+    volume: 4
+    page: 940
+  - mnemonic: VCVTPH2PD xmm1 {k}{z}, xmm2/mem32/mem16bcst
+    opcode: 62 RXBR'.5 0.1111.00 z.00.b.1.aaa 5a /r
+    volume: 4
+    page: 940
+  - mnemonic: VCVTPH2PD ymm1 {k}{z}, xmm2/mem64/mem16bcst
+    opcode: 62 RXBR'.5 0.1111.00 z.01.b.1.aaa 5a /r
+    volume: 4
+    page: 940
+  - mnemonic: VCVTPH2PD zmm1 {k}{z}, xmm2/mem128/mem16bcst
+    opcode: 62 RXBR'.5 0.1111.00 z.10.b.1.aaa 5a /r
+    volume: 4
+    page: 940
+  support:
+  - form: VCVTPH2PD 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VCVTPH2PD 512
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 940
+    - 941
+    title: VCVTPH2PD
+  reference: Vol4[pp. 940-941]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)CVTPD2PS, (V)CVTSD2SS, (V)CVTSS2SD, VCVTPS2PD

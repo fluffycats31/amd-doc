@@ -1,0 +1,102 @@
+- name: SUBSS
+  type: instruction
+  short_description: Subtract Scalar Single-Precision Floating-Point
+  description: 'Subtracts the single-precision floating-point value in the low-order word of the second source operand from the corresponding value in the first source operand and writes the result to the low-order word of the destination There are legacy and extended forms of the instruction: SUBSS The first source operand is an XMM register. The second source operand is an XMM register or a 32-bit memory location. The first source register is also the destination register. Bits [127:32] of the destination and bits above 127 of the corresponding YMM register are not affected. VSUBSS The extended form of the instruction has a 128-bit encoding only. The first source operand is an XMM register. The second source operand is an XMM register or a 32-bit memory location. The destination is a third XMM register. Bits [127:32] of the first source operand are copied to bits [127:32] of the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The
+    EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: SUBSS xmm1, xmm2/mem32
+    opcode: F3 0F 5C /r
+    description: Subtracts a low-order single-precision floating-point value in xmm2 or mem32 from the corresponding value of xmm1. Writes the difference to xmm1.
+    volume: 4
+    page: 843
+  support:
+  - form: SUBSS
+    subset: SSE
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Overflow, OE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too large to fit into the format of the destination operand.
+  - exception: Underflow, UE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too small to fit into the format of the destination operand.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - VSUBSS
+  sources:
+  - volume: 4
+    pages:
+    - 843
+    - 844
+    title: SUBSS VSUBSS
+  reference: Vol4[pp. 843-844]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: (V)SUBPD, (V)SUBPS, (V)SUBSD

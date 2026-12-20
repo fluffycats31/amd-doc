@@ -1,0 +1,61 @@
+- name: VMOVQ
+  type: instruction
+  short_description: Move Quadword
+  description: 'Moves 64-bit values. A value can be moved from the low 64 bits of an XMM register, a general-purpose register or memory location to the low-order bits of an XMM register, with zero-extension to 128 bits; or from the low-order bits of an XMM register to the low-order bits of an XMM register, a general-purpose register or memory location. Note that some developer tools use different mnemonics for the (V)MOVD and (V)MOVQ instructions. There are legacy and extended forms of the instruction: MOVQ There are several legacy encodings: • The source operand is an XMM register, a 64-bit general-purpose register or a 64-bit memory location. The destination is an XMM register. The 64-bit value is zero-extended to 128 bits. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. • The source operand is an XMM register. The destination is an XMM register, a 64-bit general-purpose register or a 64-bit memory location. VMOVQ The extended form of the
+    instruction has several 128-bit encodings: • The source operand is an XMM register, a 64-bit general-purpose register or a 64-bit memory location. The destination is an XMM register. The 64-bit value is zero-extended to 128 bits. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. • The source operand is an XMM register. The destination is an XMM register, a 64-bit general-purpose register or a 64-bit memory location. If the destination is an XMM register, the 64-bit value is zero-extended to 128 bits and bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VMOVQ xmm1, xmm2/mem64
+    opcode: C4 RXB.00001 X.1111.0.10 7E /r
+    volume: 4
+    page: 384
+  - mnemonic: VMOVQ xmm1/mem64, xmm2
+    opcode: C4 RXB.00001 X.1111.0.01 D6 /r
+    volume: 4
+    page: 384
+  - mnemonic: VMOVQ reg64/mem64, xmm
+    opcode: C4 RXB.00001 1.1111.0.01 7E /r
+    volume: 4
+    page: 384
+  - mnemonic: VMOVQ xmm, reg64/mem64
+    opcode: C4 RXB.00001 1.1111.0.01 6E /r
+    volume: 4
+    page: 384
+  - mnemonic: VMOVQ xmm1, reg64/mem64
+    opcode: 62 RXBR'.1 1.1111.01 0.00.0.1.000 6E /r
+    volume: 4
+    page: 384
+  - mnemonic: VMOVQ reg64/mem64, xmm2
+    opcode: 62 RXBR'.1 1.1111.01 0.00.0.1.000 7E /r
+    volume: 4
+    page: 384
+  - mnemonic: VMOVQ xmm1, xmm2/mem64
+    opcode: 62 RXBR'.1 1.1111.10 0.00.0.1.000 7E /r
+    volume: 4
+    page: 384
+  - mnemonic: VMOVQ xmm1/mem64, xmm2
+    opcode: 62 RXBR'.1 1.1111.01 0.00.0.1.000 D6 /r
+    volume: 4
+    page: 384
+  - mnemonic: VMOVQ reg64/mem64, xmm2
+    opcode: 62 RXBR'.1 1.1111.01 0.00.0.1.000 7e /r
+    volume: 4
+    page: 384
+  - mnemonic: VMOVQ xmm1, reg64/mem64
+    opcode: 62 RXBR'.1 1.1111.01 0.00.0.1.000 6e /r
+    volume: 4
+    page: 384
+  support:
+  - form: VEX VMOVQ
+    subset: AVX
+  - form: EVEX VMOVQ
+    subset: AVX512F
+  aliases:
+  - MOVQ
+  sources:
+  - volume: 4
+    pages:
+    - 384
+    - 385
+    title: MOVQ VMOVQ
+  reference: Vol4[pp. 384-385]
+  related: (V)MOVD, (V)MOVDQA, (V)MOVDQU

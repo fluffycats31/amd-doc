@@ -1,0 +1,24 @@
+- name: STAC
+  type: instruction
+  short_description: Set Alignment Check Flag
+  description: Sets the Alignment Check flag in the rFLAGS register to one. Support for the STAC instruction is indicated by CPUID Fn07_EBX[20] =1. For more information on using the CPUID instruction, see the description of the CPUID instruction on page 171.
+  forms:
+  - mnemonic: STAC
+    opcode: 0F 01 CB
+    description: Sets the AC flag
+    volume: 3
+    page: 517
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported by CPUID
+  sources:
+  - volume: 3
+    pages:
+    - 517
+    title: STAC
+  reference: Vol3[p. 517]
+  related: CLAC

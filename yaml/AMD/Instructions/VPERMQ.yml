@@ -1,0 +1,76 @@
+- name: VPERMQ
+  type: instruction
+  short_description: Packed Permute Quadword
+  description: Copies selected quadwords from a 256/512-bit value located either in memory or a YMM/ZMM register to specific quadwords of the destination. For each quadword of the destination, selection of which quadword to copy from the source is specified by a selector field in an immediate byte or a YMM/ZMM register. For the immediate form of this instruction, the selection of which quadword of the source/second operand to copy to each quadword of the destination is specified by four 2-bit selector fields in the third operand, an immediate byte. Bits [1:0] specify the index of the source quadword to be copied to the destination quadword 0, bits [3:2] for quadword 1, bits [5:4] for quadword 2, and bits [7:6] for quadword 3. For 512-bit encodings, the immediate byte is reused as the selector for the upper 256-bits of the source and destination. Bits [1:0] specify which of the four quadwords in the upper 256-bits of the source to copy to quadword 4 of the destination. Bits [3:2] select for
+    quadword 5, bits [5:4] for quadword 6, and bits [7:6] for quadword 7. If a YMM/ZMM register is used as the selector, it is the second operand and specifies which of the quadwords from the source/third operand to copy to each quadword of the destination. For 256-bit encodings, the lowest 2 bits of each quadword in the selector are used as the index for the source. For 512-bit encodings, the lowest 3 bits of each quadword in the selector are the index. The index value may be the same in multiple selectors. This results in multiple copies of the same source quadword being copied to the destination. This instruction has 256-bit and 512-bit forms. There is no 128-bit form. YMM Encoding The destination is a YMM register and first operand. The source operand is either a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. If the selector is an immediate byte, it is the third operand and the source is second. If the selector is a YMM register,
+    it is the second operand and the source is third. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The destination is a ZMM register and first operand. The source operand is either a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. If the selector is an immediate byte, it is the third operand and the source is second. If the selector is a ZMM register, it is the second operand and the source is third. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and do not support memory fault suppression.
+  forms:
+  - mnemonic: VPERMQ ymm1, ymm2/mem256, imm8 C4 RXB.03 1.1111.1.01
+    opcode: 00 /r ib
+    volume: 4
+    page: 1427
+  - mnemonic: VPERMQ ymm1 {k}{z}, ymm2/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.1111.01 z.01.b.1.aaa 00 /r ib
+    volume: 4
+    page: 1427
+  - mnemonic: VPERMQ zmm1 {k}{z}, zmm2/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.1111.01 z.10.b.1.aaa 00 /r ib
+    volume: 4
+    page: 1427
+  - mnemonic: VPERMQ ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.b.V'.aaa 36 /r
+    volume: 4
+    page: 1427
+  - mnemonic: VPERMQ zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.b.V'.aaa 36 /r
+    volume: 4
+    page: 1427
+  support:
+  - form: VEX VPERMQ
+    subset: AVX2
+  - form: EVEX VPERMQ 128-bit EVEX VPERMQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPERMQ 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: A
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1427
+    - 1428
+    title: VPERMQ
+  reference: Vol4[pp. 1427-1428]
+  related: VPERMB, VPERMW, VPERMD, VPERMPD, VPERMPS

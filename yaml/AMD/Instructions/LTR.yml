@@ -1,0 +1,44 @@
+- name: LTR
+  type: instruction
+  short_description: Load Task Register
+  description: Loads the specified segment selector into the visible portion of the task register (TR). The processor uses the selector to locate the descriptor for the TSS in the global descriptor table. It then loads this descriptor into the hidden portion of TR. The TSS descriptor in the GDT is marked busy, but no task switch is made. If the source operand is null, a general protection exception (#GP) is generated. In legacy and compatibility modes, the TSS descriptor is 8 bytes long and contains a 32-bit base address. In 64-bit mode, the instruction references a 64-bit descriptor to load a 64-bit base address. The TSS type (09H) is redefined in 64-bit mode for use as the 16-byte TSS descriptor. This instruction must be executed in protected mode when the current privilege level is 0. It is only provided for use by operating system software. The operand size attribute has no effect on this instruction. LTR is a serializing instruction.
+  forms:
+  - mnemonic: LTR reg/mem16
+    opcode: 0F 00 /3
+    description: Load the 16-bit segment selector into the task register and load the TSS descriptor from the GDT.
+    volume: 3
+    page: 459
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: This instruction is only recognized in protected mode.
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      protected: X
+    cause: The TSS descriptor was marked not present.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      protected: X
+    cause: The source selector did not point into the GDT.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  sources:
+  - volume: 3
+    pages:
+    - 459
+    - 460
+    title: LTR
+  reference: Vol3[pp. 459-460]
+  related: LGDT, LIDT, LLDT, STR, SGDT, SIDT, SLDT

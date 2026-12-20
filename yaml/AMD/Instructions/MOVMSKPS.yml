@@ -1,0 +1,58 @@
+- name: MOVMSKPS
+  type: instruction
+  short_description: Extract Packed Single-Precision Floating-Point Sign Mask
+  description: Moves the sign bits of four packed single-precision floating-point values in an XMM register (second operand) to the four low-order bits of a general-purpose register (first operand) with zero-extension. The MOVMSKPD instruction is an SSE2 instruction. Support for SSE2 instructions is indicated by CPUID Fn0000_0001_EDX[SSE2] = 1. For more information on using the CPUID instruction, see the instruction reference page for the CPUID instruction on page 171. For a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.
+  forms:
+  - mnemonic: MOVMSKPS reg32, xmm
+    opcode: 0F 50 /r
+    description: Move sign bits 127, 95, 63, 31 in an XMM register to a 32-bit general-purpose register.
+    volume: 3
+    page: 293
+  - mnemonic: MOVMSKPS reg, xmm
+    opcode: 0F 50 /r
+    description: Move zero-extended sign bits of packed single-precision values from xmm to a general-purpose register.
+    volume: 4
+    page: 370
+  support:
+  - form: MOVMSKPS
+    subset: SSE
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: SSE2 instructions are not supported, as indicated by CPUID Fn0000 0001 EDX[SSE2] = 0.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  aliases:
+  - VMOVMSKPS
+  sources:
+  - volume: 3
+    pages:
+    - 293
+    - 294
+    title: MOVMSKPS
+  - volume: 4
+    pages:
+    - 370
+    - 371
+    title: MOVMSKPS VMOVMSKPS
+  reference: Vol3[pp. 293-294]; Vol4[pp. 370-371]
+  related: MOVMSKPD, PMOVMSKB

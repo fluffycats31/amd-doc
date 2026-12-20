@@ -1,0 +1,414 @@
+- name: Jcc
+  type: instruction
+  short_description: Jump on Condition
+  description: 'Checks the status flags in the rFLAGS register and, if the flags meet the condition specified by the condition code in the mnemonic (cc), jumps to the target instruction located at the specified relative offset. Otherwise, execution continues with the instruction following the Jcc instruction. Unlike the unconditional jump (JMP), conditional jump instructions have only two forms-short and near conditional jumps. Different opcodes correspond to different forms of one instruction. For example, the JO instruction (jump if overflow) has opcode 0Fh 80h for its near form and 70h for its short form, but the mnemonic is the same for both forms. The only difference is that the near form has a 16-or 32-bit relative displacement, while the short form always has an 8-bit relative displacement. Mnemonics are provided to deal with the programming semantics of both signed and unsigned numbers. Instructions tagged A (above) and B (below) are intended for use in unsigned integer code; those
+    tagged G (greater) and L (less) are intended for use in signed integer code. If the jump is taken, the signed displacement is added to the rIP (of the following instruction) and the result is truncated to 16, 32, or 64 bits, depending on operand size. In 64-bit mode, the operand size defaults to 64 bits. The processor sign-extends the 8-bit or 32-bit displacement value to 64 bits before adding it to the RIP. These instructions cannot perform far jumps (to other code segments). To create a far-conditional-jump code sequence corresponding to a high-level language statement like: IF A == B THEN GOTO FarLabel where FarLabel is located in another code segment, use the opposite condition in a conditional short jump before an unconditional far jump. Such a code sequence might look like: cmp A,B ; compare operands jne NextInstr ; continue program if not equal jmp far FarLabel ; far jump if operands are equal NextInstr: ; continue program For details about control-flow instructions, see "Control
+    Transfers" in APM Volume 1, and "Control-Transfer Privilege Checks" in APM Volume 2.'
+  forms:
+  - mnemonic: JO rel8off
+    opcode: 70 cb
+    volume: 3
+    page: 241
+  - mnemonic: JO rel16off
+    opcode: 0F 80
+    description: cw Jump if overflow (OF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JO rel32off
+    opcode: 0F 80 cd
+    volume: 3
+    page: 241
+  - mnemonic: JNO rel8off
+    opcode: 71 cb
+    volume: 3
+    page: 241
+  - mnemonic: JNO rel16off
+    opcode: 0F 81
+    description: cw Jump if not overflow (OF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JNO rel32off
+    opcode: 0F 81 cd
+    volume: 3
+    page: 241
+  - mnemonic: JB rel8off
+    opcode: 72 cb
+    volume: 3
+    page: 241
+  - mnemonic: JB rel16off
+    opcode: 0F 82
+    description: cw Jump if below (CF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JB rel32off
+    opcode: 0F 82 cd
+    volume: 3
+    page: 241
+  - mnemonic: JC rel8off
+    opcode: 72 cb
+    volume: 3
+    page: 241
+  - mnemonic: JC rel16off
+    opcode: 0F 82
+    description: cw Jump if carry (CF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JC rel32off
+    opcode: 0F 82 cd
+    volume: 3
+    page: 241
+  - mnemonic: JNAE rel8off
+    opcode: 72 cb
+    volume: 3
+    page: 241
+  - mnemonic: JNAE rel16off
+    opcode: 0F 82
+    description: cw Jump if not above or equal (CF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JNAE rel32off
+    opcode: 0F 82 cd
+    volume: 3
+    page: 241
+  - mnemonic: JNB rel8off
+    opcode: 73 cb
+    volume: 3
+    page: 241
+  - mnemonic: JNB rel16off
+    opcode: 0F 83
+    description: cw Jump if not below (CF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JNB rel32off
+    opcode: 0F 83 cd
+    volume: 3
+    page: 241
+  - mnemonic: JNC rel8off
+    opcode: 73 cb
+    volume: 3
+    page: 241
+  - mnemonic: JNC rel16off
+    opcode: 0F 83
+    description: cw Jump if not carry (CF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JNC rel32off
+    opcode: 0F 83 cd
+    volume: 3
+    page: 241
+  - mnemonic: JAE rel8off
+    opcode: 73 cb
+    volume: 3
+    page: 241
+  - mnemonic: JAE rel16off
+    opcode: 0F 83
+    description: cw Jump if above or equal (CF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JAE rel32off
+    opcode: 0F 83 cd
+    volume: 3
+    page: 241
+  - mnemonic: JZ rel8off
+    opcode: 74 cb
+    volume: 3
+    page: 241
+  - mnemonic: JZ rel16off
+    opcode: 0F 84
+    description: cw Jump if zero (ZF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JZ rel32off
+    opcode: 0F 84 cd
+    volume: 3
+    page: 241
+  - mnemonic: JE rel8off
+    opcode: 74 cb
+    volume: 3
+    page: 241
+  - mnemonic: JE rel16off
+    opcode: 0F 84
+    description: cw Jump if equal (ZF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JE rel32off
+    opcode: 0F 84 cd
+    volume: 3
+    page: 241
+  - mnemonic: JNZ rel8off
+    opcode: 75 cb
+    volume: 3
+    page: 241
+  - mnemonic: JNZ rel16off
+    opcode: 0F 85
+    description: cw Jump if not zero (ZF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JNZ rel32off
+    opcode: 0F 85 cd
+    volume: 3
+    page: 241
+  - mnemonic: JNE rel8off
+    opcode: 75 cb
+    volume: 3
+    page: 241
+  - mnemonic: JNE rel16off
+    opcode: 0F 85
+    description: cw Jump if not equal (ZF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JNE rel32off
+    opcode: 0F 85 cd
+    volume: 3
+    page: 241
+  - mnemonic: JBE rel8off
+    opcode: 76 cb
+    volume: 3
+    page: 241
+  - mnemonic: JBE rel16off
+    opcode: 0F 86
+    description: cw Jump if below or equal (CF = 1 or ZF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JBE rel32off
+    opcode: 0F 86 cd
+    volume: 3
+    page: 241
+  - mnemonic: JNA rel8off
+    opcode: 76 cb
+    volume: 3
+    page: 241
+  - mnemonic: JNA rel16off
+    opcode: 0F 86
+    description: cw Jump if not above (CF = 1 or ZF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JNA rel32off
+    opcode: 0F 86 cd
+    volume: 3
+    page: 241
+  - mnemonic: JNBE rel8off
+    opcode: 77 cb
+    volume: 3
+    page: 241
+  - mnemonic: JNBE rel16off
+    opcode: 0F 87
+    description: cw Jump if not below or equal (CF = 0 and ZF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JNBE rel32off
+    opcode: 0F 87 cd
+    volume: 3
+    page: 241
+  - mnemonic: JA rel8off
+    opcode: 77 cb
+    volume: 3
+    page: 241
+  - mnemonic: JA rel16off
+    opcode: 0F 87
+    description: cw Jump if above (CF = 0 and ZF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JA rel32off
+    opcode: 0F 87 cd
+    volume: 3
+    page: 241
+  - mnemonic: JS rel8off
+    opcode: 78 cb
+    volume: 3
+    page: 241
+  - mnemonic: JS rel16off
+    opcode: 0F 88
+    description: cw Jump if sign (SF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JS rel32off
+    opcode: 0F 88 cd
+    volume: 3
+    page: 241
+  - mnemonic: JNS rel8off
+    opcode: 79 cb
+    volume: 3
+    page: 241
+  - mnemonic: JNS rel16off
+    opcode: 0F 89
+    description: cw Jump if not sign (SF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JNS rel32off
+    opcode: 0F 89 cd
+    volume: 3
+    page: 241
+  - mnemonic: JP rel8off
+    opcode: 7A cb
+    volume: 3
+    page: 241
+  - mnemonic: JP rel16off
+    opcode: 0F 8A
+    description: cw Jump if parity (PF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JP rel32off
+    opcode: 0F 8A cd
+    volume: 3
+    page: 241
+  - mnemonic: JPE rel8off
+    opcode: 7A cb
+    volume: 3
+    page: 241
+  - mnemonic: JPE rel16off
+    opcode: 0F 8A
+    description: cw Jump if parity even (PF = 1).
+    volume: 3
+    page: 241
+  - mnemonic: JPE rel32off
+    opcode: 0F 8A cd
+    volume: 3
+    page: 241
+  - mnemonic: JNP rel8off
+    opcode: 7B cb
+    volume: 3
+    page: 241
+  - mnemonic: JNP rel16off
+    opcode: 0F 8B
+    description: cw Jump if not parity (PF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JNP rel32off
+    opcode: 0F 8B cd
+    volume: 3
+    page: 241
+  - mnemonic: JPO rel8off
+    opcode: 7B cb
+    volume: 3
+    page: 241
+  - mnemonic: JPO rel16off
+    opcode: 0F 8B
+    description: cw Jump if parity odd (PF = 0).
+    volume: 3
+    page: 241
+  - mnemonic: JPO rel32off
+    opcode: 0F 8B cd
+    volume: 3
+    page: 241
+  - mnemonic: JL rel8off
+    opcode: 7C cb
+    volume: 3
+    page: 241
+  - mnemonic: JL rel16off
+    opcode: 0F 8C
+    description: cw Jump if less (SF <> OF).
+    volume: 3
+    page: 241
+  - mnemonic: JL rel32off
+    opcode: 0F 8C cd
+    volume: 3
+    page: 241
+  - mnemonic: JNGE rel8off
+    opcode: 7C cb
+    volume: 3
+    page: 241
+  - mnemonic: JNGE rel16off
+    opcode: 0F 8C
+    description: cw Jump if not greater or equal (SF <> OF).
+    volume: 3
+    page: 241
+  - mnemonic: JNGE rel32off
+    opcode: 0F 8C cd
+    volume: 3
+    page: 241
+  - mnemonic: JNL rel8off
+    opcode: 7D cb
+    volume: 3
+    page: 241
+  - mnemonic: JNL rel16off
+    opcode: 0F 8D
+    description: cw Jump if not less (SF = OF).
+    volume: 3
+    page: 241
+  - mnemonic: JNL rel32off
+    opcode: 0F 8D cd
+    volume: 3
+    page: 241
+  - mnemonic: JGE rel8off
+    opcode: 7D cb
+    volume: 3
+    page: 241
+  - mnemonic: JGE rel16off
+    opcode: 0F 8D
+    description: cw Jump if greater or equal (SF = OF).
+    volume: 3
+    page: 241
+  - mnemonic: JGE rel32off
+    opcode: 0F 8D cd
+    volume: 3
+    page: 241
+  - mnemonic: JLE rel8off
+    opcode: 7E cb
+    volume: 3
+    page: 241
+  - mnemonic: JLE rel16off
+    opcode: 0F 8E
+    description: cw Jump if less or equal (ZF = 1 or SF <> OF).
+    volume: 3
+    page: 241
+  - mnemonic: JLE rel32off
+    opcode: 0F 8E cd
+    volume: 3
+    page: 241
+  - mnemonic: JNG rel8off
+    opcode: 7E cb
+    volume: 3
+    page: 241
+  - mnemonic: JNG rel16off
+    opcode: 0F 8E
+    description: cw Jump if not greater (ZF = 1 or SF <> OF).
+    volume: 3
+    page: 241
+  - mnemonic: JNG rel32off
+    opcode: 0F 8E cd
+    volume: 3
+    page: 241
+  - mnemonic: JNLE rel8off
+    opcode: 7F cb
+    volume: 3
+    page: 241
+  - mnemonic: JNLE rel16off
+    opcode: 0F 8F
+    description: cw Jump if not less or equal (ZF = 0 and SF = OF).
+    volume: 3
+    page: 241
+  - mnemonic: JNLE rel32off
+    opcode: 0F 8F cd
+    volume: 3
+    page: 241
+  - mnemonic: JG rel8off
+    opcode: 7F cb
+    volume: 3
+    page: 241
+  - mnemonic: JG rel16off
+    opcode: 0F 8F
+    description: cw Jump if greater (ZF = 0 and SF = OF).
+    volume: 3
+    page: 241
+  - mnemonic: JG rel32off
+    opcode: 0F 8F cd
+    volume: 3
+    page: 241
+  exceptions:
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The target offset exceeded the code segment limit or was non-canonical.
+  sources:
+  - volume: 3
+    pages:
+    - 241
+    - 242
+    - 243
+    - 244
+    title: Jcc
+  reference: Vol3[pp. 241-244]
+  related: JMP (Near), JMP (Far), JrCXZ

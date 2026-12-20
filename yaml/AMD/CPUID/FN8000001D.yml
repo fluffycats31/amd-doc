@@ -1,0 +1,57 @@
+- name: FN8000001D
+  type: definition
+  children_name_with_prefix: FN8000001D
+  short_description: Cache Topology Information
+  description: Cache Topology Information. ECX selects the cache index N (the value passed to the instruction in ECX) used to enumerate the cache.
+  reference: Vol3[p. 704]
+  fields:
+  - name: XN_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CacheType
+      bit: 0-4
+      description: Cache type. Identifies the type of cache. Bits Description 00h Null; no more caches. 01h Data cache 02h Instruction cache 03h Unified cache 1Fh-04h Reserved
+    - name: CacheLevel
+      bit: 5-7
+      description: Cache level. Identifies the level of this cache. Note that the enumeration value is not necessarily equal to the cache level. Bits Description 000b Reserved. 001b Level 1 010b Level 2 011b Level 3 111b-100b Reserved.
+    - name: SelfInitialization
+      bit: 8
+      description: Self-initializing cache. When set, indicates that the cache is self initializing; software initialization not required. If 0 is returned in this field, hardware does not initialize this cache.
+    - name: FullyAssociative
+      bit: 9
+      description: Fully associative cache. When set, indicates that the cache is fully associative. If 0 is returned in this field, the cache is set associative.
+    - name: NumSharingCache
+      bit: 14-25
+      description: 'Specifies the number of logical processors sharing the cache enumerated by N, the value passed to the instruction in ECX. The number of logical processors sharing this cache is the value of this field incremented by 1. To determine which logical processors are sharing a cache, determine a Share Id for each processor as follows: ShareId = LocalApicId >> log2(NumSharingCache+1) Logical processors with the same ShareId then share a cache. If NumSharingCache+1 is not a power of two, round it up to the next power of two.'
+  - name: XN_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CacheLineSize
+      bit: 0-11
+      description: Cache line size. The cache line size in bytes is the value returned in this field incremented by 1.
+    - name: CachePhysPartitions
+      bit: 12-21
+      description: Number of physical line partitions. The number of physical line partitions is the value returned in this field incremented by 1.
+    - name: CacheNumWays
+      bit: 22-31
+      description: Number of ways for this cache. The number of ways is the value returned in this field incremented by 1.
+  - name: XN_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CacheNumSets
+      bit: 0-31
+      description: Number of sets in this cache. The number of sets is the value returned in this field incremented by 1. Only valid for caches that are not fully associative (Fn8000 001D EAX xn[FullyAssociative] = 0).
+  - name: XN_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: WBINVD
+      bit: 0
+      description: Write-Back Invalidate/Invalidate execution scope. A value of 0 returned in this field indicates that the WBINVD/INVD instruction invalidates all lower level caches of non-originating logical processors sharing this cache. When set, this field indicates that the WBINVD/INVD instruction is not guaranteed to invalidate all lower level caches of non-originating logical processors sharing this cache.
+    - name: CacheInclusive
+      bit: 1
+      description: Cache inclusivity. A value of 0 indicates that this cache is not inclusive of lower cache levels. A value of 1 indicates that the cache is inclusive of lower cache levels.
+  value: 2147483677

@@ -1,0 +1,73 @@
+- name: DEC
+  type: instruction
+  short_description: Decrement by 1
+  description: Subtracts 1 from the specified register or memory location. The CF flag is not affected. The one-byte forms of this instruction (opcodes 48 through 4F) are used as REX prefixes in 64-bit mode. See "REX Prefix" on page 14. The forms of the DEC instruction that write to memory support the LOCK prefix. For details about the LOCK prefix, see "Lock Prefix" on page 11. To perform a decrement operation that updates the CF flag, use a SUB instruction with an immediate operand of 1.
+  forms:
+  - mnemonic: DEC reg/mem8
+    opcode: FE /1
+    description: Decrement the contents of an 8-bit register or memory location by 1.
+    volume: 3
+    page: 216
+  - mnemonic: DEC reg/mem16
+    opcode: FF /1
+    description: Decrement the contents of a 16-bit register or memory location by 1.
+    volume: 3
+    page: 216
+  - mnemonic: DEC reg/mem32
+    opcode: FF /1
+    description: Decrement the contents of a 32-bit register or memory location by 1.
+    volume: 3
+    page: 216
+  - mnemonic: DEC reg/mem64
+    opcode: FF /1
+    description: Decrement the contents of a 64-bit register or memory location by 1.
+    volume: 3
+    page: 216
+  - mnemonic: DEC reg16
+    opcode: 48 +rw
+    description: Decrement the contents of a 16-bit register by 1. (See “REX Prefix” on page 14.)
+    volume: 3
+    page: 216
+  - mnemonic: DEC reg32
+    opcode: 48 +rd
+    description: Decrement the contents of a 32-bit register by 1. (See “REX Prefix” on page 14.)
+    volume: 3
+    page: 216
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 216
+    - 217
+    title: DEC
+  reference: Vol3[pp. 216-217]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+  related: INC, SUB

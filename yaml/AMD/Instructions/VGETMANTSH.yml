@@ -1,0 +1,30 @@
+- name: VGETMANTSH
+  type: instruction
+  short_description: Extract Mantissa from Half-Precision Floating Point Value and Convert to Half-Precision Floating Point Value
+  description: 'Extract mantissa from the second source operand low order half-precision floating point element, convert it to a half-precision floating point value, and write it to a half-precision floating point element. The extracted mantissa is mapped to the interval specified by imm[1:0] and a sign is assigned based on imm[3:2]. The interval mapped to is determined by imm[1:0] and whether the source exponent is even/odd as follows: imm[1:0] Exponent lsb Interval x [1, 2) [0.5, 1) [1, 2) x [0.5, 1) x [0.75, 1.5) Note that the ''exponent lsb'' in this table is the least significant bit of the exponent in the source data - a ''0'' means the exponent is odd, and a ''1'' means the exponent is even. The destination mantissa will be equal to the source mantissa. The destination exponent will be set to place the destination value in the specified interval. The destination sign is determined by imm[3:2] and the source sign as follows: imm[3:2] Source Sign Dest. Sign x Source Sign x 1x qNaN 1x
+    Special values are processed as specified by the following table: Source Value imm[3:2] Dest. Value NaN xx qNaN +Inf xx +1.0 +0 xx +1.0 -Inf -1.0 -Inf +1.0 -Inf 1x -qNaN -0 x0 -1.0 -0 x1 +1.0 There are only extended forms of this instruction: VGETMANTSH The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings:'
+  forms:
+  - mnemonic: VGETMANTSH xmm1 {k}{z}, xmm2, xmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 z.rc.1.V'.aaa 27 /r ib
+    volume: 4
+    page: 1248
+  - mnemonic: VGETMANTSH xmm1 {k}{z}, xmm2, xmm3/mem16, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 z.xx.0.V'.aaa 27 /r ib
+    volume: 4
+    page: 1248
+  support:
+  - form: VGETMANTSH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1248
+    - 1249
+    - 1250
+    title: VGETMANTSH
+  reference: Vol4[pp. 1248-1250]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: VGETMANTSD, VGETMANTPS, VGETMANTPD, VGETEXPSS, VGETMANTSS

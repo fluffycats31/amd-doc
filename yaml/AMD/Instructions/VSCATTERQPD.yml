@@ -1,0 +1,32 @@
+- name: VSCATTERQPD
+  type: instruction
+  short_description: Conditionally Scatter Double-Precision Floating-Point Values, Quadword Indices
+  description: 'Conditionally stores 2, 4, or 8 double-precision (64-bit) values to memory using VSIB addressing with quadword indices. The EVEX encoding of the instruction is of the form: VSCATTERQPD mem64[vm32x/y/z] {k1}, src Storing of each element of the destination register is conditional based on the value of the corresponding element of the mask operand. For VEX encodings, if the most-significant bit of the ith element of the mask is set, the ith element of the destination is stored from memory using the ith address of the array of effective addresses calculated using VSIB addressing. For EVEX encodings, the bit of the k-mask corresponding to the lane being set allows for the lane to be stored to memory using the corresponding effective address calculated using VSIB addressing. The index register is treated as an array of signed 64-bit values. Quadword elements of the destination for which the corresponding mask element is zero are not affected by the operation. If no exceptions occur,
+    the mask register is set to zero. Execution of the instruction can be suspended by an exception if the exception is triggered by an element other than the rightmost element stored. When this happens, the destination register and the mask operand may be observed as partially updated. Elements that have been stored will have their mask elements set to zero. If any traps or faults are pending from elements that have been stored, they will be delivered in lieu of the exception; in this case, the RF flag is set so that an instruction breakpoint is not re-triggered when the instruction execution is resumed. See Section 1.3, "VSIB Addressing," on page 8 for a discussion of the VSIB addressing mode. There are only extended forms of the instruction: VSCATTERQPD The EVEX-encoded form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The destination is up to two 64-bit values located in memory. The source operand is an XMM register. The index vector is the two quadwords
+    of an XMM register. Bits above bit 1 of the k-mask register are cleared. YMM Encoding The destination is up to four 64-bit values located in memory. The source operand is a YMM register. The index vector is the four quadwords of a YMM register. Bits above bit 3 of the k-mask register are cleared. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The destination is up to eight 64-bit values located in memory. The source operand is a ZMM register. The index vector is the eight quadwords of a ZMM register. Bits above bit 7 of the k-mask register are cleared.'
+  forms:
+  - mnemonic: VSCATTERQPD mem64vx {k}, xmm2
+    opcode: 62 RXBR'.2 1.1111.01 0.00.0.1.!0 A3 /vsib
+    volume: 4
+    page: 1789
+  - mnemonic: VSCATTERQPD mem64vy {k}, ymm2
+    opcode: 62 RXBR'.2 1.1111.01 0.01.0.1.!0 A3 /vsib
+    volume: 4
+    page: 1789
+  - mnemonic: VSCATTERQPD mem64vz {k}, zmm2
+    opcode: 62 RXBR'.2 1.1111.01 0.10.0.1.!0 A3 /vsib
+    volume: 4
+    page: 1789
+  support:
+  - form: EVEX VSCATTERQPD 128-bit EVEX VSCATTERQPD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VSCATTERQPD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1789
+    - 1790
+    title: VSCATTERQPD
+  reference: Vol4[pp. 1789-1790]
+  related: VSCATTERDPD, VSCATTERDPS, VSCATTERQPS

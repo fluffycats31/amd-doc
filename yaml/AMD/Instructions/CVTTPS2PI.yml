@@ -1,0 +1,81 @@
+- name: CVTTPS2PI
+  type: instruction
+  short_description: Convert Packed Single-Precision Floating-Point to Packed Doubleword Integers, Truncated
+  description: Converts two packed single-precision floating-point values in the low-order 64 bits of an XMM register or a 64-bit memory location to two packed 32-bit signed integer values and writes the converted values in an MMX register. If the result of the conversion is an inexact value, the value is truncated (rounded toward zero). If the floating-point value is a NaN, infinity, or if the result of the conversion is larger than the maximum signed doubleword (-231 to +231 - 1), the instruction returns the 32-bit indefinite integer value (8000_0000h) when the invalid-operation exception (IE) is masked. The CVTTPS2PI instruction is an SSE1 instruction. Support for this instruction set is indicated by CPUID Fn0000_0001_EDX[SSE] = 1. See "CPUID" in Volume 3 for more information about the CPUID instruction.
+  forms:
+  - mnemonic: CVTTPS2PI mmx, xmm/mem64
+    opcode: 0F 2C /r
+    description: Converts packed single-precision floating-point values in an XMM register or 64-bit memory location to doubleword integer values in the destination MMX register. Inexact results are truncated.
+    volume: 5
+    page: 45
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The SSE1 instructions are not supported, as indicated by CPUID Fn0000 0001 EDX[SSE] = 0.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'SIMD Floating-Point Exception, #XF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: There was an unmasked SIMD floating-point exception while CR4.OSXMMEXCPT was set to 1. See SIMD Floating-Point Exceptions, below, for details.
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value, a QNaN value, or ±infinity.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  sources:
+  - volume: 5
+    pages:
+    - 45
+    - 46
+    title: CVTTPS2PI
+  reference: Vol5[pp. 45-46]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: CVTDQ2PS, CVTPI2PS, CVTPS2DQ, CVTPS2PI, CVTSI2SS, CVTSS2SI, CVTTPS2DQ, CVTTSS2SI

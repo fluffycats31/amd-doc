@@ -1,0 +1,88 @@
+- name: CVTTSD2SI
+  type: instruction
+  short_description: Convert Scalar Double-Precision Floating-Point to Signed Double-or Quadword Integer, Truncated
+  description: 'Converts a scalar double-precision floating-point value to a signed integer value and writes the converted value to a general-purpose register. When the result of the conversion is an inexact value, the value is truncated (rounded toward zero). When the floating-point value is a NaN, infinity, or the result of the conversion is larger than the maximum signed doubleword (-231 to +231 - 1) or quadword value (-263 to +263 - 1), the instruction returns the indefinite integer value (8000_0000h for 32-bit integers, 8000_0000_0000_0000h for 64-bit integers) when the invalid-operation exception (IE) is masked. There are legacy and extended forms of the instruction: CVTTSD2SI The legacy form of the instruction has two encodings. • In non-64-bit modes, or in 64-bit mode when REX.W = 0, converts a scalar double-precision floating-point value in the low-order 64 bits of an XMM register or a 64-bit memory location to a 32-bit signed integer and writes the converted value to a 32-bit general
+    purpose register. • In 64-bit mode, when REX.W = 1, converts a scalar double-precision floating-point value in the low-order 64 bits of an XMM register or a 64-bit memory location to a 64-bit sign-extended integer and writes the converted value to a 64-bit general purpose register. VCVTTSD2SI The extended form of the instruction has two 128-bit encodings. • In non-64-bit modes, or in 64-bit mode when (E)VEX.W = 0, converts a scalar double-precision floating-point value in the low-order 64 bits of an XMM register or a 64-bit memory location to a 32-bit signed integer and writes the converted value to a 32-bit general purpose register. • In 64-bit mode when (E)VEX.W = 1, converts a scalar double-precision floating-point value in the low-order 64 bits of an XMM register or a 64-bit memory location to a 64-bit sign-extended integer and writes the converted value to a 64-bit general purpose register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do
+    not support memory fault suppression.'
+  forms:
+  - mnemonic: CVTTSD2SI reg32, xmm1/mem64
+    opcode: F2 0F 2C /r
+    description: Converts a packed double-precision floating-point value in xmm1 or mem64 to a doubleword integer in
+    volume: 4
+    page: 200
+  - mnemonic: CVTTSD2SI reg64, xmm1/mem64
+    opcode: F2 0F 2C /r
+    description: reg32. Truncates inexact result. (W1) Converts a packed double-precision floating-point value in xmm1 or mem64 to a quadword integer in
+    volume: 4
+    page: 200
+  support:
+  - form: CVTTSD2SI
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - VCVTTSD2SI
+  sources:
+  - volume: 4
+    pages:
+    - 200
+    - 201
+    - 202
+    title: CVTTSD2SI VCVTTSD2SI
+  reference: Vol4[pp. 200-202]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: (V)CVTDQ2PD, (V)CVTPD2DQ, CVTPI2PD, (V)CVTSD2SI, (V)CVTSI2SD, (V)CVTTPD2DQ

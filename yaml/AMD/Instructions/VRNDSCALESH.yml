@@ -1,0 +1,30 @@
+- name: VRNDSCALESH
+  type: instruction
+  short_description: Round Scaled Scalar Half-Precision Floating Point
+  description: 'Scale the low half-precision floating point value and round it to an integer to produce a half-precision floating point result. Each value in the source is rounded to an integer plus M (imm[7:4]) fractional bits. This rounding is equivalent to adding M to the exponent, rounding to an integer, and then subtracting M from the exponent. The operation may generate a precision exception which is suppressed if the SPE bit (imm[3]) is set. Suppressed means that MXCSR.PE is not set and no PE exception is taken. The rounding mode used is controlled by rounding control bits from either MXCSR.RC (if the RS bit is 1) or the RCO bits (if the RS bit is 0). RCO is encoded the same as MXCSR.RC. A source value of +/- Infinity or +- 0 causes the source value to be the result. The immediate byte is used as follows: imm[7:4] M = Number bits to round; 0-15 are legal values imm[3] SPE = Suppress Precision Exception RS = Rounding Select; 0 = Use imm[1:0]; 1 = Use imm[2] MXCSR.RC RCO = Rounding
+    Control Override - used if imm[2] == imm[1:0] This instruction has a 128-bit encoding only: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 32-bit memory location. The destination is an XMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VRNDSCALESH xmm1 {k}{z}, xmm2, xmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 z.rc.1.V'.aaa 0a /r ib
+    volume: 4
+    page: 1759
+  - mnemonic: VRNDSCALESH xmm1 {k}{z}, xmm2, xmm3/mem16, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 z.xx.0.V'.aaa 0a /r ib
+    volume: 4
+    page: 1759
+  support:
+  - form: VRNDSCALESH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1759
+    - 1760
+    title: VRNDSCALESH
+  reference: Vol4[pp. 1759-1760]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      IE: M
+  related: VRNDSCALEPD, VRNDSCALEPS, VRNDSCALESD, VREDUCESS, VRNDSCALESS

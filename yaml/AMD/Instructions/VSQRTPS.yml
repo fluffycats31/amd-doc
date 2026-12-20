@@ -1,0 +1,113 @@
+- name: VSQRTPS
+  type: instruction
+  short_description: Square Root Packed Single-Precision Floating-Point
+  description: 'Computes the square root of each packed single-precision floating-point value in a source operand and writes the result to the corresponding doubleword of the destination. Performing the square root of +infinity returns +infinity. There are legacy and extended forms of the instruction: SQRTPS Computes four values. The destination is an XMM register. The source operand is an XMM register or a 128-bit memory location. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VSQRTPS The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings. XMM Encoding Computes four values. The destination is an XMM register. The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Computes eight values. The destination is a YMM register. The source operand
+    is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Computes sixteen values. The destination is a ZMM register. The source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VSQRTPS xmm1, xmm2/mem128
+    opcode: C4 RXB.01 X.1111.0.00 51 /r
+    volume: 4
+    page: 824
+  - mnemonic: VSQRTPS ymm1, ymm2/mem256
+    opcode: C4 RXB.01 X.1111.1.00 51 /r
+    volume: 4
+    page: 824
+  - mnemonic: VSQRTPS zmm1 {k}{z}, zmm2 {er}
+    opcode: 62 RXBR'.1 0.1111.00 z.rc.1.1.aaa 51 /r
+    volume: 4
+    page: 824
+  - mnemonic: VSQRTPS xmm1 {k}{z}, xmm2/mem128/mem32bcst
+    opcode: 62 RXBR'.1 0.1111.00 z.00.b.1.aaa 51 /r
+    volume: 4
+    page: 824
+  - mnemonic: VSQRTPS ymm1 {k}{z}, ymm2/mem256/mem32bcst
+    opcode: 62 RXBR'.1 0.1111.00 z.01.b.1.aaa 51 /r
+    volume: 4
+    page: 824
+  - mnemonic: VSQRTPS zmm1 {k}{z}, zmm2/mem512/mem32bcst
+    opcode: 62 RXBR'.1 0.1111.00 z.10.b.1.aaa 51 /r
+    volume: 4
+    page: 824
+  support:
+  - form: VEX VSQRTPS
+    subset: AVX
+  - form: EVEX VSQRTPS 128-bit EVEX VSQRTPS 25-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VSQRTPS 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - SQRTPS
+  sources:
+  - volume: 4
+    pages:
+    - 824
+    - 825
+    - 826
+    title: SQRTPS VSQRTPS
+  reference: Vol4[pp. 824-826]
+  flags:
+    mxcsr:
+      PE: M
+      DE: M
+      IE: M
+  related: (V)RSQRTPS, (V)RSQRTSS, (V)SQRTPD, (V)SQRTSD, (V)SQRTSS

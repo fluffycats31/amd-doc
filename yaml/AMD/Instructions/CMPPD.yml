@@ -1,0 +1,125 @@
+- name: CMPPD
+  type: instruction
+  short_description: Compare Packed Double-Precision Floating-Point
+  description: 'Compares 2, 4 or 8 packed double-precision floating-point values of the first source operand to the corresponding values of the second source operand and writes the result of each comparison to the destination. The type of comparison is specified by an immediate byte operand. Signed comparisons return TRUE only when both operands are valid numbers, and the numbers have the relation specified by the type of comparison operation. Ordered and Unordered comparisons return a value based on the immediate byte. See "Immediate Operand Encoding" below. QNaN operands generate an Invalid Operation Exception (IE) based on the immediate byte. See "Immediate Operand Encoding" below. SNaN operands always generate an IE. There are legacy, VEX-encoded and EVEX-encoded forms of the instruction: Legacy and VEX-encoded Forms The destination is an XMM or a YMM register. When a comparison is TRUE, all 64 bits of the destination element are set; when a comparison is FALSE, all 64 bits of the destination
+    element are cleared. CMPPD The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. Comparison type is specified by bits [2:0] of an immediate byte operand. VCMPPD, VEX-Encoded Form The VEX-encoded form of the instruction has 128-bit and 256-bit encoding: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. Comparison type is specified by bits [4:0] of an immediate byte operand. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of
+    the ZMM register that corresponds to the destination are cleared Comparison type is specified by bits [4:0] of an immediate byte operand. VCMPPD, EVEX-Encoded Form The destination is a first mask register ''k'', updated according to a second mask register ''k1''. When a comparison is TRUE, the corresponding bit in the destination mask register is set to 1; when a comparison is FALSE, the result is 0. The EVEX form of the instruction has 128-bit, 256-bit, and 512-bit encodings. Memory fault suppression is supported. XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or a broadcast 64-bit memory location. The destination is a mask register.'
+  forms:
+  - mnemonic: CMPPD xmm1, xmm2/mem128, imm8
+    opcode: 66 0F C2 /r ib
+    description: Compares two pairs of values in xmm1 to corresponding values in xmm2 or mem128. Comparison type is determined by imm8. Writes comparison results to xmm1.
+    volume: 4
+    page: 135
+  support:
+  - form: CMPPD
+    subset: SSE2
+  exceptions:
+  - exception: 00h, 08h, 10h, 18h
+    modes:
+      real: Equal
+      virtual_8086: FALSE ^ imm[3]
+      protected: No ^ imm[4]
+  - exception: 01h, 09h, 11h, 19h
+    modes:
+      real: Less than
+      virtual_8086: FALSE ^ imm[3]
+      protected: Yes ^ imm[4]
+  - exception: 02h, 0Ah, 12h, 1Ah
+    modes:
+      real: Less than or equal
+      virtual_8086: FALSE ^ imm[3]
+      protected: Yes ^ imm[4]
+  - exception: 03h, 0Bh, 13h, 1Bh
+    modes:
+      real: Unordered
+      virtual_8086: TRUE ^ imm[3]
+      protected: No ^ imm[4]
+  - exception: 04h, 0Ch, 14h, 1Ch
+    modes:
+      real: Not equal
+      virtual_8086: TRUE ^ imm[3]
+      protected: No ^ imm[4]
+  - exception: 05h, 0Dh, 15h, 1Dh
+    modes:
+      real: Not less than
+      virtual_8086: TRUE ^ imm[3]
+      protected: Yes ^ imm[4]
+  - exception: 06h, 0Eh, 16h, 1Eh
+    modes:
+      real: Not less than or equal
+      virtual_8086: TRUE ^ imm[3]
+      protected: Yes ^ imm[4]
+  - exception: 07h, 0Fh, 17h, 1Fh
+    modes:
+      real: Ordered
+      virtual_8086: FALSE ^ imm[3]
+      protected: No ^ imm[4]
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  aliases:
+  - VCMPPD
+  sources:
+  - volume: 4
+    pages:
+    - 135
+    - 136
+    - 137
+    - 138
+    title: CMPPD VCMPPD
+  reference: Vol4[pp. 135-138]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)CMPPS, (V)CMPSD, (V)CMPSS, (V)COMISD, (V)COMISS, (V)UCOMISD, (V)UCOMISS

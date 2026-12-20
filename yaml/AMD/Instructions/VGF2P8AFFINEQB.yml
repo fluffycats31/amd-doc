@@ -1,0 +1,43 @@
+- name: VGF2P8AFFINEQB
+  type: instruction
+  short_description: Perform a Galois Affine Transformation
+  description: 'Perform a Galois affine transformation on 64-bit qword blocks of byte data. Each bit (bit_n) in each byte (byte_n) in each result 64-bit block is a function of the two corresponding 64-bit source blocks in source operands 1 and 2 (src1blk, src2blk) and the immediate byte (imm8): result.byte[byte_n].bit[bit_n] = odd_parity(src2blk.byte[7-bit_n] & src1blk.byte[byte_n]) ^ imm8.bit[bit_n] The odd_parity function is defined as 1 if the input byte has an odd number of 1 bits in it, and 0 otherwise. There are legacy and extended forms of this instruction: GF2P8AFFINEQB The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VGF2P8AFFINEQB The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register.
+    The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VGF2P8AFFINEQB xmm1, xmm2, xmm3/mem128, imm8
+    opcode: C4 RXB.3 1.vvvv.0.01 CE /r ib
+    volume: 4
+    page: 231
+  - mnemonic: VGF2P8AFFINEQB ymm1, ymm2, ymm3/mem256, imm8
+    opcode: C4 RXB.3 1.vvvv.1.01 CE /r ib
+    volume: 4
+    page: 231
+  - mnemonic: VGF2P8AFFINEQB xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.00.b.V'.aaa CE /r ib
+    volume: 4
+    page: 231
+  - mnemonic: VGF2P8AFFINEQB ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.01.b.V'.aaa CE /r ib
+    volume: 4
+    page: 231
+  - mnemonic: VGF2P8AFFINEQB zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.10.b.V'.aaa CE /r ib
+    volume: 4
+    page: 231
+  support:
+  - form: VEX VGF2P8AFFINEQB
+    subset: AVX, GFNI
+  - form: EVEX VGF2P8AFFINEQB 128-bit EVEX VGF2P8AFFINEQB 256-bit
+    subset: AVX512VL, GFNI
+  - form: EVEX VGF2P8AFFINEQB 512-bit
+    subset: AVX512F, GFNI
+  aliases:
+  - GF2P8AFFINEQB
+  sources:
+  - volume: 4
+    pages:
+    - 231
+    - 232
+    title: GF2P8AFFINEQB VGF2P8AFFINEQB
+  reference: Vol4[pp. 231-232]
+  related: VGF2P8AFFINEINVQB, VGF2P8MULB

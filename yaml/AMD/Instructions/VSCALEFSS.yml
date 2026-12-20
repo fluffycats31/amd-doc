@@ -1,0 +1,31 @@
+- name: VSCALEFSS
+  type: instruction
+  short_description: Scale by a Power of 2 Scalar Single Precision Floating Point
+  description: 'Scale the low single precision floating point value in the first source operand by 2 to the power of the floor of the corresponding value in the second source operand. Perform a floor operation (round toward -Inf to largest integer <= value) of the second source operand value and call that M. The first operand value is then multiplied by 2M to produce the result value. This is similar to adding M to the exponent of the first source value. This instruction has a 128-bit encoding only: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 32-bit memory location. The destination is an XMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VSCALEFSS xmm1 {k}{z}, xmm2, xmm3 {er}
+    opcode: 62 RXBR'.2 0.vvvv.01 z.rc.1.V'.aaa 2D /r
+    volume: 4
+    page: 1783
+  - mnemonic: VSCALEFSS xmm1 {k}{z}, xmm2, xmm3/mem32
+    opcode: 62 RXBR'.2 0.vvvv.01 z.xx.0.V'.aaa 2D /r
+    volume: 4
+    page: 1783
+  support:
+  - form: EVEX VSCALEFSS
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1783
+    - 1784
+    title: VSCALEFSS
+  reference: Vol4[pp. 1783-1784]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: VSCALEFPD, VSCALEFPS, VSCALEFSD

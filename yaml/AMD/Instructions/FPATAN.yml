@@ -1,0 +1,62 @@
+- name: FPATAN
+  type: instruction
+  short_description: Floating-Point Partial Arctangent
+  description: 'Computes the arctangent of the ordinate (Y) in ST(1) divided by the abscissa (X) in ST(0), which is the angle in radians between the X axis and the radius vector from the origin to the point (X, Y). It then stores the result in ST(1) and pops the x87 register stack. The resulting value has the same sign as the ordinate value and a magnitude less than or equal to π. There is no restriction on the range of values that FPATAN can accept. Table 2-3 shows the results obtained when computing the arctangent of various classes of numbers, assuming that underflow does not occur: Table 2-3. Computing Arctangent of Numbers X (ST(0)) -∞ +∞ -Finite -0 +0 +Finite NaN -∞ -3π/4 -π/2 -π/2 -π/2 -π/2 -π/4 NaN -π -π to -π/2 -π/2 -π/2 -π/2 to -0 -Finite -0 NaN -π -π -π -0 -0 -0 -0 NaN +π +π +π +0 +0 +0 +0 NaN +π +π to +π/2 +π/2 +π/2 +π/2 to +0 +Finite +0 NaN +∞ +3π/4 +π/2 +π/2 +π/2 +π/2 +π/4 NaN Y (ST(1)) NaN NaN NaN NaN NaN NaN NaN NaN'
+  forms:
+  - mnemonic: FPATAN
+    opcode: D9 F3
+    description: Compute arctan(ST(1)/ST(0)), store the result in ST(1), and pop the x87 register stack.
+    volume: 5
+    page: 310
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) is set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Underflow exception (UE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too small to fit into the format of the destination operand.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  sources:
+  - volume: 5
+    pages:
+    - 310
+    - 311
+    title: FPATAN
+  reference: Vol5[pp. 310-311]
+  related: FCOS, FPTAN, FSIN, FSINCOS

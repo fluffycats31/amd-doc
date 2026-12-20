@@ -1,0 +1,60 @@
+- name: PSHUFW
+  type: instruction
+  short_description: Packed Shuffle Words
+  description: Moves any one of the four packed words in an MMX register or 64-bit memory location to a specified word location in another MMX register. In each case, the selection of the value of the destination word is determined by a two-bit field in the immediate-byte operand, with bits 0 and 1 selecting the contents of the low-order word, bits 2 and 3 selecting the second word, bits 4 and 5 selecting the third word, and bits 6 and 7 selecting the high-order word. Refer to Table 1-20 on page 167. A word in the source operand may be copied to more than one word in the destination. The PSHUFW instruction is an AMD extension to MMX™ instruction set and is an SSE1 instruction. The presence of this instruction set is indicated by CPUID feature bits. See "CPUID" in Volume 3 for more information about the CPUID instruction.
+  forms:
+  - mnemonic: PSHUFW mmx1, mmx2/mem64, imm8
+    opcode: 0F 70 /r ib
+    description: Shuffles packed 16-bit values in an MMX register or 64-bit memory location and puts the result in another MMX register.
+    volume: 5
+    page: 196
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 5
+    pages:
+    - 196
+    - 197
+    - 198
+    title: PSHUFW
+  reference: Vol5[pp. 196-198]
+  related: PSHUFD, PSHUFHW, PSHUFLW

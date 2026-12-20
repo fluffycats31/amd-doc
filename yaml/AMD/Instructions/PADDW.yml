@@ -1,0 +1,111 @@
+- name: PADDW
+  type: instruction
+  short_description: Packed Add Words
+  description: 'Adds 8, 16, or 32 packed 16-bit integer value in the first source operand to the corresponding values in the second source operand and writes the integer sums to the corresponding word of the destination. This instruction operates on both signed and unsigned integers. When a result overflows, the carry is ignored (neither the overflow nor carry bit in rFLAGS is set), and only the low-order 16 bits of each result are written to the destination. There are legacy and extended forms of the instruction: PADDW The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VPADDW The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory
+    location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, or a 512-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: PADDW xmm1, xmm2/mem128
+    opcode: 66 0F FD /r
+    description: Adds packed 16-bit integer values in xmm1 and xmm2 or mem128. Writes the sums to xmm1.
+    volume: 4
+    page: 470
+  - mnemonic: PADDW mmx1, mmx2/mem64
+    opcode: 0F FD /r
+    description: Adds packed 16-bit integer values in an MMX register and another MMX register or 64-bit memory location and writes the result in the destination MMX register.
+    volume: 5
+    page: 92
+  support:
+  - form: PADDW
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - VPADDW
+  sources:
+  - volume: 4
+    pages:
+    - 470
+    - 471
+    - 472
+    title: PADDW VPADDW
+  - volume: 5
+    pages:
+    - 92
+    - 93
+    title: PADDW
+  reference: Vol4[pp. 470-472]; Vol5[pp. 92-93]
+  related: (V)PADDB, (V)PADDD, (V)PADDQ, (V)PADDSB, (V)PADDSW, (V)PADDUSB, (V)PADDUSW RFlags Affected

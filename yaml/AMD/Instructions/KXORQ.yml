@@ -1,0 +1,19 @@
+- name: KXORQ
+  type: instruction
+  short_description: XOR Mask Register Quadword
+  description: Performs a bitwise exclusive OR (X-OR) of the low quadword value in the source mask register and write the results to the low quadword of the destination register.
+  forms:
+  - mnemonic: KXORQ k1, k2, k3
+    opcode: C4 RXB.1 1.vvvv.1.00 47 /r
+    volume: 4
+    page: 300
+  support:
+  - form: VEX KXORQ
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 300
+    title: KXORQ
+  reference: Vol4[p. 300]
+  related: KXORB, KXORD, KXORW

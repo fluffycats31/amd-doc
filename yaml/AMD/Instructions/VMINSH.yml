@@ -1,0 +1,29 @@
+- name: VMINSH
+  type: instruction
+  short_description: Minimum Scalar Half-Precision Floating-Point
+  description: 'Compares the scalar half-precision floating-point value in the low-order 16 bits of the first source operand to a corresponding value in the second source operand and writes the numerically lesser value into the low-order 16 bits of the destination. If both source operands are equal to zero, the value of the second source operand is returned. If either operand is a NaN (SNaN or QNaN), and invalid-operation exceptions are masked, the second source operand is written to the destination. There are only extended forms of the instruction: VMINSH The extended form of the instruction has a 128-bit encoding only. The first source operand is an XMM register. The second source operand is an XMM register or a 16-bit memory location. The destination is an XMM register. Bits [127:16] of the destination are copied from the first source operand. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write
+    to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VMINSH xmm1 {k}{z}, xmm2, xmm3 {sae}
+    opcode: 62 RXBR'.5 0.vvvv.10 z.rc.1.V'.aaa 5d /r
+    volume: 4
+    page: 1276
+  - mnemonic: VMINSH xmm1 {k}{z}, xmm2, xmm3/mem16
+    opcode: 62 RXBR'.5 0.vvvv.10 z.xx.0.V'.aaa 5d /r
+    volume: 4
+    page: 1276
+  support:
+  - form: VMINSH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1276
+    - 1277
+    title: VMINSH
+  reference: Vol4[pp. 1276-1277]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)MAXPD, (V)MAXPS, (V)MAXSD, (V)MINPD, (V)MINPS, (V)MINSD, (V)MINSS, VMAXSS

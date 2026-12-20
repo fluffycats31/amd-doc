@@ -1,0 +1,44 @@
+- name: VCVTUSI2SD
+  type: instruction
+  short_description: Convert Unsigned Doubleword or Quadword Integer to Scalar Double-Precision Floating-Point
+  description: 'Converts an unsigned integer value to a double-precision floating-point value and writes the converted value to a destination register. When the result of the conversion is an inexact value, it is rounded as indicated by {er} (if specified) or by MXCSR.RC. There are only extended forms of the instruction: VCVTUSI2SD The extended form of the instruction has two 128-bit encodings: • In non 64-bit modes, or in 64-bit mode when EVEX.W = 0, converts an unsigned doubleword integer value from a 32-bit source general purpose register or a 32-bit memory location to a dou-ble-precision floating-point value and writes the converted value to the low-order 64 bits of the destination XMM register. Bits [127:64] of the first source XMM register are copied to the desti-nation XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the desti-nation are cleared. • In 64-bit mode when EVEX.W = 1, converts an unsigned quadword integer value from a 64-bit source general-purpose
+    register or a 64-bit memory location to a double-precision floating-point value and writes the converted value to the low-order 64 bits of the destination XMM register. Bits [127:64] of the first source XMM register are copied to the destination XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression. Note that these EVEX instructions encodings allow for {er} to be specified, even when no rounding is done. It is recommended that {er} not be specified under these circumstances since different assemblers may or may not allow {er} when it is unused.'
+  forms:
+  - mnemonic: VCVTUSI2SD xmm1, xmm2, reg32 {er}
+    opcode: 62 RXBR'.1 0.vvvv.11 0.rc.1.V'.000 7B /r
+    volume: 4
+    page: 1033
+  - mnemonic: VCVTUSI2SD xmm1, xmm2, reg64 {er}
+    opcode: 62 RXBR'.1 1.vvvv.11 0.rc.1.V'.000 7B /r
+    volume: 4
+    page: 1033
+  - mnemonic: VCVTUSI2SD xmm1, xmm2, reg32/mem32
+    opcode: 62 RXBR'.1 0.vvvv.11 0.xx.0.V'.000 7B /r
+    volume: 4
+    page: 1033
+  - mnemonic: VCVTUSI2SD xmm1, xmm2, reg64/mem64
+    opcode: 62 RXBR'.1 1.vvvv.11 0.xx.0.V'.000 7B /r
+    volume: 4
+    page: 1033
+  - mnemonic: VCVTUSI2SD xmm1, xmm2, reg32 {er}
+    opcode: 62 RXBR'.1 x.vvvv.11 0.rc.1.V'.000 7B /r
+    volume: 4
+    page: 1033
+  - mnemonic: VCVTUSI2SD xmm1, xmm2, reg32/mem32
+    opcode: 62 RXBR'.1 x.vvvv.11 0.xx.0.V'.000 7B /r
+    volume: 4
+    page: 1033
+  support:
+  - form: EVEX VCVTUSI2SD
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1033
+    - 1034
+    title: VCVTUSI2SD
+  reference: Vol4[pp. 1033-1034]
+  flags:
+    mxcsr:
+      PE: M
+  related: VCVTSI2SD, VCVTUSI2SS, VCVTSD2USI

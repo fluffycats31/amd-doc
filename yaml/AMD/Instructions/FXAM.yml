@@ -1,0 +1,31 @@
+- name: FXAM
+  type: instruction
+  short_description: Floating-Point Examine
+  description: Examines the value in ST(0) and sets the C0, C2, and C3 condition code flags in the x87 status word as shown in the x87 Condition Code table below to indicate whether the value is a NaN, infinity, zero, empty, denormal, normal finite, or unsupported value. The instruction also sets the C1 flag to indicate the sign of the value in ST(0) (0 = positive, 1 = negative).
+  forms:
+  - mnemonic: FXAM
+    opcode: D9 E5
+    description: Characterize the number in the ST(0) register.
+    volume: 5
+    page: 352
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) is set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  sources:
+  - volume: 5
+    pages:
+    - 352
+    - 353
+    title: FXAM
+  reference: Vol5[pp. 352-353]
+  related: FCOM, FCOMP, FCOMPP, FCOMI, FCOMIP, FICOM, FICOMP, FTST, FUCOM, FUCOMI, FUCOMIP, FUCOMP, FUCOMPP

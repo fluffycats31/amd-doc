@@ -1,0 +1,45 @@
+- name: PVALIDATE
+  type: instruction
+  short_description: Page Validate
+  description: 'Validates or rescinds validation of a guest page''s RMP entry. The guest virtual address is specified in the register operand rAX. The portion of RAX used to form the address is determined by the effective address size (current execution mode and optional address size prefix). The page size is specified in ECX[0]. The new RMP Validated bit is specified in EDX[0]. The PVALIDATE instruction is used by an SNP-active guest to modify the validation status of a page. The PVALIDATE instruction will attempt to access the provided page and will take a #VMEXIT(NPF) if a nested translation error occurs or the translated address is outside the range of memory covered by the RMP. Assuming no error is detected, the PVALIDATE instruction will store EDX[0] to the Validated bit in the page''s RMP entry. Upon completion, a return code is stored in EAX. rFLAGS bits OF, ZF, AF, PF and SF are set based on this return code. If the instruction completed successfully, the rFLAGS bit CF indicates
+    if the contents of the RMP entry were changed or not. While this instruction is intended for use in SNP-active guest system software, it is recognized in any operating mode at CPL0. If the PVALIDATE instruction is executed by an SNP-active guest and changes the Validated bit in the RMP entry, upon completion it sets rFLAGS.CF to 0. If the PVALIDATE instruction is executed in a non-SNP-active environment or does not change the Validated bit in the RMP entry, it sets rFLAGS.CF to 1 and otherwise behaves as a NOP instruction. This is a privileged instruction. Attempted execution at a privilege level other than CPL0 will result in a #GP(0) exception. PVALIDATE performs the same segmentation and paging checks as a 1-byte read. PVALIDATE does not invalidate TLB caches. Support for this instruction is indicated by CPUID Fn8000_001F_EAX[SNP]=1.'
+  forms:
+  - mnemonic: PVALIDATE
+    opcode: F2 0F 01 FF
+    description: Performs guest page validation
+    volume: 3
+    page: 472
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The SNP instructions are not supported as indicated by CPUID Fn8000 001F EAX[SNP] = 0
+  - exception: 'General Protection, #GP'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: CPL was not 0
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction
+  sources:
+  - volume: 3
+    pages:
+    - 472
+    - 473
+    - 474
+    title: PVALIDATE
+  reference: Vol3[pp. 472-474]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M
+  related: RMPUPDATE, PSMASH, RMPADJUST

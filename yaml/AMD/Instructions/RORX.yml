@@ -1,0 +1,44 @@
+- name: RORX
+  type: instruction
+  short_description: Rotate Right Extended
+  description: 'Rotates the bits of the source operand right (toward the least-significant bit) by the number of bit positions specified in an immediate operand and writes the result to the destination. Does not affect the arithmetic flags. This instruction has three operands: RORX dest, src, rot_cnt On each right-shift, the bit shifted out of the least-significant bit position is copied to the most-significant bit. This instruction performs a non-destructive operation; that is, the contents of the source operand are unaffected by the operation, unless the destination and source are the same general-purpose register. In 64-bit mode, the operand size is determined by the value of VEX.W. If VEX.W is 1, the operand size is 64 bits; if VEX.W is 0, the operand size is 32 bits. In 32-bit mode, VEX.W is ignored. 16-bit operands are not supported. The destination (dest) is a general-purpose register and the source (src) is either a general-purpose register or a memory operand. The rotate count rot_cnt
+    is encoded in an immediate byte. When the operand size is 32, bits [7:5] of the immediate byte are ignored; when the operand size is 64, bits [7:6] of the immediate byte are ignored. This instruction is a BMI2 instruction. Support for this instruction is indicated by CPUID Fn0000_0007_EBX_x0[BMI2] = 1. For more information on using the CPUID instruction, see the instruction reference page for the CPUID instruction on page 171. For a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.'
+  forms:
+  - mnemonic: RORX reg32, reg/mem32, imm8
+    opcode: C4 RXB.03 0.1111.0.11 F0 /r ib
+    volume: 3
+    page: 360
+  - mnemonic: RORX reg64, reg/mem64, imm8
+    opcode: C4 RXB.03 1.1111.0.11 F0 /r ib
+    volume: 3
+    page: 360
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: BMI2 instructions are only recognized in protected mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 360
+    - 361
+    title: RORX
+  reference: Vol3[pp. 360-361]
+  related: SARX, SHLX, SHRX

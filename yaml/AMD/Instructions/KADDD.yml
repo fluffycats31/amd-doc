@@ -1,0 +1,19 @@
+- name: KADDD
+  type: instruction
+  short_description: ADD Mask Register Doubleword
+  description: Adds the low doubleword value in the first source mask register to the corresponding value in the second source mask register and write the results to the low (doubleword of the destination register. Bits above the low (doubleword are set to zero.
+  forms:
+  - mnemonic: KADDD k1, k2, k3
+    opcode: C4 RXB.1 1.vvvv.1.01 4A /r
+    volume: 4
+    page: 252
+  support:
+  - form: VEX KADDD
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 252
+    title: KADDD
+  reference: Vol4[p. 252]
+  related: KADDB, KADDQ, KADDW

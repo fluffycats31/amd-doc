@@ -1,0 +1,47 @@
+- name: RMPADJUST
+  type: instruction
+  short_description: Adjust RMP Permissions
+  description: 'Modifies RMP permissions for a guest page. The guest virtual address is specified in the RAX register. The page size is specified in RCX[0]. The target VMPL and its permissions are specified in the RDX register as follows: RDX bits Field Description [63:18] RESERVED Indicates if the RMP entry has not been written since it was [17] NOT_DIRTY marked not-dirty. This bit is ignored whenever the current VMPL is not 0. Indicates if the page may be used as a VM Save Area page. [16] VMSA This bit is ignored whenever the current VMPL is not 0. [15:8] TARGET_PERM_MASK Desired permission mask settings [7:0] TARGET_VMPL Target VMPL The RMPADJUST instruction is used by an SNP-active guest to modify RMP permissions of a lesser-privileged VMPL. The RMPADJUST instruction will attempt to access the specified page and will take a #VMEXIT(NPF) if a nested translation error occurs or the translated address is outside the range of memory covered by the RMP. Assuming no such error is detected,
+    the target VMPL is numerically higher than the current VMPL, and the specified permissions for the target VMPL are not greater than the permissions of the current VMPL, the RMPADJUST instruction will modify the target permission mask in the RMP entry. Upon completion, a return code is stored in EAX. rFLAGS bits OF, ZF, AF, PF and SF are set based on this return code. RMPADJUST performs the same segmentation and paging checks as a 1-byte read. RMPADJUST does not invalidate TLB caches. This is a privileged instruction. Attempted execution at a privilege level other than CPL0 will result in a #GP(0) exception. In addition, this instruction is only valid in 64-bit mode in an SNP-active guest; in all other modes a #UD exception will be generated. Support for this instruction is indicated by CPUID Fn8000_001F_EAX[SNP]=1.'
+  forms:
+  - mnemonic: RMPADJUST
+    opcode: F3 0F 01 FE
+    description: Modifies RMP permissions
+    volume: 3
+    page: 484
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The SNP instructions are not supported as indicated by CPUID Fn8000 001F EAX[SNP] = 0
+  - exception: 'General Protection, #GP'
+    modes:
+      protected: X
+    cause: CPL was not 0
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction
+  - exception: 'VMM Communication, #VC'
+    modes:
+      protected: X
+    cause: RMP.VALIDATED was not set to 1
+  sources:
+  - volume: 3
+    pages:
+    - 484
+    - 485
+    - 486
+    - 487
+    title: RMPADJUST
+  reference: Vol3[pp. 484-487]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+  related: PVALIDATE, RMPUPDATE, PSMASH

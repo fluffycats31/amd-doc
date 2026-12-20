@@ -1,0 +1,60 @@
+- name: PEXTRB
+  type: instruction
+  short_description: Extract Packed Byte
+  description: 'Extracts a byte from a source register and writes it to an 8-bit memory location, or to the low-order byte of a general-purpose register, with zero-extension to 32 or 64 bits. Bits [3:0] of an immediate byte operand select the byte to be extracted: Value of imm8 [3:0] Source Bits Extracted [7:0] [15:8] [23:16] [31:24] [39:32] [47:40] [55:48] [63:56] [71:64] [79:72] [87:80] [95:88] [103:96] [111:104] [119:112] [127:120] There are legacy and extended forms of the instruction: PEXTRB The source operand is an XMM register and the destination is an 8-bit memory location, or the low-order byte of a general-purpose register. When the destination is a general-purpose register, the extracted byte is zero-extended to 32 or 64 bits. VPEXTRB The extended form of the instruction has a 128-bit encoding only. The source operand is an XMM register and the destination is an 8-bit memory location, or the low-order byte of a general-purpose register. When the destination is a general-purpose
+    register, the extracted byte is zero-extended to 32 or 64 bits. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: PEXTRB reg/m8, xmm, imm8
+    opcode: 66 0F 3A 14 /r ib
+    description: Extracts an 8-bit value specified by imm8 from xmm and writes it to m8 or the low-order byte of a general- purpose register, with zero-extension.
+    volume: 4
+    page: 529
+  support:
+  - form: PEXTRB
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VPEXTRB
+  sources:
+  - volume: 4
+    pages:
+    - 529
+    - 530
+    - 531
+    title: PEXTRB VPEXTRB
+  reference: Vol4[pp. 529-531]
+  related: (V)PEXTRD, (V)PEXTRW, (V)PEXTRQ, (V)PINSRB, (V)PINSRD, (V)PINSRW, (V)PINSRQ

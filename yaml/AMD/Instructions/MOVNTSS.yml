@@ -1,0 +1,56 @@
+- name: MOVNTSS
+  type: instruction
+  short_description: Move Non-Temporal Scalar Single-Precision Floating-Point
+  description: 'Stores one single-precision floating-point value from an XMM register to a 32-bit memory location. This instruction indicates to the processor that the data is non-temporal, and is unlikely to be used again soon. The processor treats the store as a write-combining memory write, which minimizes cache pollution. The diagram below illustrates the operation of this instruction: mem32 XMM register copy'
+  forms:
+  - mnemonic: MOVNTSS mem32, xmm
+    opcode: F3 0F 2B /r
+    description: Stores one single-precision floating-point XMM register value into a 32-bit memory location. Treat as a non-temporal store.
+    volume: 4
+    page: 382
+  support:
+  - form: MOVNTSS
+    subset: SSE4A
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The SSE4A instructions are not supported, as indicated by CPUID Fn8000 0001 ECX[SSE4A] = 0.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (CR0.TS) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from executing the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 382
+    - 383
+    title: MOVNTSS
+  reference: Vol4[pp. 382-383]
+  related: MOVNTDQ, MOVNTI, MOVNTOPD, MOVNTPS, MOVNTQ, MOVNTSD

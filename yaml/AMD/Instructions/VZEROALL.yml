@@ -1,0 +1,28 @@
+- name: VZEROALL
+  type: instruction
+  short_description: Zero All YMM Registers
+  description: Clears YMM0-15/ZMM0-15 registers. In 64-bit mode, YMM0-15/ZMM0-15 are all cleared (set to all zeros). In legacy and compatibility modes, only YMM0-7/ZMM0-7 are cleared. The contents of the MXCSR is unaffected. ZMM16-31 are unaffected.
+  forms:
+  - mnemonic: VZEROALL
+    opcode: C4 RXB.01 X.1111.1.00 77
+    volume: 4
+    page: 1815
+  support:
+  - form: VEX VZEROALL
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  sources:
+  - volume: 4
+    pages:
+    - 1815
+    title: VZEROALL
+  reference: Vol4[p. 1815]
+  related: VZEROUPPER

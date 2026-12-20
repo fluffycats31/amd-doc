@@ -1,0 +1,46 @@
+- name: VPMACSWD
+  type: instruction
+  short_description: Packed Multiply Accumulate Signed Word to Signed Doubleword
+  description: 'Multiplies each odd-numbered packed 16-bit signed integer value of the first source by the corresponding value of the second source, then adds the corresponding packed 32-bit signed integer value of the third source to the 32-bit signed integer products. Writes four 32-bit results to the destination. When the result of the add overflows, the carry is ignored (neither the overflow nor carry bit in rFLAGS is set). Only the low-order 32 bits of the result are written to the destination. There are four operands: VPMACSWD dest, src1, src2, src3 dest = src1* src2 + src3 The destination (dest) register is an XMM register specified by ModRM.reg. When the destination XMM register is written, bits [255:128] of the corresponding YMM register are cleared. The first source (src1) is an XMM register specified by XOP.vvvv; the second source (src2) is an XMM register or a 128-bit memory location specified by the ModRM.r/m field; and the third source (src3) is an XMM register specified by
+    bits [7:4] of an immediate byte operand. When src3 designates the same XMM register as the dest register, the XMM register behaves as an accumulator.'
+  forms:
+  - mnemonic: VPMACSWD xmm1, xmm2, xmm3/mem128, xmm4
+    opcode: 8F RXB.08 0.src1.0.00 96 /r ib
+    volume: 4
+    page: 1513
+  support:
+  - form: VPMACSWD
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1513
+    - 1514
+    title: VPMACSWD
+  reference: Vol4[pp. 1513-1514]
+  related: VPMACSSWW, VPMACSWW, VPMACSSWD, VPMACSSDD, VPMACSDD, VPMACSSDQL, VPMACSSDQH, VPMACSDQL, VPMACSDQH, VPMADCSSWD, VPMADCSWD

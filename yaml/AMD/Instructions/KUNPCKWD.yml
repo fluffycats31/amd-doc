@@ -1,0 +1,19 @@
+- name: KUNPCKWD
+  type: instruction
+  short_description: Unpack Mask Register Word
+  description: Move a word from the low word of the second source operand (a k mask register) into the low word of the destination. Move a word from the low byte of the first source operand (a k mask register) into the second lowest word of the destination. Bits above these 2 words written to the destination are written with 0.
+  forms:
+  - mnemonic: KUNPCKWD k1, k2, k3
+    opcode: C4 RXB.1 0.vvvv.1.00 4B /r
+    volume: 4
+    page: 293
+  support:
+  - form: VEX KUNPCKWD
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 293
+    title: KUNPCKWD
+  reference: Vol4[p. 293]
+  related: KUNPCKBW, KUNPCKDQ

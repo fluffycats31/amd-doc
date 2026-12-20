@@ -1,0 +1,53 @@
+- name: XRSTOR
+  type: instruction
+  short_description: Restore Extended States
+  description: 'Restores a selected set of enabled processor state data from a save area at a specified address in memory. This instruction and associated data structures extend the FXSAVE/FXRSTOR memory image used to manage processor state and provide additional functionality. See the description of the XSAVE instruction for basic operational details. The XRSTOR instruction may operate on the save area in standard form or a compact form. The compact form is indicated in the save area with XCOMP_BV[63]=1. In either form, the instruction creates a Requested Feature Bit Map (RFBM) which is the logical AND of EDX:EAX and XCR0 which selects the processor components to be operated on. Then for each feature bit: • If RFBM = 0, XRSTOR does not update the component. • If RFBM = 1 but the corresponding XSTATE_BV bit is 0, the component is set to its reset state without reading anything out of the save area. • If RFBM =1 and XSTATE_BV =1, the component state is read from the save area. • XRSTOR loads
+    an internal state value XRSTOR_INFO that can be used to further optimize a subsequent XSAVEOPT or XSAVES. This reflects the current privilege level and virtualization mode as well as the save area''s base address and XCOMP_BV field. • If RFBM=1, the corresponding XINUSE bit is set to the state of XSTATE_BV. For standard mode, MXCSR is loaded if RFBM[1]=1 or RFBM[2]=1. It is never initialized. For compact mode, MXCSR is associated with RFBM[1]. In some generations, the FP error pointers were only restored if there was a Floating Point error logged. In newer generations, the FP error pointers are always restored. This is indicated by CPUID Fn8000_0008_EBX[2]. Refer to Volume 2, Section 11.5, "XSAVE/XRSTOR Instructions" for other operational detail including save area formats.'
+  forms:
+  - mnemonic: XRSTOR mem
+    opcode: 0F AE /5
+    description: Restores user-specified processor state from memory.
+    volume: 4
+    page: 1824
+  support:
+  - form: XRSTOR
+    subset: XRSTOR
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1824
+    - 1825
+    title: XRSTOR
+  reference: Vol4[pp. 1824-1825]
+  related: XGETBV, XRSTORS, XSAVE, XSAVEC, XSAVEOPT, XSAVES, XSETBV

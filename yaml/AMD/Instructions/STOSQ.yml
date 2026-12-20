@@ -1,0 +1,40 @@
+- name: STOSQ
+  type: instruction
+  short_description: Store String
+  description: Copies a byte, word, doubleword, or quadword from the AL, AX, EAX, or RAX registers to the memory location pointed to by ES:rDI and increments or decrements the rDI register according to the state of the DF flag in the rFLAGS register. If the DF flag is 0, the instruction increments the pointer; otherwise, it decrements the pointer. It increments or decrements the pointer by 1, 2, 4, or 8, depending on the size of the value being copied. The forms of the STOSx instruction with an explicit operand use the operand only to specify the type (size) of the value being copied. The no-operands forms specify the type (size) of the value being copied with the mnemonic. The STOSx instructions support the REP prefixes. For details about the REP prefixes, see "Repeat Prefixes" on page 12. The STOSx instructions can also operate inside a LOOPcc instruction.
+  forms:
+  - mnemonic: STOSQ
+    opcode: AB
+    description: Store the contents of the RAX register to ES:rDI, and then increment or decrement rDI.
+    volume: 3
+    page: 392
+  exceptions:
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the ES segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - STOS
+  - STOSB
+  - STOSD
+  - STOSW
+  sources:
+  - volume: 3
+    pages:
+    - 392
+    - 393
+    title: STOS STOSB STOSW STOSD STOSQ
+  reference: Vol3[pp. 392-393]
+  related: LODSx, MOVSx

@@ -1,0 +1,351 @@
+- name: CONTROL_REGISTERS
+  type: group
+  description: AMD64 control registers (CR0-CR4, CR8), RFLAGS, and the FS/GS segment-register layout defined in AMD64 APM Volumes 1 and 2.
+  reference: Vol2[pp. 107, 110, 112, 117, 147, 333]
+  fields:
+  - name: CR0
+    type: bitfield
+    size: 64
+    description: Control Register 0 (CR0), legacy and long mode.
+    reference: Vol2[pp. 107-109]
+    fields:
+    - name: PE
+      bit: 0
+      description: 'Protected-Mode Enable (PE). (Access: R/W)'
+      access: R/W
+    - name: MP
+      bit: 1
+      description: 'Monitor Coprocessor (MP). (Access: R/W)'
+      access: R/W
+    - name: EM
+      bit: 2
+      description: 'Emulation (EM). (Access: R/W)'
+      access: R/W
+    - name: TS
+      bit: 3
+      description: 'Task Switched (TS). (Access: R/W)'
+      access: R/W
+    - name: ET
+      bit: 4
+      description: Extension Type (ET); reserved and forced to 1 by the processor, read-only.
+      access: R
+    - name: NE
+      bit: 5
+      description: 'Numeric Error (NE). (Access: R/W)'
+      access: R/W
+    - name: RESERVED_15_6
+      bit: 6-15
+      description: Reserved; do not change.
+    - name: WP
+      bit: 16
+      description: 'Write Protect (WP); protects read-only pages from supervisor writes. Clearing WP when CR4.CET=1 causes a #GP. (Access: R/W1)'
+      access: R/W1
+    - name: RESERVED_17
+      bit: 17
+      description: Reserved; do not change.
+    - name: AM
+      bit: 18
+      description: 'Alignment Mask (AM). (Access: R/W)'
+      access: R/W
+    - name: RESERVED_28_19
+      bit: 19-28
+      description: Reserved; do not change.
+    - name: NW
+      bit: 29
+      description: 'Not Writethrough (NW); ignored, exists only for legacy purposes. (Access: R/W)'
+      access: R/W
+    - name: CD
+      bit: 30
+      description: 'Cache Disable (CD). (Access: R/W)'
+      access: R/W
+    - name: PG
+      bit: 31
+      description: 'Paging Enable (PG). (Access: R/W)'
+      access: R/W
+    - name: RESERVED_63_32
+      bit: 32-63
+      description: 'Reserved, must be zero in long mode; writing a nonzero value causes #GP. (Access: MBZ)'
+      access: MBZ
+  - name: CR1
+    type: bitfield
+    size: 64
+    description: Control Register 1 (CR1) is reserved.
+    reference: Vol2[p. 116]
+    fields:
+    - name: RESERVED_0_63
+      bit: 0-63
+      description: 'Reserved control register; attempts to access CR1 cause #UD.'
+  - name: CR2
+    type: bitfield
+    size: 64
+    description: 'Control Register 2 (CR2): page-fault linear address.'
+    reference: Vol2[pp. 110, 323]
+    fields:
+    - name: PAGE_FAULT_LINEAR_ADDRESS
+      bit: 0-63
+      description: Page-fault virtual (linear) address. In legacy mode only bits 31:0 are defined (bits 63:32 reserved); in long mode this is the 64-bit page-fault virtual address.
+  - name: CR3_LEGACY
+    type: bitfield
+    size: 32
+    description: Control Register 3 (CR3) in legacy mode (32 bits).
+    reference: Vol2[pp. 110, 198]
+    fields:
+    - name: PWT
+      bit: 3
+      description: 'Page-Level Writethrough (PWT). (Access: R/W)'
+      access: R/W
+    - name: PCD
+      bit: 4
+      description: 'Page-Level Cache Disable (PCD). (Access: R/W)'
+      access: R/W
+    - name: PD_BASE
+      bit: 12-31
+      description: 'Page-Directory-Table Base Address in non-PAE paging (CR4.PAE=0). In PAE paging (CR4.PAE=1) the base address occupies bits 31:5 (Page-Directory-Pointer-Table Base Address); bits 11:5 are reserved in non-PAE paging. (Access: R/W)'
+      access: R/W
+  - name: CR3
+    type: bitfield
+    size: 64
+    description: Control Register 3 (CR3) in long mode (64 bits).
+    reference: Vol2[pp. 110, 111, 206, 207, 224]
+    fields:
+    - name: PCID
+      bit: 0-11
+      description: 'Process Context Identifier when CR4.PCIDE=1. When CR4.PCIDE=0, bit 4 is PCD, bit 3 is PWT, and bits 11:5 and 2:0 are reserved. (Access: R/W)'
+      access: R/W
+    - name: PML4_BASE
+      bit: 12-51
+      description: 'Page-Map Level-4 table base address; when CR4.LA57=1 this field holds the Page-Map Level-5 (PML5) table base address. Aligned on a 4-Kbyte boundary; implementation may support fewer than 52 physical-address bits. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_63_52
+      bit: 52-63
+      description: 'Reserved, must be zero. In a MOV to CR3 source operand, bit 63=1 requests retaining TLB entries for the current PCID when CR4.PCIDE=1; bit 63 is not stored in CR3 itself. (Access: MBZ)'
+      access: MBZ
+  - name: CR4
+    type: bitfield
+    size: 64
+    description: Control Register 4 (CR4).
+    reference: Vol2[pp. 112-116]
+    fields:
+    - name: VME
+      bit: 0
+      description: 'Virtual-8086 Mode Extensions. (Access: R/W)'
+      access: R/W
+    - name: PVI
+      bit: 1
+      description: 'Protected-Mode Virtual Interrupts. (Access: R/W)'
+      access: R/W
+    - name: TSD
+      bit: 2
+      description: 'Time-Stamp Disable. (Access: R/W)'
+      access: R/W
+    - name: DE
+      bit: 3
+      description: 'Debugging Extensions. (Access: R/W)'
+      access: R/W
+    - name: PSE
+      bit: 4
+      description: 'Page-Size Extensions. (Access: R/W)'
+      access: R/W
+    - name: PAE
+      bit: 5
+      description: 'Physical-Address Extension. (Access: R/W)'
+      access: R/W
+    - name: MCE
+      bit: 6
+      description: 'Machine-Check Enable. (Access: R/W)'
+      access: R/W
+    - name: PGE
+      bit: 7
+      description: 'Page-Global Enable. (Access: R/W)'
+      access: R/W
+    - name: PCE
+      bit: 8
+      description: 'Performance-Monitoring Counter Enable. (Access: R/W)'
+      access: R/W
+    - name: OSFXSR
+      bit: 9
+      description: 'Operating System FXSAVE/FXRSTOR Support. (Access: R/W)'
+      access: R/W
+    - name: OSXMMEXCPT
+      bit: 10
+      description: 'Operating System Unmasked Exception Support. (Access: R/W)'
+      access: R/W
+    - name: UMIP
+      bit: 11
+      description: 'User Mode Instruction Prevention. (Access: R/W)'
+      access: R/W
+    - name: LA57
+      bit: 12
+      description: '5-Level Paging Enable. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_15_13
+      bit: 13-15
+      description: 'Reserved, must be zero. (Access: MBZ)'
+      access: MBZ
+    - name: FSGSBASE
+      bit: 16
+      description: 'Enable RDFSBASE, RDGSBASE, WRFSBASE, and WRGSBASE instructions. (Access: R/W)'
+      access: R/W
+    - name: PCIDE
+      bit: 17
+      description: 'Process Context Identifier Enable. (Access: R/W)'
+      access: R/W
+    - name: OSXSAVE
+      bit: 18
+      description: 'XSAVE and Processor Extended States Enable Bit. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_19
+      bit: 19
+      description: 'Reserved, must be zero. (Access: MBZ)'
+      access: MBZ
+    - name: SMEP
+      bit: 20
+      description: 'Supervisor Mode Execution Prevention. (Access: R/W)'
+      access: R/W
+    - name: SMAP
+      bit: 21
+      description: 'Supervisor Mode Access Prevention. (Access: R/W)'
+      access: R/W
+    - name: PKE
+      bit: 22
+      description: 'Protection Key Enable. (Access: R/W)'
+      access: R/W
+    - name: CET
+      bit: 23
+      description: 'Control-flow Enforcement Technology. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_63_24
+      bit: 24-63
+      description: 'Reserved, must be zero. (Access: MBZ)'
+      access: MBZ
+  - name: CR8
+    type: bitfield
+    size: 64
+    description: 'Control Register 8 (CR8): Task Priority Register (TPR).'
+    reference: Vol2[pp. 111, 116, 333]
+    fields:
+    - name: TPR
+      bit: 0-3
+      description: 'Task Priority Register (TPR) threshold value; CR8 is the TPR control register available in 64-bit mode only. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_63_4
+      bit: 4-63
+      description: 'Reserved, must be zero. (Access: MBZ)'
+      access: MBZ
+  - name: RFLAGS
+    type: bitfield
+    size: 64
+    description: RFLAGS register (64-bit extension of EFLAGS).
+    reference: Vol2[p. 117]
+    fields:
+    - name: CF
+      bit: 0
+      description: 'Carry Flag. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_1
+      bit: 1
+      description: 'Reserved, read as 1. (Access: RA1)'
+      access: RA1
+    - name: PF
+      bit: 2
+      description: 'Parity Flag. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_3
+      bit: 3
+      description: 'Reserved, read as zero. (Access: RAZ)'
+      access: RAZ
+    - name: AF
+      bit: 4
+      description: 'Auxiliary Flag. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_5
+      bit: 5
+      description: 'Reserved, read as zero. (Access: RAZ)'
+      access: RAZ
+    - name: ZF
+      bit: 6
+      description: 'Zero Flag. (Access: R/W)'
+      access: R/W
+    - name: SF
+      bit: 7
+      description: 'Sign Flag. (Access: R/W)'
+      access: R/W
+    - name: TF
+      bit: 8
+      description: 'Trap Flag. (Access: R/W)'
+      access: R/W
+    - name: IF
+      bit: 9
+      description: 'Interrupt Flag. (Access: R/W)'
+      access: R/W
+    - name: DF
+      bit: 10
+      description: 'Direction Flag. (Access: R/W)'
+      access: R/W
+    - name: OF
+      bit: 11
+      description: 'Overflow Flag. (Access: R/W)'
+      access: R/W
+    - name: IOPL
+      bit: 12-13
+      description: 'I/O Privilege Level. (Access: R/W)'
+      access: R/W
+    - name: NT
+      bit: 14
+      description: 'Nested Task. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_15
+      bit: 15
+      description: 'Reserved, read as zero. (Access: RAZ)'
+      access: RAZ
+    - name: RF
+      bit: 16
+      description: 'Resume Flag. (Access: R/W)'
+      access: R/W
+    - name: VM
+      bit: 17
+      description: 'Virtual-8086 Mode. (Access: R/W)'
+      access: R/W
+    - name: AC
+      bit: 18
+      description: 'Alignment Check. (Access: R/W)'
+      access: R/W
+    - name: VIF
+      bit: 19
+      description: 'Virtual Interrupt Flag. (Access: R/W)'
+      access: R/W
+    - name: VIP
+      bit: 20
+      description: 'Virtual Interrupt Pending. (Access: R/W)'
+      access: R/W
+    - name: ID
+      bit: 21
+      description: 'ID Flag. (Access: R/W)'
+      access: R/W
+    - name: RESERVED_63_22
+      bit: 22-63
+      description: 'Reserved, read as zero. In 64-bit mode bits 63:32 are the upper doubleword of RFLAGS; the legacy EFLAGS register is identical to RFLAGS bits 31:0. (Access: RAZ)'
+      access: RAZ
+  - name: FS_GS_SEGMENT_REGISTER
+    type: struct
+    size: 128
+    tag: Packed
+    description: 'FS and GS segment-register layout in 64-bit mode (Figure 4-5): the hidden base address is expanded to 64 bits; attributes and limit are unused in 64-bit mode.'
+    reference: Vol1[p. 49]; Vol2[p. 147]
+    fields:
+    - name: SELECTOR
+      type: struct_field
+      size: 16
+      description: Visible 16-bit segment selector (see SEGMENT_SELECTOR).
+    - name: ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: Hidden segment attributes; unused in 64-bit mode for FS/GS.
+    - name: LIMIT
+      type: struct_field
+      size: 32
+      description: Hidden 32-bit segment limit; unused in 64-bit mode for FS/GS.
+    - name: BASE
+      type: struct_field
+      size: 64
+      description: Hidden 64-bit segment base address used in 64-bit mode.

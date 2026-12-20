@@ -1,0 +1,66 @@
+- name: VPHSUBD
+  type: instruction
+  short_description: Packed Horizontal Subtract Doubleword
+  description: 'Subtracts adjacent 32-bit signed integers in each of two source operands and packs the differences into the destination. The higher-order doubleword of each pair is subtracted from the lower-order doubleword. Subtracts the 32-bit signed integer value in bits [63:32] of the first source operand from the 32-bit signed integer value in bits [31:0] of the first source operand and packs the difference into bits [31:0] of the destination; subtracts the 32-bit signed integer value in bits [127:96] of the first source operand from the 32-bit signed integer value in bits [95:64] of the first source operand and packs the difference into bits [63:32] of the destination. Performs the corresponding operations on pairs of 32-bit signed integer values in the second source operand and packs the differences into bits [95:64] and [127:96] of the destination. Additionally, for the 256-bit form, subtracts the 32-bit signed integer value in bits [191:160] of the first source operand from the
+    32-bit signed integer value in bits [159:128] of the first source operand and packs the difference into bits [159:128] of the destination; subtracts the 32-bit signed integer value in bits [255:224] of the first source operand from the 32-bit integer value in bits [223:192] of the first source operand and packs the difference into bits [191:160] of the destination. Performs the corresponding operations on pairs of 32-bit signed integer values in the second source operand and packs the differences into bits [223:192] and [255:224] of the destination. There are legacy and extended forms of the instruction: PHSUBD The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPHSUBD The extended form of the instruction has 128-bit and 256-bit encoding: XMM Encoding The first source operand
+    is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VPHSUBD xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.02 X.src1.0.01 06 /r
+    volume: 4
+    page: 551
+  - mnemonic: VPHSUBD ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.02 X.src1.1.01 06 /r
+    volume: 4
+    page: 551
+  support:
+  - form: VEX VPHSUBD 128-bit
+    subset: AVX
+  - form: VEX VPHSUBD 256-bit
+    subset: AVX2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PHSUBD
+  sources:
+  - volume: 4
+    pages:
+    - 551
+    - 552
+    title: PHSUBD VPHSUBD
+  reference: Vol4[pp. 551-552]
+  related: (V)PHSUBW, (V)PHSUBSW

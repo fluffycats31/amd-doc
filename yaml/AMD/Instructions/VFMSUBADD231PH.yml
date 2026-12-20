@@ -1,0 +1,47 @@
+- name: VFMSUBADD231PH
+  type: instruction
+  short_description: Multiply with Alternating Subtract/Add Packed Half-Precision Floating-Point
+  description: 'Multiplies together two half-precision floating-point vectors, adds even elements of the unrounded product to even elements of a third half-precision floating-point vector, and subtracts odd elements of the third floating point vector from odd elements of unrounded product. The precise result of each addition or subtraction is then rounded to half-precision based on the mode specified {er} (if specified) or by MXCSR.RC, and written to the corresponding element of the destination. The role of each of the source operands specified by the assembly language prototypes given below is reflected in the equation in the comment on the right. There are three three-operand forms: VFMSUBADD132PH src1, src2, src3/mem // src1odd = (src1odd * src3odd /memodd ) - src2odd // src1even = (src1even* src3even/memeven) + src2even VFMSUBADD213PH src1, src2, src3/mem // src1odd = (src2odd * src1odd ) - src3odd /memodd // src1even = (src2even* src1even) + src3even/memeven VFMSUBADD231PH src1, src2,
+    src3/mem // src1odd = (src2odd * src3odd /memodd ) - src1odd // src1even = (src2even* src3even/memeven) + src1even When EVEX.L''L = 00b, the vector size is 128 bits (eight half-precision elements per vector) and register based source operands are held in XMM registers. When EVEX.L''L = 01b, the vector size is 256 bits (sixteen half-precision elements per vector) and register based source operands are held in YMM registers. When EVEX.L''L = 10b, the vector size is 512 bits (thirty-two half-precision elements per vector) and register based source operands are held in ZMM registers. The first and second operands are registers and the third operand is a register, or a memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is an XMM register, a YMM register, or a ZMM register, as determined by EVEX.L''L. When the destination is an XMM register (L''L = 00b), bits [512:128] of the corresponding YMM/ZMM register are cleared. When the destination is a YMM
+    register (L''L = 01b), bits [512:255] of the corresponding ZMM register are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VFMSUBADD231PH zmm1 {k}{z}, zmm2, zmm3 {er}
+    opcode: 62 RXBR'.6 0.vvvv.01 z.rc.1.V'.aaa b7 /r
+    volume: 4
+    page: 1148
+  - mnemonic: VFMSUBADD231PH xmm1 {k}{z}, xmm2, xmm3/mem128/mem16bcst
+    opcode: 62 RXBR'.6 0.vvvv.01 z.00.b.V'.aaa b7 /r
+    volume: 4
+    page: 1148
+  - mnemonic: VFMSUBADD231PH ymm1 {k}{z}, ymm2, ymm3/mem256/mem16bcst
+    opcode: 62 RXBR'.6 0.vvvv.01 z.01.b.V'.aaa b7 /r
+    volume: 4
+    page: 1148
+  - mnemonic: VFMSUBADD231PH zmm1 {k}{z}, zmm2, zmm3/mem512/mem16bcst
+    opcode: 62 RXBR'.6 0.vvvv.01 z.10.b.V'.aaa b7 /r
+    volume: 4
+    page: 1148
+  support:
+  - form: VFMSUBADDnnnPH 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VFMSUBADDnnnPH 512
+    subset: AVX512 FP16
+  aliases:
+  - VFMSUBADD132PH
+  - VFMSUBADD213PH
+  sources:
+  - volume: 4
+    pages:
+    - 1148
+    - 1149
+    - 1150
+    title: VFMSUBADD132PH VFMSUBADD213PH VFMSUBADD231PH
+  reference: Vol4[pp. 1148-1150]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: VFMADDSUBPD, VFMADDSUB132PD, VFMADDSUB213PD, VFMADDSUB231PD, VFMADDSUBPS, VFMADDSUB132PS, VFMADDSUB213PS, VFMADDSUB231PS,

@@ -1,0 +1,35 @@
+- name: VFNMADD132SH
+  type: instruction
+  short_description: Negative Multiply and Add Scalar Half-Precision Floating-Point
+  description: 'Multiplies together two half-precision floating-point values, negates the unrounded product, and adds it to a third half-precision floating-point value. The precise result is then rounded to half-precision based on the mode specified by {er} (if specified) or by MXCSR.RC, and written to the destination register. The role of each of the source operands specified by the assembly language prototypes given below is reflected in the equation in the comment on the right. There are three three-operand forms: VFNMADD132SH src1, src2, src3/mem // src1 = -(src1* src3/mem) + src2 VFNMADD213SH src1, src2, src3/mem // src1 = -(src2* src1) + src3/mem VFNMADD231SH src1, src2, src3/mem // src1 = -(src2* src3/mem) + src1 When EVEX.L''L = 00b, the vector size is 128 bits (eight half-precision elements per vector) and register based source operands are held in XMM registers. When EVEX.L''L = 01b, the vector size is 256 bits (sixteen half-precision elements per vector) and register based source
+    operands are held in YMM registers. When EVEX.L''L = 10b, the vector size is 512 bits (thirty-two half-precision elements per vector) and register based source operands are held in ZMM registers. The first and second operands are registers and the third operand is a register, a memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is an XMM register. When the result is written to the destination XMM register, bits [127:16] of the destination and bits [512:128] of the corresponding YMM/ZMM register are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VFNMADD132SH xmm1 {k}{z}, xmm2, xmm3 {er}
+    opcode: 62 RXBR'.6 0.vvvv.01 z.rc.1.V'.aaa 9d /r
+    volume: 4
+    page: 1164
+  - mnemonic: VFNMADD132SH xmm1 {k}{z}, xmm2, xmm3/mem16
+    opcode: 62 RXBR'.6 0.vvvv.01 z.xx.0.V'.aaa 9d /r
+    volume: 4
+    page: 1164
+  support:
+  - form: VFNMADDnnnSH
+    subset: AVX512 FP16
+  aliases:
+  - VFNMADD213SH
+  - VFNMADD231SH
+  sources:
+  - volume: 4
+    pages:
+    - 1164
+    - 1165
+    title: VFNMADD132SH VFNMADD213SH VFNMADD231SH
+  reference: Vol4[pp. 1164-1165]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: VFNMADDPD, VFNMADD132PD, VFNMADD213PD, VFNMADD231PD, VFNMADDPS, VFNMADD132PS, VFNMADD213PS, VFNMADD231PS, VFNMADDSS, VFNMADD132SS,

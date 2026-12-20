@@ -1,0 +1,27 @@
+- name: FNINIT
+  type: instruction
+  short_description: Floating-Point Initialize
+  description: 'Sets the x87 control word register, status word register, tag word register, instruction pointer, and data pointer to their default states as follows: • Sets the x87 control word to 037Fh-round to nearest (RC = 00b); double-extended-precision (PC = 11b); all exceptions masked (PM, UM, OM, ZM, DM, and IM all set to 1). • Clears all bits in the x87 status word (TOP is set to 0, which maps ST(0) onto FPR0). • Marks all x87 stack registers as empty (11b) in the x87 tag register. • Clears the instruction pointer and the data pointer. These instructions do not actually zero out the x87 stack registers. Assemblers usually provide an FINIT macro that expands into the instruction sequence WAIT ; Opcode 9B FNINIT destination ; Opcode DB E3 The WAIT (9Bh) instruction checks for pending x87 exceptions and calls an exception handler, if necessary. The FNINIT instruction then resets the x87 environment to its default state.'
+  forms:
+  - mnemonic: FNINIT
+    opcode: DB E3
+    description: Initialize the x87 unit without checking for unmasked floating-point exceptions.
+    volume: 5
+    page: 286
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  aliases:
+  - FINIT
+  sources:
+  - volume: 5
+    pages:
+    - 286
+    - 287
+    title: FINIT FNINIT
+  reference: Vol5[pp. 286-287]
+  related: FWAIT, WAIT

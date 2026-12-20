@@ -1,0 +1,86 @@
+- name: IRETD
+  type: instruction
+  short_description: Return from Interrupt
+  description: 'Returns program control from an exception or interrupt handler to a program or procedure previously interrupted by an exception, an external interrupt, or a software-generated interrupt. These instructions also perform a return from a nested task. All flags, CS, and rIP are restored to the values they had before the interrupt so that execution may continue at the next instruction following the interrupt or exception. In 64-bit mode or if the CPL changes, SS and RSP are also restored. IRET, IRETD, and IRETQ are synonyms mapping to the same opcode. They are intended to provide semantically distinct forms for various opcode sizes. The IRET instruction is used for 16-bit operand size; IRETD is used for 32-bit operand sizes; IRETQ is used for 64-bit operands. The latter form is only meaningful in 64-bit mode. IRET, IRETD, or IRETQ must be used to terminate the exception or interrupt handler associated with the exception, external interrupt, or software-generated interrupt. IRETx
+    is a serializing instruction. For detailed descriptions of the steps performed by IRETx instructions, see the following: • Legacy-Mode Interrupts: "Legacy Protected-Mode Interrupt Control Transfers" in APM Volume 2. • Long-Mode Interrupts: "Long-Mode Interrupt Control Transfers" in APM Volume 2.'
+  forms:
+  - mnemonic: IRETD
+    opcode: CF
+    description: Return from interrupt (32-bit operand size).
+    volume: 3
+    page: 440
+  exceptions:
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      protected: X
+    cause: The return code segment was marked not present.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Stack, #SS (selector)'
+    modes:
+      protected: X
+    cause: The SS register was loaded with a non-null segment selector and the segment was marked not present.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The target offset exceeded the code segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      protected: X
+    cause: The return code selector was a null selector.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'Control-protection, #CP'
+    modes:
+      protected: X
+    cause: The return address on the program stack did not match the address on the shadow stack, or the previous SSP is not 4 byte aligned, or the previous SSP was not <4GB when returning to 32-bit mode or compatibility mode.
+  aliases:
+  - IRET
+  - IRETQ
+  sources:
+  - volume: 3
+    pages:
+    - 440
+    - 441
+    - 442
+    - 443
+    - 444
+    - 445
+    - 446
+    - 447
+    title: IRET IRETD IRETQ
+  reference: Vol3[pp. 440-447]
+  flags:
+    rflags:
+      ID: M
+      VIP: M
+      VIF: M
+      AC: M
+      VM: M
+      RF: M
+      NT: M
+      IOPL: M
+      OF: M
+      DF: M
+      IF: M
+      TF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M
+  related: INT, INTO, INT3

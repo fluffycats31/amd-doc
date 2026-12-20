@@ -1,0 +1,19 @@
+- name: KANDD
+  type: instruction
+  short_description: AND Mask Register Doubleword
+  description: Performs a logical AND of the low doubleword value in the first source mask register with the corresponding value in the second source mask register and write the results to the low doubleword of the destination register. Bits above the low doubleword are set to zero.
+  forms:
+  - mnemonic: KANDD k1, k2, k3
+    opcode: C4 RXB.1 1.vvvv.1.01 41 /r
+    volume: 4
+    page: 256
+  support:
+  - form: VEX KANDD
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 256
+    title: KANDD
+  reference: Vol4[p. 256]
+  related: KANDB, KANDQ, KANDW

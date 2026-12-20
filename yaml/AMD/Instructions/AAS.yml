@@ -1,0 +1,30 @@
+- name: AAS
+  type: instruction
+  short_description: ASCII Adjust After Subtraction
+  description: 'Adjusts the value in the AL register to an unpacked BCD value. Use the AAS instruction after using the SUB instruction to subtract two unpacked BCD numbers. The instruction is coded without explicit operands: AAS If the value in AL is greater than 9 or the AF flag is set to 1, the instruction decrements the value in AH, subtracts 6 from the AL register, and sets the CF and AF flags to 1. Otherwise, it clears the CF and AF flags and the AH register is unchanged. In either case, the instruction clears bits 7:4 of the AL register, leaving the correct decimal digit in bits 3:0. Using this instruction in 64-bit mode generates an invalid-opcode exception.'
+  forms:
+  - mnemonic: AAS
+    opcode: 3F
+    description: Create an unpacked BCD number from the contents of the AL register. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 122
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: This instruction was executed in 64-bit mode.
+  sources:
+  - volume: 3
+    pages:
+    - 122
+    title: AAS
+  reference: Vol3[p. 122]
+  flags:
+    rflags:
+      OF: U
+      SF: U
+      ZF: U
+      AF: M
+      PF: U
+      CF: M
+  related: AAA, AAD, AAM

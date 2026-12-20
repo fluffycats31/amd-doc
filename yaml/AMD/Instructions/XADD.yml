@@ -1,0 +1,63 @@
+- name: XADD
+  type: instruction
+  short_description: Exchange and Add
+  description: Exchanges the contents of a register (second operand) with the contents of a register or memory location (first operand), computes the sum of the two values, and stores the result in the first operand location. The forms of the XADD instruction that write to memory support the LOCK prefix. For details about the LOCK prefix, see "Lock Prefix" on page 11.
+  forms:
+  - mnemonic: XADD reg/mem8, reg8
+    opcode: 0F C0 /r
+    description: Exchange the contents of an 8-bit register with the contents of an 8-bit destination register or memory operand and load their sum into the destination.
+    volume: 3
+    page: 406
+  - mnemonic: XADD reg/mem16, reg16
+    opcode: 0F C1 /r
+    description: Exchange the contents of a 16-bit register with the contents of a 16-bit destination register or memory operand and load their sum into the destination.
+    volume: 3
+    page: 406
+  - mnemonic: XADD reg/mem32, reg32
+    opcode: 0F C1 /r
+    description: Exchange the contents of a 32-bit register with the contents of a 32-bit destination register or memory operand and load their sum into the destination.
+    volume: 3
+    page: 406
+  - mnemonic: XADD reg/mem64, reg64
+    opcode: 0F C1 /r
+    description: Exchange the contents of a 64-bit register with the contents of a 64-bit destination register or memory operand and load their sum into the destination.
+    volume: 3
+    page: 406
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 406
+    - 407
+    title: XADD
+  reference: Vol3[pp. 406-407]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M

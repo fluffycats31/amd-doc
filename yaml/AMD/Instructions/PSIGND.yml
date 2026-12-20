@@ -1,0 +1,60 @@
+- name: PSIGND
+  type: instruction
+  short_description: Packed Sign Doubleword
+  description: 'For each packed signed doubleword in the first source operand, evaluate the corresponding doubleword of the second source operand and perform one of the following operations. • When a doubleword of the second source is negative, write the two''s-complement of the corresponding doubleword of the first source to the destination. • When a doubleword of the second source is positive, copy the corresponding doubleword of the first source to the destination. • When a doubleword of the second source is zero, clear the corresponding doubleword of the destination. There are legacy and extended forms of the instruction: PSIGND The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source XMM register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPSIGND The extended form of the instruction has 128-bit and 256-bit encoding: XMM Encoding
+    The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: PSIGND xmm1, xmm2/mem128
+    opcode: 66 0F 38 0A /r
+    description: Perform operation based on evaluation of each packed 32-bit signed integer value in xmm2 or mem128. Write 32-bit signed results to xmm1.
+    volume: 4
+    page: 694
+  support:
+  - form: PSIGND
+    subset: SSSE3
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPSIGND
+  sources:
+  - volume: 4
+    pages:
+    - 694
+    - 695
+    title: PSIGND VPSIGND
+  reference: Vol4[pp. 694-695]
+  related: (V)PSIGNB, (V)PSIGNW

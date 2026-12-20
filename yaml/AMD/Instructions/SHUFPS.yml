@@ -1,0 +1,62 @@
+- name: SHUFPS
+  type: instruction
+  short_description: Shuffle Packed Single-Precision Floating-Point
+  description: Copies packed single-precision floating-point values from either of two sources to doublewords in the destination, as specified by bit fields of an immediate byte operand. Each bit field corresponds to a doubleword destination. The 128-bit legacy and extended versions of the instruction use a single 128-bit destination; the 256-bit extended version performs duplicate operations on bits [127:0] and bits [255:128] of the source and destination. The 512-bit extended version performs four independent operations, once on each 128-byte block. When more than one 128-bit block is operated on, the same immediate byte bits are used for each block. Destination Immediate-Byte Value of Bit Source 1 Source 2 Doubleword Bit Field Field Bits Copied Bits Copied [31:0] [1:0] [31:0] - [63:32] - [95:64] - [127:96] - [63:32] [3:2] [31:0] - [63:32] - [95:64] - [127:96] - [95:64] [5:4] - [31:0] - [63:32] - [95:64] - [127:96] [127:96] [7:6] - [31:0] - [63:32] - [95:64] - [127:96] Other 128 bit blocks
+    of 256-bit and 512-bit source and destination use the same relative offsets for the source and destination registers, but use the exact same immediate byte bit fields for control [159:128] [1:0] [159:128] - [191:160] - [223:192] - [255:224] - [191:160] [3:2] [159:128] - [191:160] - [223:192] - [255:224] - [255:224] [7:6] - [159:128] - [191:160] - [223:192] - [255:224]
+  forms:
+  - mnemonic: SHUFPS xmm1, xmm2/mem128, imm8
+    opcode: 0F C6 /r ib
+    description: Shuffles packed single-precision floating- point values in xmm1 and xmm2 or mem128. Writes the result to xmm1.
+    volume: 4
+    page: 817
+  support:
+  - form: SHUFPS
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VSHUFPS
+  sources:
+  - volume: 4
+    pages:
+    - 817
+    - 818
+    - 819
+    - 820
+    title: SHUFPS VSHUFPS
+  reference: Vol4[pp. 817-820]
+  related: (V)SHUFPD

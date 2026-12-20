@@ -1,0 +1,31 @@
+- name: VPMOVUSWB
+  type: instruction
+  short_description: Packed Move with Saturation Unsigned Word to Byte
+  description: 'Converts eight, sixteen, or thirty-two 16-bit unsigned integer values in the source register to bytes and writes the unsigned values to the destination. Input values greater than the maximum possible output value are saturated to the maximum possible output value. There are only extended forms of this instruction: VPMOVUSWB The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register. The destination is an XMM register or a 64-bit memory location. Bits [127:64] of the destination and bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register. The destination is an XMM register or a 128-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register. The destination is a YMM register or a 256-bit memory location. The EVEX encoded
+    versions of this instruction write to the destination based on the supplied k mask per 8-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPMOVUSWB xmm1 {k}{z}/mem64 {k}, xmm2
+    opcode: 62 RXBR'.2 0.1111.10 0.00.0.1.aaa 10 /r
+    volume: 4
+    page: 1579
+  - mnemonic: VPMOVUSWB xmm1 {k}{z}/mem128 {k}, ymm2
+    opcode: 62 RXBR'.2 0.1111.10 0.01.0.1.aaa 10 /r
+    volume: 4
+    page: 1579
+  - mnemonic: VPMOVUSWB ymm1 {k}{z}/mem256 {k}, zmm2
+    opcode: 62 RXBR'.2 0.1111.10 0.10.0.1.aaa 10 /r
+    volume: 4
+    page: 1579
+  support:
+  - form: EVEX VPMOVUSWB 128-bit EVEX VPMOVUSWB 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPMOVUSWB 512-bit
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 1579
+    - 1580
+    title: VPMOVUSWB
+  reference: Vol4[pp. 1579-1580]
+  related: VPMOVUSDB, VPMOVUSQB, VPMOVWB, VPMOVSWB

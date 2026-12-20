@@ -1,0 +1,30 @@
+- name: VP2INTERSECTQ
+  type: instruction
+  short_description: Compare Quadword Elements into Two K Registers
+  description: 'Compare each quadword element in each source to see if it matches any elements in the other source. The results are written into and even/odd pair of K registers. The destination K registers are specified by the ModR/M.reg 3-bit field. The register indicated by that field & 06h is the even destination K register. The register indicated by that field | 01h is the odd destination K register. A bit is written in each destination register for each quadword element in the source registers. Additional (higher) bits are cleared. Each quadword element (n) in the first source operand is checked to see if it matches any elements in the second source operand. If there are any matches, bit n of the even destination K register is set. If there are no matches, bit n of the even destination K register is cleared. Each quadword element (n) in the second source operand is checked to see if it matches any elements in the first source operand. If there are any matches, bit n of the odd destination
+    K register is set. If there are no matches, bit n of the odd destination K register is cleared. There are only extended forms of this instruction: VP2INTERSECTQ The extended form of the instruction has 128-bit, 256-bit and 512-bit encodings: XMM Encoding The first source operand is an XMM Register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. There are 2 destination registers - an even/odd pair of K registers. YMM Encoding The first source operand is a YMM Register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. There are 2 destination registers - an even/odd pair of K registers. ZMM Encoding The first source operand is a ZMM Register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. There are 2 destination registers - an even/odd pair
+    of K registers. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VP2INTERSECTQ k1, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.10 0.00.b.V'.000 68 /r
+    volume: 4
+    page: 1285
+  - mnemonic: VP2INTERSECTQ k1, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.10 0.01.b.V'.000 68 /r
+    volume: 4
+    page: 1285
+  - mnemonic: VP2INTERSECTQ k1, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.10 0.10.b.V'.000 68 /r
+    volume: 4
+    page: 1285
+  support:
+  - form: VP2INTERSECTQ
+    subset: AVX512 VP2INTERSECT
+  sources:
+  - volume: 4
+    pages:
+    - 1285
+    - 1286
+    title: VP2INTERSECTQ
+  reference: Vol4[pp. 1285-1286]
+  related: VP2INTERSECTD

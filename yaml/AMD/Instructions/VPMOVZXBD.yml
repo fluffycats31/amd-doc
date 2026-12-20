@@ -1,0 +1,81 @@
+- name: VPMOVZXBD
+  type: instruction
+  short_description: Packed Move with Zero-Extension Byte to Doubleword
+  description: 'Zero-extends four, eight, or sixtee packed 8-bit signed integers in the source operand to 32 bits and writes the packed doubleword positive unsigned integers to the destination. If the source operand is a register, the 8-bit unsigned integers are taken from the least-significant bytes of the register. There are legacy and extended forms of the instruction: PMOVZXBD The source operand is an XMM register or a 32-bit memory location. The destination is an XMM register. Bits above 127 of the YMM/ZMM register that corresponds to the destination register are not affected. VPMOVZXBD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register or a 32-bit memory location. The destination is an XMM register. Bits above 127 of the YMM/ZMM register that corresponds to the destination register are cleared. YMM Encoding The source operand is an XMM register or a 64-bit memory location. The destination is a YMM register.
+    Bits above 255 of the ZMM register that corresponds to the destination register are cleared. ZMM Encoding The source operand is an XMM register or a 128-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPMOVZXBD xmm1, xmm2/mem32
+    opcode: C4 RXB.02 X.1111.0.01 31 /r
+    volume: 4
+    page: 635
+  - mnemonic: VPMOVZXBD ymm1, xmm2/mem64
+    opcode: C4 RXB.02 X.1111.1.01 31 /r
+    volume: 4
+    page: 635
+  - mnemonic: VPMOVZXBD xmm1 {k}{z}, xmm2/mem32
+    opcode: 62 RXBR'.2 x.1111.01 z.00.0.1.aaa 31 /r
+    volume: 4
+    page: 635
+  - mnemonic: VPMOVZXBD ymm1 {k}{z}, xmm2/mem64
+    opcode: 62 RXBR'.2 x.1111.01 z.01.0.1.aaa 31 /r
+    volume: 4
+    page: 635
+  - mnemonic: VPMOVZXBD zmm1 {k}{z}, xmm2/mem128
+    opcode: 62 RXBR'.2 x.1111.01 z.10.0.1.aaa 31 /r
+    volume: 4
+    page: 635
+  support:
+  - form: VEX VPMOVZXBD 128-bit
+    subset: AVX
+  - form: VEX VPMOVZXBD 256-bit
+    subset: AVX2
+  - form: EVEX VPMOVZXBD 128-bit EVEX VPMOVZXBD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPMOVZXBD 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - PMOVZXBD
+  sources:
+  - volume: 4
+    pages:
+    - 635
+    - 636
+    - 637
+    title: PMOVZXBD VPMOVZXBD
+  reference: Vol4[pp. 635-637]
+  related: (V)PMOVZXBQ, (V)PMOVZXBW, (V)PMOVZXDQ, (V)PMOVZXWD, (V)PMOVSXBD

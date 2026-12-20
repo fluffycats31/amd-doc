@@ -1,0 +1,70 @@
+- name: PCMPISTRI
+  type: instruction
+  short_description: Packed Compare
+  description: 'Compares character string data in the first and second source operands. Comparison operations are carried out as specified by values encoded in the immediate operand. Writes an index to the ECX register. Source operands are formatted as a packed characters in one of two supported widths: 8 or 16 bits. Characters may be treated as either signed or unsigned values. Source operand strings shorter than the maximum that can be packed into a 128-bit value are terminated by a null character (value of 0). The characters prior to the null character constitute the string. If the first (lowest indexed) character is null, the string length is 0. The comparison operations between the two operand strings are summarized in an intermediate result-a comparison summary bit vector that is post-processed to produce the final output. Data fields within the immediate byte specify the source data format, comparison type, comparison summary bit vector post-processing, and output option selection.
+    The index of either the most significant or least significant set bit of the post-processed comparison summary bit vector is returned in ECX. If no bits are set in the post-processed comparison summary bit vector, ECX is set to 16 for source operand strings composed of 8-bit characters or 8 for 16-bit character strings. See Section 1.5, "String Compare Instructions" for information about source string data format, comparison operations, comparison summary bit vector generation, post-processing, and output selection options. The rFLAGS are set to indicate the following conditions: Flag Condition CF Cleared if the comparison summary bit vector is zero; otherwise set. PF cleared. AF cleared. ZF Set if any byte (word) in the second operand is null; otherwise cleared. SF Set if any byte (word) in the first operand is null; otherwise cleared OF Equal to the value of the lsb of the post-processed summary bit vector. There are legacy and extended forms of the instruction: PCMPISTRI The first
+    source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. A result index is written to the ECX register. VPCMPISTRI The extended form of the instruction has a 128-bit encoding only. The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. A result index is written to the ECX register.'
+  forms:
+  - mnemonic: PCMPISTRI xmm1, xmm2/mem128, imm8
+    opcode: 66 0F 3A 63 /r ib
+    description: Compares packed string data in xmm1 and xmm2 or mem128.
+    volume: 4
+    page: 523
+  support:
+  - form: PCMPISTRI
+    subset: SSE4.2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPCMPISTRI
+  sources:
+  - volume: 4
+    pages:
+    - 523
+    - 524
+    - 525
+    title: PCMPISTRI VPCMPISTRI
+  reference: Vol4[pp. 523-525]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: '0'
+      PF: '0'
+      CF: M
+  related: (V)PCMPESTRI, (V)PCMPESTRM, (V)PCMPISTRM

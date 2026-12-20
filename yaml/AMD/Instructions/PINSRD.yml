@@ -1,0 +1,65 @@
+- name: PINSRD
+  type: instruction
+  short_description: Packed Insert Doubleword
+  description: 'Inserts a doubleword from a 32-bit memory location or a 32-bit general-purpose register into a destination register. Bits [1:0] of an immediate byte operand select the location where the doubleword is to be inserted: Value of imm8 [1:0] Insertion Location [31:0] [63:32] [95:64] [127:96] There are legacy and extended forms of the instruction: PINSRD The encoding is the same as PINSRQ, with REX.W = 0. The source operand is a 32-bit memory location or a 32-bit general-purpose register and the destination an XMM register. The other doublewords of the destination are not affected. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPINSRD The extended form of the instruction has a 128-bit encoding only. The encoding is the same as VPINSRQ, with VEX.W = 0. There are two source operands. The first source operand is a 32-bit memory location or a 32-bit general-purpose register and the second source operand is an XMM register. The destination
+    is a second XMM register. All the doublewords of the second source other than the doubleword that corresponds to the location of the inserted doubleword are copied to the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: PINSRD xmm, reg32/mem32, imm8 66
+    opcode: 0F 3A 22 /r ib
+    description: Inserts a 32-bit value selected by imm8 from reg32 or mem32 into xmm.
+    volume: 4
+    page: 562
+  - mnemonic: PINSRD xmm, reg32/mem32, imm8
+    opcode: 66 0F 3A 22 /r ib
+    description: Inserts a 32-bit value selected by imm8 from reg32 or mem32 into xmm.
+    volume: 4
+    page: 562
+  support:
+  - form: PINSRD
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VPINSRD
+  sources:
+  - volume: 4
+    pages:
+    - 562
+    - 563
+    - 564
+    title: PINSRD VPINSRD
+  reference: Vol4[pp. 562-564]
+  related: (V)PEXTRB, (V)PEXTRD, (V)PEXTRQ, (V)PEXTRW, (V)PINSRB, (V)PINSRQ, (V)PINSRW

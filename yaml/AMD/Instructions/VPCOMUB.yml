@@ -1,0 +1,45 @@
+- name: VPCOMUB
+  type: instruction
+  short_description: Compare Vector Unsigned Bytes
+  description: 'Compares corresponding packed unsigned bytes in the first and second sources and writes the result of each comparison to the corresponding byte of the destination. The result of each comparison is an 8-bit value of all 1s (TRUE) or all 0s (FALSE). There are four operands: VPCOMUB dest, src1, src2, imm8 The destination (dest) is an XMM register specified by ModRM.reg. When the result is written to the destination XMM register, bits above bit 127 of the corresponding ZMM/YMM register are cleared. The first source (src1) is an XMM register specified by the XOP.vvvv field and the second source (src2) is an XMM register or a 128-bit memory location specified by the ModRM.r/m field. The comparison type is specified by bits [2:0] of an immediate-byte operand (imm8). Each type has an alias mnemonic to facilitate coding. Comparison'
+  forms:
+  - mnemonic: VPCOMUB xmm1, xmm2, xmm3/mem128, imm8
+    opcode: 8F RXB.08 0.src1.0.00 EC /r ib
+    volume: 4
+    page: 1354
+  support:
+  - form: VPCOMUB
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1354
+    - 1355
+    title: VPCOMUB
+  reference: Vol4[pp. 1354-1355]
+  related: VPCOMUW, VPCOMUD, VPCOMUQ, VPCOMB, VPCOMW, VPCOMD, VPCOMQ

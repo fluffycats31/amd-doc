@@ -1,0 +1,91 @@
+- name: FCOMP
+  type: instruction
+  short_description: Floating-Point Compare
+  description: Compares the specified value to the value in ST(0) and sets the C0, C2, and C3 condition code flags in the x87 status word as shown in the x87 Condition Code table below. The specified value can be in a floating-point register or a memory location. The no-operand version compares the value in ST(1) with the value in ST(0). The comparison operation ignores the sign of zero (-0.0 = +0.0). After performing the comparison operation, the FCOMP instruction pops the x87 register stack and the FCOMPP instruction pops the x87 register stack twice. If either or both of the compared values is a NaN or is in an unsupported format, the FCOMx instruction sets the invalid-operation exception (IE) bit in the x87 status word to 1, and sets the condition flags to 'unordered.' The FUCOMx instructions perform the same operations as the FCOMx instructions, but do not set the IE bit for QNaNs.
+  forms:
+  - mnemonic: FCOMP
+    opcode: D8 D9
+    description: Compare the contents of ST(0) to the contents of ST(1), set condition flags to reflect the results of the comparison, and pop the x87 register stack.
+    volume: 5
+    page: 264
+  - mnemonic: FCOMP ST(i)
+    opcode: D8 D8+i
+    description: Compare the contents of ST(0) to the contents of ST(i), set condition flags to reflect the results of the comparison, and pop the x87 register stack.
+    volume: 5
+    page: 264
+  - mnemonic: FCOMP mem32real
+    opcode: D8 /3
+    description: Compare the contents of ST(0) to the contents of mem32real, set condition flags to reflect the results of the comparison, and pop the x87 register stack.
+    volume: 5
+    page: 264
+  - mnemonic: FCOMP mem64real
+    opcode: DC /3
+    description: Compare the contents of ST(0) to the contents of mem64real, set condition flags to reflect the results of the comparison, and pop the x87 register stack.
+    volume: 5
+    page: 264
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value, a QNaN value, or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  aliases:
+  - FCOM
+  - FCOMPP
+  sources:
+  - volume: 5
+    pages:
+    - 264
+    - 265
+    - 266
+    title: FCOM FCOMP FCOMPP
+  reference: Vol5[pp. 264-266]
+  related: FCOMI, FCOMIP, FICOM, FICOMP, FTST, FUCOMI, FUCOMIP, FXAM

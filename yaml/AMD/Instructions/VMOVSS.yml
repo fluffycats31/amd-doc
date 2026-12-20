@@ -1,0 +1,89 @@
+- name: VMOVSS
+  type: instruction
+  short_description: Move Scalar Single-Precision Floating-Point
+  description: 'Moves scalar single-precision floating point values. The source is a low-order doubleword of an XMM register or a 32-bit memory location. The destination is a low-order doubleword of an XMM register or a 32-bit memory location. There are legacy and extended forms of the instruction: MOVSS There are three encodings. • The source operand is an XMM register. The destination is an XMM register. Bits [127:32] of the destination are not affected. • The source operand is a 32-bit memory location. The destination is an XMM register. The 32-bit value is zero-extended to 128 bits. • The source operand is an XMM register. The destination is an XMM register or a 32-bit memory location. When the destination is a register, bits [127:32] of the destination are not affected. Bits above 127 of the YMM register that corresponds to the source are not affected. VMOVSS The extended form of the instruction has four 128-bit encodings. Two of the encodings are functionally equivalent. • The source
+    operand is a 32-bit memory location. The destination is an XMM register. The 32-bit value is zero-extended to 128 bits. • The source operand is an XMM register. The destination is a 32-bit memory location. • Two functionally equivalent encodings. There are two source XMM registers. The destination is an XMM register. Bits [127:32] of the first source register are copied to bits [127:32] of the destination; the 32-bit value in bits [31:0] of the second source register is written to bits [31:0] of the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VMOVSS
+    opcode: xmm1, mem32 C4 RXB.00001 X.1111.X.10 10 /r
+    volume: 4
+    page: 396
+  - mnemonic: VMOVSS
+    opcode: mem32, xmm1 C4 RXB.00001 X.1111.X.10 11 /r
+    volume: 4
+    page: 396
+  - mnemonic: VMOVSS
+    opcode: xmm1, xmm2, xmm3 C4 RXB.00001 X.src.X.10 10 /r
+    volume: 4
+    page: 396
+  - mnemonic: VMOVSS
+    opcode: xmm1, xmm2, xmm3 C4 RXB.00001 X.src.X.10 11 /r
+    volume: 4
+    page: 396
+  - mnemonic: VMOVSS xmm1 {k}{z}, xmm2, xmm3
+    opcode: 62 RXBR'.1 0.vvvv.10 z.xx.0.V'.aaa 10 /r
+    volume: 4
+    page: 396
+  - mnemonic: VMOVSS xmm1 {k}{z}, mem32
+    opcode: 62 RXBR'.1 0.1111.10 z.xx.0.1.aaa 10 /r
+    volume: 4
+    page: 396
+  - mnemonic: VMOVSS xmm1 {k}{z}, xmm2, xmm3
+    opcode: 62 RXBR'.1 0.vvvv.10 z.xx.0.V'.aaa 11 /r
+    volume: 4
+    page: 396
+  - mnemonic: VMOVSS mem32 {k}, xmm2
+    opcode: 62 RXBR'.1 0.1111.10 0.xx.0.1.aaa 11 /r
+    volume: 4
+    page: 396
+  support:
+  - form: VEX VMOVSS
+    subset: AVX
+  - form: EVEX VMOVSS
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - MOVSS
+  sources:
+  - volume: 4
+    pages:
+    - 396
+    - 397
+    - 398
+    title: MOVSS VMOVSS
+  reference: Vol4[pp. 396-398]
+  related: (V)MOVAPS, (V)MOVHLPS, (V)MOVHPS, (V)MOVLHPS, (V)MOVLPS, (V)MOVMSKPS, (V)MOVUPS

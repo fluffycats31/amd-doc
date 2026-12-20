@@ -1,0 +1,30 @@
+- name: FFREE
+  type: instruction
+  short_description: Floating-Point Free Register
+  description: Frees the specified x87 stack register by marking its tag register entry as empty. The instruction does not affect the contents of the freed register or the top-of-stack pointer (TOP).
+  forms:
+  - mnemonic: FFREE ST(i)
+    opcode: DD C0+i
+    description: Set the tag for x87 stack register i to empty (11b).
+    volume: 5
+    page: 279
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) is set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  sources:
+  - volume: 5
+    pages:
+    - 279
+    title: FFREE
+  reference: Vol5[p. 279]
+  related: FLD, FST, FSTP

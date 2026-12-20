@@ -1,0 +1,25 @@
+- name: VPDPBSSDS
+  type: instruction
+  short_description: Dot Product of Signed and Signed Bytes Summed into Doubleword with Saturation
+  description: 'For each 32-bit lane, multiply each signed byte in that lane in source 2 with the corresponding signed byte in source 3, sum the products into the signed doubleword in source 1, which is also the destination. If the result overflows a signed 32-bit doubleword, it is saturated to 7fffffffh for positive numbers or 80000000 for negative numbers. There are only extended forms of this instruction: VPDPBSSDS The extended form of the instruction has 128-bit, 256-bit and 512-bit encodings: XMM Encoding The first source operand, which is also the destination, is an XMM register. The second source operand, is an XMM register. The third source operand, is an XMM register or a 128-bit memory location. Bits above bit 127 of the YMM/ZMM register corresponding to the destination are cleared. YMM Encoding The first source operand, which is also the destination, is a YMM register. The second source operand, is a YMM register. The third source operand, is a YMM register or a 256-bit memory
+    location. Bits above bit 255 of the ZMM register corresponding to the destination are cleared.'
+  forms:
+  - mnemonic: VPDPBSSDS xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.2 0.vvvv.0.10 51 /r
+    volume: 4
+    page: 1370
+  - mnemonic: VPDPBSSDS xmm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.2 0.vvvv.1.10 51 /r
+    volume: 4
+    page: 1370
+  support:
+  - form: VPDPBSSDS
+    subset: AVX VNNI INT8
+  sources:
+  - volume: 4
+    pages:
+    - 1370
+    - 1371
+    title: VPDPBSSDS
+  reference: Vol4[pp. 1370-1371]
+  related: VPDPBSSD VPDPBUSDS VPDPBSUDS VPDPWSSDS

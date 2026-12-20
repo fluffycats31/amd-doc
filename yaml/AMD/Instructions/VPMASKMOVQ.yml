@@ -1,0 +1,61 @@
+- name: VPMASKMOVQ
+  type: instruction
+  short_description: Masked Move Packed Quadword
+  description: 'Moves packed quadwords from a second source operand to a destination, as specified by mask bits in a first source operand. There are load and store versions of the instruction. The mask bits are the most-significant bit of each quadword in the mask first source operand (mask). • For loads, when a mask bit = 1, the corresponding quadword is copied from the source to the same element of the destination; when a mask bit = 0, the corresponding element of the destination is cleared. • For stores, when a mask bit = 1, the corresponding quadword is copied from the source to the same element of the destination; when a mask bit = 0, the corresponding element of the destination is not affected. Exception and trap behavior for elements not selected for loading or storing from/to memory is implementation dependent. For instance, a given implementation may signal a data breakpoint or a page fault for quadwords that are zero-masked and not actually written. This instruction provides no
+    non-temporal access hint. This instruction has 128-bit and 256-bit forms: XMM Encoding There are load and store encodings. • For loads, the two quadwords that make up the source operand are located in a 128-bit memory location, the mask operand is an XMM register, and the destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. • For stores, the two quadwords that make up the source operand are located in an XMM register, the mask operand is an XMM register, and the destination is a 128-bit memory location. YMM Encoding There are load and store encodings. • For loads, the four quadwords that make up the source operand are located in a 256-bit memory location, the mask operand is a YMM register, and the destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. • For stores, the four quadwords that make up the source operand are located in a YMM register, the
+    mask operand is a YMM register, and the destination is a 256-bit memory location.'
+  forms:
+  - mnemonic: VPMASKMOVQ xmm1, xmm2, mem128
+    opcode: C4 RXB.02 1.src1.0.01 8C /r
+    volume: 4
+    page: 1527
+  - mnemonic: VPMASKMOVQ ymm1, ymm2, mem256
+    opcode: C4 RXB.02 1.src1.1.01 8C /r
+    volume: 4
+    page: 1527
+  - mnemonic: VPMASKMOVQ mem128, xmm1, xmm2
+    opcode: C4 RXB.02 1.src1.0.01 8E /r
+    volume: 4
+    page: 1527
+  - mnemonic: VPMASKMOVQ mem256, ymm1, ymm2
+    opcode: C4 RXB.02 1.src1.1.01 8E /r
+    volume: 4
+    page: 1527
+  support:
+  - form: VEX VPMASKMOVQ
+    subset: AVX2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: 'Alignment checking enabled and: 256-bit memory operand not 32-byte aligned or 128-bit memory operand not 16-byte aligned.'
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1527
+    - 1528
+    title: VPMASKMOVQ
+  reference: Vol4[pp. 1527-1528]
+  related: VPMASKMOVD

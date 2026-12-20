@@ -1,0 +1,58 @@
+- name: BSF
+  type: instruction
+  short_description: Bit Scan Forward
+  description: Searches the value in a register or a memory location (second operand) for the least-significant set bit. If a set bit is found, the instruction clears the zero flag (ZF) and stores the index of the least-significant set bit in a destination register (first operand). If the second operand contains 0, the instruction sets ZF to 1 and does not change the contents of the destination register. The bit index is an unsigned offset from bit 0 of the searched value.
+  forms:
+  - mnemonic: BSF reg16, reg/mem16
+    opcode: 0F BC /r
+    description: Bit scan forward on the contents of reg/mem16.
+    volume: 3
+    page: 161
+  - mnemonic: BSF reg32, reg/mem32
+    opcode: 0F BC /r
+    description: Bit scan forward on the contents of reg/mem32.
+    volume: 3
+    page: 161
+  - mnemonic: BSF reg64, reg/mem64
+    opcode: 0F BC /r
+    description: Bit scan forward on the contents of reg/mem64
+    volume: 3
+    page: 161
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 161
+    title: BSF
+  reference: Vol3[p. 161]
+  flags:
+    rflags:
+      OF: U
+      SF: U
+      ZF: M
+      AF: U
+      PF: U
+      CF: U
+  related: BSR

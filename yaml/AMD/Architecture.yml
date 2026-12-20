@@ -1,0 +1,556 @@
+- name: ARCHITECTURE
+  type: group
+  description: AMD64 processor modes, fundamental data types, instruction prefix and escape formats, ModRM/SIB bytes, and canonical-address layouts from APM Volumes 1 and 3.
+  reference: Vol1[pp. 53, 74, 75]
+  children_name_with_prefix: ARCH
+  fields:
+  - name: OPERATING_MODE
+    type: enum
+    description: AMD64 processor operating modes.
+    reference: Vol1[pp. 42-43]
+    fields:
+    - value: 0
+      name: REAL
+      description: Real-address mode.
+    - value: 1
+      name: VIRTUAL_8086
+      description: Virtual-8086 mode.
+    - value: 2
+      name: PROTECTED
+      description: Legacy protected mode.
+    - value: 3
+      name: COMPATIBILITY
+      description: Long-mode compatibility mode.
+    - value: 4
+      name: LONG_64
+      description: 64-bit long mode.
+  - name: FUNDAMENTAL_DATA_TYPE
+    type: enum
+    description: Fundamental data-object widths in bits (APM Vol 1, section 3.2.1).
+    reference: Vol1[pp. 74-75]
+    fields:
+    - value: 1
+      name: FUNDAMENTAL_DATA_TYPE_BIT
+      description: 1-bit untyped datum.
+    - value: 4
+      name: FUNDAMENTAL_DATA_TYPE_NIBBLE
+      description: 4-bit untyped datum.
+    - value: 8
+      name: FUNDAMENTAL_DATA_TYPE_BYTE
+      description: 8-bit untyped datum.
+    - value: 16
+      name: FUNDAMENTAL_DATA_TYPE_WORD
+      description: 16-bit untyped datum.
+    - value: 32
+      name: FUNDAMENTAL_DATA_TYPE_DOUBLEWORD
+      description: 32-bit untyped datum.
+    - value: 64
+      name: FUNDAMENTAL_DATA_TYPE_QUADWORD
+      description: 64-bit untyped datum.
+    - value: 128
+      name: FUNDAMENTAL_DATA_TYPE_DOUBLE_QUADWORD
+      description: 128-bit untyped datum (octword).
+    - value: 256
+      name: FUNDAMENTAL_DATA_TYPE_DOUBLE_OCTWORD
+      description: 256-bit untyped datum.
+    - value: 512
+      name: FUNDAMENTAL_DATA_TYPE_QUAD_OCTWORD
+      description: 512-bit untyped datum.
+  - name: DATA_TYPE_CLASS
+    type: enum
+    description: Architectural data-type classes.
+    reference: Vol1[pp. 75-76]
+    fields:
+    - value: 0
+      name: UNTYPED
+      description: Untyped bit, byte, word, or vector data.
+    - value: 1
+      name: UNSIGNED_INTEGER
+      description: Unsigned two's-complement-compatible integer.
+    - value: 2
+      name: SIGNED_INTEGER
+      description: Signed two's-complement integer.
+    - value: 3
+      name: BCD
+      description: Binary-coded-decimal digit or packed BCD.
+    - value: 4
+      name: FLOATING_POINT
+      description: IEEE 754 floating-point value.
+    - value: 5
+      name: VECTOR
+      description: Packed integer or floating-point vector.
+    - value: 6
+      name: STRING
+      description: Contiguous byte, word, doubleword, or quadword string.
+  - name: FLOATING_POINT_TYPE
+    type: enum
+    description: Floating-point formats supported by the AMD64 architecture.
+    reference: Vol1[pp. 75, 299]
+    fields:
+    - value: 16
+      name: FLOATING_POINT_TYPE_HALF
+      description: IEEE 754 half-precision (binary16), 16 bits.
+    - value: 16
+      name: FLOATING_POINT_TYPE_BFLOAT16
+      description: BFloat16, 16 bits.
+      alias_of: FLOATING_POINT_TYPE_HALF
+    - value: 32
+      name: FLOATING_POINT_TYPE_SINGLE
+      description: IEEE 754 single-precision (binary32), 32 bits.
+    - value: 64
+      name: FLOATING_POINT_TYPE_DOUBLE
+      description: IEEE 754 double-precision (binary64), 64 bits.
+    - value: 80
+      name: FLOATING_POINT_TYPE_EXTENDED
+      description: x87 extended-precision (80-bit) value.
+  - name: VECTOR_TYPE
+    type: enum
+    description: Vector register widths in bits.
+    reference: Vol1[pp. 121, 246]
+    fields:
+    - value: 64
+      name: VECTOR_TYPE_MMX
+      description: 64-bit MMX/3DNow! vector.
+    - value: 128
+      name: VECTOR_TYPE_XMM
+      description: 128-bit SSE/AVX vector.
+    - value: 256
+      name: VECTOR_TYPE_YMM
+      description: 256-bit AVX/AVX2 vector.
+    - value: 512
+      name: VECTOR_TYPE_ZMM
+      description: 512-bit AVX-512 vector.
+  - name: LEGACY_PREFIX
+    type: enum
+    description: Legacy instruction prefix bytes (APM Vol 3, Table 1-1).
+    reference: Vol3[p. 47]
+    fields:
+    - value: '0xF0'
+      name: LEGACY_PREFIX_LOCK
+      description: LOCK prefix (group 1).
+    - value: '0xF2'
+      name: LEGACY_PREFIX_REPNE
+      description: REPNE/REPNZ prefix (group 1).
+    - value: '0xF3'
+      name: LEGACY_PREFIX_REP
+      description: REP/REPE/REPZ prefix (group 1).
+    - value: '0x2E'
+      name: LEGACY_PREFIX_CS
+      description: CS segment-override prefix (group 2).
+    - value: '0x36'
+      name: LEGACY_PREFIX_SS
+      description: SS segment-override prefix (group 2).
+    - value: '0x3E'
+      name: LEGACY_PREFIX_DS
+      description: DS segment-override prefix (group 2).
+    - value: '0x26'
+      name: LEGACY_PREFIX_ES
+      description: ES segment-override prefix (group 2).
+    - value: '0x64'
+      name: LEGACY_PREFIX_FS
+      description: FS segment-override prefix (group 2).
+    - value: '0x65'
+      name: LEGACY_PREFIX_GS
+      description: GS segment-override prefix (group 2).
+    - value: '0x66'
+      name: LEGACY_PREFIX_OPERAND_SIZE
+      description: Operand-size override prefix (group 3).
+    - value: '0x67'
+      name: LEGACY_PREFIX_ADDRESS_SIZE
+      description: Address-size override prefix (group 4).
+  - name: PREFIX_GROUP
+    type: enum
+    description: Legacy prefix groups; at most one prefix from each group is allowed.
+    reference: Vol3[pp. 46-47]
+    fields:
+    - value: 1
+      name: PREFIX_GROUP_LOCK_REPEAT
+      description: LOCK and REP/REPE/REPNE prefixes.
+    - value: 2
+      name: PREFIX_GROUP_SEGMENT_OVERRIDE
+      description: CS, SS, DS, ES, FS, and GS segment overrides.
+    - value: 3
+      name: PREFIX_GROUP_OPERAND_SIZE
+      description: 66h operand-size override.
+    - value: 4
+      name: PREFIX_GROUP_ADDRESS_SIZE
+      description: 67h address-size override.
+  - name: OPCODE_MAP
+    type: enum
+    description: Instruction opcode maps selected by legacy escapes, VEX, XOP, or EVEX.
+    reference: Vol3[pp. 43, 44, 70, 71, 75]
+    fields:
+    - value: 0
+      name: PRIMARY
+      description: Primary one-byte opcode map.
+    - value: 1
+      name: SECONDARY
+      description: 0Fh secondary (two-byte) opcode map.
+    - value: 2
+      name: FIELD_0F_38
+      description: 0Fh 38h opcode map.
+    - value: 3
+      name: FIELD_0F_3A
+      description: 0Fh 3Ah opcode map.
+    - value: 8
+      name: XOP_MAP8
+      description: XOP opcode map 8.
+    - value: 9
+      name: XOP_MAP9
+      description: XOP opcode map 9.
+    - value: 10
+      name: XOP_MAP10
+      description: XOP opcode map 10 (0Ah).
+  - name: VEX_PP
+    type: enum
+    description: VEX/EVEX pp field encoding (APM Vol 3, Table 1-22).
+    reference: Vol3[p. 72]
+    fields:
+    - value: 0
+      name: NONE
+      description: No implied legacy prefix.
+    - value: 1
+      name: PREFIX_66
+      description: Implied 66h prefix.
+    - value: 2
+      name: PREFIX_F3
+      description: Implied F3h prefix.
+    - value: 3
+      name: PREFIX_F2
+      description: Implied F2h prefix.
+  - name: MODRM_MOD
+    type: enum
+    description: ModRM.mod field encodings.
+    reference: Vol3[pp. 58, 61]
+    fields:
+    - value: 0
+      name: INDIRECT
+      description: Memory operand with no displacement; special r/m=101 is disp32/RIP-relative.
+    - value: 1
+      name: INDIRECT_DISP8
+      description: Memory operand with an 8-bit displacement.
+    - value: 2
+      name: INDIRECT_DISP32
+      description: Memory operand with a 32-bit displacement.
+    - value: 3
+      name: REGISTER
+      description: Register-direct operand.
+  - name: SIB_SCALE
+    type: enum
+    description: SIB.scale field encodings (APM Vol 3, Table 1-11).
+    reference: Vol3[p. 59]
+    fields:
+    - value: 0
+      name: SCALE_1
+      description: Scale factor 1.
+    - value: 1
+      name: SCALE_2
+      description: Scale factor 2.
+    - value: 2
+      name: SCALE_4
+      description: Scale factor 4.
+    - value: 3
+      name: SCALE_8
+      description: Scale factor 8.
+  - name: EVEX_LENGTH
+    type: enum
+    description: EVEX.L'L vector-length encodings (APM Vol 3, Table 1-27).
+    reference: Vol3[p. 76]
+    fields:
+    - value: 0
+      name: EVEX_LENGTH_BITS_128
+      description: 128-bit vector operation.
+    - value: 1
+      name: EVEX_LENGTH_BITS_256
+      description: 256-bit vector operation.
+    - value: 2
+      name: EVEX_LENGTH_BITS_512
+      description: 512-bit vector operation.
+    - value: 3
+      name: EVEX_LENGTH_RESERVED
+      description: Reserved L'L encoding.
+  - name: MODRM
+    type: bitfield
+    size: 8
+    description: ModRM byte format (APM Vol 3, Figure 1-4).
+    reference: Vol3[p. 57]
+    fields:
+    - name: RM
+      bit: 0-2
+      description: Register or memory operand selector.
+    - name: REG
+      bit: 3-5
+      description: Register operand or opcode extension.
+    - name: MOD
+      bit: 6-7
+      description: Addressing mode selector.
+  - name: SIB
+    type: bitfield
+    size: 8
+    description: Scale-Index-Base byte format (APM Vol 3, Figure 1-5).
+    reference: Vol3[p. 59]
+    fields:
+    - name: BASE
+      bit: 0-2
+      description: Base-register selector.
+    - name: INDEX
+      bit: 3-5
+      description: Index-register selector.
+    - name: SCALE
+      bit: 6-7
+      description: 'Scale factor: 1, 2, 4, or 8.'
+  - name: REX
+    type: bitfield
+    size: 8
+    description: REX prefix byte format (40h-4Fh), APM Vol 3, Figure 1-3.
+    reference: Vol3[p. 55]
+    fields:
+    - name: B
+      bit: 0
+      description: ModRM.r/m or SIB.base extension bit.
+    - name: X
+      bit: 1
+      description: SIB.index extension bit.
+    - name: R
+      bit: 2
+      description: ModRM.reg extension bit.
+    - name: W
+      bit: 3
+      description: 64-bit operand-size extension.
+    - name: FIXED_0100
+      bit: 4-7
+      description: REX prefix identifier (0100b).
+  - name: VEX2_BYTE1
+    type: bitfield
+    size: 8
+    description: Second byte of the two-byte VEX escape sequence (C5h).
+    reference: Vol3[p. 73]
+    fields:
+    - name: PP
+      bit: 0-1
+      description: Implied 66h/F3h/F2h opcode extension.
+    - name: L
+      bit: 2
+      description: 'Vector length: 0=128-bit, 1=256-bit.'
+    - name: VVVV
+      bit: 3-6
+      description: Inverted additional register operand selector.
+    - name: R
+      bit: 7
+      description: Inverted extension of ModRM.reg.
+  - name: VEX3_BYTE1
+    type: bitfield
+    size: 8
+    description: Second byte of the three-byte VEX (C4h) or XOP (8Fh) escape sequence.
+    reference: Vol3[p. 69]
+    fields:
+    - name: MAP_SELECT
+      bit: 0-4
+      description: Opcode map selector.
+    - name: B
+      bit: 5
+      description: Inverted extension of ModRM.r/m or SIB.base.
+    - name: X
+      bit: 6
+      description: Inverted extension of SIB.index.
+    - name: R
+      bit: 7
+      description: Inverted extension of ModRM.reg.
+  - name: VEX3_BYTE2
+    type: bitfield
+    size: 8
+    description: Third byte of the three-byte VEX/XOP escape sequence.
+    reference: Vol3[p. 70]
+    fields:
+    - name: PP
+      bit: 0-1
+      description: Implied 66h/F3h/F2h opcode extension.
+    - name: L
+      bit: 2
+      description: 'Vector length: 0=128-bit, 1=256-bit.'
+    - name: VVVV
+      bit: 3-6
+      description: Inverted additional register operand selector.
+    - name: W
+      bit: 7
+      description: Operand-size/configuration bit.
+  - name: EVEX_BYTE1
+    type: bitfield
+    size: 8
+    description: Second byte of the four-byte EVEX escape sequence (62h).
+    reference: Vol3[p. 74]
+    fields:
+    - name: MAP
+      bit: 0-2
+      description: Opcode map selector.
+    - name: R_PRIME
+      bit: 4
+      description: Inverted extension of ModRM.reg bit 4.
+    - name: B
+      bit: 5
+      description: Inverted extension of ModRM.r/m bit 3.
+    - name: X
+      bit: 6
+      description: Inverted extension of SIB.index bit 3 or ModRM.r/m bit 4.
+    - name: R
+      bit: 7
+      description: Inverted extension of ModRM.reg bit 3.
+  - name: EVEX_BYTE2
+    type: bitfield
+    size: 8
+    description: Third byte of the EVEX escape sequence.
+    reference: Vol3[p. 76]
+    fields:
+    - name: PP
+      bit: 0-1
+      description: Implied 66h/F3h/F2h opcode extension.
+    - name: VVVV
+      bit: 3-6
+      description: Inverted additional register operand selector.
+    - name: W
+      bit: 7
+      description: Operand-size/opcode-extension bit.
+  - name: EVEX_BYTE3
+    type: bitfield
+    size: 8
+    description: Fourth byte of the EVEX escape sequence.
+    reference: Vol3[pp. 74, 76, 77]
+    fields:
+    - name: AAA
+      bit: 0-2
+      description: K mask register selector.
+    - name: V_PRIME
+      bit: 3
+      description: Inverted bit 4 of the additional register operand.
+    - name: B
+      bit: 4
+      description: Broadcast, rounding-control, or suppress-all-exceptions specifier.
+    - name: LL
+      bit: 5-6
+      description: Vector length or rounding-control specifier.
+    - name: Z
+      bit: 7
+      description: Zeroing-masking specifier.
+  - name: CANONICAL_ADDRESS_48
+    type: bitfield
+    size: 64
+    description: Canonical 48-bit virtual address format.
+    reference: Vol1[p. 53]
+    fields:
+    - name: ADDRESS
+      bit: 0-47
+      description: Linear address bits implemented by 48-bit canonical mode.
+    - name: SIGN_EXTENSION
+      bit: 48-63
+      description: Must replicate bit 47 for a canonical address.
+  - name: CANONICAL_ADDRESS_57
+    type: bitfield
+    size: 64
+    description: Canonical 57-bit virtual address format (LA57).
+    reference: Vol2[p. 43]
+    fields:
+    - name: ADDRESS
+      bit: 0-56
+      description: Linear address bits implemented by 57-bit canonical mode.
+    - name: SIGN_EXTENSION
+      bit: 57-63
+      description: Must replicate bit 56 for a canonical address.
+  - name: VEX2_PREFIX
+    type: struct
+    size: 16
+    tag: Packed
+    description: Two-byte VEX prefix layout.
+    reference: Vol3[pp. 72-73]
+    fields:
+    - name: PREFIX_BYTE
+      type: struct_field
+      size: 8
+      description: VEX two-byte prefix byte (C5h).
+    - name: BYTE1
+      type: struct_field
+      size: 8
+      description: VEX2 byte 1 (R, vvvv, L, pp).
+  - name: VEX3_PREFIX
+    type: struct
+    size: 24
+    tag: Packed
+    description: Three-byte VEX/XOP prefix layout.
+    reference: Vol3[pp. 69-70]
+    fields:
+    - name: PREFIX_BYTE
+      type: struct_field
+      size: 8
+      description: VEX/XOP prefix byte (C4h for VEX, 8Fh for XOP).
+    - name: BYTE1
+      type: struct_field
+      size: 8
+      description: R, X, B, map_select.
+    - name: BYTE2
+      type: struct_field
+      size: 8
+      description: W, vvvv, L, pp.
+  - name: EVEX_PREFIX
+    type: struct
+    size: 32
+    tag: Packed
+    description: Four-byte EVEX prefix layout.
+    reference: Vol3[p. 74]
+    fields:
+    - name: PREFIX_BYTE
+      type: struct_field
+      size: 8
+      description: EVEX prefix byte (62h).
+    - name: BYTE1
+      type: struct_field
+      size: 8
+      description: R, X, B, R', 0, map.
+    - name: BYTE2
+      type: struct_field
+      size: 8
+      description: W, vvvv, 1, pp.
+    - name: BYTE3
+      type: struct_field
+      size: 8
+      description: z, L'L, b, V', aaa.
+  - name: MAX_INSTRUCTION_LENGTH
+    type: definition
+    value: 15
+    short_description: 'Maximum length of an AMD64 instruction in bytes; longer encodings raise #GP.'
+    description: 'Maximum length of an AMD64 instruction in bytes; longer encodings raise #GP.'
+    reference: Vol3[pp. 44-45]
+  - name: LEGACY_PREFIX_MAX_COUNT
+    type: definition
+    value: 5
+    short_description: Maximum number of legacy prefix bytes in an instruction encoding.
+    description: Maximum number of legacy prefix bytes in an instruction encoding.
+    reference: Vol3[pp. 43, 45]
+  - name: REX_PREFIX_BASE
+    type: definition
+    value: '0x40'
+    short_description: Base value of the REX prefix range (40h-4Fh).
+    description: Base value of the REX prefix range (40h-4Fh).
+    reference: Vol3[pp. 54-55]
+  - name: VEX_PREFIX_BYTE
+    type: definition
+    value: '0xC4'
+    short_description: Three-byte VEX escape prefix byte.
+    description: Three-byte VEX escape prefix byte.
+    reference: Vol3[pp. 69-70]
+  - name: VEX2_PREFIX_BYTE
+    type: definition
+    value: '0xC5'
+    short_description: Two-byte VEX escape prefix byte.
+    description: Two-byte VEX escape prefix byte.
+    reference: Vol3[pp. 72-73]
+  - name: XOP_PREFIX_BYTE
+    type: definition
+    value: '0x8F'
+    short_description: XOP escape prefix byte.
+    description: XOP escape prefix byte.
+    reference: Vol3[pp. 69-70]
+  - name: EVEX_PREFIX_BYTE
+    type: definition
+    value: '0x62'
+    short_description: EVEX escape prefix byte.
+    description: EVEX escape prefix byte.
+    reference: Vol3[p. 74]

@@ -1,0 +1,34 @@
+- name: WRGSBASE
+  type: instruction
+  short_description: Write GS.base
+  description: 'Writes the base field of the FS or GS segment descriptor with the value contained in the register operand. When supported and enabled, these instructions can be executed at any processor privilege level. Instructions are only defined in 64-bit mode. The address written to the base field must be in canonical form or a #GP fault will occur. System software must set the FSGSBASE bit (bit 16) of CR4 to enable the WRFSBASE and WRGSBASE instructions. Support for this instruction is indicated by CPUID Fn0000_0007_EBX_x0[FSGSBASE] = 1. For more information on using the CPUID instruction, see the instruction reference page for the CPUID instruction on page 171. For a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.'
+  forms:
+  - mnemonic: WRGSBASE reg32
+    opcode: F3 0F AE /3
+    description: Copy the contents of the specified 32-bit general- purpose register to the lower 32 bits of GS.base.
+    volume: 3
+    page: 405
+  - mnemonic: WRGSBASE reg64
+    opcode: F3 0F AE /3
+    description: Copy the contents of the specified 64-bit general- purpose register to GS.base.
+    volume: 3
+    page: 405
+  exceptions:
+  - exception: '#UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: Instruction is not valid in compatibility or legacy modes.
+  - exception: '#GP'
+    modes:
+      protected: X
+    cause: Attempt to write non-canonical address to segment base address.
+  aliases:
+  - WRFSBASE
+  sources:
+  - volume: 3
+    pages:
+    - 405
+    title: WRFSBASE WRGSBASE
+  reference: Vol3[p. 405]
+  related: RDFSBASE, RDGSBASE

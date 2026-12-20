@@ -1,0 +1,61 @@
+- name: PMINSD
+  type: instruction
+  short_description: Packed Minimum Signed Doublewords
+  description: 'Compares each packed 32-bit signed integer value of the first source operand to the corresponding value of the second source operand and writes the numerically lesser value into the corresponding doubleword of the destination. The 128-bit form of the instruction compares 4 pairs of 32-bit signed integer values; the 256-bit form compares 8 pairs, and the 512-bit form compares 16 pairs. There are legacy and extended forms of the instruction: PMINSD The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VPMINSD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory
+    location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: PMINSD xmm1, xmm2/mem128
+    opcode: 66 0F 38 39 /r
+    description: Compares four pairs of packed 32-bit values in xmm1 and xmm2 or mem128 and writes the lesser values to the corresponding positions in xmm1.
+    volume: 4
+    page: 598
+  support:
+  - form: PMINSD
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPMINSD
+  sources:
+  - volume: 4
+    pages:
+    - 598
+    - 599
+    - 600
+    title: PMINSD VPMINSD
+  reference: Vol4[pp. 598-600]
+  related: (V)PMINSB, (V)PMINSW, VPMINSQ, (V)PMINUB, (V)PMINUD, (V)PMINUW, VPMINUQ

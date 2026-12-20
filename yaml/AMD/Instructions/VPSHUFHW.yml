@@ -1,0 +1,82 @@
+- name: VPSHUFHW
+  type: instruction
+  short_description: Packed Shuffle High Words
+  description: 'For each 128-bit block being processed, copies packed word values from the high quadword of the source operand block to a word in the high quadword of the destination block as specified by bit fields of an immediate byte operand. The same immediate byte controls the data copying for each 128-bit block. A source word can be copied more than once. Source words are selected by two-bit fields in the immediate-byte operand. Each field corresponds to a destination word, as shown: Destination Immediate-Byte Value of Source Word Bit Field Bit Field Word [79:64] [1:0] [79:64] [95:80] [111:96] [127:112] [95:80] [3:2] [79:64] [95:80] [111:96] [127:112] [111:96] [5:4] [79:64] [95:80] [111:96] [127:112] [127:112] [7:6] [79:64] [95:80] [111:96] [127:112] The word locations in the above table reference the relative location within each 128-bit block being processed. The least-significant quadword of the source is copied to the corresponding quadword of the destination. There are legacy
+    and extended forms of the instruction: PSHUFHW The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPSHUFHW The destination is an XMM register. The first source operand is an XMM register or a 128-bit memory location. The second source operand is an immediate byte.'
+  forms:
+  - mnemonic: VPSHUFHW xmm1, xmm2/mem128, imm8
+    opcode: C4 RXB.01 X.1111.0.10 70 /r ib
+    volume: 4
+    page: 686
+  - mnemonic: VPSHUFHW ymm1, ymm2/mem256, imm8
+    opcode: C4 RXB.01 X.1111.1.10 70 /r ib
+    volume: 4
+    page: 686
+  - mnemonic: VPSHUFHW xmm1 {k}{z}, xmm2/mem128, imm8
+    opcode: 62 RXBR'.1 x.1111.10 z.00.0.1.aaa 70 /r ib
+    volume: 4
+    page: 686
+  - mnemonic: VPSHUFHW ymm1 {k}{z}, ymm2/mem256, imm8
+    opcode: 62 RXBR'.1 x.1111.10 z.01.0.1.aaa 70 /r ib
+    volume: 4
+    page: 686
+  - mnemonic: VPSHUFHW zmm1 {k}{z}, zmm2/mem512, imm8
+    opcode: 62 RXBR'.1 x.1111.10 z.10.0.1.aaa 70 /r ib
+    volume: 4
+    page: 686
+  support:
+  - form: VEX VPSHUFHW 128-bit
+    subset: AVX
+  - form: VEX VPSHUFHW 256-bit
+    subset: AVX2
+  - form: EVEX VPSHUFHW 128-bit EVEX VPSHUFHW 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPSHUFHW 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PSHUFHW
+  sources:
+  - volume: 4
+    pages:
+    - 686
+    - 687
+    - 688
+    title: PSHUFHW VPSHUFHW
+  reference: Vol4[pp. 686-688]
+  related: (V)PSHUFB, (V)PSHUFD, (V)PSHUFLW, PSHUFW

@@ -1,0 +1,35 @@
+- name: XGETBV
+  type: instruction
+  short_description: Get Extended Control Register Value
+  description: Copies the content of the extended control register (XCR) specified by the ECX register into the EDX:EAX register pair. The high-order 32 bits of the XCR are loaded into EDX and the low-order 32 bits are loaded into EAX. The corresponding high-order 32 bits of RAX and RDX are cleared. This instruction and associated data structures extend the FXSAVE/FXRSTOR memory image used to manage processor states and provide additional functionality. See the XSAVE instruction description for more information. Values returned to EDX:EAX in unimplemented bit locations are undefined. Specifying a reserved or unimplemented XCR in ECX causes a general protection exception. Currently, only XCR0 (the XFEATURE_ENABLED_MASK register) is supported. If CPUID reports support for ECX=1 (see table below), then the XGETBV instruction supports an ECX value of 1. When ECX=1, XGETBV returns the logical and of XCR0 and the current value of the XINUSE state-component bitmap.
+  forms:
+  - mnemonic: XGETBV
+    opcode: 0F 01 D0
+    description: Copies content of the XCR specified by ECX into EDX:EAX.
+    volume: 4
+    page: 1817
+  support:
+  - form: XGETBV
+    subset: XSAVE/XRSTOR
+  - form: XGETBV
+    subset: ECX=1 support
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: ECX specifies a reserved or unimplemented XCR address.
+  sources:
+  - volume: 4
+    pages:
+    - 1817
+    title: XGETBV
+  reference: Vol4[p. 1817]
+  related: XSETBV, XRSTOR, XRSTORS, XSAVE, XSAVEC, XSAVEOPT, XSAVES

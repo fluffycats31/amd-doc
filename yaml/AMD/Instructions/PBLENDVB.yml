@@ -1,0 +1,60 @@
+- name: PBLENDVB
+  type: instruction
+  short_description: Variable Blend Packed Bytes
+  description: 'Copies packed bytes from either of two sources to a destination, as specified by a mask operand. The mask is defined by the most significant bit of each byte of the mask operand. The position of a mask bit corresponds to the position of the most significant bit of a copied value. • When a mask bit = 0, the specified element of the first source is copied to the corresponding position in the destination. • When a mask bit = 1, the specified element of the second source is copied to the corresponding position in the destination. There are legacy and extended forms of the instruction: PBLENDVB The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. The mask operand is the implicit register XMM0. VPBLENDVB The extended form of the instruction has 128-bit and 256-bit encodings:
+    XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The mask operand is a fourth XMM register selected by bits [7:4] of an immediate byte. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. The mask operand is a fourth YMM register selected by bits [7:4] of an immediate byte. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: PBLENDVB xmm1, xmm2/mem128
+    opcode: 66 0F 38 10 /r
+    description: Selects byte values from xmm1 or xmm2/mem128, depending on the value of corresponding mask bits in XMM0. Writes the selected values to xmm1.
+    volume: 4
+    page: 486
+  support:
+  - form: PBLENDVB
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPBLENDVB
+  sources:
+  - volume: 4
+    pages:
+    - 486
+    - 487
+    title: PBLENDVB VPBLENDVB
+  reference: Vol4[pp. 486-487]
+  related: (V)BLENDVPD, (V)BLENDVPS

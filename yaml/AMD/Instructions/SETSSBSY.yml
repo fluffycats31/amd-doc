@@ -1,0 +1,37 @@
+- name: SETSSBSY
+  type: instruction
+  short_description: Set Shadow Stack Busy
+  description: 'Validates a non-busy (not in-use) shadow stack token pointed to by the PL0_SSP MSR and sets the token''s busy bit. If the validation checks pass, SSP is set to the address in PL0_SSP. SETSSBY is a privileged instruction and must be executed with CPL=0, otherwise a #GP exception is generated. If shadow stacks are not enabled at the supervisor level, a #UD exception is generated.'
+  forms:
+  - mnemonic: SETSSBSY
+    opcode: F3 0F 01 E8
+    description: Validate token and set shadow stack busy bit
+    volume: 3
+    page: 508
+  exceptions:
+  - exception: 'Invalid Opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction is only recognized in protected mode.
+  - exception: 'General Protection, #GP'
+    modes:
+      protected: X
+    cause: CPL ! = 0
+  - exception: 'Control, #CP'
+    modes:
+      protected: X
+    cause: The shadow stack token is busy.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: PL0 SSP MSR is not a supervisor shadow stack page.
+  sources:
+  - volume: 3
+    pages:
+    - 508
+    - 509
+    title: SETSSBSY
+  reference: Vol3[pp. 508-509]
+  related: CLRSSBSY

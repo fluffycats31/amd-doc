@@ -1,0 +1,64 @@
+- name: PEXTRD
+  type: instruction
+  short_description: Extract Packed Doubleword
+  description: 'Extracts a doubleword from a source register and writes it to an 32-bit memory location, or a 32-bit general-purpose register. Bits [1:0] of an immediate byte operand select the doubleword to be extracted: Value of imm8 [1:0] Source Bits Extracted [31:0] [63:32] [95:64] [127:96] There are legacy and extended forms of the instruction: PEXTRD The encoding is the same as PEXTRQ, with REX.W = 0. The source operand is an XMM register and the destination is an 32-bit memory location, or a 32-bit general-purpose register. VPEXTRD The extended form of the instruction has a 128-bit encoding only. The encoding is the same as VPEXTRQ, with VEX.W = 0. The source operand is an XMM register and the destination is an 32-bit memory location or a 32-bit general-purpose register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: PEXTRD reg32/mem32, xmm, imm8 66
+    opcode: 0F 3A 16 /r ib
+    description: Extracts a 32-bit value specified by imm8 from xmm and writes it to mem32 or reg32.
+    volume: 4
+    page: 532
+  - mnemonic: PEXTRD reg32/mem32, xmm, imm8
+    opcode: 66 0F 3A 16 /r ib
+    description: Extracts a 32-bit value specified by imm8 from xmm and writes it to mem32 or reg32.
+    volume: 4
+    page: 532
+  support:
+  - form: PEXTRD
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VPEXTRD
+  sources:
+  - volume: 4
+    pages:
+    - 532
+    - 533
+    - 534
+    title: PEXTRD VPEXTRD
+  reference: Vol4[pp. 532-534]
+  related: (V)PEXTRB, (V)PEXTRW, (V)PEXTRQ, (V)PINSRB, (V)PINSRD, (V)PINSRW, (V)PINSRQ

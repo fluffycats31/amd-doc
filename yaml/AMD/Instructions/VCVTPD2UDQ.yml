@@ -1,0 +1,39 @@
+- name: VCVTPD2UDQ
+  type: instruction
+  short_description: Convert Packed Double Precision Floating Point to Packed Unsigned Doubleword Integer
+  description: 'Converts 2, 4, or 8 packed double precision floating point values to packed unsigned doubleword integer values and writes the converted values to the destination. Individual elements are written or not based on the value in the K mask register. When the result is an inexact value, it is rounded as indicated by {er} (if specified) or by MXCSR.RC. When the floating-point value is a NaN, infinity, or the result of the conversion is outside the range of an unsigned doubleword (0 to 232 - 1), an invalid-operation exception (IE) is indicated and, if MXCSR.IM masks the IE, the instruction returns the 32-bit indefinite unsigned integer value (ffff_ffffh). There are only extended forms of this instruction: VCVTPD2UDQ The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts double precision floating point values in a(n) XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location to unsigned doubleword
+    integer values and writes the converted values to an XMM register. Bits [127:64] of the destination and bits above bit 127 of the corresponding ZMM/YMM register are cleared. YMM Encoding Converts double precision floating point values in a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location to unsigned doubleword integer values and writes the converted values to an XMM register. Bits above bit 127 of the ZMM/YMM register corresponding to the destination are cleared. ZMM Encoding Converts double precision floating point values in a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location to unsigned doubleword integer values and writes the converted values to a YMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTPD2UDQ ymm1 {k}{z}, zmm2 {er}
+    opcode: 62 RXBR'.1 1.1111.00 z.rc.1.1.aaa 79 /r
+    volume: 4
+    page: 934
+  - mnemonic: VCVTPD2UDQ xmm1 {k}{z}, xmm2/mem128/mem64bcst
+    opcode: 62 RXBR'.1 1.1111.00 z.00.b.1.aaa 79 /r
+    volume: 4
+    page: 934
+  - mnemonic: VCVTPD2UDQ xmm1 {k}{z}, ymm2/mem256/mem64bcst
+    opcode: 62 RXBR'.1 1.1111.00 z.01.b.1.aaa 79 /r
+    volume: 4
+    page: 934
+  - mnemonic: VCVTPD2UDQ ymm1 {k}{z}, zmm2/mem512/mem64bcst
+    opcode: 62 RXBR'.1 1.1111.00 z.10.b.1.aaa 79 /r
+    volume: 4
+    page: 934
+  support:
+  - form: EVEX VCVTPD2UDQ 128-bit EVEX VCVTPD2UDQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VCVTPD2UDQ 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 934
+    - 935
+    title: VCVTPD2UDQ
+  reference: Vol4[pp. 934-935]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: VCVTPS2UDQ, VCVTTPD2UDQ, VCVTPD2UQQ

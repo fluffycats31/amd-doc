@@ -1,0 +1,46 @@
+- name: OUTSD
+  type: instruction
+  short_description: Output String
+  description: Copies data from the memory location pointed to by DS:rSI to the I/O port address (0000h to FFFFh) specified in the DX register, and then increments or decrements the rSI register according to the setting of the DF flag in the rFLAGS register. If the DF flag is 0, the instruction increments rSI; otherwise, it decrements rSI. It increments or decrements the pointer by 1, 2, or 4, depending on the size of the value being copied. The OUTS DX mnemonic uses an explicit memory operand (second operand) to determine the type (size) of the value being copied, but always uses DS:rSI for the location of the value to copy. The explicit register operand (first operand) specifies the I/O port address and must always be DX. The no-operands forms of the mnemonic use the DS:rSI register pair to point to the memory data to be copied and the contents of the DX register as the destination I/O port address. The mnemonic specifies the size of the I/O port and the type (size) of the value being
+    copied. The OUTSx instruction supports the REP prefix. For details about the REP prefix, see "Repeat Prefixes" on page 12. If the effective operand size is 64-bits, the instruction behaves as if the operand size were 32 bits. If the CPL is higher than the IOPL or the mode is virtual mode, OUTSx checks the I/O permission bitmap in the TSS before allowing access to the I/O port. See APM Volume 2 for details on the TSS I/O permission bitmap.
+  forms:
+  - mnemonic: OUTSD
+    opcode: 6F
+    description: Output the doubleword in DS:rSI to the port specified in DX, then increment or decrement rSI.
+    volume: 3
+    page: 316
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference is performed while alignment checking was enabled.
+  aliases:
+  - OUTS
+  - OUTSB
+  - OUTSW
+  sources:
+  - volume: 3
+    pages:
+    - 316
+    - 317
+    title: OUTS OUTSB OUTSW OUTSD
+  reference: Vol3[pp. 316-317]
+  related: IN, INSx, OUT

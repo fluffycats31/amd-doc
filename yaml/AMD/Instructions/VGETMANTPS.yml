@@ -1,0 +1,40 @@
+- name: VGETMANTPS
+  type: instruction
+  short_description: Extract Mantissas from Single Precision Floating Point Values and Convert to Double Precision Floating Point Values
+  description: 'Extract mantissas from the single precision floating point elements, convert them to single precision floating point values, and write them to a single precision floating point element. The extracted mantissa is mapped to the interval specified by imm[1:0] and a sign is assigned based on imm[3:2]. The interval mapped to is determined by imm[1:0] and whether the source exponent is even/odd as follows: imm[1:0] Exponent lsb Interval x [1, 2) [0.5, 1) [1, 2) x [0.5, 1) x [0.75, 1.5) Note that the ''exponent lsb'' in this table is the least significant bit of the exponent in the source data - a ''0'' means the exponent is odd, and a ''1'' means the exponent is even. The destination mantissa will be equal to the source mantissa. The destination exponent will be set to place the destination value in the specified interval. The destination sign is determined by imm[3:2] and the source sign as follows: imm[3:2] Source Sign Dest. Sign x Source Sign x 1x qNaN 1x Special values are
+    processed as specified by the following table: Source Value imm[3:2] Dest. Value NaN xx qNaN +Inf xx +1.0 +0 xx +1.0 -Inf -1.0 -Inf +1.0 -Inf 1x -qNaN -0 x0 -1.0 -0 x1 +1.0 There are only extended forms of this instruction: VGETMANTPS The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings:'
+  forms:
+  - mnemonic: VGETMANTPS zmm1 {k}{z}, zmm2 {sae}, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.rc.1.1.aaa 26 /r ib
+    volume: 4
+    page: 1242
+  - mnemonic: VGETMANTPS xmm1 {k}{z}, xmm2/mem128/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.00.b.1.aaa 26 /r ib
+    volume: 4
+    page: 1242
+  - mnemonic: VGETMANTPS ymm1 {k}{z}, ymm2/mem256/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.01.b.1.aaa 26 /r ib
+    volume: 4
+    page: 1242
+  - mnemonic: VGETMANTPS zmm1 {k}{z}, zmm2/mem512/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.10.b.1.aaa 26 /r ib
+    volume: 4
+    page: 1242
+  support:
+  - form: EVEX VGETMANTPS 128-bit EVEX VGETMANTPS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VGETMANTPS 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1242
+    - 1243
+    - 1244
+    title: VGETMANTPS
+  reference: Vol4[pp. 1242-1244]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: VGETMANTSS, VGETMANTSD, VGETMANTPD, VGETEXPPS

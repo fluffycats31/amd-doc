@@ -1,0 +1,45 @@
+- name: VPERM2I128
+  type: instruction
+  short_description: Permute Integer 128-bit
+  description: 'Copies 128 bits of integer data from a selected octword of two 256-bit source operands or zero to each octword of a 256-bit destination, as specified by an immediate byte operand. The immediate operand is encoded as follows. Destination Immediate-Byte Value of Source 1 Source 2 Bit Field Bit Field Bits Copied Bits Copied [127:0] [1:0] [127:0] - [255:128] - - [127:0] - [255:128] Setting imm8 [3] clears bits [127:0] of the destination; imm8 [2] is ignored. [255:128] [5:4] [127:0] - [255:128] - - [127:0] - [255:128] Setting imm8 [7] clears bits [255:128] of the destination; imm8 [6] is ignored. This is a 256-bit extended-form instruction: The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits 2 and 6 of the immediate byte are ignored.'
+  forms:
+  - mnemonic: VPERM2I128 ymm1, ymm2, ymm3/mem256, imm8
+    opcode: C4 RXB.03 0.src1.1.01 46 /r ib
+    volume: 4
+    page: 1390
+  support:
+  - form: VEX VPERM2I128
+    subset: AVX2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1390
+    - 1391
+    title: VPERM2I128
+  reference: Vol4[pp. 1390-1391]
+  related: VEXTRACTI128, VEXTRACTF128, VINSERTI128, VINSERTF128, VPERMILPD, VPERMILPS

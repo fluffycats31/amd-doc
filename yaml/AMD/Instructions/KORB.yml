@@ -1,0 +1,19 @@
+- name: KORB
+  type: instruction
+  short_description: OR Mask Register Byte
+  description: Performs a bitwise OR of the low byte value in the source mask register and write the results to the low byte of the destination register. Bits above the low byte are set to zero.
+  forms:
+  - mnemonic: KORB k1, k2, k3
+    opcode: C4 RXB.1 0.vvvv.1.01 45 /r
+    volume: 4
+    page: 271
+  support:
+  - form: VEX KORB
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 271
+    title: KORB
+  reference: Vol4[p. 271]
+  related: KORQ, KORD, KORW

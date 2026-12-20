@@ -1,0 +1,53 @@
+- name: XSAVEC
+  type: instruction
+  short_description: Save Extended States, Compacted
+  description: 'Saves a selected set of enabled processor state data to a save area at a specified memory address, possibly in a compacted form. This instruction and associated data structures extend the FXSAVE/FXRSTOR memory image used to manage processor states and provides compaction functionality for more efficient context switching. See the XSAVE and XRSTOR instruction descriptions for basic operational details.. XSAVEC is very similar to XSAVE but provides the following alternate functionality: 1. XSAVEC differs from XSAVE by using the init optimization and compaction. 2. XSAVEC differs by only saving a component if its RFBM=1 and its XINUSE=1. XINUSE is a means by which the processor determines whether the feature is in its Initial state. 3. XSAVEC never writes bytes 511:464 of the legacy XSAVE data structure. 4. XSAVEC calculates XSTATE_BV by performing the logical AND of the RFBM and XINUSE bitmaps and writes it to the XSAVE area. 5. XSAVEC calculates XCOMP_BV as [63]=1 and 62:0
+    = RFBM, and writes it to the XSAVE area. 6. XSAVEC does not modify any other parts of the header except as indicated in 4 and 5. 7. XSAVEC uses the compacted format of the XSAVE extended region while saving state.'
+  forms:
+  - mnemonic: XSAVEC mem
+    opcode: 0F C7 /4
+    description: Saves selected processor state to memory.
+    volume: 4
+    page: 1830
+  support:
+  - form: XSAVE mem
+    subset: XSAVEC
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1830
+    - 1831
+    title: XSAVEC
+  reference: Vol4[pp. 1830-1831]
+  related: XGETBV, XRSTOR, XRSTORS, XSAVE, XSAVEOPT, XSAVES, XSETBV

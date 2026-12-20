@@ -1,0 +1,55 @@
+- name: ADCX
+  type: instruction
+  short_description: Unsigned ADD with Carry Flag
+  description: Adds the value in a register (first operand) with a register or memory (second operand) and the carry flag, and stores the result in the first operand location. This instruction sets the CF based on the unsigned addition. This instruction is useful in multi-precision addition algorithms. This is an ADX instructions. Support for this instruction is indicated by CPUID Fn0000_0007_EBX[ADX]=1.
+  forms:
+  - mnemonic: ADCX reg32, reg/mem32
+    opcode: 66 0F 38 F6 /r
+    description: Unsigned add with carryflag
+    volume: 3
+    page: 125
+  - mnemonic: ADCX reg64, reg/mem64
+    opcode: 66 0F 38 F6 /r
+    description: Unsigned add with carry flag.
+    volume: 3
+    page: 125
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported by CPUID Fn0000 0007 EBX[ADX] = 0.
+  sources:
+  - volume: 3
+    pages:
+    - 125
+    - 126
+    title: ADCX
+  reference: Vol3[pp. 125-126]
+  flags:
+    rflags:
+      CF: M
+  related: ADOX

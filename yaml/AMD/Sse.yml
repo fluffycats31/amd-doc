@@ -1,0 +1,130 @@
+- name: SSE
+  type: group
+  description: SSE media control and status register state (MXCSR, MXCSR_MASK) and rounding enumeration.
+  reference: Vol1[pp. 154-155]
+  fields:
+  - name: MXCSR
+    type: bitfield
+    size: 32
+    description: 'Media eXtension Control and Status Register (MXCSR). Bits 31:18 and bit 16 are reserved, MBZ. On power-on reset bits 12:7 are 1 and the other defined bits are 0 (0000_1F80h); #INIT does not change MXCSR.'
+    reference: Vol1[pp. 153-156]
+    fields:
+    - name: IE
+      bit: 0
+      description: Invalid-Operation Exception flag (sticky).
+    - name: DE
+      bit: 1
+      description: Denormalized-Operand Exception flag (sticky).
+    - name: ZE
+      bit: 2
+      description: Zero-Divide Exception flag (sticky).
+    - name: OE
+      bit: 3
+      description: Overflow Exception flag (sticky).
+    - name: UE
+      bit: 4
+      description: Underflow Exception flag (sticky).
+    - name: PE
+      bit: 5
+      description: Precision Exception flag (sticky).
+    - name: DAZ
+      bit: 6
+      description: Denormals Are Zeros mode.
+    - name: IM
+      bit: 7
+      description: Invalid-Operation Exception Mask.
+    - name: DM
+      bit: 8
+      description: Denormalized-Operand Exception Mask.
+    - name: ZM
+      bit: 9
+      description: Zero-Divide Exception Mask.
+    - name: OM
+      bit: 10
+      description: Overflow Exception Mask.
+    - name: UM
+      bit: 11
+      description: Underflow Exception Mask.
+    - name: PM
+      bit: 12
+      description: Precision Exception Mask.
+    - name: RC
+      bit: 13-14
+      description: 'Floating-Point Rounding Control: 00b=nearest (default), 01b=down, 10b=up, 11b=toward zero.'
+    - name: FZ
+      bit: 15
+      description: Flush-to-Zero for Masked Underflow (FTZ); effective only when UM=1.
+    - name: MM
+      bit: 17
+      description: Misaligned Exception Mask (Misaligned SSE Mode).
+  - name: MXCSR_MASK
+    type: bitfield
+    size: 32
+    description: MXCSR feature mask stored at bytes 1Fh-1Ch of the FXSAVE/XSAVE legacy area. Set bits indicate supported MXCSR feature bits; cleared bits indicate reserved MXCSR bits. If the processor reports zero, software uses the default mask 0000_FFBFh (bit 6 and bits 31:16 clear).
+    reference: Vol2[p. 429]
+    fields:
+    - name: IE
+      bit: 0
+      description: MXCSR.IE bit supported.
+    - name: DE
+      bit: 1
+      description: MXCSR.DE bit supported.
+    - name: ZE
+      bit: 2
+      description: MXCSR.ZE bit supported.
+    - name: OE
+      bit: 3
+      description: MXCSR.OE bit supported.
+    - name: UE
+      bit: 4
+      description: MXCSR.UE bit supported.
+    - name: PE
+      bit: 5
+      description: MXCSR.PE bit supported.
+    - name: DAZ
+      bit: 6
+      description: MXCSR.DAZ bit supported.
+    - name: IM
+      bit: 7
+      description: MXCSR.IM bit supported.
+    - name: DM
+      bit: 8
+      description: MXCSR.DM bit supported.
+    - name: ZM
+      bit: 9
+      description: MXCSR.ZM bit supported.
+    - name: OM
+      bit: 10
+      description: MXCSR.OM bit supported.
+    - name: UM
+      bit: 11
+      description: MXCSR.UM bit supported.
+    - name: PM
+      bit: 12
+      description: MXCSR.PM bit supported.
+    - name: RC
+      bit: 13-14
+      description: MXCSR.RC bits supported.
+    - name: FZ
+      bit: 15
+      description: MXCSR.FZ bit supported.
+    - name: MM
+      bit: 17
+      description: MXCSR.MM bit supported.
+  - name: MXCSR_ROUNDING
+    type: enum
+    description: SSE floating-point rounding control modes (MXCSR.RC).
+    reference: Vol1[p. 155]
+    fields:
+    - value: 0
+      name: MXCSR_ROUND_NEAREST
+      description: Round to nearest (default).
+    - value: 1
+      name: MXCSR_ROUND_DOWN
+      description: Round down (toward negative infinity).
+    - value: 2
+      name: MXCSR_ROUND_UP
+      description: Round up (toward positive infinity).
+    - value: 3
+      name: MXCSR_ROUND_TRUNCATE
+      description: Round toward zero.

@@ -1,0 +1,30 @@
+- name: AAA
+  type: instruction
+  short_description: ASCII Adjust After Addition
+  description: 'Adjusts the value in the AL register to an unpacked BCD value. Use the AAA instruction after using the ADD instruction to add two unpacked BCD numbers. The instruction is coded without explicit operands: AAA If the value in the lower nibble of AL is greater than 9 or the AF flag is set to 1, the instruction increments the AH register, adds 6 to the AL register, and sets the CF and AF flags to 1. Otherwise, it does not change the AH register and clears the CF and AF flags to 0. In either case, AAA clears bits 7:4 of the AL register, leaving the correct decimal digit in bits 3:0. This instruction also makes it possible to add ASCII numbers without having to mask off the upper nibble ''3''.'
+  forms:
+  - mnemonic: AAA
+    opcode: '37'
+    description: Create an unpacked BCD number. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 119
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: This instruction was executed in 64-bit mode.
+  sources:
+  - volume: 3
+    pages:
+    - 119
+    title: AAA
+  reference: Vol3[p. 119]
+  flags:
+    rflags:
+      OF: U
+      SF: U
+      ZF: U
+      AF: M
+      PF: U
+      CF: M
+  related: AAD, AAM, AAS

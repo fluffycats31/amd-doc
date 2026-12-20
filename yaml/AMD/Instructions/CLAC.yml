@@ -1,0 +1,24 @@
+- name: CLAC
+  type: instruction
+  short_description: Clear Alignment Check Flag
+  description: Sets the Alignment Check flag in the rFLAGS register to zero. Support for the CLAC instruction is indicated by CPUID Fn07_EBX[20] = 1. For more information on using the CPUID instruction, see the description of the CPUID instruction on page 171.
+  forms:
+  - mnemonic: CLAC
+    opcode: 0F 01 CA
+    description: Clear AC Flag
+    volume: 3
+    page: 418
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported by CPUID
+  sources:
+  - volume: 3
+    pages:
+    - 418
+    title: CLAC
+  reference: Vol3[p. 418]
+  related: STAC

@@ -1,0 +1,68 @@
+- name: RETF
+  type: instruction
+  short_description: Far Return from Called Procedure
+  description: Returns from a procedure previously entered by a CALL Far instruction. This form of the RET instruction returns to a calling procedure in a different segment than the current code segment. It can return to the same CPL or to a less privileged CPL. RET Far pops a target CS and rIP from the stack. If the new code segment is less privileged than the current code segment, the stack pointer is incremented by the number of bytes indicated by the immediate operand, if present; then a new SS and rSP are also popped from the stack. The final value of rSP is incremented by the number of bytes indicated by the immediate operand, if present. This action skips over the parameters (previously passed to the subroutine) that are no longer needed. All stack pops are determined by the operand size. If necessary, the target rIP is zero-extended to 64 bits before assuming program control. If the CPL changes, the data segment selectors are set to NULL for any of the data segments (DS, ES, FS,
+    GS) not accessible at the new CPL. See RET (Near) for information on near returns-returns to procedures located inside the current code segment. For details about control-flow instructions, see "Control Transfers" in APM Volume 1, and "Control-Transfer Privilege Checks" in APM Volume 2.
+  forms:
+  - mnemonic: RETF
+    opcode: CB
+    description: Far return to the calling procedure.
+    volume: 3
+    page: 351
+  - mnemonic: RETF imm16
+    opcode: CA iw
+    description: Far return to the calling procedure, then pop the specified number of bytes from the stack.
+    volume: 3
+    page: 351
+  exceptions:
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      protected: X
+    cause: The return code segment was marked not present.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Stack, #SS (selector)'
+    modes:
+      protected: X
+    cause: The return stack segment was marked not present.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The target offset exceeded the code segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      protected: X
+    cause: The return code selector was a null selector.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned-memory reference was performed while alignment checking was enabled.
+  - exception: 'Control-protection, #CP'
+    modes:
+      protected: X
+    cause: The return address on the program stack did not match the address on the shadow stack, or the previous SSP is not 4 byte aligned.
+  aliases:
+  - RET
+  sources:
+  - volume: 3
+    pages:
+    - 351
+    - 352
+    - 353
+    - 354
+    - 355
+    title: RET (Far)
+  reference: Vol3[pp. 351-355]
+  related: CALL (Near), CALL (Far), RET (Near)

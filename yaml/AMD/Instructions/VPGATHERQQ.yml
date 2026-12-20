@@ -1,0 +1,72 @@
+- name: VPGATHERQQ
+  type: instruction
+  short_description: Conditionally Gather Quadwords, Quadword Indices
+  description: 'Conditionally loads 2, 4, or 8 quadword (64-bit) values from memory using VSIB addressing with quadword indices. The VEX encoding of the instructions is of the form: VPGATHERQQ dest, mem64[vm64x/y], mask The EVEX encoding of the instruction is of the form: VPGATHERQQ dest {k1}, mem64[vm64x/y/z] Loading of each element of the destination register is conditional based on the value of the corresponding element of the mask operand. For VEX encodings, if the most-significant bit of the ith element of the mask is set, the ith element of the destination is loaded from memory using the ith address of the array of effective addresses calculated using VSIB addressing. For EVEX encodings, the bit of the k-mask corresponding to the lane being set allows for the lane to be loaded from memory using the corresponding effective address calculated using VSIB addressing. The index register is treated as an array of signed 64-bit values. Quadword elements of the destination for which the corresponding
+    mask element is zero are not affected by the operation. If no exceptions occur, the mask register is set to zero. Execution of the instruction can be suspended by an exception if the exception is triggered by an element other than the rightmost element loaded. When this happens, the destination register and the mask operand may be observed as partially updated. Elements that have been loaded will have their mask elements set to zero. If any traps or faults are pending from elements that have been loaded, they will be delivered in lieu of the exception; in this case, the RF flag is set so that an instruction breakpoint is not re-triggered when the instruction execution is resumed. See Section 1.3, "VSIB Addressing," on page 8 for a discussion of the VSIB addressing mode. There are VEX-encoded and EVEX encoded forms of the instruction: VEX-encoded Forms The destination is an XMM or YMM register. The first source operand is up to four 64-bit values located in memory. The second source operand
+    (the mask) is an XMM or YMM register. The index vector is up to four quadwords of an XMM/YMM register. The VEX-encoded form of the instruction has 128-bit and 256-bit encoding: XMM Encoding The destination is an XMM register. The first source operand is up to two 64-bit values located in memory. The second source operand (the mask) is an XMM register. The index vector is the two quadwords of an XMM register.Bits above bit 127 of the YMM/ZMM register that corresponds to the destination and bits above bit 127 of the YMM/ZMM register that corresponds to the second source (mask) operand are cleared. YMM Encoding The destination is a YMM register. The first source operand is up to four 64-bit values located in memory. The second source operand (the mask) is a YMM register. The index vector is the four quadwords of a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination and bits above bit 255 of the ZMM register that corresponds to the second source (mask)
+    operand are cleared.'
+  forms:
+  - mnemonic: VPGATHERQQ xmm1, vm64x, xmm2
+    opcode: C4 RXB.02 1.src2.0.01 91 /r
+    volume: 4
+    page: 1460
+  - mnemonic: VPGATHERQQ ymm1, vm64y, ymm2
+    opcode: C4 RXB.02 1.src2.1.01 91 /r
+    volume: 4
+    page: 1460
+  - mnemonic: VPGATHERQQ xmm1 {k}, mem64vx
+    opcode: 62 RXBR'.2 1.1111.01 0.00.0.1.!0 91 /vsib
+    volume: 4
+    page: 1460
+  - mnemonic: VPGATHERQQ ymm1 {k}, mem64vy
+    opcode: 62 RXBR'.2 1.1111.01 0.01.0.1.!0 91 /vsib
+    volume: 4
+    page: 1460
+  - mnemonic: VPGATHERQQ zmm1 {k}, mem64vz
+    opcode: 62 RXBR'.2 1.1111.01 0.10.0.1.!0 91 /vsib
+    volume: 4
+    page: 1460
+  support:
+  - form: VEX VPGATHERQQ
+    subset: AVX2
+  - form: EVEX VPGATHERQQ 128-bit EVEX VPGATHERQQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPGATHERQQ 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: 'Alignment checking enabled and: 256-bit memory operand not 32-byte aligned or 128-bit memory operand not 16-byte aligned.'
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: A
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1460
+    - 1461
+    - 1462
+    title: VPGATHERQQ
+  reference: Vol4[pp. 1460-1462]
+  related: VPGATHERDD, VPGATHERDQ, VPGATHERQD

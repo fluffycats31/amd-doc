@@ -1,0 +1,59 @@
+- name: PEXTRQ
+  type: instruction
+  short_description: Extract Packed Quadword
+  description: 'Extracts a quadword from a source register and writes it to an 64-bit memory location or to a 64-bit general-purpose register. Bit [0] of an immediate byte operand selects the quadword to be extracted: Value of imm8 [0] Source Bits Extracted [63:0] [127:64] There are legacy and extended forms of the instruction: PEXTRQ The encoding is the same as PEXTRD, with REX.W = 1. The source operand is an XMM register and the destination is an 64-bit memory location or a 64-bit general-purpose register. VPEXTRQ The extended form of the instruction has a 128-bit encoding only. The encoding is the same as VPEXTRD, with VEX.W = 1. The source operand is an XMM register and the destination is an 64-bit memory location or a 64-bit general-purpose register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: PEXTRQ reg64/mem64, xmm, 66 imm8
+    opcode: 0F 3A 16 /r ib
+    description: Extracts a 64-bit value specified by imm8 from xmm and writes it to mem64 or reg64.
+    volume: 4
+    page: 535
+  support:
+  - form: PEXTRQ
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VPEXTRQ
+  sources:
+  - volume: 4
+    pages:
+    - 535
+    - 536
+    - 537
+    title: PEXTRQ VPEXTRQ
+  reference: Vol4[pp. 535-537]
+  related: (V)PEXTRB, (V)PEXTRD, (V)PEXTRW, (V)PINSRB, (V)PINSRD, (V)PINSRW, (V)PINSRQ

@@ -1,0 +1,31 @@
+- name: KMOVQ
+  type: instruction
+  short_description: Move Mask Register Quadword
+  description: Move (i.e., copy) a quadword from the low quadword of a k mask register, a general-purpose register, or a memory location to k mask register, a general purpose register, or a memory location. At least one of the source and destination must be a k mask register. When the destination is a register, the data is zero extended to fill the register.
+  forms:
+  - mnemonic: KMOVQ k1, k2/mem64
+    opcode: C4 RXB.1 1.1111.0.00 90 /r
+    volume: 4
+    page: 265
+  - mnemonic: KMOVQ mem64, k2
+    opcode: C4 RXB.1 1.1111.0.00 91 /r
+    volume: 4
+    page: 265
+  - mnemonic: KMOVQ k1, reg64 1
+    opcode: C4 RXB.1 1.1111.0.11 92 /r
+    volume: 4
+    page: 265
+  - mnemonic: KMOVQ reg64, k2 1
+    opcode: C4 RXB.1 1.1111.0.11 93 /r
+    volume: 4
+    page: 265
+  support:
+  - form: VEX KMOVQ
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 265
+    title: KMOVQ
+  reference: Vol4[p. 265]
+  related: KMOVB, KMOVD, KMOVW

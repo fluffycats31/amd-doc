@@ -1,0 +1,35 @@
+- name: AAD
+  type: instruction
+  short_description: ASCII Adjust Before Division
+  description: 'Converts two unpacked BCD digits in the AL (least significant) and AH (most significant) registers to a single binary value in the AL register. The instruction is coded without explicit operands: AAD The instruction performs the following operation on the contents of AL and AH using the formula: AL = ((10d * AH) + (AL)) After the conversion, AH is cleared to 00h. In most modern assemblers, the AAD instruction adjusts from base-10 values. However, by coding the instruction directly in binary, it can adjust from any base specified by the immediate byte value (ib) suffixed onto the D5h opcode. For example, code D508h for octal, D50Ah for decimal, and D50Ch for duodecimal (base 12). Using this instruction in 64-bit mode generates an invalid-opcode exception.'
+  forms:
+  - mnemonic: AAD
+    opcode: D5 0A
+    description: Adjust two BCD digits in AL and AH. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 120
+  - mnemonic: AAD
+    opcode: D5 ib
+    description: Adjust two BCD digits to the immediate byte base. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 120
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: This instruction was executed in 64-bit mode.
+  sources:
+  - volume: 3
+    pages:
+    - 120
+    title: AAD
+  reference: Vol3[p. 120]
+  flags:
+    rflags:
+      OF: U
+      SF: M
+      ZF: M
+      AF: U
+      PF: M
+      CF: U
+  related: AAA, AAM, AAS

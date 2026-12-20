@@ -1,0 +1,82 @@
+- name: VCMPPH
+  type: instruction
+  short_description: Compare Packed Half-Precision Floating-Point
+  description: Compares eight, sixteen, or thirty-two packed half-precision floating-point values of the first source operand to the corresponding values of the second source operand and writes the result of each comparison to the destination. The type of comparison is specified by an immediate byte operand. Signed comparisons return TRUE only when both operands are valid numbers and the numbers have the relation specified by the type of comparison operation. Ordered comparison returns TRUE when both operands are valid numbers, or FALSE when either operand is a NaN. Unordered comparison returns TRUE only when one or both operands are NaN and FALSE otherwise. QNaN operands generate an Invalid Operation Exception (IE) only if the comparison type isn't Equal, Unequal, Ordered, or Unordered. SNaN operands always generate an IE. VCMPPH The destination is a first mask register 'k', updated according to a second mask register 'k1'. When a comparison is TRUE, the corresponding bit in the destination
+    mask register is set to 1; when a comparison is FALSE, the result is 0. The extended forms of the instruction have 128-bit, 256-bit, and 512-bit encodings. The upper bits of the destination not written with a comparison result are cleared. XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is a mask register. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is a mask register. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is a mask register. The EVEX encoded versions of this instruction write to the destination based on the
+    supplied k mask per 16-bit element and support memory fault suppression. Immediate Operand Encoding VCMPPH uses bits [4:0] of the 8-bit immediate operand. The following table shows the immediate operand value for the VCMPPS echoes. Some comparison operations that are not directly supported by immediate-byte encodings can be implemented by swapping the contents of the source and destination operands and executing the appropriate comparison of the swapped values. These additional comparison operations are shown in with the directly supported comparison operations.
+  forms:
+  - mnemonic: VCMPPH k1 {k}, zmm2, zmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 0.rc.1.V'.aaa c2 /r ib
+    volume: 4
+    page: 902
+  - mnemonic: VCMPPH k1 {k}, xmm2, xmm3/mem128/mem16bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 0.00.b.V'.aaa c2 /r ib
+    volume: 4
+    page: 902
+  - mnemonic: VCMPPH k1 {k}, ymm2, ymm3/mem256/mem16bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 0.01.b.V'.aaa c2 /r ib
+    volume: 4
+    page: 902
+  - mnemonic: VCMPPH k1 {k}, zmm2, zmm3/mem512/mem16bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 0.10.b.V'.aaa c2 /r ib
+    volume: 4
+    page: 902
+  support:
+  - form: VCMPPH 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VCMPPH 512
+    subset: AVX512 FP16
+  exceptions:
+  - exception: 00h, 08h, 10h, 18h
+    modes:
+      real: Equal
+      virtual_8086: 'FALSE'
+      protected: 'No'
+  - exception: 01h, 09h, 11h, 19h
+    modes:
+      real: Less than
+      virtual_8086: 'FALSE'
+      protected: 'Yes'
+  - exception: 02h, 0Ah, 12h, 1Ah
+    modes:
+      real: Less than or equal
+      virtual_8086: 'FALSE'
+      protected: 'Yes'
+  - exception: 03h, 0Bh, 13h, 1Bh
+    modes:
+      real: Unordered
+      virtual_8086: 'TRUE'
+      protected: 'No'
+  - exception: 04h, 0Ch, 14h, 1Ch
+    modes:
+      real: Not equal
+      virtual_8086: 'TRUE'
+      protected: 'No'
+  - exception: 05h, 0Dh, 15h, 1Dh
+    modes:
+      real: Not less than
+      virtual_8086: 'TRUE'
+      protected: 'Yes'
+  - exception: 06h, 0Eh, 16h, 1Eh
+    modes:
+      real: Not less than or equal
+      virtual_8086: 'TRUE'
+      protected: 'Yes'
+  - exception: 07h, 0Fh, 17h, 1Fh
+    modes:
+      real: Ordered
+      virtual_8086: 'FALSE'
+      protected: 'No'
+  sources:
+  - volume: 4
+    pages:
+    - 902
+    - 903
+    - 904
+    title: VCMPPH
+  reference: Vol4[pp. 902-904]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)CMPPD, (V)CMPSD, (V)CMPSS, (V)COMISD, (V)COMISS, (V)UCOMISD, (V)UCOMISS, VCMPPS

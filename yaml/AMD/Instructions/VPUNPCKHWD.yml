@@ -1,0 +1,83 @@
+- name: VPUNPCKHWD
+  type: instruction
+  short_description: Unpack and Interleave High Words
+  description: 'Unpacks the 4 high-order words of each octword of the first and second source operands and interleaves the words as they are copied to the destination. The low-order words of each octword of the source operands are ignored. Words are interleaved in ascending order from the least-significant word of the high quadword of each octword with words from the first source operand occupying the lower word of each pair copied to the destination. For the 128-bit form of the instruction, the following operations are performed: dest[15:0] = src1[79:64] dest[31:16] = src2[79:64] dest[47:32] = src1[95:80] dest[63:48] = src2[95:80] dest[79:64] = src1[111:96] dest[95:80] = src2[111:96] dest[111:96] = src1[127:112] dest[127:112] = src2[127:112] Additionally, for the 256-bit form of the instruction, the following operations are performed: dest[143:128] = src1[207:192] dest[159:144] = src2[207:192] dest[175:160] = src1[223:208] dest[191:176] = src2[223:208] dest[207:192] = src1[239:224] dest[223:208]
+    = src2[239:224] dest[239:224] = src1[255:240] dest[255:240] = src2[255:240] When the second source operand is all 0s, the destination effectively receives the 4 high-order words from the first source operand or the 4 high-order words from both octwords of the first source operand zero-extended to 32 bits. This operation is useful for expanding unsigned 16-bit values to unsigned 32-bit operands for subsequent processing that requires higher precision. There are legacy and extended forms of the instruction: PUNPCKHWD The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source operand is also the destination register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPUNPCKHWD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a
+    128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VPUNPCKHWD xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 69 /r
+    volume: 4
+    page: 762
+  - mnemonic: VPUNPCKHWD ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.01 X.src1.1.01 69 /r
+    volume: 4
+    page: 762
+  - mnemonic: VPUNPCKHWD xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 x.vvvv.01 z.00.0.V'.aaa 69 /r
+    volume: 4
+    page: 762
+  - mnemonic: VPUNPCKHWD ymm1 {k}{z}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.1 x.vvvv.01 z.01.0.V'.aaa 69 /r
+    volume: 4
+    page: 762
+  - mnemonic: VPUNPCKHWD zmm1 {k}{z}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.1 x.vvvv.01 z.10.0.V'.aaa 69 /r
+    volume: 4
+    page: 762
+  support:
+  - form: VEX VPUNPCKHWD 128-bit
+    subset: AVX
+  - form: VEX VPUNPCKHWD 256-bit
+    subset: AVX2
+  - form: EVEX VPUNPCKHWD 128-bit EVEX VPUNPCKHWD 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPUNPCKHWD 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PUNPCKHWD
+  sources:
+  - volume: 4
+    pages:
+    - 762
+    - 763
+    - 764
+    title: PUNPCKHWD VPUNPCKHWD
+  reference: Vol4[pp. 762-764]
+  related: (V)PUNPCKHBW, (V)PUNPCKHDQ, (V)PUNPCKHQDQ, (V)PUNPCKLBW, (V)PUNPCKLDQ, (V)PUNPCKLQDQ, (V)PUNPCKLWD

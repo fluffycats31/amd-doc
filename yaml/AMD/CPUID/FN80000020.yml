@@ -1,0 +1,200 @@
+- name: FN80000020
+  type: definition
+  children_name_with_prefix: FN80000020
+  short_description: PQOS Extended Features
+  description: PQOS Extended Features
+  reference: Vol3[p. 709]
+  fields:
+  - name: X0_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L3MBE
+      bit: 1
+      description: Memory Bandwidth Enforcement.
+    - name: L3SMBE
+      bit: 2
+      description: Slow Memory Bandwidth Enforcement.
+    - name: BMEC
+      bit: 3
+      description: Bandwidth Monitoring Event Configuration.
+    - name: L3RR
+      bit: 4
+      description: L3 Range Reservations. See “L3 Range Reservation” in APM Volume 2.
+    - name: ABMC
+      bit: 5
+      description: Assignable Bandwidth Monitoring Counters.
+    - name: SDCIAE
+      bit: 6
+      description: Smart Data Cache Injection (SDCI) Allocation Enforcement.
+    - name: GLBE
+      bit: 7
+      description: Global Bandwidth Enforcement.
+    - name: GLSBE
+      bit: 8
+      description: Global Slow Bandwidth Enforcement.
+    - name: PLZA
+      bit: 9
+      description: Privilege Level Zero Association.
+  - name: X1_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: BW_LEN
+      bit: 0-31
+      description: Identifies the size of the bandwidth specifier field in the L3QOS BW Control n MSRs.
+  - name: X1_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: COS_MAX
+      bit: 0-31
+      description: Maximum COS number supported by the L3MBE feature.
+  - name: X2_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: BW_LEN
+      bit: 0-31
+      description: Identifies the size of the bandwidth specifier field in the L3QOS SLOWBW Control n MSRs.
+  - name: X2_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: COS_MAX
+      bit: 0-31
+      description: Maximum COS number supported by the L3SMBE feature.
+  - name: X3_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: EVT_NUM
+      bit: 0-7
+      description: Number of configurable bandwidth events.
+  - name: X3_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L3CacheLclBwFillMon
+      bit: 0
+      description: Reads to local DRAM memory.
+    - name: L3CacheRmtBwFillMon
+      bit: 1
+      description: Reads to remote DRAM memory.
+    - name: L3CacheLclBwNtWrMon
+      bit: 2
+      description: Non-temporal writes to local memory.
+    - name: L3CacheRmtBwNtWrMon
+      bit: 3
+      description: Non-temporal writes to remote memory.
+    - name: L3CacheLclSlowBwFIllMon
+      bit: 4
+      description: Reads to local memory identified as “Slow Memory”.
+    - name: L3CacheRmtSlowBwFIllMon
+      bit: 5
+      description: Reads to remote memory identified as “Slow Memory”.
+    - name: L3CacheVicMon
+      bit: 6
+      description: Dirty victim writes to all types of memory.
+  - name: X5_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CounterSize
+      bit: 0-7
+      description: QM CTR counter width, offset from 24 bits. _ If 0, the family, model, and stepping should be used to determine the counter size. See “Platform Quality of Service” in APM Volume 2.
+    - name: OverflowBit
+      bit: 8
+      description: Indicates that QM CTR bit 61 is an overflow bit.
+  - name: X5_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: MAX_ABMC
+      bit: 0-15
+      description: Maximum supported ABMC counter ID.
+  - name: X5_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: Select_COS
+      bit: 0
+      description: Bandwidth counters can be configured to measure bandwidth consumed by a COS instead of an RMID.
+  - name: X7_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: BW_LEN
+      bit: 0-31
+      description: Identifies the size of the bandwidth specifier field in the L3QOS GL BW CONTROL n MSRs.
+  - name: X7_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: BW_MULT
+      bit: 0-15
+      description: Identifies the units of the GLBE Ceiling field in the L3QOS GL BW CONTROL n MSRs; units = 1/8 GB/s * (BW MULT+1).
+  - name: X7_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: COS_MAX
+      bit: 0-31
+      description: Maximum COS number supported by the GLBE feature.
+  - name: X8_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: BW_LEN
+      bit: 0-31
+      description: Identifies the size of the bandwidth specifier field in the L3QOS GL SLOWBW CONTROL n MSRs.
+  - name: X8_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: BW_MULT
+      bit: 0-15
+      description: Identifies the units of the GLSBE Ceiling field in the L3QOS GL SLOWBW CONTROL n MSRs; units = 1/8 GB/s * (BW MULT+1).
+  - name: X8_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: COS_MAX
+      bit: 0-31
+      description: Maximum COS number supported by the GLSBE feature.
+  - name: SUBLEAF_X0
+    type: definition
+    short_description: L3MBE, L3SMBE, BMEC, L3RR, ABMC, SDCIAE, GLBE, GLSBE, and PLZA feature support.
+    reference: Vol3[p. 709]
+    value: 0
+  - name: SUBLEAF_X1
+    type: definition
+    short_description: L3 bandwidth specifier field size (BW_LEN) and maximum COS number for L3MBE (COS_MAX).
+    reference: Vol3[p. 709]
+    value: 1
+  - name: SUBLEAF_X2
+    type: definition
+    short_description: Slow memory bandwidth specifier field size (BW_LEN) and maximum COS number for L3SMBE (COS_MAX).
+    reference: Vol3[p. 709]
+    value: 2
+  - name: SUBLEAF_X3
+    type: definition
+    short_description: Number of configurable bandwidth events (EVT_NUM) and supported L3 bandwidth monitoring events.
+    reference: Vol3[p. 709]
+    value: 3
+  - name: SUBLEAF_X5
+    type: definition
+    short_description: QM counter size and overflow bit, maximum ABMC counter ID (MAX_ABMC), and Select_COS support.
+    reference: Vol3[p. 709]
+    value: 5
+  - name: SUBLEAF_X7
+    type: definition
+    short_description: Global bandwidth specifier field size (BW_LEN), units (BW_MULT), and maximum COS number for GLBE (COS_MAX).
+    reference: Vol3[p. 709]
+    value: 7
+  - name: SUBLEAF_X8
+    type: definition
+    short_description: Global slow memory bandwidth specifier field size (BW_LEN), units (BW_MULT), and maximum COS number for GLSBE (COS_MAX).
+    reference: Vol3[p. 709]
+    value: 8
+  value: 2147483680

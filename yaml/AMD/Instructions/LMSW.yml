@@ -1,0 +1,32 @@
+- name: LMSW
+  type: instruction
+  short_description: Load Machine Status Word
+  description: Loads the lower four bits of the 16-bit register or memory operand into bits 3:0 of the machine status word in register CR0. Only the protection enabled (PE), monitor coprocessor (MP), emulation (EM), and task switched (TS) bits of CR0 are modified. Additionally, LMSW can set CR0.PE, but cannot clear it. The LMSW instruction can be used only when the current privilege level is 0. It is only provided for compatibility with early processors. Use the MOV CR0 instruction to load all 32 or 64 bits of CR0.
+  forms:
+  - mnemonic: LMSW reg/mem16
+    opcode: 0F 01 /6
+    description: Load the lower 4 bits of the source into the lower 4 bits of CR0.
+    volume: 3
+    page: 456
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  sources:
+  - volume: 3
+    pages:
+    - 456
+    title: LMSW
+  reference: Vol3[p. 456]
+  related: MOV CRn, SMSW

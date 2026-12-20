@@ -1,0 +1,31 @@
+- name: VPSHRDVW
+  type: instruction
+  short_description: Variable Shift Right 2 Words
+  description: 'For each word in the data, create a doubleword from the corresponding source 1 word in [31:16] and corresponding source 2 word in [15:0], shift the doubleword right by the number of bits indicated by the lowest 4 bits of the corresponding source 3 word, and extract the word from the doubleword [15:0] to create the word result. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register. The third source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register. The third source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit
+    memory location. The first source register is also the destination. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register. The third source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The first source register is also the destination. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSHRDVW xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.0.V'.aaa 72 /r
+    volume: 4
+    page: 1671
+  - mnemonic: VPSHRDVW ymm1 {k}{z}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.0.V'.aaa 72 /r
+    volume: 4
+    page: 1671
+  - mnemonic: VPSHRDVW zmm1 {k}{z}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.0.V'.aaa 72 /r
+    volume: 4
+    page: 1671
+  support:
+  - form: EVEX VPSHRDVW 128-bit EVEX VPSHRDVW 256-bit
+    subset: AVX512 VBMI2, AVX512VL
+  - form: EVEX VPSHRDVW 512-bit
+    subset: AVX512 VBMI2
+  sources:
+  - volume: 4
+    pages:
+    - 1671
+    - 1672
+    title: VPSHRDVW
+  reference: Vol4[pp. 1671-1672]
+  related: VPSHRDVD, VPSHRDVQ, VPSHRDW, VPSHLDW

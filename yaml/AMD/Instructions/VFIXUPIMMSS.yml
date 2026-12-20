@@ -1,0 +1,28 @@
+- name: VFIXUPIMMSS
+  type: instruction
+  short_description: Fix-Up Scalar Single Precision Floating Point Value
+  description: 'Generate a fix-up value for various special cases of input single precision floating point data based on the type of data. See the VFIXUPIMMPD instruction for how the output of this instruction is generated and how exceptions are processed. VFIXUPIMMSS The extended form of the instruction has only a 128-bit encoding: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 32-bit memory location. The destination is a third XMM register. Destination bits [127:32] are copied from the first source register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VFIXUPIMMSS xmm1 {k}{z}, xmm2, xmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.rc.1.V'.aaa 55 /r ib
+    volume: 4
+    page: 1085
+  - mnemonic: VFIXUPIMMSS xmm1 {k}{z}, xmm2, xmm3/mem32, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.xx.0.V'.aaa 55 /r ib
+    volume: 4
+    page: 1085
+  support:
+  - form: EVEX VFIXUPIMMSS
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1085
+    - 1086
+    title: VFIXUPIMMSS
+  reference: Vol4[pp. 1085-1086]
+  flags:
+    mxcsr:
+      ZE: M
+      IE: M
+  related: VFIXUPIMMSD, VFIXUPIMMPS, VFPCLASSSS

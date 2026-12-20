@@ -1,0 +1,31 @@
+- name: FINCSTP
+  type: instruction
+  short_description: Floating-Point Increment Stack-Top Pointer
+  description: Increments the top-of-stack pointer (TOP) field of the x87 status word. If the TOP field contains 7, it is cleared to 0. In other words, this instruction rotates the stack by one position.
+  forms:
+  - mnemonic: FINCSTP
+    opcode: D9 F7
+    description: Increment the TOP field in the x87 status word.
+    volume: 5
+    page: 284
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  sources:
+  - volume: 5
+    pages:
+    - 284
+    - 285
+    title: FINCSTP
+  reference: Vol5[pp. 284-285]
+  related: FDECSTP

@@ -1,0 +1,19 @@
+- name: KTESTB
+  type: instruction
+  short_description: Test (AND) Mask Register Byte
+  description: Performs a bitwise AND and ANDN of bits 7:0 in the first source mask register with the corresponding bits in the second source mask register. ZF and CF are modified based on the results. If the result of the AND operation is all zeros, then ZF is set, else ZF is cleared. If the result of the ANDN operation is all zeros, then CF is set, else CF is cleared. AF, OF, PF, and SF are unconditionally cleared.
+  forms:
+  - mnemonic: KTESTB k1, k2
+    opcode: C4 RXB.1 0.1111.0.01 99 /r
+    volume: 4
+    page: 287
+  support:
+  - form: VEX KTESTB
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 287
+    title: KTESTB
+  reference: Vol4[p. 287]
+  related: KTESTD, KTESTQ, KTESTW

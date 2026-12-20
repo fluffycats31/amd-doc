@@ -1,0 +1,63 @@
+- name: MOVSLDUP
+  type: instruction
+  short_description: Move Low and Duplicate Single-Precision
+  description: 'Moves and duplicates even-indexed single-precision floating-point values. There are legacy and extended forms of the instruction: MOVSLDUP Moves and duplicates two even-indexed single-precision floating-point values. The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits [95:64] of the source are duplicated and written to bits [127:96] and [95:64] of the destination. Bits [31:0] of the source are duplicated and written to bits [63:32] and [31:0] of the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VMOVSLDUP The extended form of the instruction has 128-bit and 256-bit encodings. XMM Encoding Moves and duplicates two even-indexed single-precision floating-point values. The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits [95:64] of the source are duplicated and written to bits [127:96] and [95:64] of the
+    destination. Bits [31:0] of the source are duplicated and written to bits [63:32] and [31:0] of the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Moves and duplicates four even-indexed single-precision floating-point values. The source operand is a YMM register or a 256-bit memory location. The destination is a YMM register. Bits [223:192] of the source are duplicated and written to bits [255:224] and [223:192] of the destination. Bits [159:128] of the source are duplicated and written to bits [191:160] and [159:128] of the destination. Bits [95:64] of the source are duplicated and written to bits [127:96] and [95:64] of the destination. Bits [31:0] of the source are duplicated and written to bits [63:32] and [31:0] of the destination. ZMM Encoding Moves and duplicates eight even-indexed single-precision floating-point values. The source operand is a ZMM register or a 512-bit memory location. The destination is a
+    ZMM register. Bits [479:448] of the source are duplicated and written to bits [511:480] and [479:448] of the destination. Bits [425:384] of the source are duplicated and written to bits [447:416] and [415:384] of the destination. Bits [351:320] of the source are duplicated and written to bits [383:352] and [351:320] of the destination. Bits [287:256] of the source are duplicated and written to bits [319:288] and [287:256] of the destination. Bits [223:192] of the source are duplicated and written to bits [255:224] and [223:192] of the destination. Bits [159:128] of the source are duplicated and written to bits [191:160] and [159:128] of the destination. Bits [96:64] of the source are duplicated and written to bits [127:96] and [95:64] of the destination. Bits [31:0] of the source are duplicated and written to bits [63:32] and [31:0] of the destination. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and do not support
+    memory fault suppression.'
+  forms:
+  - mnemonic: MOVSLDUP xmm1, xmm2/mem128
+    opcode: F3 0F 12 /r
+    description: Moves and duplicates two even-indexed single- precision floating-point values in xmm2 or mem128. Writes to xmm1.
+    volume: 4
+    page: 393
+  support:
+  - form: MOVSLDUP
+    subset: SSE3
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VMOVSLDUP
+  sources:
+  - volume: 4
+    pages:
+    - 393
+    - 394
+    - 395
+    title: MOVSLDUP VMOVSLDUP
+  reference: Vol4[pp. 393-395]
+  related: (V)MOVDDUP, (V)MOVSHDUP

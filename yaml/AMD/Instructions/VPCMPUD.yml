@@ -1,0 +1,31 @@
+- name: VPCMPUD
+  type: instruction
+  short_description: Compare Unsigned Doublewords to Mask
+  description: 'Compare each unsigned doubleword value in source 1 with the corresponding unsigned doubleword in source 2. The comparison operation is determined by the immediate byte. A true comparison results in a ''1'' bit being written to the destination mask register. A false comparison results in a ''0'' bit being written to the destination mask register. Bits [2:0] of the immediate byte determine the comparison operation. Bits [7:3] are reserved. Imm[2:0] Comparison src1 == src2 src1 < src2 src1 <= src2 false src1 != src2 src1 >= src2 src1 > src2 true This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a K register. Bits above bit 3 of the destination K register are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM
+    register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a K register. Bits above bit 7 of the destination K register are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a K register. Bits above bit 15 of the destination K register are cleared. The results bits are AND-ed with the supplied k mask to produce the final value written to the destination k register. This instruction supports memory fault suppression.'
+  forms:
+  - mnemonic: VPCMPUD k1 {k}, xmm2, xmm3/mem128/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 0.00.b.V'.aaa 1E /r ib
+    volume: 4
+    page: 1332
+  - mnemonic: VPCMPUD k1 {k}, ymm2, ymm3/mem256/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 0.01.b.V'.aaa 1E /r ib
+    volume: 4
+    page: 1332
+  - mnemonic: VPCMPUD k1 {k}, zmm2, zmm3/mem512/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 0.10.b.V'.aaa 1E /r ib
+    volume: 4
+    page: 1332
+  support:
+  - form: EVEX VPCMPUD 128-bit EVEX VPCMPUD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPCMPUD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1332
+    - 1333
+    title: VPCMPUD
+  reference: Vol4[pp. 1332-1333]
+  related: VPCMPUB, VPCMPUW, VPCMPUQ, VPCMPD

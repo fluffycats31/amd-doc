@@ -1,0 +1,62 @@
+- name: F2XM1
+  type: instruction
+  short_description: Floating-Point Compute 2x-1
+  description: Raises 2 to the power specified by the value in ST(0), subtracts 1, and stores the result in ST(0). The source value must be in the range -1.0 to +1.0. The result is undefined for source values outside this range. This instruction, when used in conjunction with the FYL2X instruction, can be applied to calculate z = xy by taking advantage of the log property xy = 2y*log 2x.
+  forms:
+  - mnemonic: F2XM1
+    opcode: D9 F0
+    description: Replace ST(0) with (2ST(0) – 1).
+    volume: 5
+    page: 248
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) were set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Underflow exception (UE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too small to fit into the format of the destination operand.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  sources:
+  - volume: 5
+    pages:
+    - 248
+    - 249
+    title: F2XM1
+  reference: Vol5[pp. 248-249]
+  related: FYL2X, FYL2XP1

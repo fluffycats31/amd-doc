@@ -1,0 +1,19 @@
+- name: KORTESTD
+  type: instruction
+  short_description: Test (OR) Mask Register Doubleword
+  description: Performs a bitwise OR of bits 15:0 in the first source mask register with the corresponding bits in the second source mask register. ZF and CF are modified based on the result. If the result of the OR operation is all zeros, then ZF is set, else ZF is cleared. If the result of the OR operation is all ones, then CF is set, else CF is cleared. AF, OF, PF, and SF are unconditionally cleared.
+  forms:
+  - mnemonic: KORTESTD k1, k2
+    opcode: C4 RXB.1 1.1111.0.01 98 /r
+    volume: 4
+    page: 275
+  support:
+  - form: VEX KORTESTD
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 275
+    title: KORTESTD
+  reference: Vol4[p. 275]
+  related: KORTESTB, KORTESTQ, KORTESTW

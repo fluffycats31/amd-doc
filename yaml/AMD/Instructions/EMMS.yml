@@ -1,0 +1,36 @@
+- name: EMMS
+  type: instruction
+  short_description: Exit Multimedia State
+  description: Clears the MMX state by setting the state of the x87 stack registers to empty (tag-bit encoding of all 1s for all MMX registers) indicating that the contents of the registers are available for a new procedure, such as an x87 floating-point procedure. This setting of the tag bits is referred to as "clearing the MMX state". Because the MMX registers and tag word are shared with the x87 floating-point instructions, software should execute an EMMS instruction to clear the MMX state before executing code that includes x87 floating-point instructions. The functions of the EMMS and FEMMS instructions are identical. For details about the setting of x87 tag bits, see "Media and x87 Processor State" in Volume 2. The EMMS instruction is an MMX™ instruction. Support for the MMX instruction subset is indicated by CPUID Fn0000_0001_EDX[MMX] = 1 or CPUID Fn8000_0001_EDX[MMX] = 1. See "CPUID" in Volume 3 for more information about the CPUID instruction.
+  forms:
+  - mnemonic: EMMS
+    opcode: 0F 77
+    description: Clears the MMX state.
+    volume: 5
+    page: 47
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  sources:
+  - volume: 5
+    pages:
+    - 47
+    title: EMMS
+  reference: Vol5[p. 47]
+  related: FEMMS (a 3DNow! instruction)

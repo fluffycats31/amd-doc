@@ -1,0 +1,56 @@
+- name: FXTRACT
+  type: instruction
+  short_description: Floating-Point Extract Exponent and Significand
+  description: Extracts the exponent and significand portions of the floating-point value in ST(0), stores the exponent in ST(0), and then pushes the significand onto the x87 register stack. After this operation, the new ST(0) contains a real number with the sign and value of the original significand and an exponent of 3FFFh (biased value for true exponent of zero), and ST(1) contains a real number that is the value of the original value's true (unbiased) exponent. The FXTRACT instruction is useful for converting a double-extended-precision number to its decimal representation. If the zero-divide-exception mask (ZM) bit of the x87 control word is set to 1 and the source value is ±0, then the instruction stores ±zero in ST(0) and an exponent value of -∞ in register ST(1).
+  forms:
+  - mnemonic: FXTRACT
+    opcode: D9 F4
+    description: Extract the exponent and significand of ST(0), store the exponent in ST(0), and push the significand onto the x87 register stack.
+    volume: 5
+    page: 355
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) is set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Zero-divide exception (ZE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The source operand was ±zero.
+  sources:
+  - volume: 5
+    pages:
+    - 355
+    - 356
+    title: FXTRACT
+  reference: Vol5[pp. 355-356]
+  related: FABS, FPREM, FRNDINT, FCHS

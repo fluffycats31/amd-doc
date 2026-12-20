@@ -1,0 +1,19 @@
+- name: KXORB
+  type: instruction
+  short_description: XOR Mask Register Byte
+  description: Performs a bitwise exclusive OR (X-OR) of the low byte value in the source mask register and write the results to the low byte of the destination register. Bits above the low byte are set to zero.
+  forms:
+  - mnemonic: KXORB k1, k2, k3
+    opcode: C4 RXB.1 0.vvvv.1.01 47 /r
+    volume: 4
+    page: 298
+  support:
+  - form: VEX KXORB
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 298
+    title: KXORB
+  reference: Vol4[p. 298]
+  related: KXORQ, KXORD, KXORW

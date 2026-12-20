@@ -1,0 +1,45 @@
+- name: VPHADDBQ
+  type: instruction
+  short_description: Packed Horizontal Add Signed Byte to Signed Quadword
+  description: 'Adds two sets of eight 8-bit signed integer values of the source and packs the sign-extended sums into the corresponding quadword of the destination. There are two operands: VPHADDBQ dest, src The destination is an XMM register and the source is an XMM register or a 128-bit memory location. Bits [255:128] of the corresponding YMM register are cleared.'
+  forms:
+  - mnemonic: VPHADDBQ xmm1, xmm2/mem128
+    opcode: 8F RXB.09 0.1111.0.00 C3 /r
+    volume: 4
+    page: 1465
+  support:
+  - form: VPHADDBQ
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1465
+    - 1466
+    title: VPHADDBQ
+  reference: Vol4[pp. 1465-1466]
+  related: VPHADDBW, VPHADDBD, VPHADDWD, VPHADDWQ, VPHADDDQ

@@ -1,0 +1,19 @@
+- name: KXNORQ
+  type: instruction
+  short_description: XNOR Mask Register Quadword
+  description: Performs a bitwise exclusive NOR (X-NOR) of the low quadword value in the source mask register and write the results to the low quadword of the destination register.
+  forms:
+  - mnemonic: KXNORQ k1, k2, k3
+    opcode: C4 RXB.1 1.vvvv.1.00 46 /r
+    volume: 4
+    page: 296
+  support:
+  - form: VEX KXNORQ
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 296
+    title: KXNORQ
+  reference: Vol4[p. 296]
+  related: KXNORB, KXNORD, KXNORW

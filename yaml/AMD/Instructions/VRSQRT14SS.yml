@@ -1,0 +1,19 @@
+- name: VRSQRT14SS
+  type: instruction
+  short_description: Approximate Reciprocal Square Root Scalar Single Precision Floating Point
+  description: 'Calculate a single precision approximation of the reciprocal of the square root of the low single precision floating point source value. The maximum relative error of the result is < 2-14. MXCSR.RC is not consulted. The MXCSR exception bits (ie: *E bits) are not set and no exceptions are generated. This instruction has a 128-bit encoding only: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 32-bit memory location. The destination is an XMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VRSQRT14SS xmm1 {k}{z}, xmm2, xmm3/mem32
+    opcode: 62 RXBR'.2 0.vvvv.01 z.xx.0.V'.aaa 4F /r
+    volume: 4
+    page: 1768
+  support:
+  - form: EVEX VRSQRT14SS
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1768
+    title: VRSQRT14SS
+  reference: Vol4[p. 1768]
+  related: VRSQRT14PD, VRSQRT14PS, VRSQRT14SD, VRCP14SS

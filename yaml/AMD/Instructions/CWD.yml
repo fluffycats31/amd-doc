@@ -1,0 +1,20 @@
+- name: CWD
+  type: instruction
+  short_description: Convert to Sign-Extended
+  description: Copies the sign bit in the rAX register to all bits of the rDX register. The effect of this instruction is to convert a signed word, doubleword, or quadword in the rAX register into a signed doubleword, quadword, or double-quadword in the rDX:rAX registers. This action helps avoid overflow problems in signed number arithmetic. The CQO mnemonic is meaningful only in 64-bit mode.
+  forms:
+  - mnemonic: CWD
+    opcode: '99'
+    description: Sign-extend AX into DX:AX.
+    volume: 3
+    page: 185
+  aliases:
+  - CDQ
+  - CQO
+  sources:
+  - volume: 3
+    pages:
+    - 185
+    title: CWD CDQ CQO
+  reference: Vol3[p. 185]
+  related: CBW, CWDE, CDQE

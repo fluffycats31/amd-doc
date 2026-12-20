@@ -1,0 +1,93 @@
+- name: PEXTRW
+  type: instruction
+  short_description: Extract Packed Word
+  description: 'Extracts a word from a source register and writes it to a 16-bit memory location or to the low-order word of a general-purpose register, with zero-extension to 32 or 64 bits. Bits [3:0] of an immediate byte operand select the word to be extracted: Value of imm8 [2:0] Source Bits Extracted [15:0] [31:16] [47:32 [63:48] [79:64] [95:80] [111:96] [127:112] There are legacy and extended forms of the instruction: PEXTRW The legacy form of the instruction has SSE2 and SSE4.1 encodings. The source operand is an XMM register and the destination is the low-order word of a general-purpose register. The extracted word is zero-extended to 32 or 64 bits. The source operand is an XMM register and the destination is an 16-bit memory location or the low-order word of a general-purpose register. When the destination is a general-purpose register, the extracted word is zero-extended to 32 or 64 bits. VPEXTRW The extended form of the instruction has two 128-bit encodings that correspond to the
+    two legacy encodings. The source operand is an XMM register and the destination is the low-order word of a general-purpose register. The extracted word is zero-extended to 32 or 64 bits. The source operand is an XMM register and the destination is an 16-bit memory location or the low-order word of a general-purpose register. When the destination is a general-purpose register, the extracted word is zero-extended to 32 or 64 bits. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: PEXTRW reg, xmm, imm8
+    opcode: 66 0F C5 /r ib
+    description: Extracts a 16-bit value specified by imm8 from xmm and writes it to the low-order byte of a general-
+    volume: 4
+    page: 538
+  - mnemonic: PEXTRW reg/m16, xmm, imm8
+    opcode: 66 0F 3A 15 /r ib
+    description: purpose register, with zero-extension. Extracts a 16-bit value specified by imm8 from xmm and writes it to m16 or the low-order byte of a general-purpose register, with zero-extension.
+    volume: 4
+    page: 538
+  - mnemonic: PEXTRW reg32, mmx, imm8
+    opcode: 0F C5 /r ib
+    description: Extracts a 16-bit value from an MMX register and writes it to low-order 16 bits of a general-purpose register.
+    volume: 5
+    page: 116
+  support:
+  - form: PEXTRW
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  aliases:
+  - VPEXTRW
+  sources:
+  - volume: 4
+    pages:
+    - 538
+    - 539
+    - 540
+    title: PEXTRW VPEXTRW
+  - volume: 5
+    pages:
+    - 116
+    - 117
+    title: PEXTRW
+  reference: Vol4[pp. 538-540]; Vol5[pp. 116-117]
+  related: (V)PEXTRB, (V)PEXTRD, (V)PEXTRQ, (V)PINSRB, (V)PINSRD, (V)PINSRW, (V)PINSRQ

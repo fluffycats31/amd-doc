@@ -1,0 +1,28 @@
+- name: VRANGESD
+  type: instruction
+  short_description: VRANGESD
+  description: 'Compare the low double precision floating point value in source 1 with the corresponding value in source 2 using the comparison operation and intermediate result selected based on imm[1:0]. The intermediate result may have its sign changed based on imm[3:2] to produce the single precision floating point result. Refer to the VRANGEPD instruction for details on the immediate values and further information on this instruction. This instruction has a 128-bit encoding only: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 64-bit memory location. The destination is an XMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VRANGESD xmm1 {k}{z}, xmm2, xmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.rc.1.V'.aaa 51 /r ib
+    volume: 4
+    page: 1725
+  - mnemonic: VRANGESD xmm1 {k}{z}, xmm2, xmm3/mem64, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.xx.0.V'.aaa 51 /r ib
+    volume: 4
+    page: 1725
+  support:
+  - form: EVEX VRANGESD
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1725
+    - 1726
+    title: VRANGESD
+  reference: Vol4[pp. 1725-1726]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: VRANGEPD, VRANGEPS, VRANGESS

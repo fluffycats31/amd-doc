@@ -1,0 +1,27 @@
+- name: RDPID
+  type: instruction
+  short_description: Read Processor ID
+  description: RDPID reads the value of TSC_AUX MSR used by the RDTSCP instruction into the specified destination register. Normal operand size prefixes do not apply and the update is either 32 bit or 64 bit based on the current mode. The RDPID instruction can be used to access the TSC_AUX value at CPL > 0 in cases where the operating system has disabled unprivileged execution of the RDTSCP instruction. The content of the TSC_AUX MSR, including how and even whether it actually indicates a processor ID, is a matter of operating system convention. The RDPID instruction is supported if the feature flag CPUID Fn0000_0007_ECX_x0[RDPID]=1.
+  forms:
+  - mnemonic: RDPID
+    opcode: F3 0F C7 /7
+    description: Read TSC_AUX
+    volume: 3
+    page: 345
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported by CPUID Fn0000 0007 ECX[22] = 0.
+  sources:
+  - volume: 3
+    pages:
+    - 345
+    title: RDPID
+  reference: Vol3[p. 345]
+  flags:
+    rflags:
+      CF: M
+  related: RDTSCP

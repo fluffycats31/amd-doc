@@ -1,0 +1,30 @@
+- name: DAS
+  type: instruction
+  short_description: Decimal Adjust after Subtraction
+  description: Adjusts the value in the AL register into a packed BCD result and sets the CF and AF flags in the rFLAGS register to indicate a decimal borrow. Use this instruction to adjust the result of a byte SUB instruction that performed a binary subtraction of one 2-digit, packed BCD value from another. This instruction performs the adjustment by subtracting 06h from AL if the lower nibble is greater than 9 or if AF = 1. Then 60h is subtracted from AL if the original AL was greater than 99h or if CF = 1. If the adjustment changes the lower nibble of AL, the AF flag is set to 1; otherwise AF is not modified. If the adjustment results in a borrow for either nibble of AL, the CF flag is set to 1; otherwise CF is not modified. The SF, ZF, and PF flags are set according to the final value of AL. Using this instruction in 64-bit mode generates an invalid-opcode (#UD) exception.
+  forms:
+  - mnemonic: DAS
+    opcode: 2F
+    description: Decimal adjusts AL after subtraction. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 215
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: This instruction was executed in 64-bit mode.
+  sources:
+  - volume: 3
+    pages:
+    - 215
+    title: DAS
+  reference: Vol3[p. 215]
+  flags:
+    rflags:
+      OF: U
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M
+  related: DAA

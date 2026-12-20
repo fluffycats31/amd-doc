@@ -1,0 +1,45 @@
+- name: VBROADCASTI128
+  type: instruction
+  short_description: Load With Broadcast Integer From 128-bit Memory Location
+  description: 'Loads data from a 128-bit memory location and writes it to the two 128-bit elements of a YMM register There is a single form of this instruction: VBROADCASTI128 dest, mem128 There is a single VEX.L = 1 encoding of this instruction. The source operand is a 128-bit memory location. The destination is a YMM register.'
+  forms:
+  - mnemonic: VBROADCASTI128 ymm1, mem128 C4 RXB.02 0.1111.1.01
+    opcode: 5A /r
+    volume: 4
+    page: 890
+  support:
+  - form: VEX VBROADCASTI128
+    subset: AVX2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 890
+    - 891
+    title: VBROADCASTI128
+  reference: Vol4[pp. 890-891]
+  related: VBROADCASTF128, VEXTRACTF128, VEXTRACTI128, VINSERTF128, VINSERTI128, VBROADCASTF32X2, VBROADCASTF32X4, VBROADCASTF32X8, VBROADCASTF64X2,

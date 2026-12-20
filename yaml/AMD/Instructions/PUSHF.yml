@@ -1,0 +1,42 @@
+- name: PUSHF
+  type: instruction
+  short_description: Push rFLAGS onto Stack
+  description: Decrements the rSP register and copies the rFLAGS register (except for the VM and RF flags) onto the stack. The instruction clears the VM and RF flags in the rFLAGS image before putting it on the stack. The instruction pushes 2, 4, or 8 bytes, depending on the operand size. In 64-bit mode, this instruction defaults to a 64-bit operand size and there is no prefix available to encode a 32-bit operand size. In virtual-8086 mode, if system software has set the IOPL field to a value less than 3, a general-protection exception occurs if application software attempts to execute PUSHFx or POPFx while VME is not enabled or the operand size is not 16-bit.
+  forms:
+  - mnemonic: PUSHF
+    opcode: 9C
+    description: Push the FLAGS word onto the stack.
+    volume: 3
+    page: 338
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      virtual_8086: X
+    cause: The I/O privilege level was less than 3 and either VME was not enabled or the operand size was not 16-bit.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - PUSHFD
+  - PUSHFQ
+  sources:
+  - volume: 3
+    pages:
+    - 338
+    - 339
+    title: PUSHF PUSHFD PUSHFQ
+  reference: Vol3[pp. 338-339]
+  related: POPF, POPFD, POPFQ

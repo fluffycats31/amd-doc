@@ -1,0 +1,85 @@
+- name: CMPSS
+  type: instruction
+  short_description: Compare Scalar Single-Precision Floating-Point
+  description: 'Compares a single-precision floating-point value in the low-order 32 bits of the first source operand with a single-precision floating-point value in the low-order 32 bits of the second source operand and writes the result to the low-order bits of the destination. When a comparison is TRUE, bits of the destination element are set; when a comparison is FALSE, bits of the destination element are cleared. Comparison type is specified by an immediate byte operand. Signed comparisons return TRUE only when both operands are valid numbers and the numbers have the relation specified by the type of comparison operation. Ordered comparison returns TRUE when both operands are valid numbers, or FALSE when either operand is a NaN. Unordered comparison returns TRUE only when one or both operands are NaN and FALSE otherwise. QNaN operands generate an Invalid Operation Exception (IE) only when the comparison type is not Equal, Unequal, Ordered, or Unordered. SNaN operands always generate
+    an IE. There are legacy and extended forms of the instruction: CMPSS The first source operand is an XMM register. The second source operand is another XMM register or a 32-bit memory location. The first source register is also the destination. Bits [127:32] of the destination are not affected. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. Bits [31:0] of the XMM destination are all set or all cleared based on the result of the comparison. Comparison type is specified by bits [2:0] of the immediate byte operand. VCMPSS The extended form of the instruction has two 128-bit encodings. VEX Encoding The first source operand is an XMM register. The second source operand is another XMM register or a 32-bit memory location. The destination is a third XMM register. Bits [127:32] of the destination are copied from bits [127:32] of the first source. Bits [512:128] of the ZMM/YMM register that corresponds to the destination are cleared. Bits [31:0]
+    of the XMM destination are all set or all cleared based on the result of the comparison. Comparison type is specified by bits [4:0] of the immediate byte operand. EVEX Encoding The first source operand is an XMM register. The second source operand is another XMM register or a 32-bit memory location. The destination is a K mask register. Bits [63:1] of the destination are cleared. Bit [0] of the destination is set or cleared based on the result of the comparison. Comparison type is specified by bits [4:0] of the immediate byte operand. If a K mask register is specified in EVEX.aaa, bit 0 of that register will be used to mask the result with zero masking - the effect is to AND mask bit 0 with the comparison result before it is written to the destination. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression. Immediate Operand Encoding (V)CMPSS uses immediate values similarly to the (V)CMPPD
+    instruction. See the documentation on "(V)CMPPD Immediate Operand Encoding" on page 82.'
+  forms:
+  - mnemonic: CMPSS xmm1, xmm2/mem32, imm8
+    opcode: F3 0F C2 /r ib
+    description: Compares single-precision floating-point values in the low-order 32 bits of xmm1 with corresponding values in xmm2 or mem32. Comparison type is determined by imm8. Writes comparison results to xmm1.
+    volume: 4
+    page: 147
+  support:
+  - form: CMPSS
+    subset: SSE
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  aliases:
+  - VCMPSS
+  sources:
+  - volume: 4
+    pages:
+    - 147
+    - 148
+    - 149
+    - 150
+    title: CMPSS VCMPSS
+  reference: Vol4[pp. 147-150]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)CMPPD, (V)CMPPS, (V)CMPSD, (V)COMISD, (V)COMISS, (V)UCOMISD, (V)UCOMISS

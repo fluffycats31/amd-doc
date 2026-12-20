@@ -1,0 +1,57 @@
+- name: SHA256MSG2
+  type: instruction
+  short_description: Message Intermediate 2
+  description: Performs the 2nd of two intermediate calculations necessary for the next four SHA256 message dwords. Temp0 ← SRC1[31:0] + Perm3( SRC2[95:64]) Temp1 ← SRC1[63:32] + Perm3( SRC2[127:96]) DEST[127:96] ← SRC1[127:96] + Perm3( Temp1) DEST[95:64] ← SRC1[95:64] + Perm3( Temp0) DEST[63:32] ← SRC1[63:32] + Perm3( SRC2[127:96]) DEST[31:0] ← SRC1[31:0] + Perm3( SRC2[95:624])
+  forms:
+  - mnemonic: SHA256MSG2 xmm1, xmm2/m128
+    opcode: 0F 38 CD /r
+    description: Calculate Message Intermediate 2
+    volume: 4
+    page: 810
+  support:
+  - form: SHA256MSG2
+    subset: SHA
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported by CPUID
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page Fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: A page fault resulted from the execution of the instruction
+  sources:
+  - volume: 4
+    pages:
+    - 810
+    - 811
+    title: SHA256MSG2
+  reference: Vol4[pp. 810-811]
+  related: SHA256RNDS2, SHA256MSG1

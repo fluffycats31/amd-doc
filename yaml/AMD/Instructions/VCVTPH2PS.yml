@@ -1,0 +1,101 @@
+- name: VCVTPH2PS
+  type: instruction
+  short_description: Convert Packed 16-Bit Floating-Point to
+  description: 'Converts packed half-precision floating point values to single-precision floating point values. A denormal source operand is converted to a normal result in the destination register. MXCSR.DAZ is ignored. VCVTPH2PS will not report a denormal exception. Because the full range of 16-bit floating-point encodings, including denormal encodings, can be represented exactly in single-precision format, rounding, inexact results, and denormalized results are not applicable. The operation of this instruction is illustrated in the following diagram. VCVTPH2PS 128-Bit src = xmm2/mem64 48 47 16 15 convert convert convert convert 0s dest = xmm1 VCVTPH2PS 256-Bit src = xmm2/ mem128 80 79 48 47 16 15 convert convert convert convert convert convert convert convert dest = ymm1 This extended-form instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts four packed half-precision floating-point values in the low-order 64 bits of an XMM register or in a 64-bit memory location,
+    or (for EVEX encoded VCVTPH2PSX) a broadcast 16-bit memory location to four packed single-precision floating-point values and writes the converted values to an XMM destination register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VCVTPH2PS xmm1, xmm2/mem64
+    opcode: C4 RXB.02 0.1111.0.01 13 /r
+    volume: 4
+    page: 942
+  - mnemonic: VCVTPH2PS ymm1, xmm2/mem128
+    opcode: C4 RXB.02 0.1111.1.01 13 /r
+    volume: 4
+    page: 942
+  - mnemonic: VCVTPH2PS zmm1 {k}{z}, ymm2 {sae}
+    opcode: 62 RXBR'.2 0.1111.01 z.rc.1.1.aaa 13 /r
+    volume: 4
+    page: 942
+  - mnemonic: VCVTPH2PS xmm1 {k}{z}, xmm2/mem64
+    opcode: 62 RXBR'.2 0.1111.01 z.00.0.1.aaa 13 /r
+    volume: 4
+    page: 942
+  - mnemonic: VCVTPH2PS ymm1 {k}{z}, xmm2/mem128
+    opcode: 62 RXBR'.2 0.1111.01 z.01.0.1.aaa 13 /r
+    volume: 4
+    page: 942
+  - mnemonic: VCVTPH2PS zmm1 {k}{z}, ymm2/mem256
+    opcode: 62 RXBR'.2 0.1111.01 z.10.0.1.aaa 13 /r
+    volume: 4
+    page: 942
+  support:
+  - form: VEX VCVTPH2PS
+    subset: F16C
+  - form: EVEX VCVTPH2PS 128-bit EVEX VCVTPH2PS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VCVTPH2PS 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: F
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: F
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: F
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: F
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: F
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: F
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD Floating-Point Exception, #XF'
+    modes:
+      protected: F
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid-operation exception (IE)
+    modes:
+      protected: F
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      protected: F
+    cause: A source operand was a denormal value.
+  - exception: Overflow exception (OE)
+    modes:
+      protected: F
+    cause: Rounded result too large to fit into the format of the destination operand.
+  - exception: Underflow exception (UE)
+    modes:
+      protected: F
+    cause: Rounded result too small to fit into the format of the destination operand.
+  - exception: Precision exception (PE)
+    modes:
+      protected: F
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - VCVTPH2PSX
+  sources:
+  - volume: 4
+    pages:
+    - 942
+    - 943
+    - 944
+    - 945
+    title: VCVTPH2PS VCVTPH2PSX
+  reference: Vol4[pp. 942-945]
+  flags:
+    mxcsr:
+      IE: M
+  related: VCVTPS2PH

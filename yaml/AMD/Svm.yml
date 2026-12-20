@@ -1,0 +1,3951 @@
+- name: SVM
+  type: group
+  description: AMD Secure Virtual Machine (SVM) VMCB/VMSA fields and exit codes defined in AMD64 APM Volume 2, Chapter 15 and Appendix C.
+  reference: Vol2[pp. 594, 596, 610, 614, 669, 671]
+  fields:
+  - name: VMCB_EXITINFO1_SMI
+    type: bitfield
+    size: 64
+    description: VMCB ExitInfo1 for SMI exit.
+    reference: Vol2[p. 610]
+    fields:
+    - name: SMISRC
+      bit: 0
+      description: SMI source (0 = internal, 1 = external)
+    - name: MCREDIR
+      bit: 1
+      description: 'action with SMI and #MC" on page 627)'
+    - name: SEG
+      bit: 10-12
+      description: Effective segment number (see Section 15.9)
+    - name: TYPE
+      bit: 32
+      description: Access Type (0 = OUT instruction, 1 = IN instruction)
+    - name: VAL
+      bit: 33
+      description: Valid (SMI was detected during an I/O instruction)
+    - name: STR
+      bit: 34
+      description: String based port access (INS, OUTS)
+    - name: REP
+      bit: 35
+      description: Repeated port access
+    - name: SZ8
+      bit: 36
+      description: 8-bit operand size
+    - name: SZ16
+      bit: 37
+      description: 16-bit operand size
+    - name: SZ32
+      bit: 38
+      description: 32-bit operand size
+    - name: A16
+      bit: 39
+      description: 16-bit address
+    - name: A32
+      bit: 40
+      description: 32-bit address
+    - name: A64
+      bit: 41
+      description: 64-bit address
+    - name: TF
+      bit: 43
+      description: EFLAGS TF value
+    - name: BRP
+      bit: 44-47
+      description: I/O breakpoint matches
+    - name: PORT
+      bit: 48-63
+      description: Intercepted I/O port
+  - name: VMCB_EXITINFO1_AVIC_INCOMPLETE_IPI
+    type: bitfield
+    size: 64
+    description: VMCB ExitInfo1 for AVIC incomplete IPI exit.
+    reference: Vol2[p. 669]
+    fields:
+    - name: ICRL_Value_written
+      bit: 0-31
+      description: to the vAPIC ICRL register.
+    - name: ICRH_Value_written
+      bit: 32-63
+      description: to the vAPIC ICRH register.
+  - name: VMCB_EXITINFO1_AVIC_NO_ACCEL
+    type: bitfield
+    size: 64
+    description: VMCB ExitInfo1 for AVIC no-acceleration exit.
+    reference: Vol2[p. 671]
+    fields:
+    - name: R_W_If_set_write
+      bit: 32
+      description: was attempted. If clear, read was attempted.
+  - name: VMCB_SEGMENT
+    type: struct
+    size: 128
+    tag: Packed
+    description: VMCB segment descriptor register (selector, attributes, limit, base).
+    reference: Vol2[pp. 594-595]
+    fields:
+    - name: SELECTOR
+      type: struct_field
+      size: 16
+    - name: ATTRIBUTES
+      type: struct_field
+      size: 16
+    - name: LIMIT
+      type: struct_field
+      size: 32
+    - name: BASE
+      type: struct_field
+      size: 64
+  - name: VMCB_INTERCEPT_VECTOR0
+    type: bitfield
+    size: 32
+    description: VMCB intercept vector 0 (CR0-CR15 read/write intercepts).
+    reference: Vol2[pp. 843-846]
+    fields:
+    - name: CR0_READ
+      bit: 0
+      description: Intercept reads of CR0.
+    - name: CR1_READ
+      bit: 1
+      description: Intercept reads of CR1.
+    - name: CR2_READ
+      bit: 2
+      description: Intercept reads of CR2.
+    - name: CR3_READ
+      bit: 3
+      description: Intercept reads of CR3.
+    - name: CR4_READ
+      bit: 4
+      description: Intercept reads of CR4.
+    - name: CR5_READ
+      bit: 5
+      description: Intercept reads of CR5.
+    - name: CR6_READ
+      bit: 6
+      description: Intercept reads of CR6.
+    - name: CR7_READ
+      bit: 7
+      description: Intercept reads of CR7.
+    - name: CR8_READ
+      bit: 8
+      description: Intercept reads of CR8.
+    - name: CR9_READ
+      bit: 9
+      description: Intercept reads of CR9.
+    - name: CR10_READ
+      bit: 10
+      description: Intercept reads of CR10.
+    - name: CR11_READ
+      bit: 11
+      description: Intercept reads of CR11.
+    - name: CR12_READ
+      bit: 12
+      description: Intercept reads of CR12.
+    - name: CR13_READ
+      bit: 13
+      description: Intercept reads of CR13.
+    - name: CR14_READ
+      bit: 14
+      description: Intercept reads of CR14.
+    - name: CR15_READ
+      bit: 15
+      description: Intercept reads of CR15.
+    - name: CR0_WRITE
+      bit: 16
+      description: Intercept writes of CR0.
+    - name: CR1_WRITE
+      bit: 17
+      description: Intercept writes of CR1.
+    - name: CR2_WRITE
+      bit: 18
+      description: Intercept writes of CR2.
+    - name: CR3_WRITE
+      bit: 19
+      description: Intercept writes of CR3.
+    - name: CR4_WRITE
+      bit: 20
+      description: Intercept writes of CR4.
+    - name: CR5_WRITE
+      bit: 21
+      description: Intercept writes of CR5.
+    - name: CR6_WRITE
+      bit: 22
+      description: Intercept writes of CR6.
+    - name: CR7_WRITE
+      bit: 23
+      description: Intercept writes of CR7.
+    - name: CR8_WRITE
+      bit: 24
+      description: Intercept writes of CR8.
+    - name: CR9_WRITE
+      bit: 25
+      description: Intercept writes of CR9.
+    - name: CR10_WRITE
+      bit: 26
+      description: Intercept writes of CR10.
+    - name: CR11_WRITE
+      bit: 27
+      description: Intercept writes of CR11.
+    - name: CR12_WRITE
+      bit: 28
+      description: Intercept writes of CR12.
+    - name: CR13_WRITE
+      bit: 29
+      description: Intercept writes of CR13.
+    - name: CR14_WRITE
+      bit: 30
+      description: Intercept writes of CR14.
+    - name: CR15_WRITE
+      bit: 31
+      description: Intercept writes of CR15.
+  - name: VMCB_INTERCEPT_VECTOR1
+    type: bitfield
+    size: 32
+    description: VMCB intercept vector 1 (DR0-DR15 read/write intercepts).
+    reference: Vol2[pp. 843-846]
+    fields:
+    - name: DR0_READ
+      bit: 0
+      description: Intercept reads of DR0.
+    - name: DR1_READ
+      bit: 1
+      description: Intercept reads of DR1.
+    - name: DR2_READ
+      bit: 2
+      description: Intercept reads of DR2.
+    - name: DR3_READ
+      bit: 3
+      description: Intercept reads of DR3.
+    - name: DR4_READ
+      bit: 4
+      description: Intercept reads of DR4.
+    - name: DR5_READ
+      bit: 5
+      description: Intercept reads of DR5.
+    - name: DR6_READ
+      bit: 6
+      description: Intercept reads of DR6.
+    - name: DR7_READ
+      bit: 7
+      description: Intercept reads of DR7.
+    - name: DR8_READ
+      bit: 8
+      description: Intercept reads of DR8.
+    - name: DR9_READ
+      bit: 9
+      description: Intercept reads of DR9.
+    - name: DR10_READ
+      bit: 10
+      description: Intercept reads of DR10.
+    - name: DR11_READ
+      bit: 11
+      description: Intercept reads of DR11.
+    - name: DR12_READ
+      bit: 12
+      description: Intercept reads of DR12.
+    - name: DR13_READ
+      bit: 13
+      description: Intercept reads of DR13.
+    - name: DR14_READ
+      bit: 14
+      description: Intercept reads of DR14.
+    - name: DR15_READ
+      bit: 15
+      description: Intercept reads of DR15.
+    - name: DR0_WRITE
+      bit: 16
+      description: Intercept writes of DR0.
+    - name: DR1_WRITE
+      bit: 17
+      description: Intercept writes of DR1.
+    - name: DR2_WRITE
+      bit: 18
+      description: Intercept writes of DR2.
+    - name: DR3_WRITE
+      bit: 19
+      description: Intercept writes of DR3.
+    - name: DR4_WRITE
+      bit: 20
+      description: Intercept writes of DR4.
+    - name: DR5_WRITE
+      bit: 21
+      description: Intercept writes of DR5.
+    - name: DR6_WRITE
+      bit: 22
+      description: Intercept writes of DR6.
+    - name: DR7_WRITE
+      bit: 23
+      description: Intercept writes of DR7.
+    - name: DR8_WRITE
+      bit: 24
+      description: Intercept writes of DR8.
+    - name: DR9_WRITE
+      bit: 25
+      description: Intercept writes of DR9.
+    - name: DR10_WRITE
+      bit: 26
+      description: Intercept writes of DR10.
+    - name: DR11_WRITE
+      bit: 27
+      description: Intercept writes of DR11.
+    - name: DR12_WRITE
+      bit: 28
+      description: Intercept writes of DR12.
+    - name: DR13_WRITE
+      bit: 29
+      description: Intercept writes of DR13.
+    - name: DR14_WRITE
+      bit: 30
+      description: Intercept writes of DR14.
+    - name: DR15_WRITE
+      bit: 31
+      description: Intercept writes of DR15.
+  - name: VMCB_INTERCEPT_VECTOR2
+    type: bitfield
+    size: 32
+    description: VMCB intercept vector 2 (exception vectors 0-31).
+    reference: Vol2[pp. 843-846]
+    fields:
+    - name: VECTOR_0
+      bit: 0
+      description: Intercept exception vector 0.
+    - name: VECTOR_1
+      bit: 1
+      description: Intercept exception vector 1.
+    - name: VECTOR_2
+      bit: 2
+      description: Intercept exception vector 2.
+    - name: VECTOR_3
+      bit: 3
+      description: Intercept exception vector 3.
+    - name: VECTOR_4
+      bit: 4
+      description: Intercept exception vector 4.
+    - name: VECTOR_5
+      bit: 5
+      description: Intercept exception vector 5.
+    - name: VECTOR_6
+      bit: 6
+      description: Intercept exception vector 6.
+    - name: VECTOR_7
+      bit: 7
+      description: Intercept exception vector 7.
+    - name: VECTOR_8
+      bit: 8
+      description: Intercept exception vector 8.
+    - name: VECTOR_9
+      bit: 9
+      description: Intercept exception vector 9.
+    - name: VECTOR_10
+      bit: 10
+      description: Intercept exception vector 10.
+    - name: VECTOR_11
+      bit: 11
+      description: Intercept exception vector 11.
+    - name: VECTOR_12
+      bit: 12
+      description: Intercept exception vector 12.
+    - name: VECTOR_13
+      bit: 13
+      description: Intercept exception vector 13.
+    - name: VECTOR_14
+      bit: 14
+      description: Intercept exception vector 14.
+    - name: VECTOR_15
+      bit: 15
+      description: Intercept exception vector 15.
+    - name: VECTOR_16
+      bit: 16
+      description: Intercept exception vector 16.
+    - name: VECTOR_17
+      bit: 17
+      description: Intercept exception vector 17.
+    - name: VECTOR_18
+      bit: 18
+      description: Intercept exception vector 18.
+    - name: VECTOR_19
+      bit: 19
+      description: Intercept exception vector 19.
+    - name: VECTOR_20
+      bit: 20
+      description: Intercept exception vector 20.
+    - name: VECTOR_21
+      bit: 21
+      description: Intercept exception vector 21.
+    - name: VECTOR_22
+      bit: 22
+      description: Intercept exception vector 22.
+    - name: VECTOR_23
+      bit: 23
+      description: Intercept exception vector 23.
+    - name: VECTOR_24
+      bit: 24
+      description: Intercept exception vector 24.
+    - name: VECTOR_25
+      bit: 25
+      description: Intercept exception vector 25.
+    - name: VECTOR_26
+      bit: 26
+      description: Intercept exception vector 26.
+    - name: VECTOR_27
+      bit: 27
+      description: Intercept exception vector 27.
+    - name: VECTOR_28
+      bit: 28
+      description: Intercept exception vector 28.
+    - name: VECTOR_29
+      bit: 29
+      description: Intercept exception vector 29.
+    - name: VECTOR_30
+      bit: 30
+      description: Intercept exception vector 30.
+    - name: VECTOR_31
+      bit: 31
+      description: Intercept exception vector 31.
+  - name: VMCB_INTERCEPT_VECTOR3
+    type: bitfield
+    size: 32
+    description: VMCB intercept vector 3 (miscellaneous instruction intercepts).
+    reference: Vol2[pp. 843-846]
+    fields:
+    - name: INTR
+      bit: 0
+      description: Intercept INTR (physical maskable interrupt).
+    - name: NMI
+      bit: 1
+      description: Intercept NMI.
+    - name: SMI
+      bit: 2
+      description: Intercept SMI.
+    - name: INIT
+      bit: 3
+      description: Intercept INIT.
+    - name: VINTR
+      bit: 4
+      description: Intercept VINTR (virtual maskable interrupt).
+    - name: CR0_WRITE
+      bit: 5
+      description: Intercept CR0 writes that change bits other than CR0.TS or CR0.MP.
+    - name: IDTR_READ
+      bit: 6
+      description: Intercept reads of IDTR.
+    - name: GDTR_READ
+      bit: 7
+      description: Intercept reads of GDTR.
+    - name: LDTR_READ
+      bit: 8
+      description: Intercept reads of LDTR.
+    - name: TR_READ
+      bit: 9
+      description: Intercept reads of TR.
+    - name: IDTR_WRITE
+      bit: 10
+      description: Intercept writes of IDTR.
+    - name: GDTR_WRITE
+      bit: 11
+      description: Intercept writes of GDTR.
+    - name: LDTR_WRITE
+      bit: 12
+      description: Intercept writes of LDTR.
+    - name: TR_WRITE
+      bit: 13
+      description: Intercept writes of TR.
+    - name: RDTSC
+      bit: 14
+      description: Intercept RDTSC instruction.
+    - name: RDPMC
+      bit: 15
+      description: Intercept RDPMC instruction.
+    - name: PUSHF
+      bit: 16
+      description: Intercept PUSHF instruction.
+    - name: POPF
+      bit: 17
+      description: Intercept POPF instruction.
+    - name: CPUID
+      bit: 18
+      description: Intercept CPUID instruction.
+    - name: RSM
+      bit: 19
+      description: Intercept RSM instruction.
+    - name: IRET
+      bit: 20
+      description: Intercept IRET instruction.
+    - name: INTN
+      bit: 21
+      description: Intercept INTn instruction.
+    - name: INVD
+      bit: 22
+      description: Intercept INVD instruction.
+    - name: PAUSE
+      bit: 23
+      description: Intercept PAUSE instruction.
+    - name: HLT
+      bit: 24
+      description: Intercept HLT instruction.
+    - name: INVLPG
+      bit: 25
+      description: Intercept INVLPG instruction.
+    - name: INVLPGA
+      bit: 26
+      description: Intercept INVLPGA instruction.
+    - name: IOIO_PROT
+      bit: 27
+      description: 'IOIO PROT: intercept IN/OUT accesses to selected ports.'
+    - name: MSR_PROT
+      bit: 28
+      description: 'MSR PROT: intercept RDMSR or WRMSR accesses to selected MSRs.'
+    - name: TASK_SWITCH
+      bit: 29
+      description: Intercept task switches.
+    - name: FERR_FREEZE
+      bit: 30
+      description: 'FERR FREEZE: intercept processor freezing during legacy FERR handling.'
+    - name: SHUTDOWN
+      bit: 31
+      description: Intercept shutdown events.
+  - name: VMCB_INTERCEPT_VECTOR4
+    type: bitfield
+    size: 32
+    description: VMCB intercept vector 4 (SVM and system instruction intercepts).
+    reference: Vol2[pp. 843-846]
+    fields:
+    - name: VMRUN
+      bit: 0
+      description: Intercept VMRUN instruction.
+    - name: VMMCALL
+      bit: 1
+      description: Intercept VMMCALL instruction.
+    - name: VMLOAD
+      bit: 2
+      description: Intercept VMLOAD instruction.
+    - name: VMSAVE
+      bit: 3
+      description: Intercept VMSAVE instruction.
+    - name: STGI
+      bit: 4
+      description: Intercept STGI instruction.
+    - name: CLGI
+      bit: 5
+      description: Intercept CLGI instruction.
+    - name: SKINIT
+      bit: 6
+      description: Intercept SKINIT instruction.
+    - name: RDTSCP
+      bit: 7
+      description: Intercept RDTSCP instruction.
+    - name: ICEBP
+      bit: 8
+      description: Intercept ICEBP instruction.
+    - name: WBINVD
+      bit: 9
+      description: Intercept WBINVD and WBNOINVD instructions.
+    - name: MONITOR
+      bit: 10
+      description: Intercept MONITOR/MONITORX instruction.
+    - name: MWAIT
+      bit: 11
+      description: Intercept MWAIT/MWAITX instruction unconditionally.
+    - name: MWAIT_ARMED
+      bit: 12
+      description: Intercept MWAIT/MWAITX if monitor hardware is armed.
+    - name: XSETBV
+      bit: 13
+      description: Intercept XSETBV instruction.
+    - name: RDPRU
+      bit: 14
+      description: Intercept RDPRU instruction.
+    - name: EFER_WRITE_TRAP
+      bit: 15
+      description: Intercept EFER writes (trap).
+    - name: CR0_WRITE_TRAP
+      bit: 16
+      description: Intercept CR0 writes (trap).
+    - name: CR3_WRITE_TRAP
+      bit: 19
+      description: Intercept CR3 writes (trap).
+    - name: CR4_WRITE_TRAP
+      bit: 20
+      description: Intercept CR4 writes (trap).
+  - name: VMCB_INTERCEPT_VECTOR5
+    type: bitfield
+    size: 32
+    description: VMCB intercept vector 5 (INVLPGB/INVPCID/bus lock intercepts).
+    reference: Vol2[pp. 843-846]
+    fields:
+    - name: INVLPGB_ALL
+      bit: 0
+      description: Intercept all INVLPGB instructions.
+    - name: INVLPGB_ILLEGAL
+      bit: 1
+      description: Intercept only illegally specified INVLPGB instructions.
+    - name: INVPCID
+      bit: 2
+      description: Intercept INVPCID instruction.
+    - name: MCOMMIT
+      bit: 3
+      description: Intercept MCOMMIT instruction.
+    - name: TLBSYNC
+      bit: 4
+      description: Intercept TLBSYNC instruction.
+    - name: BUS_LOCK
+      bit: 5
+      description: Intercept bus lock operations when Bus Lock Threshold Counter is 0.
+    - name: HLT_VIRTUAL_INTERRUPT
+      bit: 6
+      description: Intercept HLT if a virtual interrupt is not pending.
+  - name: VMCB_ASID_TLB_CONTROL
+    type: bitfield
+    size: 64
+    description: VMCB ASID and TLB control field.
+    reference: Vol2[p. 846]
+    fields:
+    - name: ASID
+      bit: 0-31
+      description: Address space identifier.
+    - name: TLB_CONTROL
+      bit: 32-39
+      description: 'TLB control: 0=do nothing, 1=flush entire TLB on VMRUN, 3=flush this guest''s TLB entries, 7=flush this guest''s non-global TLB entries.'
+    - name: ALLOW_LARGER_RAP
+      bit: 40
+      description: 'Allow larger RAP: RAP size is 32 when 0, or CPUID Fn8000_0021_EBX[RapSize] when 1.'
+    - name: CLEAR_RAP
+      bit: 41
+      description: Clear RAP on VMRUN.
+  - name: VMCB_VIRQ
+    type: bitfield
+    size: 64
+    description: VMCB virtual interrupt control field.
+    reference: Vol2[p. 846]
+    fields:
+    - name: V_TPR
+      bit: 0-7
+      description: Virtual TPR.
+    - name: V_IRQ
+      bit: 8
+      description: Virtual IRQ.
+    - name: VGIF
+      bit: 9
+      description: Virtual GIF.
+    - name: V_NMI
+      bit: 11
+      description: Virtual NMI.
+    - name: V_NMI_MASK
+      bit: 12
+      description: Virtual NMI mask.
+    - name: V_INTR_PRIO
+      bit: 16-19
+      description: Virtual interrupt priority.
+    - name: V_IGN_TPR
+      bit: 20
+      description: Ignore TPR.
+    - name: V_INTR_MASKING
+      bit: 24
+      description: Virtual interrupt masking.
+    - name: VGIF_EN
+      bit: 25
+      description: Virtual GIF enable.
+    - name: V_NMI_ENABLE
+      bit: 26
+      description: Virtual NMI enable.
+    - name: X2AVIC_ENABLE
+      bit: 30
+      description: x2AVIC enable.
+    - name: AVIC_ENABLE
+      bit: 31
+      description: AVIC enable.
+    - name: V_INTR_VECTOR
+      bit: 32-39
+      description: Virtual interrupt vector.
+  - name: VMCB_CONTROL_FLAGS
+    type: bitfield
+    size: 64
+    description: VMCB control flags.
+    reference: Vol2[p. 847]
+    fields:
+    - name: INTERRUPT_SHADOW
+      bit: 0
+      description: Interrupt shadow.
+    - name: GUEST_INTERRUPT_MASK
+      bit: 1
+      description: Guest interrupt mask.
+  - name: VMCB_NP_FLAGS
+    type: bitfield
+    size: 64
+    description: VMCB nested paging and SEV flags.
+    reference: Vol2[p. 847]
+    fields:
+    - name: NP_ENABLE
+      bit: 0
+      description: Nested paging enable.
+    - name: SEV_ENABLE
+      bit: 1
+      description: SEV enable.
+    - name: SEV_ES_ENABLE
+      bit: 2
+      description: SEV-ES enable.
+    - name: GMET
+      bit: 3
+      description: Guest mode execute trap.
+    - name: SSS_CHECK_EN
+      bit: 4
+      description: SSS check enable.
+    - name: VTE
+      bit: 5
+      description: Virtual Transparent Encryption.
+    - name: ROGPT_EN
+      bit: 6
+      description: Read-only guest page table enable.
+    - name: INVLPGB_EN
+      bit: 7
+      description: INVLPGB/TLBSYNC enable.
+    - name: GAAT_EN
+      bit: 8
+      description: GAAT enable.
+    - name: PAGING_WRITE_EN
+      bit: 9
+      description: Paging write enable.
+    - name: VERIFY_PAGING_WRITE_EN
+      bit: 10
+      description: Verify paging write enable.
+    - name: PML_EN
+      bit: 11
+      description: Page modification logging enable.
+  - name: VMCB_AVIC_BAR
+    type: bitfield
+    size: 64
+    description: VMCB AVIC APIC base address field.
+    reference: Vol2[p. 847]
+    fields:
+    - name: APIC_BAR
+      bit: 0-51
+      description: AVIC APIC base address.
+  - name: VMCB_EVENTINJ
+    type: bitfield
+    size: 64
+    description: VMCB event injection field.
+    reference: Vol2[pp. 618-619]
+    fields:
+    - name: VECTOR
+      bit: 0-7
+      description: IDT vector of the interrupt or exception.
+    - name: TYPE
+      bit: 8-10
+      description: 'Event type: 0=INTR, 2=NMI, 3=exception, 4=software interrupt.'
+    - name: EV
+      bit: 11
+      description: Error code valid.
+    - name: V
+      bit: 31
+      description: Event valid.
+    - name: ERRORCODE
+      bit: 32-63
+      description: Error code to push if EV is set.
+  - name: VMCB_MISC_FLAGS
+    type: bitfield
+    size: 64
+    description: VMCB miscellaneous virtualization flags.
+    reference: Vol2[p. 848]
+    fields:
+    - name: LBR_VIRT_EN
+      bit: 0
+      description: LBR virtualization enable.
+    - name: VMSAVE_VMLOAD_VIRT_EN
+      bit: 1
+      description: VMSAVE/VMLOAD virtualization enable.
+    - name: IBS_VIRT_EN
+      bit: 2
+      description: IBS virtualization enable.
+    - name: PMC_VIRT_EN
+      bit: 3
+      description: PMC virtualization enable.
+  - name: VMCB_AVIC_APIC_BACKING_PAGE
+    type: bitfield
+    size: 64
+    description: VMCB AVIC APIC backing page pointer.
+    reference: Vol2[p. 848]
+    fields:
+    - name: APIC_BACKING_PAGE
+      bit: 0-51
+      description: AVIC APIC backing page physical address.
+  - name: VMCB_AVIC_LOGICAL_TABLE
+    type: bitfield
+    size: 64
+    description: VMCB AVIC logical table pointer.
+    reference: Vol2[p. 848]
+    fields:
+    - name: POINTER
+      bit: 12-51
+      description: AVIC logical table pointer.
+  - name: VMCB_AVIC_PHYSICAL_TABLE
+    type: bitfield
+    size: 64
+    description: VMCB AVIC physical table pointer.
+    reference: Vol2[p. 848]
+    fields:
+    - name: PHYSICAL_MAX_INDEX
+      bit: 0-11
+      description: Maximum physical table index.
+    - name: POINTER
+      bit: 12-51
+      description: AVIC physical table pointer.
+  - name: VMCB_VMSA_POINTER
+    type: bitfield
+    size: 64
+    description: VMCB VMSA pointer.
+    reference: Vol2[p. 848]
+    fields:
+    - name: POINTER
+      bit: 12-51
+      description: VMSA page pointer.
+  - name: VMCB_VMGEXIT_CPL
+    type: bitfield
+    size: 64
+    description: VMCB VMGEXIT guest CPL.
+    reference: Vol2[p. 848]
+    fields:
+    - name: CPL
+      bit: 0-7
+      description: Guest CPL at VMGEXIT.
+  - name: VMCB_BUS_LOCK_THRESHOLD_COUNTER
+    type: bitfield
+    size: 64
+    description: VMCB bus lock threshold counter.
+    reference: Vol2[p. 848]
+    fields:
+    - name: COUNT
+      bit: 0-15
+      description: Bus lock threshold count.
+  - name: VMCB_GAAT_POINTER
+    type: bitfield
+    size: 64
+    description: VMCB GAAT pointer.
+    reference: Vol2[p. 848]
+    fields:
+    - name: PWT
+      bit: 3
+      description: Page write-through.
+    - name: PCD
+      bit: 4
+      description: Page cache disable.
+    - name: POINTER
+      bit: 12-51
+      description: GAAT pointer.
+  - name: VMCB_GAAT_PREFIX
+    type: bitfield
+    size: 64
+    description: VMCB GAAT prefix.
+    reference: Vol2[p. 848]
+    fields:
+    - name: PREFIX_WIDTH
+      bit: 0-5
+      description: GAAT prefix width.
+  - name: VMCB_UPDATE_IRR
+    type: bitfield
+    size: 32
+    description: VMCB update IRR control.
+    reference: Vol2[p. 848]
+    fields:
+    - name: UPDATE_IRR
+      bit: 0
+      description: Update IRR.
+  - name: VMCB_ALLOWED_SEV_FEATURES
+    type: bitfield
+    size: 64
+    description: VMCB allowed SEV features.
+    reference: Vol2[p. 849]
+    fields:
+    - name: FEATURES
+      bit: 0-61
+      description: Allowed SEV features mask.
+    - name: ENABLE
+      bit: 63
+      description: Enable allowed SEV features.
+  - name: VMCB_GUEST_SEV_FEATURES
+    type: bitfield
+    size: 64
+    description: VMCB guest SEV features.
+    reference: Vol2[p. 849]
+    fields:
+    - name: FEATURES
+      bit: 0-61
+      description: Guest SEV features.
+  - name: VMCB_CLEAN
+    type: bitfield
+    size: 64
+    description: VMCB clean bits controlling which state VMRUN reloads.
+    reference: Vol2[pp. 613-614]
+    fields:
+    - name: INTERCEPTS
+      bit: 0
+      description: All intercept vectors, TSC offset, and pause filter fields are clean.
+    - name: IOPM
+      bit: 1
+      description: IOMSRPM (IOPM_BASE and MSRPM_BASE) is clean.
+    - name: ASID
+      bit: 2
+      description: ASID is clean.
+    - name: TPR
+      bit: 3
+      description: V_TPR, V_IRQ, V_INTR_PRIO, V_IGN_TPR, V_INTR_MASKING, V_INTR_VECTOR, V_NMI, and V_NMI_MASK (offsets 60h-67h) are clean.
+    - name: NP
+      bit: 4
+      description: Nested paging state (NCR3 and G_PAT) is clean.
+    - name: CRX
+      bit: 5
+      description: CR0, CR3, CR4, and EFER are clean.
+    - name: DRX
+      bit: 6
+      description: DR6 and DR7 are clean.
+    - name: DT
+      bit: 7
+      description: GDT/IDT limit and base are clean.
+    - name: SEG
+      bit: 8
+      description: CS/DS/SS/ES selector/base/limit/attributes and CPL are clean.
+    - name: CR2
+      bit: 9
+      description: CR2 is clean.
+    - name: LBR
+      bit: 10
+      description: DebugCtl MSR and br_from/to and lastint_from/to are clean.
+    - name: AVIC
+      bit: 11
+      description: AVIC APIC_BAR and AVIC APIC backing page, logical table, and physical table pointers are clean.
+    - name: CET
+      bit: 12
+      description: S_CET, SSP, and ISST_ADDR are clean.
+  - name: VMCB_EXITINTINFO
+    type: bitfield
+    size: 64
+    description: Exit interrupt information field saved on VMEXIT.
+    reference: Vol2[pp. 594-596]
+    fields:
+    - name: VECTOR
+      bit: 0-7
+      description: Interrupt vector.
+    - name: TYPE
+      bit: 8-10
+      description: 'Interrupt type: 0=external interrupt, 2=NMI, 3=exception, 4=software interrupt.'
+    - name: EV
+      bit: 11
+      description: Error code valid.
+    - name: V
+      bit: 31
+      description: Event valid.
+    - name: ERRORCODE
+      bit: 32-63
+      description: Error code.
+  - name: VMCB_EXITCODE
+    type: bitfield
+    size: 64
+    description: VMCB exit code field.
+    reference: Vol2[p. 847]
+    fields:
+    - name: EXITCODE
+      bit: 0-63
+      description: VMEXIT code; see SVM_EXIT_CODE.
+  - name: VMCB_EXITINFO1_NPF
+    type: bitfield
+    size: 64
+    description: VMCB EXITINFO1 for nested page fault (NPF) exits.
+    reference: Vol2[pp. 640, 700]
+    fields:
+    - name: P
+      bit: 0
+      description: Nested page was present.
+    - name: RW
+      bit: 1
+      description: Nested page table level access was a write.
+    - name: US
+      bit: 2
+      description: Nested page table level access was a user access.
+    - name: RSV
+      bit: 3
+      description: Reserved bits were set in the nested page table entry.
+    - name: ID
+      bit: 4
+      description: Nested page table level access was a code read.
+    - name: SS
+      bit: 6
+      description: Fault was caused by a shadow stack access.
+    - name: RMP
+      bit: 31
+      description: RMP or VMPL check failure (page-fault error bit 31).
+    - name: FINAL_GPA
+      bit: 32
+      description: Fault occurred while translating the final guest physical address.
+    - name: GUEST_PAGE_TABLE
+      bit: 33
+      description: Fault occurred while translating the guest page tables.
+    - name: ENC
+      bit: 34
+      description: Guest's effective C-bit was 1.
+    - name: SIZEM
+      bit: 35
+      description: Size mismatch between PVALIDATE or RMPADJUST and the RMP.
+    - name: VMPL
+      bit: 36
+      description: Fault was caused by a VMPL permission check failure.
+    - name: SSS
+      bit: 37
+      description: Supervisor shadow stack page, or VMPL permission mask SSS value when VmplSSS is enabled.
+    - name: VPW
+      bit: 38
+      description: Fault was caused by a verify paging-write check.
+  - name: VMCB_EXITINFO2_AVIC_INCOMPLETE_IPI
+    type: bitfield
+    size: 64
+    description: VMCB EXITINFO2 for AVIC incomplete IPI exits.
+    reference: Vol2[p. 669]
+    fields:
+    - name: INDEX
+      bit: 0-11
+      description: Logical or physical table entry index for failure IDs 1-3.
+    - name: ID
+      bit: 32-63
+      description: IPI delivery failure cause; see AVIC_INCOMPLETE_IPI_ID.
+  - name: VMCB_EXITINFO2_AVIC_NOACCEL
+    type: bitfield
+    size: 64
+    description: VMCB EXITINFO2 for AVIC no-acceleration exits.
+    reference: Vol2[p. 671]
+    fields:
+    - name: VECTOR
+      bit: 0-7
+      description: Highest in-service vector for an attempted EOI; otherwise undefined.
+  - name: AVIC_DOORBELL
+    type: bitfield
+    size: 64
+    description: AVIC doorbell register (MSR C001_011Bh).
+    reference: Vol2[p. 668]
+    fields:
+    - name: PHYSICAL_APIC_ID
+      bit: 0-7
+      description: Physical APIC ID of the target physical core.
+  - name: AVIC_PHYSICAL_TABLE_ENTRY
+    type: bitfield
+    size: 64
+    description: AVIC physical APIC ID table entry.
+    reference: Vol2[p. 661]
+    fields:
+    - name: HOST_PHYSICAL_APIC_ID
+      bit: 0-11
+      description: Physical APIC ID of the physical core hosting the virtual processor.
+    - name: BACKING_PAGE_POINTER
+      bit: 12-51
+      description: 4-Kbyte aligned host physical address of the vAPIC backing page.
+    - name: IR
+      bit: 62
+      description: 'IsRunning: virtual processor is scheduled on a physical core.'
+    - name: V
+      bit: 63
+      description: Valid table entry.
+  - name: AVIC_LOGICAL_TABLE_ENTRY
+    type: bitfield
+    size: 32
+    description: AVIC logical APIC ID table entry.
+    reference: Vol2[p. 663]
+    fields:
+    - name: GUEST_PHYSICAL_APIC_ID
+      bit: 0-7
+      description: Guest physical APIC ID.
+    - name: V
+      bit: 31
+      description: Valid table entry.
+  - name: VMPL
+    type: bitfield
+    size: 8
+    description: VMSA VMPL field.
+    reference: Vol2[p. 696]
+    fields:
+    - name: VMPL
+      bit: 0-7
+      description: Virtual Machine Privilege Level (0 is most privileged).
+  - name: VMPL_PERMISSION
+    type: bitfield
+    size: 8
+    description: VMPL permission mask in an RMP entry (Table 15-36).
+    reference: Vol2[p. 696]
+    fields:
+    - name: RD
+      bit: 0
+      description: 'Read permission (0: reads cause #VMEXIT(NPF), 1: allowed).'
+    - name: WR
+      bit: 1
+      description: 'Write permission (0: writes cause #VMEXIT(NPF), 1: allowed).'
+    - name: XU
+      bit: 2
+      description: User-mode execute permission.
+    - name: XS
+      bit: 3
+      description: Supervisor-mode execute permission.
+    - name: SSS
+      bit: 4
+      description: Supervisor shadow stack access permission.
+  - name: RMP_SEGMENT_TABLE_ENTRY
+    type: bitfield
+    size: 64
+    description: Segmented RMP segment table entry (Figure 15-34).
+    reference: Vol2[p. 715]
+    fields:
+    - name: COVERED_SIZE
+      bit: 0-19
+      description: Segment size covered by the RMP in Gbytes; 0 means not covered.
+    - name: SEG_RMP_BASE
+      bit: 20-51
+      description: Pointer to the RMP for the covered memory segment.
+  - name: AVIC_INCOMPLETE_IPI_ID
+    type: enum
+    description: AVIC incomplete IPI delivery failure cause (Table 15-27).
+    reference: Vol2[p. 670]
+    fields:
+    - name: INVALID_INTERRUPT_TYPE
+      value: 0
+      description: Trigger mode is level or destination type is unsupported.
+    - name: IPI_TARGET_NOT_RUNNING
+      value: 1
+      description: IsRunning bit of the target virtual processor is not set.
+    - name: INVALID_IPI_TARGET
+      value: 2
+      description: Target is not covered by the physical or logical ID table.
+    - name: INVALID_BACKING_PAGE_POINTER
+      value: 3
+      description: Physical APIC ID table entry contains an invalid backing page pointer.
+    - name: INVALID_IPI_VECTOR
+      value: 4
+      description: Vector for the IPI is less than 16.
+    - name: UNACCELERATED_IPI
+      value: 5
+      description: Destination shorthand is not Self (Secure AVIC).
+  - name: SEV_FEATURES
+    type: bitfield
+    size: 64
+    description: VMSA guest-controlled SEV features field.
+    reference: Vol2[p. 857]
+    fields:
+    - name: SNP_ACTIVE
+      bit: 0
+      description: SNP active.
+    - name: VTOM
+      bit: 1
+      description: Virtual TOM enabled.
+    - name: REFLECT_VC
+      bit: 2
+      description: 'Reflect #VC.'
+    - name: RESTRICTED_INJECTION
+      bit: 3
+      description: Restricted injection.
+    - name: ALTERNATE_INJECTION
+      bit: 4
+      description: Alternate injection.
+    - name: DEBUG_VIRTUALIZATION
+      bit: 5
+      description: Debug virtualization.
+    - name: PREVENT_HOST_IBS
+      bit: 6
+      description: Prevent host IBS.
+    - name: BTB_ISOLATION
+      bit: 7
+      description: BTB isolation.
+    - name: VMPL_SSS
+      bit: 8
+      description: VMPL supervisor shadow stack.
+    - name: SECURE_TSC
+      bit: 9
+      description: Secure TSC.
+    - name: VMGEXIT_PARAMETER
+      bit: 10
+      description: VMGEXIT parameter.
+    - name: PMC_VIRTUALIZATION
+      bit: 11
+      description: PMC virtualization.
+    - name: IBS_VIRTUALIZATION
+      bit: 12
+      description: IBS virtualization.
+    - name: GUEST_INTERCEPT_CTL
+      bit: 13
+      description: Guest intercept control.
+    - name: VMSA_REG_PROT
+      bit: 14
+      description: VMSA register protection.
+    - name: SMT_PROTECTION
+      bit: 15
+      description: SMT protection.
+    - name: SECURE_AVIC
+      bit: 16
+      description: Secure AVIC.
+    - name: ENHANCED_SMT_PROTECTION
+      bit: 17
+      description: Enhanced SMT protection.
+    - name: IBPB_ON_ENTRY
+      bit: 21
+      description: IBPB on entry.
+  - name: VMSA_VINTR_CTRL
+    type: bitfield
+    size: 64
+    description: VMSA virtual interrupt control field.
+    reference: Vol2[p. 858]
+    fields:
+    - name: V_TPR
+      bit: 0-7
+      description: Virtual TPR.
+    - name: V_IRQ
+      bit: 8
+      description: Virtual interrupt request.
+    - name: VGIF
+      bit: 9
+      description: Virtual GIF.
+    - name: INT_SHADOW
+      bit: 10
+      description: Interrupt shadow.
+    - name: V_NMI
+      bit: 11
+      description: Virtual NMI.
+    - name: V_NMI_MASK
+      bit: 12
+      description: Virtual NMI mask.
+    - name: V_INTR_PRIO
+      bit: 16-19
+      description: Virtual interrupt priority.
+    - name: V_IGN_TPR
+      bit: 20
+      description: Ignore TPR.
+    - name: V_NMI_ENABLE
+      bit: 26
+      description: Virtual NMI enable.
+    - name: V_INTR_VECTOR
+      bit: 32-39
+      description: Virtual interrupt vector.
+    - name: BUSY
+      bit: 63
+      description: VINTR_CTRL busy.
+  - name: VMSA_INTERCEPT_MSR_VEC0
+    type: bitfield
+    size: 64
+    description: VMSA MSR intercept vector 0 (Table B-5).
+    reference: Vol2[pp. 860-863]
+    fields:
+    - name: RDMSR_FS_BASE
+      bit: 0
+      description: Intercept RDMSR of FS BASE (C000 0100h).
+    - name: WRMSR_FS_BASE
+      bit: 1
+      description: Intercept WRMSR of FS BASE (C000 0100h).
+    - name: RDMSR_GS_BASE
+      bit: 2
+      description: Intercept RDMSR of GS BASE (C000 0101h).
+    - name: WRMSR_GS_BASE
+      bit: 3
+      description: Intercept WRMSR of GS BASE (C000 0101h).
+    - name: RDMSR_KERNEL_GS_BASE
+      bit: 4
+      description: Intercept RDMSR of KERNEL GS BASE (C000 0102h).
+    - name: WRMSR_KERNEL_GS_BASE
+      bit: 5
+      description: Intercept WRMSR of KERNEL GS BASE (C000 0102h).
+    - name: RDMSR_EFER
+      bit: 6
+      description: Intercept RDMSR of EFER (C000 0080h).
+    - name: WRMSR_EFER
+      bit: 7
+      description: Intercept WRMSR of EFER (C000 0080h).
+    - name: RDMSR_STAR
+      bit: 8
+      description: Intercept RDMSR of STAR (C000 0081h).
+    - name: WRMSR_STAR
+      bit: 9
+      description: Intercept WRMSR of STAR (C000 0081h).
+    - name: RDMSR_LSTAR
+      bit: 10
+      description: Intercept RDMSR of LSTAR (C000 0082h).
+    - name: WRMSR_LSTAR
+      bit: 11
+      description: Intercept WRMSR of LSTAR (C000 0082h).
+    - name: RDMSR_CSTAR
+      bit: 12
+      description: Intercept RDMSR of CSTAR (C000 0083h).
+    - name: WRMSR_CSTAR
+      bit: 13
+      description: Intercept WRMSR of CSTAR (C000 0083h).
+    - name: RDMSR_SF_MASK
+      bit: 14
+      description: Intercept RDMSR of SF MASK (C000 0084h).
+    - name: WRMSR_SF_MASK
+      bit: 15
+      description: Intercept WRMSR of SF MASK (C000 0084h).
+    - name: RDMSR_SYSENTER_CS
+      bit: 16
+      description: Intercept RDMSR of SYSENTER CS (174h).
+    - name: WRMSR_SYSENTER_CS
+      bit: 17
+      description: Intercept WRMSR of SYSENTER CS (174h).
+    - name: RDMSR_SYSENTER_RSP
+      bit: 18
+      description: Intercept RDMSR of SYSENTER RSP (175h).
+    - name: WRMSR_SYSENTER_RSP
+      bit: 19
+      description: Intercept WRMSR of SYSENTER RSP (175h).
+    - name: RDMSR_SYSENTER_RIP
+      bit: 20
+      description: Intercept RDMSR of SYSENTER RIP (176h).
+    - name: WRMSR_SYSENTER_RIP
+      bit: 21
+      description: Intercept WRMSR of SYSENTER RIP (176h).
+    - name: RDMSR_CET_U
+      bit: 22
+      description: Intercept RDMSR of CET U (6A0h).
+    - name: WRMSR_CET_U
+      bit: 23
+      description: Intercept WRMSR of CET U (6A0h).
+    - name: RDMSR_CET_S
+      bit: 24
+      description: Intercept RDMSR of CET S (6A2h).
+    - name: WRMSR_CET_S
+      bit: 25
+      description: Intercept WRMSR of CET S (6A2h).
+    - name: RDMSR_PL0_SSP
+      bit: 26
+      description: Intercept RDMSR of PL0 SSP (6A4h).
+    - name: WRMSR_PL0_SSP
+      bit: 27
+      description: Intercept WRMSR of PL0 SSP (6A4h).
+    - name: RDMSR_PL1_SSP
+      bit: 28
+      description: Intercept RDMSR of PL1 SSP (6A5h).
+    - name: WRMSR_PL1_SSP
+      bit: 29
+      description: Intercept WRMSR of PL1 SSP (6A5h).
+    - name: RDMSR_PL2_SSP
+      bit: 30
+      description: Intercept RDMSR of PL2 SSP (6A6h).
+    - name: WRMSR_PL2_SSP
+      bit: 31
+      description: Intercept WRMSR of PL2 SSP (6A6h).
+    - name: RDMSR_PL3_SSP
+      bit: 32
+      description: Intercept RDMSR of PL3 SSP (6A7h).
+    - name: WRMSR_PL3_SSP
+      bit: 33
+      description: Intercept WRMSR of PL3 SSP (6A7h).
+    - name: RDMSR_ISST_ADDR
+      bit: 34
+      description: Intercept RDMSR of ISST ADDR (6A8h).
+    - name: WRMSR_ISST_ADDR
+      bit: 35
+      description: Intercept WRMSR of ISST ADDR (6A8h).
+    - name: RDMSR_XSS
+      bit: 36
+      description: Intercept RDMSR of XSS (DA0h).
+    - name: WRMSR_XSS
+      bit: 37
+      description: Intercept WRMSR of XSS (DA0h).
+    - name: RDMSR_DBG_CTL
+      bit: 38
+      description: Intercept RDMSR of DBG CTL (1D9h).
+    - name: WRMSR_DBG_CTL
+      bit: 39
+      description: Intercept WRMSR of DBG CTL (1D9h).
+    - name: RDMSR_LAST_BR_FROM_IP
+      bit: 40
+      description: Intercept RDMSR of LAST BR FROM IP (1DBh).
+    - name: WRMSR_LAST_BR_FROM_IP
+      bit: 41
+      description: Intercept WRMSR of LAST BR FROM IP (1DBh).
+    - name: RDMSR_LAST_BR_TO_IP
+      bit: 42
+      description: Intercept RDMSR of LAST BR TO IP (1DCh).
+    - name: WRMSR_LAST_BR_TO_IP
+      bit: 43
+      description: Intercept WRMSR of LAST BR TO IP (1DCh).
+    - name: RDMSR_LAST_INT_FROM_IP
+      bit: 44
+      description: Intercept RDMSR of LAST INT FROM IP (1DDh).
+    - name: WRMSR_LAST_INT_FROM_IP
+      bit: 45
+      description: Intercept WRMSR of LAST INT FROM IP (1DDh).
+    - name: RDMSR_LAST_INT_TO_IP
+      bit: 46
+      description: Intercept RDMSR of LAST INT TO IP (1DEh).
+    - name: WRMSR_LAST_INT_TO_IP
+      bit: 47
+      description: Intercept WRMSR of LAST INT TO IP (1DEh).
+    - name: RDMSR_LBR_SELECT
+      bit: 48
+      description: Intercept RDMSR of LBR SELECT (C000 010Eh).
+    - name: WRMSR_LBR_SELECT
+      bit: 49
+      description: Intercept WRMSR of LBR SELECT (C000 010Eh).
+    - name: RDMSR_DEBUGEXTNCTL
+      bit: 50
+      description: Intercept RDMSR of DebugExtnCtl (C000 010Fh).
+    - name: WRMSR_DEBUGEXTNCTL
+      bit: 51
+      description: Intercept WRMSR of DebugExtnCtl (C000 010Fh).
+    - name: RDMSR_DR0_ADDR_MASK
+      bit: 52
+      description: Intercept RDMSR of DR0 ADDR MASK (C001 1027h).
+    - name: WRMSR_DR0_ADDR_MASK
+      bit: 53
+      description: Intercept WRMSR of DR0 ADDR MASK (C001 1027h).
+    - name: RDMSR_DR1_ADDR_MASK
+      bit: 54
+      description: Intercept RDMSR of DR1 ADDR MASK (C001 1019h).
+    - name: WRMSR_DR1_ADDR_MASK
+      bit: 55
+      description: Intercept WRMSR of DR1 ADDR MASK (C001 1019h).
+    - name: RDMSR_DR2_ADDR_MASK
+      bit: 56
+      description: Intercept RDMSR of DR2 ADDR MASK (C001 101Ah).
+    - name: WRMSR_DR2_ADDR_MASK
+      bit: 57
+      description: Intercept WRMSR of DR2 ADDR MASK (C001 101Ah).
+    - name: RDMSR_DR3_ADDR_MASK
+      bit: 58
+      description: Intercept RDMSR of DR3 ADDR MASK (C001 101Bh).
+    - name: WRMSR_DR3_ADDR_MASK
+      bit: 59
+      description: Intercept WRMSR of DR3 ADDR MASK (C001 101Bh).
+    - name: RDMSR_SPEC_CTRL
+      bit: 60
+      description: Intercept RDMSR of SPEC CTRL (48h).
+    - name: WRMSR_SPEC_CTRL
+      bit: 61
+      description: Intercept WRMSR of SPEC CTRL (48h).
+    - name: RDMSR_PRED_CMD
+      bit: 62
+      description: Intercept RDMSR of PRED CMD (49h).
+    - name: WRMSR_PRED_CMD
+      bit: 63
+      description: Intercept WRMSR of PRED CMD (49h).
+  - name: VMSA_INTERCEPT_MSR_VEC1
+    type: bitfield
+    size: 64
+    description: VMSA MSR intercept vector 1 (Table B-6).
+    reference: Vol2[pp. 860-863]
+    fields:
+    - name: RDMSR_PERF_CTL0
+      bit: 0
+      description: Intercept RDMSR of PERF CTL0 (C001 0000h, C001 0200h).
+    - name: WRMSR_PERF_CTL0
+      bit: 1
+      description: Intercept WRMSR of PERF CTL0 (C001 0000h, C001 0200h).
+    - name: RDMSR_PERF_CTR0
+      bit: 2
+      description: Intercept RDMSR of PERF CTR0 (C001 0004h, C001 0201h).
+    - name: WRMSR_PERF_CTR0
+      bit: 3
+      description: Intercept WRMSR of PERF CTR0 (C001 0004h, C001 0201h).
+    - name: RDMSR_PERF_CTL1
+      bit: 4
+      description: Intercept RDMSR of PERF CTL1 (C001 0001h, C001 0202h).
+    - name: WRMSR_PERF_CTL1
+      bit: 5
+      description: Intercept WRMSR of PERF CTL1 (C001 0001h, C001 0202h).
+    - name: RDMSR_PERF_CTR1
+      bit: 6
+      description: Intercept RDMSR of PERF CTR1 (C001 0005h, C001 0203h).
+    - name: WRMSR_PERF_CTR1
+      bit: 7
+      description: Intercept WRMSR of PERF CTR1 (C001 0005h, C001 0203h).
+    - name: RDMSR_PERF_CTL2
+      bit: 8
+      description: Intercept RDMSR of PERF CTL2 (C001 0002h, C001 0204h).
+    - name: WRMSR_PERF_CTL2
+      bit: 9
+      description: Intercept WRMSR of PERF CTL2 (C001 0002h, C001 0204h).
+    - name: RDMSR_PERF_CTR2
+      bit: 10
+      description: Intercept RDMSR of PERF CTR2 (C001 0006h, C001 0205h).
+    - name: WRMSR_PERF_CTR2
+      bit: 11
+      description: Intercept WRMSR of PERF CTR2 (C001 0006h, C001 0205h).
+    - name: RDMSR_PERF_CTL3
+      bit: 12
+      description: Intercept RDMSR of PERF CTL3 (C001 0003h, C001 0206h).
+    - name: WRMSR_PERF_CTL3
+      bit: 13
+      description: Intercept WRMSR of PERF CTL3 (C001 0003h, C001 0206h).
+    - name: RDMSR_PERF_CTR3
+      bit: 14
+      description: Intercept RDMSR of PERF CTR3 (C001 0007h, C001 0207h).
+    - name: WRMSR_PERF_CTR3
+      bit: 15
+      description: Intercept WRMSR of PERF CTR3 (C001 0007h, C001 0207h).
+    - name: RDMSR_PERF_CTL4
+      bit: 16
+      description: Intercept RDMSR of PERF CTL4 (C001 0208h).
+    - name: WRMSR_PERF_CTL4
+      bit: 17
+      description: Intercept WRMSR of PERF CTL4 (C001 0208h).
+    - name: RDMSR_PERF_CTR4
+      bit: 18
+      description: Intercept RDMSR of PERF CTR4 (C001 0209h).
+    - name: WRMSR_PERF_CTR4
+      bit: 19
+      description: Intercept WRMSR of PERF CTR4 (C001 0209h).
+    - name: RDMSR_PERF_CTL5
+      bit: 20
+      description: Intercept RDMSR of PERF CTL5 (C001 020Ah).
+    - name: WRMSR_PERF_CTL5
+      bit: 21
+      description: Intercept WRMSR of PERF CTL5 (C001 020Ah).
+    - name: RDMSR_PERF_CTR5
+      bit: 22
+      description: Intercept RDMSR of PERF CTR5 (C001 020Bh).
+    - name: WRMSR_PERF_CTR5
+      bit: 23
+      description: Intercept WRMSR of PERF CTR5 (C001 020Bh).
+    - name: RDMSR_INST_RET_CNT
+      bit: 32
+      description: Intercept RDMSR of INST RET CNT (C000 00E9h).
+    - name: WRMSR_INST_RET_CNT
+      bit: 33
+      description: Intercept WRMSR of INST RET CNT (C000 00E9h).
+    - name: RDMSR_IBS_FETCH_CTL
+      bit: 34
+      description: Intercept RDMSR of IBS FETCH CTL (C001 1030h).
+    - name: WRMSR_IBS_FETCH_CTL
+      bit: 35
+      description: Intercept WRMSR of IBS FETCH CTL (C001 1030h).
+    - name: RDMSR_IBS_FETCH_LIN_ADDR
+      bit: 36
+      description: Intercept RDMSR of IBS FETCH LIN ADDR (C001 1031h).
+    - name: WRMSR_IBS_FETCH_LIN_ADDR
+      bit: 37
+      description: Intercept WRMSR of IBS FETCH LIN ADDR (C001 1031h).
+    - name: RDMSR_IBS_OP_CTL
+      bit: 38
+      description: Intercept RDMSR of IBS OP CTL (C001 1033h).
+    - name: WRMSR_IBS_OP_CTL
+      bit: 39
+      description: Intercept WRMSR of IBS OP CTL (C001 1033h).
+    - name: RDMSR_IBS_OP_RIP
+      bit: 40
+      description: Intercept RDMSR of IBS OP RIP (C001 1034h).
+    - name: WRMSR_IBS_OP_RIP
+      bit: 41
+      description: Intercept WRMSR of IBS OP RIP (C001 1034h).
+    - name: RDMSR_IBS_OP_DATA
+      bit: 42
+      description: Intercept RDMSR of IBS OP DATA (C001 1035h).
+    - name: WRMSR_IBS_OP_DATA
+      bit: 43
+      description: Intercept WRMSR of IBS OP DATA (C001 1035h).
+    - name: RDMSR_IBS_OP_DATA2
+      bit: 44
+      description: Intercept RDMSR of IBS OP DATA2 (C001 1036h).
+    - name: WRMSR_IBS_OP_DATA2
+      bit: 45
+      description: Intercept WRMSR of IBS OP DATA2 (C001 1036h).
+    - name: RDMSR_IBS_OP_DATA3
+      bit: 46
+      description: Intercept RDMSR of IBS OP DATA3 (C001 1037h).
+    - name: WRMSR_IBS_OP_DATA3
+      bit: 47
+      description: Intercept WRMSR of IBS OP DATA3 (C001 1037h).
+    - name: RDMSR_IBS_DC_LINADDR
+      bit: 48
+      description: Intercept RDMSR of IBS DC LINADDR (C001 1038h).
+    - name: WRMSR_IBS_DC_LINADDR
+      bit: 49
+      description: Intercept WRMSR of IBS DC LINADDR (C001 1038h).
+    - name: RDMSR_IBS_BR_TGT_RIP
+      bit: 50
+      description: Intercept RDMSR of IBS BR TGT RIP (C001 103Bh).
+    - name: WRMSR_IBS_BR_TGT_RIP
+      bit: 51
+      description: Intercept WRMSR of IBS BR TGT RIP (C001 103Bh).
+    - name: RDMSR_IBS_FETCH_EXTD_CTL
+      bit: 52
+      description: Intercept RDMSR of IBS FETCH EXTD CTL (C001 103Ch).
+    - name: WRMSR_IBS_FETCH_EXTD_CTL
+      bit: 53
+      description: Intercept WRMSR of IBS FETCH EXTD CTL (C001 103Ch).
+    - name: RDMSR_LAST_BRANCH_STACK_FROM_TO
+      bit: 54
+      description: Intercept RDMSR of LAST BRANCH STACK FROM/TO (C001 0300h - C001 031Fh).
+    - name: WRMSR_LAST_BRANCH_STACK_FROM_TO
+      bit: 55
+      description: Intercept WRMSR of LAST BRANCH STACK FROM/TO (C001 0300h - C001 031Fh).
+    - name: RDMSR_PERF_GLOBAL_STS
+      bit: 56
+      description: Intercept RDMSR of PERF GLOBAL STS (C000 0300h).
+    - name: WRMSR_PERF_GLOBAL_STS
+      bit: 57
+      description: Intercept WRMSR of PERF GLOBAL STS (C000 0300h).
+    - name: RDMSR_PERF_GLOBAL_CTL
+      bit: 58
+      description: Intercept RDMSR of PERF GLOBAL CTL (C000 0301h).
+    - name: WRMSR_PERF_GLOBAL_CTL
+      bit: 59
+      description: Intercept WRMSR of PERF GLOBAL CTL (C000 0301h).
+    - name: RDMSR_PERF_GLOBAL_STS_CLR
+      bit: 60
+      description: Intercept RDMSR of PERF GLOBAL STS CLR (C000 0302h).
+    - name: WRMSR_PERF_GLOBAL_STS_CLR
+      bit: 61
+      description: Intercept WRMSR of PERF GLOBAL STS CLR (C000 0302h).
+    - name: RDMSR_PERF_GLOBAL_STS_SET
+      bit: 62
+      description: Intercept RDMSR of PERF GLOBAL STS SET (C000 0303h).
+    - name: WRMSR_PERF_GLOBAL_STS_SET
+      bit: 63
+      description: Intercept WRMSR of PERF GLOBAL STS SET (C000 0303h).
+  - name: VMSA_INTERCEPT_MSR_VEC2
+    type: bitfield
+    size: 64
+    description: VMSA MSR intercept vector 2 (Table B-7).
+    reference: Vol2[pp. 860-863]
+    fields:
+    - name: RDMSR_PAT
+      bit: 0
+      description: Intercept RDMSR of PAT (277h).
+    - name: WRMSR_PAT
+      bit: 1
+      description: Intercept WRMSR of PAT (277h).
+    - name: RDMSR_TSC_AUX
+      bit: 2
+      description: Intercept RDMSR of TSC AUX (C000 0103h).
+    - name: WRMSR_TSC_AUX
+      bit: 3
+      description: Intercept WRMSR of TSC AUX (C000 0103h).
+    - name: RDMSR_GHCB
+      bit: 4
+      description: Intercept RDMSR of GHCB (C001 0130h).
+    - name: WRMSR_GHCB
+      bit: 5
+      description: Intercept WRMSR of GHCB (C001 0130h).
+    - name: RDMSR_GUEST_TSC_FREQ
+      bit: 6
+      description: Intercept RDMSR of GUEST TSC FREQ (C001 0134h).
+    - name: WRMSR_GUEST_TSC_FREQ
+      bit: 7
+      description: Intercept WRMSR of GUEST TSC FREQ (C001 0134h).
+    - name: RDMSR_SEV_STATUS
+      bit: 8
+      description: Intercept RDMSR of SEV STATUS (C001 0131h).
+    - name: WRMSR_SEV_STATUS
+      bit: 9
+      description: Intercept WRMSR of SEV STATUS (C001 0131h).
+    - name: RDMSR_VIRTUAL_TOM
+      bit: 10
+      description: Intercept RDMSR of VIRTUAL TOM (C001 0135h).
+    - name: WRMSR_VIRTUAL_TOM
+      bit: 11
+      description: Intercept WRMSR of VIRTUAL TOM (C001 0135h).
+    - name: RDMSR_FRED_RSP0
+      bit: 12
+      description: Intercept RDMSR of FRED RSP0 (1CCh).
+    - name: WRMSR_FRED_RSP0
+      bit: 13
+      description: Intercept WRMSR of FRED RSP0 (1CCh).
+    - name: RDMSR_FRED_RSP1
+      bit: 14
+      description: Intercept RDMSR of FRED RSP1 (1CDh).
+    - name: WRMSR_FRED_RSP1
+      bit: 15
+      description: Intercept WRMSR of FRED RSP1 (1CDh).
+    - name: RDMSR_FRED_RSP2
+      bit: 16
+      description: Intercept RDMSR of FRED RSP2 (1CEh).
+    - name: WRMSR_FRED_RSP2
+      bit: 17
+      description: Intercept WRMSR of FRED RSP2 (1CEh).
+    - name: RDMSR_FRED_RSP3
+      bit: 18
+      description: Intercept RDMSR of FRED RSP3 (1CFh).
+    - name: WRMSR_FRED_RSP3
+      bit: 19
+      description: Intercept WRMSR of FRED RSP3 (1CFh).
+    - name: RDMSR_FRED_STKLVLS
+      bit: 20
+      description: Intercept RDMSR of FRED STKLVLS (1D0h).
+    - name: WRMSR_FRED_STKLVLS
+      bit: 21
+      description: Intercept WRMSR of FRED STKLVLS (1D0h).
+    - name: RDMSR_FRED_SSP1
+      bit: 22
+      description: Intercept RDMSR of FRED SSP1 (1D1h).
+    - name: WRMSR_FRED_SSP1
+      bit: 23
+      description: Intercept WRMSR of FRED SSP1 (1D1h).
+    - name: RDMSR_FRED_SSP2
+      bit: 24
+      description: Intercept RDMSR of FRED SSP2 (1D2h).
+    - name: WRMSR_FRED_SSP2
+      bit: 25
+      description: Intercept WRMSR of FRED SSP2 (1D2h).
+    - name: RDMSR_FRED_SSP3
+      bit: 26
+      description: Intercept RDMSR of FRED SSP3 (1D3h).
+    - name: WRMSR_FRED_SSP3
+      bit: 27
+      description: Intercept WRMSR of FRED SSP3 (1D3h).
+    - name: RDMSR_FRED_CONFIG
+      bit: 28
+      description: Intercept RDMSR of FRED CONFIG (1D4h).
+    - name: WRMSR_FRED_CONFIG
+      bit: 29
+      description: Intercept WRMSR of FRED CONFIG (1D4h).
+    - name: RDMSR_IBSOPCTL2
+      bit: 34
+      description: Intercept RDMSR of IBSOPCTL2 (C001 103Eh).
+    - name: WRMSR_IBSOPCTL2
+      bit: 35
+      description: Intercept WRMSR of IBSOPCTL2 (C001 103Eh).
+    - name: RDMSR_IBSFETCHCTL2
+      bit: 36
+      description: Intercept RDMSR of IBSFETCHCTL2 (C001 103Fh).
+    - name: WRMSR_IBSFETCHCTL2
+      bit: 37
+      description: Intercept WRMSR of IBSFETCHCTL2 (C001 103Fh).
+    - name: RDMSR_IBSBUFFERBASE_IBSBUFFERSIZE_IBSBUFFERTAIL
+      bit: 38
+      description: Intercept RDMSR of IBSBUFFERBASE, IBSBUFFERSIZE, IBSBUFFERTAIL (C001 0390h, C001 0391h, C001 0392h).
+    - name: WRMSR_IBSBUFFERBASE_IBSBUFFERSIZE_IBSBUFFERTAIL
+      bit: 39
+      description: Intercept WRMSR of IBSBUFFERBASE, IBSBUFFERSIZE, IBSBUFFERTAIL (C001 0390h, C001 0391h, C001 0392h).
+  - name: VMCB_DTR
+    type: struct
+    size: 128
+    tag: Packed
+    description: VMCB descriptor table register (GDTR, LDTR, IDTR, TR).
+    reference: Vol2[pp. 849-850]
+    fields:
+    - name: SELECTOR
+      type: struct_field
+      size: 16
+      description: Reserved for GDTR/IDTR; selector for LDTR/TR.
+    - name: ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: Reserved.
+    - name: LIMIT
+      type: struct_field
+      size: 32
+      description: Descriptor table limit.
+    - name: BASE
+      type: struct_field
+      size: 64
+      description: Descriptor table base address.
+  - name: AVIC_PAGE
+    type: struct
+    size: 32768
+    tag: Packed
+    description: AVIC vAPIC backing page (4-Kbyte) register layout.
+    reference: Vol2[pp. 655, 656, 657, 711]
+    fields:
+    - name: RESERVED0
+      type: struct_field
+      size: 256
+    - name: APIC_ID
+      type: struct_field
+      size: 32
+      description: APIC ID register.
+    - name: RESERVED1
+      type: struct_field
+      size: 96
+    - name: APIC_VERSION
+      type: struct_field
+      size: 32
+      description: APIC version register.
+    - name: RESERVED2
+      type: struct_field
+      size: 608
+    - name: TPR
+      type: struct_field
+      size: 32
+      description: Task priority register.
+    - name: RESERVED3
+      type: struct_field
+      size: 96
+    - name: APR
+      type: struct_field
+      size: 32
+      description: Arbitration priority register.
+    - name: RESERVED4
+      type: struct_field
+      size: 96
+    - name: PPR
+      type: struct_field
+      size: 32
+      description: Processor priority register.
+    - name: RESERVED5
+      type: struct_field
+      size: 96
+    - name: EOI
+      type: struct_field
+      size: 32
+      description: End of interrupt register.
+    - name: RESERVED6
+      type: struct_field
+      size: 96
+    - name: RRD
+      type: struct_field
+      size: 32
+      description: Remote read register.
+    - name: RESERVED7
+      type: struct_field
+      size: 96
+    - name: LDR
+      type: struct_field
+      size: 32
+      description: Logical destination register.
+    - name: RESERVED8
+      type: struct_field
+      size: 96
+    - name: DFR
+      type: struct_field
+      size: 32
+      description: Destination format register.
+    - name: RESERVED9
+      type: struct_field
+      size: 96
+    - name: SVR
+      type: struct_field
+      size: 32
+      description: Spurious interrupt vector register.
+    - name: RESERVED10
+      type: struct_field
+      size: 96
+    - name: ISR0
+      type: struct_field
+      size: 32
+      description: In-service register 0.
+    - name: RESERVED11
+      type: struct_field
+      size: 96
+    - name: ISR1
+      type: struct_field
+      size: 32
+      description: In-service register 1.
+    - name: RESERVED12
+      type: struct_field
+      size: 96
+    - name: ISR2
+      type: struct_field
+      size: 32
+      description: In-service register 2.
+    - name: RESERVED13
+      type: struct_field
+      size: 96
+    - name: ISR3
+      type: struct_field
+      size: 32
+      description: In-service register 3.
+    - name: RESERVED14
+      type: struct_field
+      size: 96
+    - name: ISR4
+      type: struct_field
+      size: 32
+      description: In-service register 4.
+    - name: RESERVED15
+      type: struct_field
+      size: 96
+    - name: ISR5
+      type: struct_field
+      size: 32
+      description: In-service register 5.
+    - name: RESERVED16
+      type: struct_field
+      size: 96
+    - name: ISR6
+      type: struct_field
+      size: 32
+      description: In-service register 6.
+    - name: RESERVED17
+      type: struct_field
+      size: 96
+    - name: ISR7
+      type: struct_field
+      size: 32
+      description: In-service register 7.
+    - name: RESERVED18
+      type: struct_field
+      size: 96
+    - name: TMR0
+      type: struct_field
+      size: 32
+      description: Trigger mode register 0.
+    - name: RESERVED19
+      type: struct_field
+      size: 96
+    - name: TMR1
+      type: struct_field
+      size: 32
+      description: Trigger mode register 1.
+    - name: RESERVED20
+      type: struct_field
+      size: 96
+    - name: TMR2
+      type: struct_field
+      size: 32
+      description: Trigger mode register 2.
+    - name: RESERVED21
+      type: struct_field
+      size: 96
+    - name: TMR3
+      type: struct_field
+      size: 32
+      description: Trigger mode register 3.
+    - name: RESERVED22
+      type: struct_field
+      size: 96
+    - name: TMR4
+      type: struct_field
+      size: 32
+      description: Trigger mode register 4.
+    - name: RESERVED23
+      type: struct_field
+      size: 96
+    - name: TMR5
+      type: struct_field
+      size: 32
+      description: Trigger mode register 5.
+    - name: RESERVED24
+      type: struct_field
+      size: 96
+    - name: TMR6
+      type: struct_field
+      size: 32
+      description: Trigger mode register 6.
+    - name: RESERVED25
+      type: struct_field
+      size: 96
+    - name: TMR7
+      type: struct_field
+      size: 32
+      description: Trigger mode register 7.
+    - name: RESERVED26
+      type: struct_field
+      size: 96
+    - name: IRR0
+      type: struct_field
+      size: 32
+      description: Interrupt request register 0.
+    - name: RESERVED27
+      type: struct_field
+      size: 96
+    - name: IRR1
+      type: struct_field
+      size: 32
+      description: Interrupt request register 1.
+    - name: RESERVED28
+      type: struct_field
+      size: 96
+    - name: IRR2
+      type: struct_field
+      size: 32
+      description: Interrupt request register 2.
+    - name: RESERVED29
+      type: struct_field
+      size: 96
+    - name: IRR3
+      type: struct_field
+      size: 32
+      description: Interrupt request register 3.
+    - name: RESERVED30
+      type: struct_field
+      size: 96
+    - name: IRR4
+      type: struct_field
+      size: 32
+      description: Interrupt request register 4.
+    - name: RESERVED31
+      type: struct_field
+      size: 96
+    - name: IRR5
+      type: struct_field
+      size: 32
+      description: Interrupt request register 5.
+    - name: RESERVED32
+      type: struct_field
+      size: 96
+    - name: IRR6
+      type: struct_field
+      size: 32
+      description: Interrupt request register 6.
+    - name: RESERVED33
+      type: struct_field
+      size: 96
+    - name: IRR7
+      type: struct_field
+      size: 32
+      description: Interrupt request register 7.
+    - name: RESERVED34
+      type: struct_field
+      size: 32
+    - name: NMI_REQ
+      type: struct_field
+      size: 32
+      description: Virtual NMI request register (bit 0 = NMI pending).
+    - name: RESERVED35
+      type: struct_field
+      size: 32
+    - name: ESR
+      type: struct_field
+      size: 32
+      description: Error status register.
+    - name: RESERVED36
+      type: struct_field
+      size: 992
+    - name: ICRL
+      type: struct_field
+      size: 32
+      description: Interrupt command register low.
+    - name: RESERVED37
+      type: struct_field
+      size: 96
+    - name: ICRH
+      type: struct_field
+      size: 32
+      description: Interrupt command register high.
+    - name: RESERVED38
+      type: struct_field
+      size: 96
+    - name: LVT_TIMER
+      type: struct_field
+      size: 32
+      description: Local vector table timer register.
+    - name: RESERVED39
+      type: struct_field
+      size: 96
+    - name: LVT_THERMAL
+      type: struct_field
+      size: 32
+      description: Local vector table thermal sensor register.
+    - name: RESERVED40
+      type: struct_field
+      size: 96
+    - name: LVT_PERF
+      type: struct_field
+      size: 32
+      description: Local vector table performance counter register.
+    - name: RESERVED41
+      type: struct_field
+      size: 96
+    - name: LVT_LINT0
+      type: struct_field
+      size: 32
+      description: Local vector table LINT0 register.
+    - name: RESERVED42
+      type: struct_field
+      size: 96
+    - name: LVT_LINT1
+      type: struct_field
+      size: 32
+      description: Local vector table LINT1 register.
+    - name: RESERVED43
+      type: struct_field
+      size: 96
+    - name: LVT_ERROR
+      type: struct_field
+      size: 32
+      description: Local vector table error register.
+    - name: RESERVED44
+      type: struct_field
+      size: 96
+    - name: TIMER_INITIAL_COUNT
+      type: struct_field
+      size: 32
+      description: Timer initial count register.
+    - name: RESERVED45
+      type: struct_field
+      size: 96
+    - name: TIMER_CURRENT_COUNT
+      type: struct_field
+      size: 32
+      description: Timer current count register.
+    - name: RESERVED46
+      type: struct_field
+      size: 608
+    - name: TIMER_DIVIDE_CONFIG
+      type: struct_field
+      size: 32
+      description: Timer divide configuration register.
+    - name: RESERVED47
+      type: struct_field
+      size: 224
+    - name: EXT_APIC_FEATURE
+      type: struct_field
+      size: 32
+      description: Extended APIC feature register.
+    - name: RESERVED48
+      type: struct_field
+      size: 96
+    - name: EXT_APIC_CONTROL
+      type: struct_field
+      size: 32
+      description: Extended APIC control register.
+    - name: RESERVED49
+      type: struct_field
+      size: 96
+    - name: SEOI
+      type: struct_field
+      size: 32
+      description: Specific end of interrupt register.
+    - name: RESERVED50
+      type: struct_field
+      size: 736
+    - name: IER0
+      type: struct_field
+      size: 32
+      description: Interrupt enable register 0.
+    - name: RESERVED51
+      type: struct_field
+      size: 96
+    - name: IER1
+      type: struct_field
+      size: 32
+      description: Interrupt enable register 1.
+    - name: RESERVED52
+      type: struct_field
+      size: 96
+    - name: IER2
+      type: struct_field
+      size: 32
+      description: Interrupt enable register 2.
+    - name: RESERVED53
+      type: struct_field
+      size: 96
+    - name: IER3
+      type: struct_field
+      size: 32
+      description: Interrupt enable register 3.
+    - name: RESERVED54
+      type: struct_field
+      size: 96
+    - name: IER4
+      type: struct_field
+      size: 32
+      description: Interrupt enable register 4.
+    - name: RESERVED55
+      type: struct_field
+      size: 96
+    - name: IER5
+      type: struct_field
+      size: 32
+      description: Interrupt enable register 5.
+    - name: RESERVED56
+      type: struct_field
+      size: 96
+    - name: IER6
+      type: struct_field
+      size: 32
+      description: Interrupt enable register 6.
+    - name: RESERVED57
+      type: struct_field
+      size: 96
+    - name: IER7
+      type: struct_field
+      size: 32
+      description: Interrupt enable register 7.
+    - name: RESERVED58
+      type: struct_field
+      size: 96
+    - name: EXT_LVT0
+      type: struct_field
+      size: 32
+      description: Extended LVT register 0.
+    - name: RESERVED59
+      type: struct_field
+      size: 96
+    - name: EXT_LVT1
+      type: struct_field
+      size: 32
+      description: Extended LVT register 1.
+    - name: RESERVED60
+      type: struct_field
+      size: 96
+    - name: EXT_LVT2
+      type: struct_field
+      size: 32
+      description: Extended LVT register 2.
+    - name: RESERVED61
+      type: struct_field
+      size: 96
+    - name: EXT_LVT3
+      type: struct_field
+      size: 32
+      description: Extended LVT register 3.
+    - name: RESERVED62
+      type: struct_field
+      size: 96
+    - name: EXT_LVT4
+      type: struct_field
+      size: 32
+      description: Extended LVT register 4.
+    - name: RESERVED63
+      type: struct_field
+      size: 96
+    - name: EXT_LVT5
+      type: struct_field
+      size: 32
+      description: Extended LVT register 5.
+    - name: RESERVED64
+      type: struct_field
+      size: 96
+    - name: EXT_LVT6
+      type: struct_field
+      size: 32
+      description: Extended LVT register 6.
+    - name: RESERVED65
+      type: struct_field
+      size: 96
+    - name: EXT_LVT7
+      type: struct_field
+      size: 32
+      description: Extended LVT register 7.
+    - name: RESERVED66
+      type: struct_field
+      size: 21600
+  - name: VMCB_CONTROL_AREA
+    type: struct
+    size: 8192
+    tag: Packed
+    description: VMCB control area (offsets 000h-3FFh).
+    reference: Vol2[pp. 843-849]
+    fields:
+    - name: INTERCEPT_VECTOR0
+      type: struct_field
+      size: 32
+      description: Intercept vector 0; see VMCB_INTERCEPT_VECTOR0.
+    - name: INTERCEPT_VECTOR1
+      type: struct_field
+      size: 32
+      description: Intercept vector 1; see VMCB_INTERCEPT_VECTOR1.
+    - name: INTERCEPT_VECTOR2
+      type: struct_field
+      size: 32
+      description: Intercept vector 2; see VMCB_INTERCEPT_VECTOR2.
+    - name: INTERCEPT_VECTOR3
+      type: struct_field
+      size: 32
+      description: Intercept vector 3; see VMCB_INTERCEPT_VECTOR3.
+    - name: INTERCEPT_VECTOR4
+      type: struct_field
+      size: 32
+      description: Intercept vector 4; see VMCB_INTERCEPT_VECTOR4.
+    - name: INTERCEPT_VECTOR5
+      type: struct_field
+      size: 32
+      description: Intercept vector 5; see VMCB_INTERCEPT_VECTOR5.
+    - name: RESERVED0
+      type: struct_field
+      size: 288
+    - name: PAUSE_FILTER_THRESHOLD
+      type: struct_field
+      size: 16
+      description: Advanced pause filter threshold.
+    - name: PAUSE_FILTER_COUNT
+      type: struct_field
+      size: 16
+      description: Pause filter count.
+    - name: IOPM_BASE_PA
+      type: struct_field
+      size: 64
+      description: I/O permission map physical address.
+    - name: MSRPM_BASE_PA
+      type: struct_field
+      size: 64
+      description: MSR permission map physical address.
+    - name: TSC_OFFSET
+      type: struct_field
+      size: 64
+      description: Guest TSC offset.
+    - name: ASID_TLB_CONTROL
+      type: struct_field
+      size: 64
+      description: ASID and TLB control; see VMCB_ASID_TLB_CONTROL.
+    - name: VIRQ
+      type: struct_field
+      size: 64
+      description: Virtual interrupt control; see VMCB_VIRQ.
+    - name: CONTROL_FLAGS
+      type: struct_field
+      size: 64
+      description: Control flags; see VMCB_CONTROL_FLAGS.
+    - name: EXITCODE
+      type: struct_field
+      size: 64
+      description: VMEXIT code; see SVM_EXIT_CODE.
+    - name: EXITINFO1
+      type: struct_field
+      size: 64
+      description: VMEXIT information 1.
+    - name: EXITINFO2
+      type: struct_field
+      size: 64
+      description: VMEXIT information 2.
+    - name: EXITINTINFO
+      type: struct_field
+      size: 64
+      description: Exit interrupt information; see VMCB_EXITINTINFO.
+    - name: NP_FLAGS
+      type: struct_field
+      size: 64
+      description: Nested paging flags; see VMCB_NP_FLAGS.
+    - name: AVIC_APIC_BAR
+      type: struct_field
+      size: 64
+      description: AVIC APIC base address; see VMCB_AVIC_BAR.
+    - name: GHCB_PA
+      type: struct_field
+      size: 64
+      description: GHCB physical address.
+    - name: EVENTINJ
+      type: struct_field
+      size: 64
+      description: Event injection; see VMCB_EVENTINJ.
+    - name: N_CR3
+      type: struct_field
+      size: 64
+      description: Nested page table CR3.
+    - name: MISC_FLAGS
+      type: struct_field
+      size: 64
+      description: Miscellaneous flags; see VMCB_MISC_FLAGS.
+    - name: CLEAN_BITS
+      type: struct_field
+      size: 64
+      description: VMCB clean bits; see VMCB_CLEAN.
+    - name: N_RIP
+      type: struct_field
+      size: 64
+      description: Nested page fault guest RIP.
+    - name: INSTRUCTION_BYTES
+      type: struct_field
+      size: 128
+      description: Guest instruction bytes fetched on VMEXIT.
+    - name: AVIC_APIC_BACKING_PAGE
+      type: struct_field
+      size: 64
+      description: AVIC backing page; see VMCB_AVIC_APIC_BACKING_PAGE.
+    - name: RESERVED1
+      type: struct_field
+      size: 64
+    - name: AVIC_LOGICAL_TABLE
+      type: struct_field
+      size: 64
+      description: AVIC logical table; see VMCB_AVIC_LOGICAL_TABLE.
+    - name: AVIC_PHYSICAL_TABLE
+      type: struct_field
+      size: 64
+      description: AVIC physical table; see VMCB_AVIC_PHYSICAL_TABLE.
+    - name: RESERVED2
+      type: struct_field
+      size: 64
+    - name: VMSA_POINTER
+      type: struct_field
+      size: 64
+      description: VMSA pointer; see VMCB_VMSA_POINTER.
+    - name: VMGEXIT_RAX
+      type: struct_field
+      size: 64
+      description: Guest RAX at VMGEXIT.
+    - name: VMGEXIT_CPL
+      type: struct_field
+      size: 64
+      description: Guest CPL at VMGEXIT; see VMCB_VMGEXIT_CPL.
+    - name: BUS_LOCK_THRESHOLD_COUNTER
+      type: struct_field
+      size: 64
+      description: Bus lock threshold counter; see VMCB_BUS_LOCK_THRESHOLD_COUNTER.
+    - name: GAAT_POINTER
+      type: struct_field
+      size: 64
+      description: GAAT pointer; see VMCB_GAAT_POINTER.
+    - name: GAAT_PREFIX
+      type: struct_field
+      size: 32
+      description: GAAT prefix; see VMCB_GAAT_PREFIX.
+    - name: UPDATE_IRR
+      type: struct_field
+      size: 32
+      description: Update IRR; see VMCB_UPDATE_IRR.
+    - name: ALLOWED_SEV_FEATURES
+      type: struct_field
+      size: 64
+      description: Allowed SEV features; see VMCB_ALLOWED_SEV_FEATURES.
+    - name: GUEST_SEV_FEATURES
+      type: struct_field
+      size: 64
+      description: Guest SEV features; see VMCB_GUEST_SEV_FEATURES.
+    - name: ESMTP_TIMEOUT_CTL
+      type: struct_field
+      size: 64
+      description: ESMTP timeout control.
+    - name: REQUESTED_IRR
+      type: struct_field
+      size: 256
+      description: Requested IRR bitmap.
+    - name: EXITINTDATA
+      type: struct_field
+      size: 64
+      description: Exit interrupt data.
+    - name: EVENTINJDATA
+      type: struct_field
+      size: 64
+      description: Event injection data.
+    - name: ALLOWED_PERF_CTL0
+      type: struct_field
+      size: 64
+      description: Allowed performance control 0.
+    - name: ALLOWED_PERF_CTL1
+      type: struct_field
+      size: 64
+      description: Allowed performance control 1.
+    - name: ALLOWED_PERF_CTL2
+      type: struct_field
+      size: 64
+      description: Allowed performance control 2.
+    - name: ALLOWED_PERF_CTL3
+      type: struct_field
+      size: 64
+      description: Allowed performance control 3.
+    - name: ALLOWED_PERF_CTL4
+      type: struct_field
+      size: 64
+      description: Allowed performance control 4.
+    - name: ALLOWED_PERF_CTL5
+      type: struct_field
+      size: 64
+      description: Allowed performance control 5.
+    - name: RESERVED3
+      type: struct_field
+      size: 128
+    - name: ALLOWED_PERF_CTL_MASK
+      type: struct_field
+      size: 64
+      description: Allowed performance control mask.
+    - name: PML_BASE
+      type: struct_field
+      size: 64
+      description: Page modification logging base address.
+    - name: PML_INDEX
+      type: struct_field
+      size: 16
+      description: Page modification logging index.
+    - name: RESERVED4
+      type: struct_field
+      size: 4208
+    - name: RESERVED_HOST
+      type: struct_field
+      size: 256
+      description: Reserved for host use.
+  - name: VMCB_STATE_SAVE_AREA
+    type: struct
+    size: 24576
+    tag: Packed
+    description: VMCB state save area (offsets 400h-FFFh; table offsets are relative to the state save area).
+    reference: Vol2[pp. 849-853]
+    fields:
+    - name: ES
+      type: struct_field
+      size: 16
+      description: ES
+    - name: ES_ATTRIB
+      type: struct_field
+      size: 16
+      description: ES attrib
+    - name: ES_LIMIT
+      type: struct_field
+      size: 32
+      description: ES limit
+    - name: ES_BASE
+      type: struct_field
+      size: 64
+      description: ES base
+    - name: CS
+      type: struct_field
+      size: 16
+      description: CS
+    - name: CS_ATTRIB
+      type: struct_field
+      size: 16
+      description: CS attrib
+    - name: CS_LIMIT
+      type: struct_field
+      size: 32
+      description: CS limit
+    - name: CS_BASE
+      type: struct_field
+      size: 64
+      description: CS base
+    - name: SS
+      type: struct_field
+      size: 16
+      description: SS
+    - name: SS_ATTRIB
+      type: struct_field
+      size: 16
+      description: SS attrib
+    - name: SS_LIMIT
+      type: struct_field
+      size: 32
+      description: SS limit
+    - name: SS_BASE
+      type: struct_field
+      size: 64
+      description: SS base
+    - name: DS
+      type: struct_field
+      size: 16
+      description: DS
+    - name: DS_ATTRIB
+      type: struct_field
+      size: 16
+      description: DS attrib
+    - name: DS_LIMIT
+      type: struct_field
+      size: 32
+      description: DS limit
+    - name: DS_BASE
+      type: struct_field
+      size: 64
+      description: DS base
+    - name: FS
+      type: struct_field
+      size: 16
+      description: FS
+    - name: FS_ATTRIB
+      type: struct_field
+      size: 16
+      description: FS attrib
+    - name: FS_LIMIT
+      type: struct_field
+      size: 32
+      description: FS limit
+    - name: FS_BASE
+      type: struct_field
+      size: 64
+      description: FS base
+    - name: GS
+      type: struct_field
+      size: 16
+      description: GS
+    - name: GS_ATTRIB
+      type: struct_field
+      size: 16
+      description: GS attrib
+    - name: GS_LIMIT
+      type: struct_field
+      size: 32
+      description: GS limit
+    - name: GS_BASE
+      type: struct_field
+      size: 64
+      description: GS base
+    - name: GDTR
+      type: struct_field
+      size: 16
+      description: GDTR
+    - name: GDTR_ATTRIB
+      type: struct_field
+      size: 16
+      description: GDTR attrib
+    - name: GDTR_LIMIT
+      type: struct_field
+      size: 32
+      description: GDTR limit
+    - name: GDTR_BASE
+      type: struct_field
+      size: 64
+      description: GDTR base
+    - name: LDTR
+      type: struct_field
+      size: 16
+      description: LDTR
+    - name: LDTR_ATTRIB
+      type: struct_field
+      size: 16
+      description: LDTR attrib
+    - name: LDTR_LIMIT
+      type: struct_field
+      size: 32
+      description: LDTR limit
+    - name: LDTR_BASE
+      type: struct_field
+      size: 64
+      description: LDTR base
+    - name: IDTR
+      type: struct_field
+      size: 16
+      description: IDTR
+    - name: IDTR_ATTRIB
+      type: struct_field
+      size: 16
+      description: IDTR attrib
+    - name: IDTR_LIMIT
+      type: struct_field
+      size: 32
+      description: IDTR limit
+    - name: IDTR_BASE
+      type: struct_field
+      size: 64
+      description: IDTR base
+    - name: TR
+      type: struct_field
+      size: 16
+      description: TR
+    - name: TR_ATTRIB
+      type: struct_field
+      size: 16
+      description: TR attrib
+    - name: TR_LIMIT
+      type: struct_field
+      size: 32
+      description: TR limit
+    - name: TR_BASE
+      type: struct_field
+      size: 64
+      description: TR base
+    - name: RESERVED0
+      type: struct_field
+      size: 344
+    - name: CPL
+      type: struct_field
+      size: 8
+      description: CPL
+    - name: RESERVED1
+      type: struct_field
+      size: 32
+    - name: EFER
+      type: struct_field
+      size: 64
+      description: EFER
+    - name: RESERVED2
+      type: struct_field
+      size: 64
+    - name: PERF_CTL0
+      type: struct_field
+      size: 64
+      description: PERF CTL0
+    - name: PERF_CTR0
+      type: struct_field
+      size: 64
+      description: PERF CTR0
+    - name: PERF_CTL1
+      type: struct_field
+      size: 64
+      description: PERF CTL1
+    - name: PERF_CTR1
+      type: struct_field
+      size: 64
+      description: PERF CTR1
+    - name: PERF_CTL2
+      type: struct_field
+      size: 64
+      description: PERF CTL2
+    - name: PERF_CTR2
+      type: struct_field
+      size: 64
+      description: PERF CTR2
+    - name: PERF_CTL3
+      type: struct_field
+      size: 64
+      description: PERF CTL3
+    - name: PERF_CTR3
+      type: struct_field
+      size: 64
+      description: PERF CTR3
+    - name: PERF_CTL4
+      type: struct_field
+      size: 64
+      description: PERF CTL4
+    - name: PERF_CTR4
+      type: struct_field
+      size: 64
+      description: PERF CTR4
+    - name: PERF_CTL5
+      type: struct_field
+      size: 64
+      description: PERF CTL5
+    - name: PERF_CTR5
+      type: struct_field
+      size: 64
+      description: PERF CTR5
+    - name: RESERVED3
+      type: struct_field
+      size: 64
+    - name: CR4
+      type: struct_field
+      size: 64
+      description: CR4
+    - name: CR3
+      type: struct_field
+      size: 64
+      description: CR3
+    - name: CR0
+      type: struct_field
+      size: 64
+      description: CR0
+    - name: DR7
+      type: struct_field
+      size: 64
+      description: DR7
+    - name: DR6
+      type: struct_field
+      size: 64
+      description: DR6
+    - name: RFLAGS
+      type: struct_field
+      size: 64
+      description: RFLAGS
+    - name: RIP
+      type: struct_field
+      size: 64
+      description: RIP
+    - name: RESERVED4
+      type: struct_field
+      size: 512
+    - name: INSTR_RETIRED_CTR
+      type: struct_field
+      size: 64
+      description: INSTR RETIRED CTR
+    - name: PERF_CTR_GLOBAL_STS
+      type: struct_field
+      size: 64
+      description: PERF CTR GLOBAL STS
+    - name: PERF_CTR_GLOBAL_CTL
+      type: struct_field
+      size: 64
+      description: PERF CTR GLOBAL CTL
+    - name: RSP
+      type: struct_field
+      size: 64
+      description: RSP
+    - name: S_CET
+      type: struct_field
+      size: 64
+      description: S CET
+    - name: SSP
+      type: struct_field
+      size: 64
+      description: SSP
+    - name: ISST_ADDR
+      type: struct_field
+      size: 64
+      description: ISST ADDR
+    - name: RAX
+      type: struct_field
+      size: 64
+      description: RAX
+    - name: STAR
+      type: struct_field
+      size: 64
+      description: STAR
+    - name: LSTAR
+      type: struct_field
+      size: 64
+      description: LSTAR
+    - name: CSTAR
+      type: struct_field
+      size: 64
+      description: CSTAR
+    - name: SFMASK
+      type: struct_field
+      size: 64
+      description: SFMASK
+    - name: KERNELGSBASE
+      type: struct_field
+      size: 64
+      description: KernelGsBase
+    - name: SYSENTER_CS
+      type: struct_field
+      size: 64
+      description: SYSENTER CS
+    - name: SYSENTER_ESP
+      type: struct_field
+      size: 64
+      description: SYSENTER ESP
+    - name: SYSENTER_EIP
+      type: struct_field
+      size: 64
+      description: SYSENTER EIP
+    - name: CR2
+      type: struct_field
+      size: 64
+      description: CR2
+    - name: RESERVED5
+      type: struct_field
+      size: 256
+    - name: G_PAT
+      type: struct_field
+      size: 64
+      description: G PAT
+    - name: DBGCTL
+      type: struct_field
+      size: 64
+      description: DBGCTL
+    - name: BR_FROM
+      type: struct_field
+      size: 64
+      description: BR FROM
+    - name: BR_TO
+      type: struct_field
+      size: 64
+      description: BR TO
+    - name: LASTEXCPFROM
+      type: struct_field
+      size: 64
+      description: LASTEXCPFROM
+    - name: LASTEXCPTO
+      type: struct_field
+      size: 64
+      description: LASTEXCPTO
+    - name: DBGEXTNCTL
+      type: struct_field
+      size: 64
+      description: DBGEXTNCTL
+    - name: RESERVED6
+      type: struct_field
+      size: 512
+    - name: SPEC_CTRL
+      type: struct_field
+      size: 64
+      description: SPEC CTRL
+    - name: RESERVED7
+      type: struct_field
+      size: 7232
+    - name: LBR_STACK_FROM
+      type: struct_field
+      size: 1024
+      description: LBR stack entries from addresses.
+    - name: LBR_STACK_TO
+      type: struct_field
+      size: 1024
+      description: LBR stack entries to addresses.
+    - name: LBR_SELECT
+      type: struct_field
+      size: 64
+      description: LBR SELECT
+    - name: IBS_FETCH_CTL
+      type: struct_field
+      size: 64
+      description: IBS FETCH CTL
+    - name: IBS_FETCH_LINADDR
+      type: struct_field
+      size: 64
+      description: IBS FETCH LINADDR
+    - name: IBS_OP_CTL
+      type: struct_field
+      size: 64
+      description: IBS OP CTL
+    - name: IBS_OP_RIP
+      type: struct_field
+      size: 64
+      description: IBS OP RIP
+    - name: IBS_OP_DATA
+      type: struct_field
+      size: 64
+      description: IBS OP DATA
+    - name: IBS_OP_DATA2
+      type: struct_field
+      size: 64
+      description: IBS OP DATA2
+    - name: IBS_OP_DATA3
+      type: struct_field
+      size: 64
+      description: IBS OP DATA3
+    - name: IBS_DC_LINADDR
+      type: struct_field
+      size: 64
+      description: IBS DC LINADDR
+    - name: IBS_BRTGT_RIP
+      type: struct_field
+      size: 64
+      description: IBS BRTGT RIP
+    - name: IBS_FETCH_EXTD_CTL
+      type: struct_field
+      size: 64
+      description: IBS FETCH EXTD CTL
+    - name: IBS_FETCH_CTL2
+      type: struct_field
+      size: 64
+      description: IBS FETCH CTL2
+    - name: IBS_OP_CTL2
+      type: struct_field
+      size: 64
+      description: IBS OP CTL2
+    - name: IBS_BUFFER_BASE
+      type: struct_field
+      size: 64
+      description: IBS BUFFER BASE
+    - name: IBS_BUFFER_SIZE
+      type: struct_field
+      size: 32
+      description: IBS BUFFER SIZE
+    - name: IBS_BUFFER_TAIL
+      type: struct_field
+      size: 32
+      description: IBS BUFFER TAIL
+    - name: RESERVED8
+      type: struct_field
+      size: 1728
+    - name: FRED_RSP1
+      type: struct_field
+      size: 64
+      description: FRED RSP1
+    - name: FRED_RSP2
+      type: struct_field
+      size: 64
+      description: FRED RSP2
+    - name: FRED_RSP3
+      type: struct_field
+      size: 64
+      description: FRED RSP3
+    - name: FRED_STKLVLS
+      type: struct_field
+      size: 64
+      description: FRED STKLVLS
+    - name: FRED_SSP1
+      type: struct_field
+      size: 64
+      description: FRED SSP1
+    - name: FRED_SSP2
+      type: struct_field
+      size: 64
+      description: FRED SSP2
+    - name: FRED_SSP3
+      type: struct_field
+      size: 64
+      description: FRED SSP3
+    - name: FRED_CONFIG
+      type: struct_field
+      size: 64
+      description: FRED CONFIG
+    - name: RESERVED9
+      type: struct_field
+      size: 6144
+  - name: VMSA
+    type: struct
+    size: 32768
+    tag: Packed
+    description: SEV-ES/SEV-SNP Virtual Machine Save Area (VMSA) page layout.
+    reference: Vol2[pp. 854-860]
+    fields:
+    - name: ES_SELECTOR
+      type: struct_field
+      size: 16
+      description: ES selector.
+    - name: ES_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: ES attributes.
+    - name: ES_LIMIT
+      type: struct_field
+      size: 32
+      description: ES limit.
+    - name: ES_BASE
+      type: struct_field
+      size: 64
+      description: ES base.
+    - name: CS_SELECTOR
+      type: struct_field
+      size: 16
+      description: CS selector.
+    - name: CS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: CS attributes.
+    - name: CS_LIMIT
+      type: struct_field
+      size: 32
+      description: CS limit.
+    - name: CS_BASE
+      type: struct_field
+      size: 64
+      description: CS base.
+    - name: SS_SELECTOR
+      type: struct_field
+      size: 16
+      description: SS selector.
+    - name: SS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: SS attributes.
+    - name: SS_LIMIT
+      type: struct_field
+      size: 32
+      description: SS limit.
+    - name: SS_BASE
+      type: struct_field
+      size: 64
+      description: SS base.
+    - name: DS_SELECTOR
+      type: struct_field
+      size: 16
+      description: DS selector.
+    - name: DS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: DS attributes.
+    - name: DS_LIMIT
+      type: struct_field
+      size: 32
+      description: DS limit.
+    - name: DS_BASE
+      type: struct_field
+      size: 64
+      description: DS base.
+    - name: FS_SELECTOR
+      type: struct_field
+      size: 16
+      description: FS selector.
+    - name: FS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: FS attributes.
+    - name: FS_LIMIT
+      type: struct_field
+      size: 32
+      description: FS limit.
+    - name: FS_BASE
+      type: struct_field
+      size: 64
+      description: FS base.
+    - name: GS_SELECTOR
+      type: struct_field
+      size: 16
+      description: GS selector.
+    - name: GS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: GS attributes.
+    - name: GS_LIMIT
+      type: struct_field
+      size: 32
+      description: GS limit.
+    - name: GS_BASE
+      type: struct_field
+      size: 64
+      description: GS base.
+    - name: GDTR_SELECTOR
+      type: struct_field
+      size: 16
+      description: GDTR selector.
+    - name: GDTR_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: GDTR attributes.
+    - name: GDTR_LIMIT
+      type: struct_field
+      size: 32
+      description: GDTR limit.
+    - name: GDTR_BASE
+      type: struct_field
+      size: 64
+      description: GDTR base.
+    - name: LDTR_SELECTOR
+      type: struct_field
+      size: 16
+      description: LDTR selector.
+    - name: LDTR_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: LDTR attributes.
+    - name: LDTR_LIMIT
+      type: struct_field
+      size: 32
+      description: LDTR limit.
+    - name: LDTR_BASE
+      type: struct_field
+      size: 64
+      description: LDTR base.
+    - name: IDTR_SELECTOR
+      type: struct_field
+      size: 16
+      description: IDTR selector.
+    - name: IDTR_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: IDTR attributes.
+    - name: IDTR_LIMIT
+      type: struct_field
+      size: 32
+      description: IDTR limit.
+    - name: IDTR_BASE
+      type: struct_field
+      size: 64
+      description: IDTR base.
+    - name: TR_SELECTOR
+      type: struct_field
+      size: 16
+      description: TR selector.
+    - name: TR_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: TR attributes.
+    - name: TR_LIMIT
+      type: struct_field
+      size: 32
+      description: TR limit.
+    - name: TR_BASE
+      type: struct_field
+      size: 64
+      description: TR base.
+    - name: PL0_SSP
+      type: struct_field
+      size: 64
+      description: PL0 SSP
+    - name: PL1_SSP
+      type: struct_field
+      size: 64
+      description: PL1 SSP
+    - name: PL2_SSP
+      type: struct_field
+      size: 64
+      description: PL2 SSP
+    - name: PL3_SSP
+      type: struct_field
+      size: 64
+      description: PL3 SSP
+    - name: U_CET
+      type: struct_field
+      size: 64
+      description: U CET
+    - name: RESERVED0
+      type: struct_field
+      size: 16
+    - name: VMPL
+      type: struct_field
+      size: 8
+      description: VMPL
+    - name: CPL
+      type: struct_field
+      size: 8
+      description: CPL
+    - name: RESERVED1
+      type: struct_field
+      size: 32
+    - name: EFER
+      type: struct_field
+      size: 64
+      description: EFER
+    - name: RESERVED2
+      type: struct_field
+      size: 64
+    - name: PERF_CTL0
+      type: struct_field
+      size: 64
+      description: PERF CTL0
+    - name: PERF_CTR0
+      type: struct_field
+      size: 64
+      description: PERF CTR0
+    - name: PERF_CTL1
+      type: struct_field
+      size: 64
+      description: PERF CTL1
+    - name: PERF_CTR1
+      type: struct_field
+      size: 64
+      description: PERF CTR1
+    - name: PERF_CTL2
+      type: struct_field
+      size: 64
+      description: PERF CTL2
+    - name: PERF_CTR2
+      type: struct_field
+      size: 64
+      description: PERF CTR2
+    - name: PERF_CTL3
+      type: struct_field
+      size: 64
+      description: PERF CTL3
+    - name: PERF_CTR3
+      type: struct_field
+      size: 64
+      description: PERF CTR3
+    - name: PERF_CTL4
+      type: struct_field
+      size: 64
+      description: PERF CTL4
+    - name: PERF_CTR4
+      type: struct_field
+      size: 64
+      description: PERF CTR4
+    - name: PERF_CTL5
+      type: struct_field
+      size: 64
+      description: PERF CTL5
+    - name: PERF_CTR5
+      type: struct_field
+      size: 64
+      description: PERF CTR5
+    - name: XSS
+      type: struct_field
+      size: 64
+      description: XSS
+    - name: CR4
+      type: struct_field
+      size: 64
+      description: CR4
+    - name: CR3
+      type: struct_field
+      size: 64
+      description: CR3
+    - name: CR0
+      type: struct_field
+      size: 64
+      description: CR0
+    - name: DR7
+      type: struct_field
+      size: 64
+      description: DR7
+    - name: DR6
+      type: struct_field
+      size: 64
+      description: DR6
+    - name: RFLAGS
+      type: struct_field
+      size: 64
+      description: RFLAGS
+    - name: RIP
+      type: struct_field
+      size: 64
+      description: RIP
+    - name: DR0
+      type: struct_field
+      size: 64
+      description: DR0
+    - name: DR1
+      type: struct_field
+      size: 64
+      description: DR1
+    - name: DR2
+      type: struct_field
+      size: 64
+      description: DR2
+    - name: DR3
+      type: struct_field
+      size: 64
+      description: DR3
+    - name: DR0_ADDR_MASK
+      type: struct_field
+      size: 64
+      description: DR0 ADDR MASK
+    - name: DR1_ADDR_MASK
+      type: struct_field
+      size: 64
+      description: DR1 ADDR MASK
+    - name: DR2_ADDR_MASK
+      type: struct_field
+      size: 64
+      description: DR2 ADDR MASK
+    - name: DR3_ADDR_MASK
+      type: struct_field
+      size: 64
+      description: DR3 ADDR MASK
+    - name: INSTR_RETIRED_CTR
+      type: struct_field
+      size: 64
+      description: INSTR RETIRED CTR
+    - name: PERF_CTR_GLOBAL_STS
+      type: struct_field
+      size: 64
+      description: PERF CTR GLOBAL STS
+    - name: PERF_CTR_GLOBAL_CTL
+      type: struct_field
+      size: 64
+      description: PERF CTR GLOBAL CTL
+    - name: RSP
+      type: struct_field
+      size: 64
+      description: RSP
+    - name: S_CET
+      type: struct_field
+      size: 64
+      description: S CET
+    - name: SSP
+      type: struct_field
+      size: 64
+      description: SSP
+    - name: ISST_ADDR
+      type: struct_field
+      size: 64
+      description: ISST ADDR
+    - name: RAX
+      type: struct_field
+      size: 64
+      description: RAX
+    - name: STAR
+      type: struct_field
+      size: 64
+      description: STAR
+    - name: LSTAR
+      type: struct_field
+      size: 64
+      description: LSTAR
+    - name: CSTAR
+      type: struct_field
+      size: 64
+      description: CSTAR
+    - name: SFMASK
+      type: struct_field
+      size: 64
+      description: SFMASK
+    - name: KERNELGSBASE
+      type: struct_field
+      size: 64
+      description: KernelGsBase
+    - name: SYSENTER_CS
+      type: struct_field
+      size: 64
+      description: SYSENTER CS
+    - name: SYSENTER_ESP
+      type: struct_field
+      size: 64
+      description: SYSENTER ESP
+    - name: SYSENTER_EIP
+      type: struct_field
+      size: 64
+      description: SYSENTER EIP
+    - name: CR2
+      type: struct_field
+      size: 64
+      description: CR2
+    - name: RESERVED3
+      type: struct_field
+      size: 256
+    - name: G_PAT
+      type: struct_field
+      size: 64
+      description: G PAT
+    - name: DBGCTL
+      type: struct_field
+      size: 64
+      description: DBGCTL
+    - name: BR_FROM
+      type: struct_field
+      size: 64
+      description: BR FROM
+    - name: BR_TO
+      type: struct_field
+      size: 64
+      description: BR TO
+    - name: LASTEXCPFROM
+      type: struct_field
+      size: 64
+      description: LASTEXCPFROM
+    - name: LASTEXCPTO
+      type: struct_field
+      size: 64
+      description: LASTEXCPTO
+    - name: DBGEXTNCTL
+      type: struct_field
+      size: 64
+      description: DBGEXTNCTL
+    - name: RESERVED4
+      type: struct_field
+      size: 512
+    - name: SPEC_CTRL
+      type: struct_field
+      size: 64
+      description: SPEC CTRL
+    - name: PKRU
+      type: struct_field
+      size: 32
+      description: PKRU
+    - name: TSC_AUX
+      type: struct_field
+      size: 32
+      description: TSC AUX
+    - name: GUEST_TSC_SCALE
+      type: struct_field
+      size: 64
+      description: GUEST TSC SCALE
+    - name: GUEST_TSC_OFFSET
+      type: struct_field
+      size: 64
+      description: GUEST TSC OFFSET
+    - name: REG_PROT_NONCE
+      type: struct_field
+      size: 64
+      description: REG PROT NONCE
+    - name: RCX
+      type: struct_field
+      size: 64
+      description: RCX
+    - name: RDX
+      type: struct_field
+      size: 64
+      description: RDX
+    - name: RBX
+      type: struct_field
+      size: 64
+      description: RBX
+    - name: SECURE_AVIC_CTL
+      type: struct_field
+      size: 64
+      description: SECURE AVIC CTL
+    - name: RBP
+      type: struct_field
+      size: 64
+      description: RBP
+    - name: RSI
+      type: struct_field
+      size: 64
+      description: RSI
+    - name: RDI
+      type: struct_field
+      size: 64
+      description: RDI
+    - name: R8
+      type: struct_field
+      size: 64
+      description: R8
+    - name: R9
+      type: struct_field
+      size: 64
+      description: R9
+    - name: R10
+      type: struct_field
+      size: 64
+      description: R10
+    - name: R11
+      type: struct_field
+      size: 64
+      description: R11
+    - name: R12
+      type: struct_field
+      size: 64
+      description: R12
+    - name: R13
+      type: struct_field
+      size: 64
+      description: R13
+    - name: R14
+      type: struct_field
+      size: 64
+      description: R14
+    - name: R15
+      type: struct_field
+      size: 64
+      description: R15
+    - name: RESERVED5
+      type: struct_field
+      size: 128
+    - name: GUEST_EXITINFO1
+      type: struct_field
+      size: 64
+      description: GUEST EXITINFO1
+    - name: GUEST_EXITINFO2
+      type: struct_field
+      size: 64
+      description: GUEST EXITINFO2
+    - name: GUEST_EXITINTINFO
+      type: struct_field
+      size: 64
+      description: GUEST EXITINTINFO
+    - name: GUEST_NRIP
+      type: struct_field
+      size: 64
+      description: GUEST NRIP
+    - name: SEV_FEATURES
+      type: struct_field
+      size: 64
+      description: SEV FEATURES
+    - name: VINTR_CTRL
+      type: struct_field
+      size: 64
+      description: VINTR CTRL
+    - name: GUEST_EXITCODE
+      type: struct_field
+      size: 64
+      description: GUEST EXITCODE
+    - name: VIRTUAL_TOM
+      type: struct_field
+      size: 64
+      description: VIRTUAL TOM
+    - name: TLB_ID
+      type: struct_field
+      size: 64
+      description: TLB ID
+    - name: PCPU_ID
+      type: struct_field
+      size: 64
+      description: PCPU ID
+    - name: EVENTINJ
+      type: struct_field
+      size: 64
+      description: EVENTINJ
+    - name: XCR0
+      type: struct_field
+      size: 64
+      description: XCR0
+    - name: RESERVED6
+      type: struct_field
+      size: 128
+    - name: X87_DP
+      type: struct_field
+      size: 64
+      description: X87 DP
+    - name: MXCSR
+      type: struct_field
+      size: 32
+      description: MXCSR
+    - name: X87_FTW
+      type: struct_field
+      size: 16
+      description: X87 FTW
+    - name: X87_FSW
+      type: struct_field
+      size: 16
+      description: X87 FSW
+    - name: X87_FCW
+      type: struct_field
+      size: 16
+      description: X87 FCW
+    - name: X87_FOP
+      type: struct_field
+      size: 16
+      description: X87 FOP
+    - name: X87_DS
+      type: struct_field
+      size: 16
+      description: X87 DS
+    - name: X87_CS
+      type: struct_field
+      size: 16
+      description: X87 CS
+    - name: X87_RIP
+      type: struct_field
+      size: 64
+      description: X87 RIP
+    - name: X87_REG
+      type: struct_field
+      size: 640
+      description: X87_REG
+    - name: XMM_REG
+      type: struct_field
+      size: 2048
+      description: XMM_REG
+    - name: YMM_HI_REG
+      type: struct_field
+      size: 2048
+      description: YMM_HI_REG
+    - name: LBR_STACK_FROM
+      type: struct_field
+      size: 1024
+    - name: LBR_STACK_TO
+      type: struct_field
+      size: 1024
+    - name: LBR_SELECT
+      type: struct_field
+      size: 64
+      description: LBR SELECT
+    - name: IBS_FETCH_CTL
+      type: struct_field
+      size: 64
+      description: IBS FETCH CTL
+    - name: IBS_FETCH_LINADDR
+      type: struct_field
+      size: 64
+      description: IBS FETCH LINADDR
+    - name: IBS_OP_CTL
+      type: struct_field
+      size: 64
+      description: IBS OP CTL
+    - name: IBS_OP_RIP
+      type: struct_field
+      size: 64
+      description: IBS OP RIP
+    - name: IBS_OP_DATA
+      type: struct_field
+      size: 64
+      description: IBS OP DATA
+    - name: IBS_OP_DATA2
+      type: struct_field
+      size: 64
+      description: IBS OP DATA2
+    - name: IBS_OP_DATA3
+      type: struct_field
+      size: 64
+      description: IBS OP DATA3
+    - name: IBS_DC_LINADDR
+      type: struct_field
+      size: 64
+      description: IBS DC LINADDR
+    - name: IBS_BRTGT_RIP
+      type: struct_field
+      size: 64
+      description: IBS BRTGT RIP
+    - name: IBS_FETCH_EXTD_CTL
+      type: struct_field
+      size: 64
+      description: IBS FETCH EXTD CTL
+    - name: IBS_FETCH_CTL2
+      type: struct_field
+      size: 64
+      description: IBS FETCH CTL2
+    - name: IBS_OP_CTL2
+      type: struct_field
+      size: 64
+      description: IBS OP CTL2
+    - name: IBS_BUFFER_BASE
+      type: struct_field
+      size: 64
+      description: IBS BUFFER BASE
+    - name: IBS_BUFFER_SIZE
+      type: struct_field
+      size: 32
+      description: IBS BUFFER SIZE
+    - name: IBS_BUFFER_TAIL
+      type: struct_field
+      size: 32
+      description: IBS BUFFER TAIL
+    - name: RESERVED7
+      type: struct_field
+      size: 1472
+    - name: VCPU_ID
+      type: struct_field
+      size: 32
+      description: VCPU ID
+    - name: VCPU_SIBLING_MASK
+      type: struct_field
+      size: 32
+      description: VCPU SIBLING MASK
+    - name: GUEST_EXITINTDATA
+      type: struct_field
+      size: 64
+      description: GUEST EXITINTDATA
+    - name: GUEST_EVENTINJDATA
+      type: struct_field
+      size: 64
+      description: GUEST EVENTINJDATA
+    - name: FRED_RSP0
+      type: struct_field
+      size: 64
+      description: FRED RSP0
+    - name: FRED_RSP1
+      type: struct_field
+      size: 64
+      description: FRED RSP1
+    - name: FRED_RSP2
+      type: struct_field
+      size: 64
+      description: FRED RSP2
+    - name: FRED_RSP3
+      type: struct_field
+      size: 64
+      description: FRED RSP3
+    - name: FRED_STKLVLS
+      type: struct_field
+      size: 64
+      description: FRED STKLVLS
+    - name: FRED_SSP1
+      type: struct_field
+      size: 64
+      description: FRED SSP1
+    - name: FRED_SSP2
+      type: struct_field
+      size: 64
+      description: FRED SSP2
+    - name: FRED_SSP3
+      type: struct_field
+      size: 64
+      description: FRED SSP3
+    - name: FRED_CONFIG
+      type: struct_field
+      size: 64
+      description: FRED CONFIG
+    - name: INTERCEPT_VEC_0
+      type: struct_field
+      size: 32
+      description: INTERCEPT VEC 0
+    - name: INTERCEPT_VEC_1
+      type: struct_field
+      size: 32
+      description: INTERCEPT VEC 1
+    - name: INTERCEPT_VEC_2
+      type: struct_field
+      size: 32
+      description: INTERCEPT VEC 2
+    - name: INTERCEPT_VEC_3
+      type: struct_field
+      size: 32
+      description: INTERCEPT VEC 3
+    - name: INTERCEPT_VEC_4
+      type: struct_field
+      size: 32
+      description: INTERCEPT VEC 4
+    - name: INTERCEPT_VEC_5
+      type: struct_field
+      size: 32
+      description: INTERCEPT VEC 5
+    - name: INTERCEPT_VEC_6
+      type: struct_field
+      size: 32
+      description: INTERCEPT VEC 6
+    - name: INTERCEPT_VEC_7
+      type: struct_field
+      size: 32
+      description: INTERCEPT VEC 7
+    - name: INTERCEPT_MSR_VEC_0
+      type: struct_field
+      size: 64
+      description: INTERCEPT MSR VEC 0
+    - name: INTERCEPT_MSR_VEC_1
+      type: struct_field
+      size: 64
+      description: INTERCEPT MSR VEC 1
+    - name: INTERCEPT_MSR_VEC_2
+      type: struct_field
+      size: 64
+      description: INTERCEPT MSR VEC 2
+    - name: INTERCEPT_MSR_VEC_3
+      type: struct_field
+      size: 64
+      description: INTERCEPT MSR VEC 3
+    - name: RESERVED8
+      type: struct_field
+      size: 512
+    - name: FPREG_K
+      type: struct_field
+      size: 512
+      description: FPREG K
+    - name: FPREG_ZMMHI
+      type: struct_field
+      size: 4096
+      description: FPREG ZMMHI
+    - name: FPREG_HIZMM
+      type: struct_field
+      size: 8192
+      description: FPREG HIZMM
+    - name: RESERVED9
+      type: struct_field
+      size: 512
+  - name: VMCB
+    type: struct
+    size: 32768
+    tag: Packed
+    description: Virtual Machine Control Block (4-Kbyte page).
+    reference: Vol2[p. 843]
+    fields:
+    - name: CONTROL_AREA
+      type: struct_field
+      size: 8192
+      description: VMCB control area (see VMCB_CONTROL_AREA).
+    - name: STATE_SAVE_AREA
+      type: struct_field
+      size: 24576
+      description: VMCB state save area (see VMCB_STATE_SAVE_AREA).
+  - name: SVM_EXIT_CODE
+    type: enum
+    description: SVM VMEXIT codes defined in APM Vol 2 Appendix C.
+    reference: Vol2[pp. 864-866]
+    fields:
+    - name: VMEXIT_CR_0_15_READ
+      value: 0
+      description: Read of CR 0 through 15, respectively.
+    - name: VMEXIT_CR_0_15_WRITE
+      value: 16
+      description: Write of CR 0 through 15, respectively.
+    - name: VMEXIT_DR_0_15_READ
+      value: 32
+      description: Read of DR 0 through 15, respectively.
+    - name: VMEXIT_DR_0_15_WRITE
+      value: 48
+      description: Write of DR 0 through 15, respectively.
+    - name: VMEXIT_EXCP_0_31
+      value: 64
+      description: Exception vector 0–31, respectively.
+    - name: VMEXIT_INTR
+      value: 96
+      description: Physical INTR (maskable interrupt).
+    - name: VMEXIT_NMI
+      value: 97
+      description: Physical NMI.
+    - name: VMEXIT_SMI
+      value: 98
+      description: Physical SMI (the EXITINFO1 field provides more information).
+    - name: VMEXIT_INIT
+      value: 99
+      description: Physical INIT.
+    - name: VMEXIT_VINTR
+      value: 100
+      description: Virtual INTR.
+    - name: VMEXIT_CR0_SEL_WRITE
+      value: 101
+      description: Write of CR0 changed bits other than CR0.TS or CR0.MP.
+    - name: VMEXIT_IDTR_READ
+      value: 102
+      description: Read of IDTR.
+    - name: VMEXIT_GDTR_READ
+      value: 103
+      description: Read of GDTR.
+    - name: VMEXIT_LDTR_READ
+      value: 104
+      description: Read of LDTR.
+    - name: VMEXIT_TR_READ
+      value: 105
+      description: Read of TR.
+    - name: VMEXIT_IDTR_WRITE
+      value: 106
+      description: Write of IDTR.
+    - name: VMEXIT_GDTR_WRITE
+      value: 107
+      description: Write of GDTR.
+    - name: VMEXIT_LDTR_WRITE
+      value: 108
+      description: Write of LDTR.
+    - name: VMEXIT_TR_WRITE
+      value: 109
+      description: Write of TR.
+    - name: VMEXIT_RDTSC
+      value: 110
+      description: RDTSC instruction.
+    - name: VMEXIT_RDPMC
+      value: 111
+      description: RDPMC instruction.
+    - name: VMEXIT_PUSHF
+      value: 112
+      description: PUSHF instruction.
+    - name: VMEXIT_POPF
+      value: 113
+      description: POPF instruction.
+    - name: VMEXIT_CPUID
+      value: 114
+      description: CPUID instruction.
+    - name: VMEXIT_RSM
+      value: 115
+      description: RSM instruction.
+    - name: VMEXIT_IRET
+      value: 116
+      description: IRET instruction.
+    - name: VMEXIT_SWINT
+      value: 117
+      description: Software interrupt (INTn instructions).
+    - name: VMEXIT_INVD
+      value: 118
+      description: INVD instruction.
+    - name: VMEXIT_PAUSE
+      value: 119
+      description: PAUSE instruction.
+    - name: VMEXIT_HLT
+      value: 120
+      description: HLT instruction.
+    - name: VMEXIT_INVLPG
+      value: 121
+      description: INVLPG instructions.
+    - name: VMEXIT_INVLPGA
+      value: 122
+      description: INVLPGA instruction.
+    - name: VMEXIT_IOIO
+      value: 123
+      description: IN or OUT accessing protected port (the EXITINFO1 field provides more information).
+    - name: VMEXIT_MSR
+      value: 124
+      description: RDMSR or WRMSR access to protected MSR.
+    - name: VMEXIT_TASK_SWITCH
+      value: 125
+      description: Task switch.
+    - name: VMEXIT_FERR_FREEZE
+      value: 126
+      description: FP legacy handling enabled, and processor is frozen in an x87/mmx instruction waiting for an interrupt.
+    - name: VMEXIT_SHUTDOWN
+      value: 127
+      description: Shutdown
+    - name: VMEXIT_VMRUN
+      value: 128
+      description: VMRUN instruction.
+    - name: VMEXIT_VMMCALL
+      value: 129
+      description: VMMCALL instruction.
+    - name: VMEXIT_VMLOAD
+      value: 130
+      description: VMLOAD instruction.
+    - name: VMEXIT_VMSAVE
+      value: 131
+      description: VMSAVE instruction.
+    - name: VMEXIT_STGI
+      value: 132
+      description: STGI instruction.
+    - name: VMEXIT_CLGI
+      value: 133
+      description: CLGI instruction.
+    - name: VMEXIT_SKINIT
+      value: 134
+      description: SKINIT instruction.
+    - name: VMEXIT_RDTSCP
+      value: 135
+      description: RDTSCP instruction.
+    - name: VMEXIT_ICEBP
+      value: 136
+      description: ICEBP instruction.
+    - name: VMEXIT_WBINVD
+      value: 137
+      description: WBINVD or WBNOINVD instruction.
+    - name: VMEXIT_MONITOR
+      value: 138
+      description: MONITOR or MONITORX instruction.
+    - name: VMEXIT_MWAIT
+      value: 139
+      description: MWAIT or MWAITX instruction.
+    - name: VMEXIT_MWAIT_CONDITIONAL
+      value: 140
+      description: MWAIT or MWAITX instruction, if monitor hardware is armed.
+    - name: VMEXIT_XSETBV
+      value: 141
+      description: XSETBV instruction.
+    - name: VMEXIT_RDPRU
+      value: 142
+      description: RDPRU instruction.
+    - name: VMEXIT_EFER_WRITE_TRAP
+      value: 143
+      description: EFER MSR write trap.
+    - name: VMEXIT_CR0_WRITE_TRAP
+      value: 144
+      description: CR0 write trap.
+    - name: VMEXIT_CR3_WRITE_TRAP
+      value: 147
+      description: CR3 write trap.
+    - name: VMEXIT_CR4_WRITE_TRAP
+      value: 148
+      description: CR4 write trap.
+    - name: VMEXIT_INVLPGB
+      value: 160
+      description: INVLPGB instruction.
+    - name: VMEXIT_INVLPGB_ILLEGAL
+      value: 161
+      description: Illegal INVLPGB instruction.
+    - name: VMEXIT_INVPCID
+      value: 162
+      description: INVPCID instruction.
+    - name: VMEXIT_MCOMMIT
+      value: 163
+      description: MCOMMIT instruction.
+    - name: VMEXIT_TLBSYNC
+      value: 164
+      description: TLBSYNC instruction.
+    - name: VMEXIT_BUSLOCK
+      value: 165
+      description: Bus lock while Bus Lock Threshold Counter value is 0.
+    - name: VMEXIT_IDLE_HLT
+      value: 166
+      description: HLT instruction if a virtual interrupt is not pending.
+    - name: VMEXIT_NPF
+      value: 1024
+      description: 'Nested paging: host-level page fault occurred (EXITINFO1 contains fault error code; EXITINFO2 contains the guest physical address causing the fault).'
+    - name: VMEXIT_AVIC_INCOMPLETE_IPI
+      value: 1025
+      description: AVIC—Virtual IPI delivery not completed. See "AVIC IPI Delivery Not Completed" on page 605 for EXITINFO1–2 definitions.
+    - name: VMEXIT_AVIC_NOACCEL
+      value: 1026
+      description: AVIC—Attempted access by guest to vAPIC register not handled by AVIC hardware. See "AVIC Access to Un- accelerated vAPIC register" on page 606 for EXITINFO1–2 definitions.
+    - name: VMEXIT_VMGEXIT
+      value: 1027
+      description: VMGEXIT instruction.
+    - name: VMEXIT_PML_FULL
+      value: 1031
+      description: Page Modification Logging Buffer overflow
+  - name: VMEXIT_INVALID
+    type: definition
+    value: '0xFFFFFFFFFFFFFFFF'
+    description: Invalid guest state in VMCB.
+    reference: Vol2[pp. 864-866]

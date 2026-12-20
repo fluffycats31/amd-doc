@@ -1,0 +1,31 @@
+- name: VPTESTMD
+  type: instruction
+  short_description: VPTESTMD
+  description: 'For each doubleword in the data, perform a bitwise AND of the byte from source 1 with the corresponding byte in source 2 to produce an intermediate result. If the intermediate result is zero, the result bit is 0. If the intermediate result has any bits set, the result bit is 1. The collected result bits are bitwise ANDed with the specified K mask register and written to the destination K register. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a K register. Bits above bit 3 of the destination K register are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a K register. Bits above bit 7
+    of the destination K register are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a K register. Bits above bit 15 of the destination K register are cleared. The EVEX encoded versions of this instruction support memory fault suppression.'
+  forms:
+  - mnemonic: VPTESTMD k1 {k}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 0.00.b.V'.aaa 27 /r
+    volume: 4
+    page: 1703
+  - mnemonic: VPTESTMD k1 {k}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 0.01.b.V'.aaa 27 /r
+    volume: 4
+    page: 1703
+  - mnemonic: VPTESTMD k1 {k}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 0.10.b.V'.aaa 27 /r
+    volume: 4
+    page: 1703
+  support:
+  - form: EVEX VPTESTMD 128-bit EVEX VPTESTMD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPTESTMD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1703
+    - 1704
+    title: VPTESTMD
+  reference: Vol4[pp. 1703-1704]
+  related: VPTESTMB, VPTESTMW, VPTESTMQ, VPTESTNMD

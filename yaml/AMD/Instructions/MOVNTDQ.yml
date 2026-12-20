@@ -1,0 +1,54 @@
+- name: MOVNTDQ
+  type: instruction
+  short_description: Move Non-Temporal Double Quadword
+  description: 'Moves double quadword values from a register to a memory location. Indicates to the processor that the data is non-temporal, and is unlikely to be used again soon. The processor treats the store as a write-combining (WC) memory write, which minimizes cache pollution. The method of minimization depends on the hardware implementation of the instruction. For further information, see "Memory Optimization" in Volume 1. The instruction is weakly-ordered with respect to other instructions that operate on memory. Software should use an SFENCE or MFENCE instruction to force strong memory ordering of MOVNTDQ with respect to other stores. An attempted store to a non-aligned memory location results in a #GP exception. There are legacy and extended forms of the instruction: MOVNTDQ Moves one 128-bit value. The source operand is an XMM register. The destination is a 128-bit memory location. VMOVNTDQ The extended form of the instruction has 128-bit and 256-bit encodings. XMM Encoding Moves
+    one 128-bit value. The source operand is an XMM register. The destination is a 128-bit memory location. YMM Encoding Moves two 128-bit values. The source operand is a YMM register. The destination is a 256-bit memory location. ZMM Encoding Moves four 128-bit values. The source operand is a ZMM register. The destination is a 512-bit memory location. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: MOVNTDQ mem128, xmm
+    opcode: 66 0F E7 /r
+    description: Moves a 128-bit value from xmm to mem128, minimizing cache pollution.
+    volume: 4
+    page: 372
+  support:
+  - form: MOVNTDQ
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VMOVNTDQ
+  sources:
+  - volume: 4
+    pages:
+    - 372
+    - 373
+    title: MOVNTDQ VMOVNTDQ
+  reference: Vol4[pp. 372-373]
+  related: (V)MOVNTDQA, (V)MOVNTPD, (V)MOVNTPS

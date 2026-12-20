@@ -1,0 +1,40 @@
+- name: VGETMANTPH
+  type: instruction
+  short_description: Extract Mantissas from Half-Precision Floating Point Values and Convert to Half-Precision Floating Point Values
+  description: 'Extract mantissas from the half-precision floating point elements, convert them to half-precision floating point values, and write them to a half-precision floating point element. The extracted mantissa is mapped to the interval specified by imm[1:0] and a sign is assigned based on imm[3:2]. The interval mapped to is determined by imm[1:0] and whether the source exponent is even/odd as follows: imm[1:0] Exponent lsb Interval x [1, 2) [0.5, 1) [1, 2) x [0.5, 1) x [0.75, 1.5) Note that the ''exponent lsb'' in this table is the least significant bit of the exponent in the source data - a ''0'' means the exponent is odd, and a ''1'' means the exponent is even. The destination exponent will be set to place the destination value in the specified interval. The destination sign is determined by imm[3:2] and the source sign as follows: imm[3:2] Source Sign Dest. Sign x Source Sign x 1x qNaN 1x Special values are processed as specified by the following table: Source Value imm[3:2]
+    Dest. Value NaN xx qNaN +Inf xx +1.0 +0 xx +1.0 -Inf -1.0 -Inf +1.0 -Inf 1x -qNaN -0 x0 -1.0 -0 x1 +1.0 There are only extended forms of this instruction: VGETMANTPH The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings:'
+  forms:
+  - mnemonic: VGETMANTPH zmm1 {k}{z}, zmm2 {sae}, imm8
+    opcode: 62 RXBR'.3 0.1111.10 z.rc.1.1.aaa 26 /r ib
+    volume: 4
+    page: 1239
+  - mnemonic: VGETMANTPH xmm1 {k}{z}, xmm2/mem128/mem16bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.10 z.00.b.1.aaa 26 /r ib
+    volume: 4
+    page: 1239
+  - mnemonic: VGETMANTPH ymm1 {k}{z}, ymm2/mem256/mem16bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.10 z.01.b.1.aaa 26 /r ib
+    volume: 4
+    page: 1239
+  - mnemonic: VGETMANTPH zmm1 {k}{z}, zmm2/mem512/mem16bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.10 z.10.b.1.aaa 26 /r ib
+    volume: 4
+    page: 1239
+  support:
+  - form: VGETMANTPH 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VGETMANTPH 512
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1239
+    - 1240
+    - 1241
+    title: VGETMANTPH
+  reference: Vol4[pp. 1239-1241]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: VGETMANTSS, VGETMANTSD, VGETMANTPD, VGETEXPPS, VGETMANTPS

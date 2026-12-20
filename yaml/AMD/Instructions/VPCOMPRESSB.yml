@@ -1,0 +1,32 @@
+- name: VPCOMPRESSB
+  type: instruction
+  short_description: Compressed Packed Byte Data
+  description: 'Select byte elements of the source register whose associated bit of the mask register are ''1'', and write these selected elements as a single block to the destination. Note that the K mask register specified by EVEX.aaa does not operate exactly as it normally does for most instructions. Instead it is used to select elements of the source, and then the mask value is compressed (by moving all of the ''1'' bits in the mask down to the lowest bits of the mask) to create a compressed mask to write the destination.When the destination is a register, this compressed mask is used and normal merging masking or zeroing masking occurs. When the destination is memory, this compressed mask is used to write only the selected elements as one block and memory fault suppression is supported, and EVEX.z must be 0. For example, when compressing the 64 bytes from a ZMM register, if the K mask register is hex 8000000_00001061, the mask bits are "1" for elements 63, 12, 6, 5, and 0. Those elements
+    would be selected from the source register (bits [511:504], [103:96], [55:48], [47:40] and [7:0]) and shifted into bits [39:0] to be written to the destination. A compressed mask of hex 00000000_0000001f is created, and the data is written to the destination based on this compressed mask. If the destination is a register, bits [39:0] are written and bits [511:40] are merged or zeroed based on EVEX.z. If the destination is memory, 5 bytes (40 bits) are written. The VPEXPANDB instruction is effectively the opposite of the VPCOMPRESSB instruction. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register. The destination is an XMM register or a 128-bit memory location. YMM Encoding The source operand is a YMM register. The destination is a YMM register or a 256-bit memory location. ZMM Encoding The source operand is a ZMM register. The destination is a ZMM register or a 512-bit memory location. The EVEX encoded versions of this instruction
+    write to the destination based on the compressed k mask per 8-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPCOMPRESSB xmm1 {k}{z}/mem128 {k}, xmm2
+    opcode: 62 RXBR'.2 0.1111.01 0.00.0.1.aaa 63 /r
+    volume: 4
+    page: 1344
+  - mnemonic: VPCOMPRESSB ymm1 {k}{z}/mem256 {k}, ymm2
+    opcode: 62 RXBR'.2 0.1111.01 0.01.0.1.aaa 63 /r
+    volume: 4
+    page: 1344
+  - mnemonic: VPCOMPRESSB zmm1 {k}{z}/mem512 {k}, zmm2
+    opcode: 62 RXBR'.2 0.1111.01 0.10.0.1.aaa 63 /r
+    volume: 4
+    page: 1344
+  support:
+  - form: EVEX VPCOMPRESSB 128-bit EVEX VPCOMPRESSB 256-bit
+    subset: AVX512 VBMI2, AVX512VL
+  - form: EVEX VPCOMPRESSB 512-bit
+    subset: AVX512 VBMI2
+  sources:
+  - volume: 4
+    pages:
+    - 1344
+    - 1345
+    title: VPCOMPRESSB
+  reference: Vol4[pp. 1344-1345]
+  related: VCOMPRESSPS, VCOMPRESSPD, VPCOMPRESSB, VPCOMPRESSW, VPCOMPRESSD, VPCOMPRESSQ VPEXPANDD, VPEXPANDQ, VPEXPANDW

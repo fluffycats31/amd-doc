@@ -1,0 +1,62 @@
+- name: AESDEC
+  type: instruction
+  short_description: AES Decryption Round
+  description: 'Performs a single round of AES decryption. Transforms a state value specified by the first source operand using a round key value specified by the second source operand, and writes the result to the destination. See Appendix A on page 1883 for more information about the operation of the AES instructions. Decryption consists of 1, …, Nr - 1 iterations of sequences of operations called rounds, terminated by a unique final round, Nr. The AESDEC and VAESDEC instructions perform all the rounds except the last; the AESDECLAST and VAESDECLAST instructions perform the final round. The 128-bit state and round key vectors are interpreted as 16-byte column-major entries in a 4-by-4 matrix of bytes.The transformed state is written to the destination in column-major order. There are legacy and extended forms of the instruction: AESDEC The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also
+    the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VAESDEC The extended form of the instruction has 128-bit, 256-bit,and 512-bit encodings operating on 1, 2, and 4 independent data sets, respectively: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction
+    do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: AESDEC xmm1, xmm2/mem128
+    opcode: 66 0F 38 DE /r
+    description: Performs one decryption round on a state value in xmm1 using the key value in xmm2 or mem128. Writes results to xmm1.
+    volume: 4
+    page: 99
+  support:
+  - form: AESDEC
+    subset: AES
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VAESDEC
+  sources:
+  - volume: 4
+    pages:
+    - 99
+    - 100
+    - 101
+    title: AESDEC VAESDEC
+  reference: Vol4[pp. 99-101]
+  related: (V)AESENC, (V)AESENCLAST, (V)AESIMC, (V)AESKEYGENASSIST

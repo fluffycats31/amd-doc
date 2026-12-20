@@ -1,0 +1,111 @@
+- name: PXOR
+  type: instruction
+  short_description: Packed Exclusive OR
+  description: 'Performs a bitwise XOR of the first and second source operands and writes the result to the destination. When either of a pair of corresponding bits in the first and second operands are set, the corresponding bit of the destination is set; when both source bits are set or when both source bits are not set, the destination bit is cleared. There are legacy and extended forms of the instruction: PXOR The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source XMM register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPXOR The extended form of the instruction has 128-bit and 256-bit encoding: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to
+    the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: PXOR xmm1, xmm2/mem128
+    opcode: 66 0F EF /r
+    description: Performs bitwise XOR of values in xmm1 and xmm2 or mem128. Writes the result to xmm1
+    volume: 4
+    page: 778
+  - mnemonic: PXOR mmx1, mmx2/mem64
+    opcode: 0F EF /r
+    description: Performs bitwise logical XOR of values in an MMX register and in another MMX register or 64-bit memory location and writes the result in the destination MMX register.
+    volume: 5
+    page: 245
+  support:
+  - form: PXOR
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - VPXOR
+  sources:
+  - volume: 4
+    pages:
+    - 778
+    - 779
+    title: PXOR VPXOR
+  - volume: 5
+    pages:
+    - 245
+    - 246
+    - 247
+    title: PXOR
+  reference: Vol4[pp. 778-779]; Vol5[pp. 245-247]
+  related: (V)PAND, (V)PANDN, (V)POR

@@ -1,0 +1,116 @@
+- name: FDIV
+  type: instruction
+  short_description: Floating-Point Divide
+  description: Divides the value in a floating-point register by the value in another register or a memory location and stores the result in the register containing the dividend. For the FDIV and FDIVP instructions, the divisor value in memory can be stored in single-precision or double-precision floating-point format. If only one operand is specified, the instruction divides the value in ST(0) by the value in the specified memory location. If no operands are specified, the FDIVP instruction divides the value in ST(1) by the value in ST(0), stores the result in ST(1), and pops the x87 register stack. The FIDIV instruction converts a divisor in word integer or short integer format to double-extended-precision floating-point format before performing the division. It treats an integer 0 as +0. If the zero-divide exception is not masked (ZM bit cleared to 0 in the x87 control word) and the operation causes a zero-divide exception (sets the ZE bit in the x87 status word to 1), the operation stores
+    no result. If the zero-divide exception is masked (ZM bit set to 1), a zero-divide exception causes ±∞ to be stored. The sign of the operands, even if one of the operands is 0, determines the sign of the result.
+  forms:
+  - mnemonic: FDIV ST(0),ST(i)
+    opcode: D8 F0+i
+    description: Replace ST(0) with ST(0)/ST(i).
+    volume: 5
+    page: 273
+  - mnemonic: FDIV ST(i),ST(0)
+    opcode: DC F8+i
+    description: Replace ST(i) with ST(i)/ST(0).
+    volume: 5
+    page: 273
+  - mnemonic: FDIV mem32real
+    opcode: D8 /6
+    description: Replace ST(0) with ST(0)/mem32real.
+    volume: 5
+    page: 273
+  - mnemonic: FDIV mem64real
+    opcode: DC /6
+    description: Replace ST(0) with ST(0)/mem64real.
+    volume: 5
+    page: 273
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Zero-divide exception (ZE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A non-zero value was divided by ±zero.
+  - exception: Overflow exception (OE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too large to fit into the format of the destination operand.
+  - exception: Underflow exception (UE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too small to fit into the format of the destination operand.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - FDIVP
+  - FIDIV
+  sources:
+  - volume: 5
+    pages:
+    - 273
+    - 274
+    - 275
+    title: FDIV FDIVP FIDIV
+  reference: Vol5[pp. 273-275]
+  related: FDIVR, FDIVRP, FIDIVR

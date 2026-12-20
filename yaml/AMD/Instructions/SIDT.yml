@@ -1,0 +1,51 @@
+- name: SIDT
+  type: instruction
+  short_description: Store Interrupt Descriptor Table Register
+  description: Stores the interrupt descriptor table register (IDTR) in the destination operand. In legacy and compatibility mode, the destination operand is 6 bytes; in 64-bit mode it is 10 bytes. In all modes, operand-size prefixes are ignored. In non-64-bit mode, the lower two bytes of the operand specify the 16-bit limit and the upper 4 bytes specify the 32-bit base address. In 64-bit mode, the lower two bytes of the operand specify the 16-bit limit and the upper 8 bytes specify the 64-bit base address. This instruction is intended for use in operating system software, but it can be used at any privilege level.
+  forms:
+  - mnemonic: SIDT mem16:32
+    opcode: 0F 01 /1
+    description: Store interrupt descriptor table register to memory.
+    volume: 3
+    page: 511
+  - mnemonic: SIDT mem16:64
+    opcode: 0F 01 /1
+    description: Store interrupt descriptor table register to memory.
+    volume: 3
+    page: 511
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The operand was a register.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 511
+    title: SIDT
+  reference: Vol3[p. 511]
+  related: SGDT, SLDT, STR, LGDT, LIDT, LLDT, LTR

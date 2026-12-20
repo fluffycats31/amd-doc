@@ -1,0 +1,34 @@
+- name: LEAVE
+  type: instruction
+  short_description: Delete Procedure Stack Frame
+  description: 'Releases a stack frame created by a previous ENTER instruction. To release the frame, it copies the frame pointer (in the rBP register) to the stack pointer register (rSP), and then pops the old frame pointer from the stack into the rBP register, thus restoring the stack frame of the calling procedure. The 32-bit LEAVE instruction is equivalent to the following 32-bit operation: MOV ESP,EBP POP EBP To return program control to the calling procedure, execute a RET instruction after the LEAVE instruction. In 64-bit mode, the LEAVE operand size defaults to 64 bits, and there is no prefix available for encoding a 32-bit operand size.'
+  forms:
+  - mnemonic: LEAVE
+    opcode: C9
+    description: Set the stack pointer register SP to the value in the BP register and pop BP.
+    volume: 3
+    page: 258
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 258
+    title: LEAVE
+  reference: Vol3[p. 258]
+  related: ENTER

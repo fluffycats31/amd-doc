@@ -1,0 +1,22 @@
+- name: FN00000006
+  type: definition
+  children_name_with_prefix: FN00000006
+  short_description: Power Management Related Features
+  description: Power Management Related Features
+  reference: Vol3[p. 670]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: ARAT
+      bit: 2
+      description: If set, indicates that the timebase for the local APIC timer is not affected by processor p-state.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: EffFreq
+      bit: 0
+      description: Effective frequency interface support. If set, indicates presence of MSR0000 00E7 _ (MPERF) and MSR0000 00E8 (APERF).
+  value: 6

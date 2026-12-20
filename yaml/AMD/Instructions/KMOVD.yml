@@ -1,0 +1,31 @@
+- name: KMOVD
+  type: instruction
+  short_description: Move Mask Register Doubleword
+  description: Move (i.e., copy) a doubleword from the low doubleword of a k mask register, a general-purpose register, or a memory location to k mask register, a general purpose register, or a memory location. At least one of the source and destination must be a k mask register. When the destination is a register, the data is zero extended to fill the register.
+  forms:
+  - mnemonic: KMOVD k1, k2/mem32
+    opcode: C4 RXB.1 1.1111.0.01 90 /r
+    volume: 4
+    page: 264
+  - mnemonic: KMOVD mem32, k2
+    opcode: C4 RXB.1 1.1111.0.01 91 /r
+    volume: 4
+    page: 264
+  - mnemonic: KMOVD k1, reg32
+    opcode: C4 RXB.1 0.1111.0.11 92 /r
+    volume: 4
+    page: 264
+  - mnemonic: KMOVD reg32, k2
+    opcode: C4 RXB.1 0.1111.0.11 93 /r
+    volume: 4
+    page: 264
+  support:
+  - form: VEX KMOVD
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 264
+    title: KMOVD
+  reference: Vol4[p. 264]
+  related: KMOVB, KMOVQ, KMOVW

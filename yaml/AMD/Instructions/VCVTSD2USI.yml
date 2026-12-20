@@ -1,0 +1,45 @@
+- name: VCVTSD2USI
+  type: instruction
+  short_description: Convert Scalar Double-Precision Floating-Point to Unsigned Doubleword or Quadword Integer
+  description: 'Converts a scalar double-precision floating-point value to a 32-bit or 64-bit unsigned integer value and writes the converted value to a general-purpose register. When the result of the conversion is an inexact value, it is rounded as indicated by {er} (if specified) or by MXCSR.RC. When the floating-point value is a NaN, infinity, or the result of the conversion is outside the maximum unsigned doubleword (0 to 232-1) or quadword (0 to 264-1) range, the instruction returns the unsigned indefinite integer value (ffff_ffffh for 32-bit integers, ffff_ffff_ffff_ffffh for 64-bit integers) when the invalid-operation exception (IE) is masked. There are only extended forms of the instruction: VCVTSD2USI The extended form of the instruction has two 128-bit encodings: • In non 64-bit modes, or in 64-bit mode when EVEX.W = 0, converts a scalar double-precision floating-point value in the low-order 64 bits of an XMM register or a 64-bit memory location to a 32-bit unsigned integer and
+    writes the converted value to a 32-bit general purpose register. • In 64-bit mode when EVEX.W = 1, converts a scalar double-precision floating-point value in the low-order 64 bits of an XMM register or a 64-bit memory location to a 64-bit unsigned integer and writes the converted value to a 64-bit general purpose register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTSD2USI reg32, xmm2 {er}
+    opcode: 62 RXBR'.1 0.1111.11 0.rc.1.1.000 79 /r
+    volume: 4
+    page: 975
+  - mnemonic: VCVTSD2USI reg64, xmm2 {er}
+    opcode: 62 RXBR'.1 1.1111.11 0.rc.1.1.000 79 /r
+    volume: 4
+    page: 975
+  - mnemonic: VCVTSD2USI reg32, xmm2/mem64
+    opcode: 62 RXBR'.1 0.1111.11 0.xx.0.1.000 79 /r
+    volume: 4
+    page: 975
+  - mnemonic: VCVTSD2USI reg64, xmm2/mem64
+    opcode: 62 RXBR'.1 1.1111.11 0.xx.0.1.000 79 /r
+    volume: 4
+    page: 975
+  - mnemonic: VCVTSD2USI reg32, xmm2 {er}
+    opcode: 62 RXBR'.1 x.1111.11 0.rc.1.1.000 79 /r
+    volume: 4
+    page: 975
+  - mnemonic: VCVTSD2USI reg32, xmm2/mem64
+    opcode: 62 RXBR'.1 x.1111.11 0.xx.0.1.000 79 /r
+    volume: 4
+    page: 975
+  support:
+  - form: EVEX VCVTSD2USI
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 975
+    - 976
+    title: VCVTSD2USI
+  reference: Vol4[pp. 975-976]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: VCVTSD2SI, VCVTSS2USI, VCVTTSD2USI, VCVTUSI2SD

@@ -1,0 +1,62 @@
+- name: PMULDQ
+  type: instruction
+  short_description: Packed Multiply Signed Doubleword to Quadword
+  description: 'Multiplies two or four pairs of 32-bit signed integers in the first and second source operands and writes two or four packed quadword signed integer products to the destination. For the 128-bit form of the instruction, the following operations are performed: dest is the destination register - either an XMM register or the corresponding YMM register. src1 is the first source operand. src2 is the second source operand. dest[63:0] = (src1[31:0] * src2[31:0]) dest[127:64] = (src1[95:64] * src2[95:64]) Additionally, for the 256-bit form of the instruction, the following operations are performed: dest[191:128] = (src1[159:128] * src2[159:128]) dest[255:192] = (src1[223:192] * src2[223:192]) There are legacy and extended forms of the instruction: PMULDQ The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds
+    to the destination are not affected. VPMULDQ The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third ZMM register.
+    The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: PMULDQ xmm1, xmm2/mem128
+    opcode: 66 0F 38 28 /r
+    description: Multiplies two packed 32-bit signed integers in xmm1[31:0] and xmm1[95:64] by the corresponding values in xmm2 or mem128. Writes packed 64-bit signed integer products to xmm1[63:0] and xmm1[127:64].
+    volume: 4
+    page: 653
+  support:
+  - form: PMULDQ
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPMULDQ
+  sources:
+  - volume: 4
+    pages:
+    - 653
+    - 654
+    - 655
+    title: PMULDQ VPMULDQ
+  reference: Vol4[pp. 653-655]
+  related: (V)PMULLD, (V)PMULHW, (V)PMULHUW,(V)PMULUDQ, (V)PMULLW

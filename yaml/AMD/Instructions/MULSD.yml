@@ -1,0 +1,85 @@
+- name: MULSD
+  type: instruction
+  short_description: Multiply Scalar Double-Precision Floating-Point
+  description: 'Multiplies the double-precision floating-point value in the low-order quadword of the first source operand by the corresponding value in the low-order quadword of the second source operand and writes the result into the low-order quadword of the destination. There are legacy and extended forms of the instruction: MULSD The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VMULSD The extended forms of the instruction have 128-bit encodings only. XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits [127:64] of the first source operand are copied to bits [127:64] of the destination. Bits above bit 127 of the YMM/ZMM register that corresponds
+    to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: MULSD xmm1, xmm2/mem64
+    opcode: F2 0F 59 /r
+    description: Multiplies low-order double-precision floating-point values in xmm1 by corresponding values in xmm2 or mem64. Writes the products to xmm1.
+    volume: 4
+    page: 416
+  support:
+  - form: MULSD
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  aliases:
+  - VMULSD
+  sources:
+  - volume: 4
+    pages:
+    - 416
+    - 417
+    - 418
+    title: MULSD VMULSD
+  reference: Vol4[pp. 416-418]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: (V)MULPD, (V)MULPS, (V)MULSS

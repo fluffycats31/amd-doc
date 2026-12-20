@@ -1,0 +1,19 @@
+- name: KANDNQ
+  type: instruction
+  short_description: ANDN Mask Register Quadword
+  description: Performs a bitwise AND of the NOT of the low quadword value in the first source mask register with the corresponding value in the second source mask register and write the results to the low quadword of the destination register.
+  forms:
+  - mnemonic: KANDNQ k1, k2, k3
+    opcode: C4 RXB.1 1.vvvv.1.00 42 /r
+    volume: 4
+    page: 259
+  support:
+  - form: VEX KANDNQ
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 259
+    title: KANDNQ
+  reference: Vol4[p. 259]
+  related: KANDNB, KANDND, KANDNW

@@ -1,0 +1,58 @@
+- name: VPCMOV
+  type: instruction
+  short_description: Vector Conditional Move
+  description: 'Moves bits of either the first source or the second source to the corresponding positions in the destination, depending on the value of the corresponding bit of a third source. When a bit of the third source = 1, the corresponding bit of the first source is moved to the destination; when a bit of the third source = 0, the corresponding bit of the second source is moved to the destination. This instruction directly implements the C-language ternary "?" operation on each source bit. Arbitrary bit-granular predicates can be constructed by any number of methods, or loaded as constants from memory. This instruction may use the results of any SSE instructions as the predicate in the selector. VPCMPEQB (VPCMPGTB), VPCMPEQW (VPCMPGTW), VPCMPEQD (VPCMPGTD) and VPCMPEQQ (VPCMPGTQ) compare bytes, words, doublewords, quadwords and integers, respectively, and set the predicate in the destination to masks of 1s and 0s accordingly. VCMPPS (VCMPSS) and VCMPPD (VCMPSD) compare word and doubleword
+    floating-point source values, respectively, and provide the predicate for the floating-point instructions. There are four operands: VPCMOV dest, src1, src2, src3. The first source (src1) is an XMM or YMM register specified by XOP.vvvv. XOP.W and bits [7:4] of an immediate byte (imm8) configure src2 and src3: • When XOP.W = 0, src2 is a register or a memory location specified by ModRM.r/m and src3 is a register specified by imm8[7:4]. • When XOP.W = 1, src2 is a register specified by imm8[7:4] and src3 is a register or a memory location specified by ModRM.r/m. The destination (dest) is an XMM or a YMM register, as determined by XOP.L. When the destination is an XMM register, bits above bit 127 of the corresponding ZMM/YMM register are cleared. When the destination is a YMM register, bits above bit 255 of the corresponding ZMM register are cleared.'
+  forms:
+  - mnemonic: VPCMOV xmm1, xmm2, xmm3/mem128, xmm4
+    opcode: 8F RXB.08 0.src1.0.00 A2 /r ib
+    volume: 4
+    page: 1322
+  - mnemonic: VPCMOV ymm1, ymm2, ymm3/mem256, ymm4
+    opcode: 8F RXB.08 0.src1.1.00 A2 /r ib
+    volume: 4
+    page: 1322
+  - mnemonic: VPCMOV xmm1, xmm2, xmm3, xmm4/mem128
+    opcode: 8F RXB.08 1.src1.0.00 A2 /r ib
+    volume: 4
+    page: 1322
+  - mnemonic: VPCMOV ymm1, ymm2, ymm3, ymm4/mem256
+    opcode: 8F RXB.08 1.src1.1.00 A2 /r ib
+    volume: 4
+    page: 1322
+  support:
+  - form: VPCMOV
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1322
+    - 1323
+    title: VPCMOV
+  reference: Vol4[pp. 1322-1323]
+  related: VPCOMUB, VPCOMUD, VPCOMUQ, VPCOMUW, VCMPPD, VCMPPS

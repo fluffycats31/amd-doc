@@ -1,0 +1,45 @@
+- name: VCVTTSH2SI
+  type: instruction
+  short_description: Convert Scalar Half-Precision Floating-Point to Signed Double or Quadword Integer, Truncated
+  description: 'Converts a half-precision floating-point value to a signed integer value and writes the converted value to a general-purpose register. When the result of the conversion is an inexact value, the value is truncated (rounded toward zero). When the floating-point value is a NaN, infinity, or the result of the conversion is larger than the max-imum signed doubleword (-231 to +231 - 1) or quadword value (-263 to +263 - 1), the indefinite integer value (8000_0000h for 32-bit integers, 8000_0000_0000_0000h for 64-bit integers) is returned when the invalid-operation exception (IE) is masked. There are only extended forms of the instruction: VCVTTSH2SI The extended form of the instruction has two 128-bit encodings. In non-64-bit modes, or in 64-bit mode when (E)VEX.W = 0, converts a half-precision floating-point value in the low-order 32 bits of an XMM register or a 32-bit memory location to a 32-bit signed inte-ger value and writes the converted value to a 32-bit general-purpose register.
+    Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. In 64-bit mode when (E)VEX.W = 1, converts a half-precision floating-point value in the low-order 32 bits of an XMM register or a 32-bit memory location to a 64-bit signed integer value and writes the converted value to a 64-bit general-purpose register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not sup-port memory fault suppression.'
+  forms:
+  - mnemonic: VCVTTSH2SI reg32, xmm2 {sae}
+    opcode: 62 RXBR'.5 0.1111.10 0.rc.1.1.000 2c /r
+    volume: 4
+    page: 1015
+  - mnemonic: VCVTTSH2SI reg64, xmm2 {sae}
+    opcode: 62 RXBR'.5 1.1111.10 0.rc.1.1.000 2c /r
+    volume: 4
+    page: 1015
+  - mnemonic: VCVTTSH2SI reg32, xmm2/mem16
+    opcode: 62 RXBR'.5 0.1111.10 0.xx.0.1.000 2c /r
+    volume: 4
+    page: 1015
+  - mnemonic: VCVTTSH2SI reg64, xmm2/mem16
+    opcode: 62 RXBR'.5 1.1111.10 0.xx.0.1.000 2c /r
+    volume: 4
+    page: 1015
+  - mnemonic: VCVTTSH2SI reg32, xmm2 {sae}
+    opcode: 62 RXBR'.5 x.1111.10 0.rc.1.1.000 2c /r
+    volume: 4
+    page: 1015
+  - mnemonic: VCVTTSH2SI reg32, xmm2/mem1
+    opcode: 62 RXBR'.5 x.1111.10 0.xx.0.1.000 2c /r
+    volume: 4
+    page: 1015
+  support:
+  - form: VCVTTSH2SI
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1015
+    - 1016
+    title: VCVTTSH2SI
+  reference: Vol4[pp. 1015-1016]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: (V)CVTDQ2PS, (V)CVTPS2DQ, (V)CVTSI2SS, (V)CVTSS2SI, (V)CVTTPS2DQ, VCVTTSS2SI

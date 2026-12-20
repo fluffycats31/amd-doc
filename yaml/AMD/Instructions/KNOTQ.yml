@@ -1,0 +1,19 @@
+- name: KNOTQ
+  type: instruction
+  short_description: NOT Mask Register Quadword
+  description: Performs a bitwise NOT of the low quadword value in the source mask register and write the results to the low quadword of the destination register.
+  forms:
+  - mnemonic: KNOTQ k1, k2
+    opcode: C4 RXB.1 1.1111.0.00 44 /r
+    volume: 4
+    page: 269
+  support:
+  - form: VEX KNOTQ
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 269
+    title: KNOTQ
+  reference: Vol4[p. 269]
+  related: KNOTB, KNOTD, KNOTW

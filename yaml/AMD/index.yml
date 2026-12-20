@@ -1,0 +1,33 @@
+- name: AMD64_MANUAL
+  short_description: AMD64 Architecture Programmer's Manual
+  description: |-
+    Machine-readable AMD64 architecture definitions extracted from the AMD64
+    Architecture Programmer's Manual, Volumes 1-5, including the instruction
+    catalog under yaml/AMD/Instructions.
+  type: group
+  reference: Vol1-Vol5
+  include:
+  - Architecture
+  - ControlRegisters
+  - PageTables
+  - Descriptors
+  - Exceptions
+  - MemoryTyping
+  - Apic
+  - Tss
+  - Smm
+  - Mca
+  - Debug
+  - Perf
+  - X87
+  - Sse
+  - Xsave
+  - Cet
+  - Pqos
+  - Lwp
+  - Ibs
+  - Svm
+  - Enums
+  - CPUID
+  - MSRs
+  - Instructions

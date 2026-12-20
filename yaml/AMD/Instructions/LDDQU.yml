@@ -1,0 +1,60 @@
+- name: LDDQU
+  type: instruction
+  short_description: Load Unaligned Double Quadword
+  description: 'Loads unaligned double quadwords from a memory location to a destination register. Like the (V)MOVUPD instructions, (V)LDDQU loads a 128-bit or 256-bit operand from an unaligned memory location. However, to improve performance when the memory operand is actually misaligned, (V)LDDQU may read an aligned 16 or 32 bytes to get the first part of the operand, and an aligned 16 or 32 bytes to get the second part of the operand. This behavior is implementation-specific, and (V)LDDQU may only read the exact 16 or 32 bytes needed for the memory operand. If the memory operand is in a memory range where reading extra bytes can cause performance or functional issues, use (V)MOVUPD instead of (V)LDDQU. Memory operands that are not aligned on 16-byte or 32-byte boundaries do not cause general-protection exceptions. There are legacy and extended forms of the instruction: LDDQU The source operand is an unaligned 128-bit memory location. The destination operand is an XMM register. Bits above
+    127 of the corresponding YMM register are not affected. VLDDQU The extended form of the instruction has 128-bit and 256-bit encodings. XMM Encoding The source operand is an unaligned 128-bit memory location. The destination operand is an XMM register. Bits above 127 of the YMM register that corresponds to the destination register are cleared. YMM Encoding The source operand is an unaligned 256-bit memory location. The destination operand is a YMM register.'
+  forms:
+  - mnemonic: LDDQU xmm1, mem128
+    opcode: F2 0F F0 /r
+    description: Loads a 128-bit value from an unaligned mem128 to xmm1.
+    volume: 4
+    page: 302
+  support:
+  - form: LDDQU
+    subset: SSE3
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VLDDQU
+  sources:
+  - volume: 4
+    pages:
+    - 302
+    - 303
+    title: LDDQU VLDDQU
+  reference: Vol4[pp. 302-303]
+  related: (V)MOVDQU

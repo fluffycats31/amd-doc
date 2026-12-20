@@ -1,0 +1,108 @@
+- name: POP
+  type: instruction
+  short_description: Pop Stack
+  description: 'Copies the value pointed to by the stack pointer (SS:rSP) to the specified register or memory location and then increments the rSP by 2 for a 16-bit pop, 4 for a 32-bit pop, or 8 for a 64-bit pop. The operand-size attribute determines the amount by which the stack pointer is incremented (2, 4 or 8 bytes). The stack-size attribute determines whether SP, ESP, or RSP is incremented. For forms of the instruction that load a segment register (POP DS, POP ES, POP FS, POP GS, POP SS), the source operand must be a valid segment selector. When a segment selector is popped into a segment register, the processor also loads all associated descriptor information into the hidden part of the register and validates it. It is possible to pop a null segment selector value (0000-0003h) into the DS, ES, FS, or GS register. This action does not cause a general protection fault, but a subsequent reference to such a segment does cause a #GP exception. For more information about segment selectors,
+    see "Segment Selectors and Registers" in APM Volume 2. In 64-bit mode, the POP operand size defaults to 64 bits and there is no prefix available to encode a 32-bit operand size. Using POP DS, POP ES, or POP SS instruction in 64-bit mode generates an invalid-opcode exception. This instruction cannot pop a value into the CS register. The RET (Far) instruction performs this function.'
+  forms:
+  - mnemonic: POP reg/mem16
+    opcode: 8F /0
+    description: Pop the top of the stack into a 16-bit register or memory location.
+    volume: 3
+    page: 323
+  - mnemonic: POP reg/mem32
+    opcode: 8F /0
+    description: Pop the top of the stack into a 32-bit register or memory location. (No prefix for encoding this in 64-bit mode.)
+    volume: 3
+    page: 323
+  - mnemonic: POP reg/mem64
+    opcode: 8F /0
+    description: Pop the top of the stack into a 64-bit register or memory location.
+    volume: 3
+    page: 323
+  - mnemonic: POP reg16
+    opcode: 58 +rw
+    description: Pop the top of the stack into a 16-bit register.
+    volume: 3
+    page: 323
+  - mnemonic: POP reg32
+    opcode: 58 +rd
+    description: Pop the top of the stack into a 32-bit register. (No prefix for encoding this in 64-bit mode.)
+    volume: 3
+    page: 323
+  - mnemonic: POP reg64
+    opcode: 58 +rq
+    description: Pop the top of the stack into a 64-bit register.
+    volume: 3
+    page: 323
+  - mnemonic: POP DS
+    opcode: 1F
+    description: Pop the top of the stack into the DS register. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 323
+  - mnemonic: POP ES
+    opcode: '07'
+    description: Pop the top of the stack into the ES register. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 323
+  - mnemonic: POP SS
+    opcode: '17'
+    description: Pop the top of the stack into the SS register. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 323
+  - mnemonic: POP FS
+    opcode: 0F A1
+    description: Pop the top of the stack into the FS register.
+    volume: 3
+    page: 323
+  - mnemonic: POP GS
+    opcode: 0F A9
+    description: Pop the top of the stack into the GS register.
+    volume: 3
+    page: 323
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: POP DS, POP ES, or POP SS was executed in 64-bit mode.
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      protected: X
+    cause: The DS, ES, FS, or GS register was loaded with a non-null segment selector and the segment was marked not present.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Stack, #SS (selector)'
+    modes:
+      protected: X
+    cause: The SS register was loaded with a non-null segment selector and the segment was marked not present.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      protected: X
+    cause: A segment register was loaded and the segment descriptor exceeded the descriptor table limit.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 323
+    - 324
+    title: POP
+  reference: Vol3[pp. 323-324]
+  related: PUSH

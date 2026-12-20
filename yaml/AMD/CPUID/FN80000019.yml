@@ -1,0 +1,40 @@
+- name: FN80000019
+  type: definition
+  children_name_with_prefix: FN80000019
+  short_description: TLB Characteristics for 1GB pages
+  description: TLB Characteristics for 1GB pages
+  reference: Vol3[p. 700]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L1ITlb1GSize
+      bit: 0-11
+      description: L1 instruction TLB number of entries for 1 GB pages.
+    - name: L1ITlb1GAssoc
+      bit: 12-15
+      description: L1 instruction TLB associativity for 1 GB pages. See Table E-4 on page 656.
+    - name: L1DTlb1GSize
+      bit: 16-27
+      description: L1 data TLB number of entries for 1 GB pages.
+    - name: L1DTlb1GAssoc
+      bit: 28-31
+      description: L1 data TLB associativity for 1 GB pages. See Table E-4 on page 656.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L2ITlb1GSize
+      bit: 0-11
+      description: L2 instruction TLB number of entries for 1 GB pages.
+    - name: L2ITlb1GAssoc
+      bit: 12-15
+      description: L2 instruction TLB associativity for 1 GB pages. See Table E-4 on page 656.
+    - name: L2DTlb1GSize
+      bit: 16-27
+      description: L2 data TLB number of entries for 1 GB pages.
+    - name: L2DTlb1GAssoc
+      bit: 28-31
+      description: L2 data TLB associativity for 1 GB pages. See Table E-4 on page 656.
+  value: 2147483673

@@ -1,0 +1,39 @@
+- name: VCVTUQQ2PH
+  type: instruction
+  short_description: Convert Packed Unsigned Quadword Integer to Packed Half-Precision Floating Point
+  description: 'Converts two, four, or eight packed unsigned quadword integer values to packed half-precision floating point values and writes the converted values to the destination. Individual elements are written or not based on the value in the K mask register. When the result is an inexact value, it is rounded as indicated by {er} (if specified) or by MXCSR.RC. There are only extended forms of this instruction: VCVTUQQ2PH The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts unsigned quadword integer values in an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location to half-precision floating point values and writes the converted values to an XMM register. Bits [127:32] of the destination and bits above bit 127 of the corresponding ZMM/YMM register are cleared. YMM Encoding Converts unsigned quadword integer values in a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast
+    64-bit memory location to half-precision floating point values and writes the converted values to an XMM register. Bits [127:64] of the destination and bits above bit 127 of the ZMM/YMM register corresponding to the destination are cleared. ZMM Encoding Converts unsigned quadword integer values in a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location to half-precision floating point values and writes the converted values to an XMM register. Bits above bit 127 of the ZMM/YMM register corresponding to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTUQQ2PH xmm1 {k}{z}, zmm2 {er}
+    opcode: 62 RXBR'.5 1.1111.11 z.rc.1.1.aaa 7a /r
+    volume: 4
+    page: 1029
+  - mnemonic: VCVTUQQ2PH xmm1 {k}{z}, xmm2/mem128/mem64bcst
+    opcode: 62 RXBR'.5 1.1111.11 z.00.b.1.aaa 7a /r
+    volume: 4
+    page: 1029
+  - mnemonic: VCVTUQQ2PH xmm1 {k}{z}, ymm2/mem256/mem64bcst
+    opcode: 62 RXBR'.5 1.1111.11 z.01.b.1.aaa 7a /r
+    volume: 4
+    page: 1029
+  - mnemonic: VCVTUQQ2PH xmm1 {k}{z}, zmm2/mem512/mem64bcst
+    opcode: 62 RXBR'.5 1.1111.11 z.10.b.1.aaa 7a /r
+    volume: 4
+    page: 1029
+  support:
+  - form: VCVTUQQ2PH 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VCVTUQQ2PH 512
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1029
+    - 1030
+    title: VCVTUQQ2PH
+  reference: Vol4[pp. 1029-1030]
+  flags:
+    mxcsr:
+      PE: M
+      OE: M
+  related: VCVTPS2UQQ, VCVTQQ2PS, VCVTUDQ2PS, VCVTUQQ2PD, VCVTUQQ2PS

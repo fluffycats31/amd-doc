@@ -1,0 +1,32 @@
+- name: VDBPSADBW
+  type: instruction
+  short_description: Sum of Absolute Differences of Shuffled and Shifted Bytes
+  description: 'The implementation of this instruction has 2 stages. In the first stage, each 128-bit block is operated on. The four 32-bits doublewords of the second source operand are shuffled based on the immediate byte into the four 32-bit doublewords of a 128-bit a temporary location. In the second stage 64-bit blocks are operated on. Four different sum of absolute difference operations are performed on 4 unsigned byte lanes with the first source operand and the temporary location shifted. The operation is as follows: For each 128-bit block: • Define select_32_bits_from_128(arg1, arg2) as: arg1[31+32*arg2 : 32*arg2] • TMP[31:0] = select_32_bits_from_128(Src2, imm[1:0]) • TMP[63:32] = select_32_bits_from_128(Src2, imm[3:2]) • TMP[95:64] = select_32_bits_from_128(Src2, imm[5:4]) • TMP[127:96] = select_32_bits_from_128(Src2, imm[7:6]) For each 64-bit block: • Define sad_of_4_bytes_into_a_word(arg1, arg2) as: |arg1[7:0] - arg2[7:0]| + |arg1[15:8] - arg2[15:8]| + |arg1[23:16] - arg2[23:16]|
+    + |arg1[31:24] - arg2[31:24]| • DEST[15:0] = sad_of_4_bytes_into_a_word(Src1[31:0], TMP[31:0]) • DEST[31:16] = sad_of_4_bytes_into_a_word(Src1[31:0], TMP[39:8]) • DEST[47:32] = sad_of_4_bytes_into_a_word(Src1[63:32], TMP[47:16]) • DEST[63:48] = sad_of_4_bytes_into_a_word(Src1[63:32], TMP[55:24]) There are only extended forms of the instruction: VDBPSADBW The instruction has extended form 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register.
+    The second source operand is a ZMM register or a 512-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VDBPSADBW xmm1 {k}{z}, xmm2, xmm3/mem128, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.00.0.V'.aaa 42 /r ib
+    volume: 4
+    page: 1043
+  - mnemonic: VDBPSADBW ymm1 {k}{z}, ymm2, ymm3/mem256, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.01.0.V'.aaa 42 /r ib
+    volume: 4
+    page: 1043
+  - mnemonic: VDBPSADBW zmm1 {k}{z}, zmm2, zmm3/mem512, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.10.0.V'.aaa 42 /r ib
+    volume: 4
+    page: 1043
+  support:
+  - form: EVEX VDBPSADBW 128-bit EVEX VDBPSADBW 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VDBPSADBW 512-bit
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 1043
+    - 1044
+    title: VDBPSADBW
+  reference: Vol4[pp. 1043-1044]
+  related: VPSADBW, VMPSADBW

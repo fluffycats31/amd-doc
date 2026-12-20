@@ -1,0 +1,64 @@
+- name: PMOVMSKB
+  type: instruction
+  short_description: Packed Move Mask Byte
+  description: 'Copies the value of the most-significant bit of each byte element of the source operand to create a 16 or 32 bit mask value, zero-extends the value, and writes it to the destination. There are legacy and extended forms of the instruction: PMOVMSKB The source operand is an XMM register. The destination is a 32-bit general purpose register. The mask is zero-extended to fill the destination register, the mask occupies bits [15:0]. VPMOVMSKB The extended form of the instruction has 128-bit and 256-bit encoding: XMM Encoding The source operand is an XMM register. The destination is a 64-bit general purpose register. The mask is zero-extended to fill the destination register, the mask occupies bits [15:0]. YMM Encoding The source operand is a YMM register. The destination is a 64-bit general purpose register. The mask is zero-extended to fill the destination register, the mask occupies bits [31:0]. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: PMOVMSKB reg32, xmm1
+    opcode: 66 0F D7 /r
+    description: Moves a zero-extended mask consisting of the most- significant bit of each byte in xmm1 to a 32-bit general- purpose register.
+    volume: 4
+    page: 615
+  - mnemonic: PMOVMSKB reg32, mmx
+    opcode: 0F D7 /r
+    description: Moves most-significant bit of each byte in an MMX register to the low-order byte of a 32-bit general-purpose register.
+    volume: 5
+    page: 180
+  support:
+  - form: PMOVMSKB
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  aliases:
+  - VPMOVMSKB
+  sources:
+  - volume: 4
+    pages:
+    - 615
+    - 616
+    title: PMOVMSKB VPMOVMSKB
+  - volume: 5
+    pages:
+    - 180
+    - 181
+    title: PMOVMSKB
+  reference: Vol4[pp. 615-616]; Vol5[pp. 180-181]
+  related: (V)MOVMSKPD, (V)MOVMSKPS

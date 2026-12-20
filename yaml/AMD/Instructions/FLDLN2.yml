@@ -1,0 +1,37 @@
+- name: FLDLN2
+  type: instruction
+  short_description: Floating-Point Load Ln 2
+  description: Pushes loge2 onto the x87 register stack. The value in ST(0) is the result, in double-extended-precision format, of rounding an internal 66-bit constant according to the setting of the RC field in the x87 control word register.
+  forms:
+  - mnemonic: FLDLN2
+    opcode: D9 ED
+    description: Push loge2 onto the x87 register stack.
+    volume: 5
+    page: 303
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack overflow occurred.
+  sources:
+  - volume: 5
+    pages:
+    - 303
+    title: FLDLN2
+  reference: Vol5[p. 303]
+  related: FLD, FLD1, FLDZ, FLDPI, FLDL2T, FLDL2E, FLDLG2

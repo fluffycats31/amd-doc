@@ -1,0 +1,107 @@
+- name: VMAXPS
+  type: instruction
+  short_description: Maximum Packed Single-Precision Floating-Point
+  description: 'Compares each packed single-precision floating-point value of the first source operand to the corresponding value of the second source operand and writes the numerically greater value into the corresponding location of the destination. If both source operands are equal to zero, the value of the second source operand is returned. If either operand is a NaN (SNaN or QNaN), and invalid-operation exceptions are masked, the second source operand is written to the destination. There are legacy and extended forms of the instruction: MAXPS Compares four pairs of packed single-precision floating-point values. The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source operand is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VMAXPS The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Compares
+    four pairs of packed single-precision floating-point values. The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Compares eight pairs of packed single-precision floating-point values. The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Compares sixteen pairs of packed single-precision floating-point values. The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory
+    location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VMAXPS xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.00001 X.src.0.00 5F /r
+    volume: 4
+    page: 312
+  - mnemonic: VMAXPS ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.00001 X.src.1.00 5F /r
+    volume: 4
+    page: 312
+  - mnemonic: VMAXPS zmm1 {k}{z}, zmm2, zmm3 {sae}
+    opcode: 62 RXBR'.1 0.vvvv.00 z.rc.1.V'.aaa 5F /r
+    volume: 4
+    page: 312
+  - mnemonic: VMAXPS xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.1 0.vvvv.00 z.00.b.V'.aaa 5F /r
+    volume: 4
+    page: 312
+  - mnemonic: VMAXPS ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.1 0.vvvv.00 z.01.b.V'.aaa 5F /r
+    volume: 4
+    page: 312
+  - mnemonic: VMAXPS zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.1 0.vvvv.00 z.10.b.V'.aaa 5F /r
+    volume: 4
+    page: 312
+  support:
+  - form: VEX VMAXPS
+    subset: AVX
+  - form: EVEX VMAXPS 128-bit EVEX VMAXPS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VMAXPS 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  aliases:
+  - MAXPS
+  sources:
+  - volume: 4
+    pages:
+    - 312
+    - 313
+    - 314
+    title: MAXPS VMAXPS
+  reference: Vol4[pp. 312-314]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)MAXPD, (V)MAXSD, (V)MAXSS, (V)MINPD, (V)MINPS, (V)MINSD, (V)MINSS

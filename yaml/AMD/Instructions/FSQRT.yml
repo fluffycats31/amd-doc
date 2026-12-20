@@ -1,0 +1,56 @@
+- name: FSQRT
+  type: instruction
+  short_description: Floating-Point Square Root
+  description: Computes the square root of the value in ST(0) and stores the result in ST(0). Taking the square root of +infinity returns +infinity.
+  forms:
+  - mnemonic: FSQRT
+    opcode: D9 FA
+    description: Replace ST(0) with the square root of ST(0).
+    volume: 5
+    page: 330
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  sources:
+  - volume: 5
+    pages:
+    - 330
+    - 331
+    title: FSQRT
+  reference: Vol5[pp. 330-331]
+  related: FSCALE, FPREM, FPREM1, FRNDINT, FXTRACT, FABS, FCHS

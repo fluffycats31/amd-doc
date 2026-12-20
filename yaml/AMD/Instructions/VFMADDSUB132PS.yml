@@ -1,0 +1,109 @@
+- name: VFMADDSUB132PS
+  type: instruction
+  short_description: Multiply with Alternating Add/Subtract Packed Single-Precision Floating-Point
+  description: 'Multiplies together two single-precision floating-point vectors, adds odd elements of the unrounded product to odd elements of a third single-precision floating-point vector, and subtracts even elements of the third floating point vector from even elements of unrounded product. The precise result of each addition or subtraction is then rounded to single-precision based on the mode specified by the MXCSR[RC] field or a specified {er} (for forms supporting explicit rounding) and written to the corresponding element of the destination. The role of each of the source operands specified by the assembly language prototypes given below is reflected in the equation in the comment on the right. There are two four-operand forms: VFMADDSUBPS dest, src1, src2/mem, src3 // destodd = (src1odd* src2odd/memodd) + src3odd // desteven = (src1even * src2even /memeven ) - src3even VFMADDSUBPS dest, src1, src2, src3/mem // destodd = (src1odd* src2odd) + src3odd/memodd // desteven = (src1even*
+    src2even) - src3even/memeven and three three-operand forms: VFMADDSUB132PS src1, src2, src3/mem // src1odd = (src1odd * src3odd /memodd ) + src2odd // src1even = (src1even* src3even/memeven) - src2even VFMADDSUB213PS src1, src2, src3/mem // src1odd = (src2odd * src1odd ) + src3odd /memodd // src1even = (src2even* src1even) - src3even/memeven VFMADDSUB231PS src1, src2, src3/mem // src1odd = (src2odd * src3odd /memodd ) + src1odd // src1even = (src2even* src3even/memeven) - src1even When VEX.L = 0 or EVEX.L''L = 00b, the vector size is 128 bits (two single-precision elements per vector) and register based source operands are held in XMM registers. When VEX.L = 1 or EVEX.L''L = 01b, the vector size is 256 bits (four single-precision elements per vector) and register based source operands are held in YMM registers. When EVEX.L''L = 10b, the vector size is 512 bits (eight single-precision elements per vector) and register based source operands are held in ZMM registers. For the four-operand
+    forms, VEX.W determines operand configuration. • When VEX.W = 0, the second source is a register or a memory location and the third source is a register. • When VEX.W = 1, the second source is a register and the third source is a register or a memory location. For the three-operand forms, (E)VEX.W is 1. The first and second operands are registers and the third operand is a register, a memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is an XMM register, a YMM register, or a ZMM register, as determined by VEX.L or EVEX.L''L. When the destination is an XMM register (L = 0 or L''L == 00b), bits [512:128] of the corresponding YMM/ZMM register are cleared. When the destination is a YMM register (L = 1 or L''L == 01b), bits [512:255] of the corresponding ZMM register are cleared.'
+  forms:
+  - mnemonic: VFMADDSUB132PS xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.02 0.src2.0.01 96 /r
+    volume: 4
+    page: 1119
+  - mnemonic: VFMADDSUB132PS ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.02 0.src2.1.01 96 /r
+    volume: 4
+    page: 1119
+  - mnemonic: VFMADDSUB132PS zmm1 {k}{z}, zmm2, zmm3 {er}
+    opcode: 62 RXBR'.2 0.vvvv.01 z.rc.1.V'.aaa 96 /r
+    volume: 4
+    page: 1119
+  - mnemonic: VFMADDSUB132PS xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.00.b.V'.aaa 96 /r
+    volume: 4
+    page: 1119
+  - mnemonic: VFMADDSUB132PS ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.01.b.V'.aaa 96 /r
+    volume: 4
+    page: 1119
+  - mnemonic: VFMADDSUB132PS zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.10.b.V'.aaa 96 /r
+    volume: 4
+    page: 1119
+  support:
+  - form: VEX VFMADDSUBnnnPS
+    subset: FMA
+  - form: EVEX VFMADDSUBnnnPS 128-bit EVEX VFMADDSUBnnnPS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VFMADDSUBnnnPS 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: F
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: F
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: F
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: F
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: F
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: F
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      protected: F
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      protected: F
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      protected: F
+    cause: A source operand was a denormal value.
+  - exception: Overflow, OE
+    modes:
+      protected: F
+    cause: Rounded result too large to fit into the format of the destination operand.
+  - exception: Underflow, UE
+    modes:
+      protected: F
+    cause: Rounded result too small to fit into the format of the destination operand.
+  - exception: Precision, PE
+    modes:
+      protected: F
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - VFMADDSUB213PS
+  - VFMADDSUB231PS
+  - VFMADDSUBPS
+  sources:
+  - volume: 4
+    pages:
+    - 1119
+    - 1120
+    - 1121
+    - 1122
+    - 1123
+    title: VFMADDSUBPS VFMADDSUB132PS VFMADDSUB213PS VFMADDSUB231PS
+  reference: Vol4[pp. 1119-1123]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: VFMADDSUBPD, VFMADDSUB132PD, VFMADDSUB213PD, VFMADDSUB231PD, VFMSUBADDPD, VFMSUBADD132PD, VFMSUBADD213PD, VFMSUBADD231PD,

@@ -1,0 +1,80 @@
+- name: FN0000000B
+  type: definition
+  children_name_with_prefix: FN0000000B
+  short_description: Extended Topology Enumeration
+  description: Extended Topology Enumeration
+  reference: Vol3[p. 674]
+  fields:
+  - name: X0_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: ThreadMaskWidth
+      bit: 0-4
+      description: Number of bits to shift x2APIC ID right to get to the topology ID of the next level.
+  - name: X0_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: NumLogProc
+      bit: 0-15
+      description: Number of logical processors in a core.
+  - name: X0_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: InputEcx
+      bit: 0-7
+      description: '0'
+    - name: HierarchyLevel
+      bit: 8-15
+      description: 1 (thread level)
+  - name: X0_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: x2APIC_ID
+      bit: 0-31
+      description: 32-bit Extended APIC ID.
+  - name: X1_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CoreMaskWidth
+      bit: 0-4
+      description: Number of bits to shift x2APIC ID right to get to the topology ID of the next level.
+  - name: X1_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: NumLogCores
+      bit: 0-15
+      description: Number of logical cores in socket.
+  - name: X1_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: InputEcx
+      bit: 0-7
+      description: '1'
+    - name: HierarchyLevel
+      bit: 8-15
+      description: '2'
+  - name: X1_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: x2APIC_ID
+      bit: 0-31
+      description: 32-bit Extended APIC ID.
+  - name: SUBLEAF_X0
+    type: definition
+    value: 0
+    short_description: Extended topology enumeration subleaf 0 (thread level).
+    reference: Vol3[p. 674]
+  - name: SUBLEAF_X1
+    type: definition
+    value: 1
+    short_description: Extended topology enumeration subleaf 1 (core level).
+    reference: Vol3[p. 674]
+  value: 11

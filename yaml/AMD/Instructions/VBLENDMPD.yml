@@ -1,0 +1,31 @@
+- name: VBLENDMPD
+  type: instruction
+  short_description: Blend Packed Double-Precision Floating Point Elements Based on Mask
+  description: Copies packed double-precision floating-point values from either of two sources to a destination, as specified by a mask operand. Each mask bit specifies a 64-bit element in a source location and a corresponding 64-bit element in the destination register. When a mask bit = 0, the specified element of the first source is copied to the corresponding element in the destination register. When a mask bit = 1, the specified element of the second source is copied to the corresponding element in the destination register. Note that this instruction does not use the k mask register (specified in EVEX.aaa) in the usual way. The k mask register bits are used to select between source input elements, not determine whether the result element is written. However, the EVEX.z bit maintains its function in that setting EVEX.z causes an output element to be 0 if its corresponding k mask bit is 0. XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register,
+    a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is an XMM register. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a YMM register. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.
+  forms:
+  - mnemonic: VBLENDMPD xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.b.V'.aaa 65 /r
+    volume: 4
+    page: 875
+  - mnemonic: VBLENDMPD ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.b.V'.aaa 65 /r
+    volume: 4
+    page: 875
+  - mnemonic: VBLENDMPD zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.b.V'.aaa 65 /r
+    volume: 4
+    page: 875
+  support:
+  - form: EVEX VBLENDMPD 128-bit EVEX VBLENDMPD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VBLENDMPD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 875
+    - 876
+    title: VBLENDMPD
+  reference: Vol4[pp. 875-876]
+  related: VBLENDMPS, VPBLENDDMD, VPBLENDDMQ, VBLENDPD

@@ -1,0 +1,54 @@
+- name: STR
+  type: instruction
+  short_description: Store Task Register
+  description: Stores the task register (TR) selector to a register or memory destination operand. If the destination is a register, the selector is zero-extended into a 16-, 32-, or 64-bit general purpose register, depending on the operand size. If the destination is a memory location, the segment selector is written to memory as a 16-bit value, regardless of operand size. The STR instruction can only be used in protected mode, but it can be used at any privilege level.
+  forms:
+  - mnemonic: STR reg16
+    opcode: 0F 00 /1
+    description: Store the segment selector from the task register to a 16-bit general-purpose register.
+    volume: 3
+    page: 521
+  - mnemonic: STR reg32
+    opcode: 0F 00 /1
+    description: Store the segment selector from the task register to a 32-bit general-purpose register.
+    volume: 3
+    page: 521
+  - mnemonic: STR reg64
+    opcode: 0F 00 /1
+    description: Store the segment selector from the task register to a 64-bit general-purpose register.
+    volume: 3
+    page: 521
+  - mnemonic: STR mem16
+    opcode: 0F 00 /1
+    description: Store the segment selector from the task register to a 16-bit memory location.
+    volume: 3
+    page: 521
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: This instruction is only recognized in protected mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 521
+    title: STR
+  reference: Vol3[p. 521]
+  related: LGDT, LIDT, LLDT, LTR, SIDT, SGDT, SLDT

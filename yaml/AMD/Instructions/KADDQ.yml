@@ -1,0 +1,19 @@
+- name: KADDQ
+  type: instruction
+  short_description: ADD Mask Register Quadword
+  description: Adds the low quadword value in the first source mask register to the corresponding value in the second source mask register and write the results to the low quadword of the destination register.
+  forms:
+  - mnemonic: KADDQ k1, k2, k3
+    opcode: C4 RXB.1 1.vvvv.1.00 4A /r
+    volume: 4
+    page: 253
+  support:
+  - form: VEX KADDQ
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 253
+    title: KADDQ
+  reference: Vol4[p. 253]
+  related: KADDB, KADDD, KADDW

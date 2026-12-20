@@ -1,0 +1,98 @@
+- name: VSQRTSD
+  type: instruction
+  short_description: Square Root Scalar Double-Precision Floating-Point
+  description: 'Computes the square root of a double-precision floating-point value and writes the result to the low quadword of the destination. The three-operand form of the instruction also writes a copy of the upper quadword of a second source operand to the upper quadword of the destination. Performing the square root of +infinity returns +infinity. There are legacy and extended forms of the instruction: SQRTSD The source operand is an XMM register or a 64-bit memory location. When the source is an XMM register, the source value must be in the low quadword. The destination is an XMM register. Bits [127:64] of the destination are not affected. Bits [255:128] of the YMM register that corresponds to destination XMM register are not affected. VSQRTSD The extended form of the instruction has a single 128-bit encoding that requires three operands: VSQRTSD xmm1, xmm2, xmm3/mem64 The first source operand is an XMM register. The second source operand is an XMM register or a 64-bit memory location.
+    When the second source is an XMM register, the source value must be in the low quadword. The destination is a third XMM register. The square root of the second source operand is written to bits [63:0] of the destination register. Bits [127:64] of the destination are copied from the corresponding bits of the first source operand. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VSQRTSD xmm1, xmm2, xmm3/mem64
+    opcode: C4 RXB.01 X.src1.X.11 51 /r
+    volume: 4
+    page: 827
+  - mnemonic: VSQRTSD xmm1 {k}{z}, xmm2, xmm3 {er}
+    opcode: 62 RXBR'.1 1.vvvv.11 z.rc.1.V'.aaa 51 /r
+    volume: 4
+    page: 827
+  - mnemonic: VSQRTSD xmm1 {k}{z}, xmm2, xmm3/mem64
+    opcode: 62 RXBR'.1 1.vvvv.11 z.xx.0.V'.aaa 51 /r
+    volume: 4
+    page: 827
+  support:
+  - form: VEX VSQRTSD
+    subset: AVX
+  - form: EVEX VSQRTSD
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - SQRTSD
+  sources:
+  - volume: 4
+    pages:
+    - 827
+    - 828
+    - 829
+    title: SQRTSD VSQRTSD
+  reference: Vol4[pp. 827-829]
+  flags:
+    mxcsr:
+      PE: M
+      DE: M
+      IE: M
+  related: (V)RSQRTPS, (V)RSQRTSS, (V)SQRTPD, (V)SQRTPS, (V)SQRTSS

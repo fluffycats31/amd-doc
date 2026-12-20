@@ -1,0 +1,68 @@
+- name: LES
+  type: instruction
+  short_description: Load Far Pointer
+  description: Loads a far pointer from a memory location (second operand) into a segment register (mnemonic) and general-purpose register (first operand). The instruction stores the 16-bit segment selector of the pointer into the segment register and the 16-bit or 32-bit offset portion into the general-purpose register. The operand-size attribute determines whether the pointer loaded is 32 or 48 bits in length. A 64-bit operand is not supported. These instructions load associated segment-descriptor information into the hidden portion of the specified segment register.
+  forms:
+  - mnemonic: LES reg16, mem16:16
+    opcode: C4 /r
+    description: Load ES:reg16 with a far pointer from memory. [Redefined as VEX (3-byte prefix) in 64-bit mode.]
+    volume: 3
+    page: 254
+  - mnemonic: LES reg32, mem16:32
+    opcode: C4 /r
+    description: Load ES:reg32 with a far pointer from memory. [Redefined as VEX (3-byte prefix) in 64-bit mode.]
+    volume: 3
+    page: 254
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The source operand was a register.
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      protected: X
+    cause: The DS, ES, FS, or GS register was loaded with a non-null segment selector and the segment was marked not present.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Stack, #SS (selector)'
+    modes:
+      protected: X
+    cause: The SS register was loaded with a non-null segment selector and the segment was marked not present.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      protected: X
+    cause: A segment register was loaded, but the segment descriptor exceeded the descriptor table limit.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - LDS
+  - LFS
+  - LGS
+  - LSS
+  sources:
+  - volume: 3
+    pages:
+    - 254
+    - 255
+    title: LDS LES LFS LGS LSS
+  reference: Vol3[pp. 254-255]

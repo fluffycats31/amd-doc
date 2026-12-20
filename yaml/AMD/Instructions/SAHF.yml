@@ -1,0 +1,29 @@
+- name: SAHF
+  type: instruction
+  short_description: Store AH into Flags
+  description: Loads the SF, ZF, AF, PF, and CF flags of the EFLAGS register with values from the corresponding bits in the AH register (bits 7, 6, 4, 2, and 0, respectively). The instruction ignores bits 1, 3, and 5 of register AH; it sets those bits in the EFLAGS register to 1, 0, and 0, respectively. The SAHF instruction is available in 64-bit mode if CPUID Fn8000_0001_ECX[LahfSahf] = 1. It is always available in the other operating modes (including compatibility mode) For more information on using the CPUID instruction, see the instruction reference page for the CPUID instruction on page 171. For a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.
+  forms:
+  - mnemonic: SAHF
+    opcode: 9E
+    description: Loads the sign flag, the zero flag, the auxiliary flag, the parity flag, and the carry flag from the AH register into the lower 8 bits of the EFLAGS register.
+    volume: 3
+    page: 362
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: The SAHF instruction is not supported in 64-bit mode, as indicated by CPUID Fn8000 0001 ECX[LahfSahf] = 0.
+  sources:
+  - volume: 3
+    pages:
+    - 362
+    title: SAHF
+  reference: Vol3[p. 362]
+  flags:
+    rflags:
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M
+  related: LAHF

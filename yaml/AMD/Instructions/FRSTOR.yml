@@ -1,0 +1,59 @@
+- name: FRSTOR
+  type: instruction
+  short_description: Floating-Point Restore x87 and MMX™ State
+  description: Restores the complete x87 state from memory starting at the specified address, as stored by a previous call to FNSAVE. The x87 state occupies 94 or 108 bytes of memory depending on whether the processor is operating in real or protected mode and whether the operand-size attribute is 16-bit or 32-bit. Because the MMX registers are mapped onto the low 64 bits of the x87 floating-point registers, this operation also restores the MMX state. If FRSTOR results in set exception flags in the loaded x87 status word register, and these exceptions are unmasked in the x87 control word register, a floating-point exception occurs when the next floating-point instruction is executed (except for the no-wait floating-point instructions). To avoid generating exceptions when loading a new environment, use the FCLEX or FNCLEX instruction to clear the exception flags in the x87 status word before storing that environment. For details about the memory image restored by FRSTOR, see "Media and x87
+    Processor State" in Volume 2.
+  forms:
+  - mnemonic: FRSTOR mem94/108env
+    opcode: DD /4
+    description: Load the x87 state from mem94/108env.
+    volume: 5
+    page: 50
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  sources:
+  - volume: 5
+    pages:
+    - 50
+    - 51
+    title: FRSTOR
+  - volume: 5
+    pages:
+    - 320
+    - 321
+    title: FRSTOR
+  reference: Vol5[pp. 50-51]; Vol5[pp. 320-321]
+  related: FSAVE, FNSAVE, FXSAVE, FXRSTOR

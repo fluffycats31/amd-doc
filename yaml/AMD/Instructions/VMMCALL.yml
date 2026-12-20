@@ -1,0 +1,30 @@
+- name: VMMCALL
+  type: instruction
+  short_description: Call VMM
+  description: 'VMMCALL and VMGEXIT provide a mechanism for a non-SEV-ES and an SEV-ES guest, respectively, to explicitly communicate with the VMM by generating a #VMEXIT. A non-intercepted VMMCALL unconditionally raises a #UD exception. VMGEXIT is always intercepted and unconditionally causes a #VMEXIT. VMMCALL and VMGEXIT instructions are allowed in all modes and at all privilege levels. These instructions generate a #UD exception if SVM is not enabled. See "Enabling SVM" in APM Volume 2. VMMCALL and VMGEXIT are Secure Virtual Machine (SVM) instructions. Support for the SVM architecture and the SVM instructions is indicated by CPUID Fn8000_0001_ECX[SVM] = 1. Support for VMGEXIT instruction is indicated by CPUID Fn8000_001F_EAX[SEV-ES] = 1. The VMGEXIT encoding is interpreted as VMMCALL on processors that do not explicitly support VMGEXIT, including legacy processors, or if VMGEXIT instruction is not executed by an SEV-ES guest. For more information on using the CPUID instruction, see the
+    reference page for the CPUID instruction on page 171.'
+  forms:
+  - mnemonic: VMMCALL
+    opcode: 0F 01 D9
+    description: Explicit communication with the VMM.
+    volume: 3
+    page: 542
+  - mnemonic: VMGEXIT
+    opcode: 0F 01 D9
+    description: Explicit communication with the VMM for SEV-ES F2/F3 VMs.
+    volume: 3
+    page: 542
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The SVM instructions are not supported as indicated by CPUID Fn8000 0001 ECX[SVM] = 0.
+  sources:
+  - volume: 3
+    pages:
+    - 542
+    title: VMMCALL
+  reference: Vol3[p. 542]
+  related: None.

@@ -1,0 +1,36 @@
+- name: FN00000000
+  type: definition
+  children_name_with_prefix: FN00000000
+  short_description: Maximum Standard Function Number and Vendor String
+  description: Maximum Standard Function Number and Vendor String
+  reference: Vol3[p. 665]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: LFuncStd
+      bit: 0-31
+      description: Largest standard function. The largest CPUID standard function input value supported by the processor implementation.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: Vendor
+      bit: 0-31
+      description: Four characters of the 12-byte character string (encoded in ASCII) “AuthenticAMD”. See Table E-1 below.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: Vendor
+      bit: 0-31
+      description: Four characters of the 12-byte character string (encoded in ASCII) “AuthenticAMD”. See Table E-1 below.
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: Vendor
+      bit: 0-31
+      description: Four characters of the 12-byte character string (encoded in ASCII) “AuthenticAMD”. See Table E-1 below.
+  value: 0

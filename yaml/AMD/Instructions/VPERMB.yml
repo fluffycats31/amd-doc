@@ -1,0 +1,31 @@
+- name: VPERMB
+  type: instruction
+  short_description: Packed Permute Bytes
+  description: 'For each destination 8-bit lane, use the low 4, 5 or 6 bits of the byte in the corresponding byte lane in source 1 as a selector to select a byte in source 2 to copy into the destination lane. 128-bit forms use 4 bit selectors to select one of 16 bytes. 256-bit forms use 5 bit selectors to select one of 32 bytes. 512-bit forms use 6 bit selectors to select one of 64 bytes. The selector may be the same in multiple lanes. This results in multiple copies of the same source byte being copied to the destination. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination
+    is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPERMB xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.2 0.vvvv.01 z.00.0.V'.aaa 8D /r
+    volume: 4
+    page: 1392
+  - mnemonic: VPERMB ymm1 {k}{z}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.2 0.vvvv.01 z.01.0.V'.aaa 8D /r
+    volume: 4
+    page: 1392
+  - mnemonic: VPERMB zmm1 {k}{z}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.2 0.vvvv.01 z.10.0.V'.aaa 8D /r
+    volume: 4
+    page: 1392
+  support:
+  - form: EVEX VPERMB 128-bit EVEX VPERMB 256-bit
+    subset: AVX512VL, AVX512VBMI
+  - form: EVEX VPERMB 512-bit
+    subset: AVX512VBMI
+  sources:
+  - volume: 4
+    pages:
+    - 1392
+    - 1393
+    title: VPERMB
+  reference: Vol4[pp. 1392-1393]
+  related: VPERMW, VPERMD, VPERMQ

@@ -1,0 +1,73 @@
+- name: INC
+  type: instruction
+  short_description: Increment by 1
+  description: Adds 1 to the specified register or memory location. The CF flag is not affected, even if the operand is incremented to 0000. The one-byte forms of this instruction (opcodes 40 through 47) are used as REX prefixes in 64-bit mode. See "REX Prefix" on page 14. The forms of the INC instruction that write to memory support the LOCK prefix. For details about the LOCK prefix, see "Lock Prefix" on page 11. To perform an increment operation that updates the CF flag, use an ADD instruction with an immediate operand of 1.
+  forms:
+  - mnemonic: INC reg/mem8
+    opcode: FE /0
+    description: Increment the contents of an 8-bit register or memory location by 1.
+    volume: 3
+    page: 228
+  - mnemonic: INC reg/mem16
+    opcode: FF /0
+    description: Increment the contents of a 16-bit register or memory location by 1.
+    volume: 3
+    page: 228
+  - mnemonic: INC reg/mem32
+    opcode: FF /0
+    description: Increment the contents of a 32-bit register or memory location by 1.
+    volume: 3
+    page: 228
+  - mnemonic: INC reg/mem64
+    opcode: FF /0
+    description: Increment the contents of a 64-bit register or memory location by 1.
+    volume: 3
+    page: 228
+  - mnemonic: INC reg16
+    opcode: 40 +rw
+    description: Increment the contents of a 16-bit register by 1. (These opcodes are used as REX prefixes in 64-bit mode. See “REX Prefix” on page 14.)
+    volume: 3
+    page: 228
+  - mnemonic: INC reg32
+    opcode: 40 +rd
+    description: Increment the contents of a 32-bit register by 1. (These opcodes are used as REX prefixes in 64-bit mode. See “REX Prefix” on page 14.)
+    volume: 3
+    page: 228
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 228
+    - 229
+    title: INC
+  reference: Vol3[pp. 228-229]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+  related: ADD, DEC

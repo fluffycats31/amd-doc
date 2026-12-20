@@ -1,0 +1,34 @@
+- name: RDSEED
+  type: instruction
+  short_description: Read Random Seed
+  description: Loads the destination register with a hardware-generated random "seed" value. The size of the returned value in bits is determined by the size of the destination register. Hardware modifies the CF flag to indicate whether the value returned in the destination register is valid. If CF = 1, the value is valid. If CF = 0, the value is invalid and will be returned as zero. Software must test the state of the CF flag prior to using the value returned in the destination register to determine if the value is valid. If the returned value is invalid, software must execute the instruction again. Software should implement a retry limit to ensure forward progress of code. The execution of RDSEED clears the OF, SF, ZF, AF, and PF flags.
+  forms:
+  - mnemonic: RDSEED reg16
+    opcode: 0F C7 /7
+    description: Read 16-bit random seed
+    volume: 3
+    page: 348
+  - mnemonic: RDSEED reg32
+    opcode: 0F C7 /7
+    description: Read 32-bit random seed
+    volume: 3
+    page: 348
+  - mnemonic: RDSEED reg64
+    opcode: 0F C7 /7
+    description: Read 64-bit random seed
+    volume: 3
+    page: 348
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported as indicated by CPUID Fn0000 0007 EBX x0[RDSEED] = 0
+  sources:
+  - volume: 3
+    pages:
+    - 348
+    title: RDSEED
+  reference: Vol3[p. 348]
+  related: RDRAND

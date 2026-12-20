@@ -1,0 +1,129 @@
+- name: ENUMS
+  type: group
+  description: AMD64 register, operand-size, and encoding enumerations.
+  reference: Vol1[pp. 75, 76, 299]
+  fields:
+  - name: GENERAL_PURPOSE_REGISTER
+    type: enum
+    description: General-purpose register encoding (register field value).
+    fields:
+    - value: 0
+      name: RAX
+    - value: 1
+      name: RCX
+    - value: 2
+      name: RDX
+    - value: 3
+      name: RBX
+    - value: 4
+      name: RSP
+    - value: 5
+      name: RBP
+    - value: 6
+      name: RSI
+    - value: 7
+      name: RDI
+    - value: 8
+      name: R8
+    - value: 9
+      name: R9
+    - value: 10
+      name: R10
+    - value: 11
+      name: R11
+    - value: 12
+      name: R12
+    - value: 13
+      name: R13
+    - value: 14
+      name: R14
+    - value: 15
+      name: R15
+  - name: REGISTER_SIZE
+    type: enum
+    description: Operand/register widths in bits.
+    fields:
+    - value: 8
+      name: REGISTER_SIZE_BITS_8
+    - value: 16
+      name: REGISTER_SIZE_BITS_16
+    - value: 32
+      name: REGISTER_SIZE_BITS_32
+    - value: 64
+      name: REGISTER_SIZE_BITS_64
+    - value: 128
+      name: REGISTER_SIZE_BITS_128
+    - value: 256
+      name: REGISTER_SIZE_BITS_256
+    - value: 512
+      name: REGISTER_SIZE_BITS_512
+  - name: SEGMENT_REGISTER_ENCODING
+    type: enum
+    description: Segment register encoding.
+    fields:
+    - value: 0
+      name: SEG_ES
+    - value: 1
+      name: SEG_CS
+    - value: 2
+      name: SEG_SS
+    - value: 3
+      name: SEG_DS
+    - value: 4
+      name: SEG_FS
+    - value: 5
+      name: SEG_GS
+  - name: X87_REGISTER
+    type: enum
+    description: x87 stack register index.
+    fields:
+    - value: 0
+      name: ST0
+    - value: 1
+      name: ST1
+    - value: 2
+      name: ST2
+    - value: 3
+      name: ST3
+    - value: 4
+      name: ST4
+    - value: 5
+      name: ST5
+    - value: 6
+      name: ST6
+    - value: 7
+      name: ST7
+  - name: CONTROL_REGISTER
+    type: enum
+    description: Control register encoding used by MOV CRn.
+    fields:
+    - value: 0
+      name: CR0
+    - value: 2
+      name: CR2
+    - value: 3
+      name: CR3
+    - value: 4
+      name: CR4
+    - value: 8
+      name: CR8
+  - name: DEBUG_REGISTER
+    type: enum
+    description: Debug register encoding used by MOV DRn.
+    fields:
+    - value: 0
+      name: DR0
+    - value: 1
+      name: DR1
+    - value: 2
+      name: DR2
+    - value: 3
+      name: DR3
+    - value: 4
+      name: DR4
+    - value: 5
+      name: DR5
+    - value: 6
+      name: DR6
+    - value: 7
+      name: DR7

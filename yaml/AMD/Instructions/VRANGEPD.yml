@@ -1,0 +1,40 @@
+- name: VRANGEPD
+  type: instruction
+  short_description: VRANGEPD
+  description: 'Compare each double precision floating point value in source 1 with the corresponding value in source 2 using the comparison operation and intermediate result selected based on imm[1:0]. The intermediate result may have its sign changed based on imm[3:2] to produce the double precision floating point result. Imm[1:0] Comparison operation intermediate result: 00b MIN : select the minimum of the two input values 01b MAX : select the maximum of the two input values MIN_ABS : select the input whose absolute value is 10b smaller MAX_ABS : select the input whose absolute value is 11b larger Imm[3:2] Select the sign of the final result to be: 00b the sign from the source 1 value 01b the sign of the intermediate result 10b 11b When comparing input values with identical absolute values (including 0) and different signs, the 2 minimum comparisons (MIN and MIN_ABS) will select the negative value, and the 2 maximum comparisons (MAX and MAX_ABS) will select the positive value. This instruction
+    has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the
+    supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VRANGEPD zmm1 {k}{z}, zmm2, zmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.rc.1.V'.aaa 50 /r ib
+    volume: 4
+    page: 1721
+  - mnemonic: VRANGEPD xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.00.b.V'.aaa 50 /r ib
+    volume: 4
+    page: 1721
+  - mnemonic: VRANGEPD ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.01.b.V'.aaa 50 /r ib
+    volume: 4
+    page: 1721
+  - mnemonic: VRANGEPD zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.10.b.V'.aaa 50 /r ib
+    volume: 4
+    page: 1721
+  support:
+  - form: EVEX VRANGEPD 128-bit EVEX VRANGEPD 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VRANGEPD 512-bit
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1721
+    - 1722
+    title: VRANGEPD
+  reference: Vol4[pp. 1721-1722]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: VRANGEPS, VRANGESD, VRANGESS

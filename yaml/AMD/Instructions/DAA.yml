@@ -1,0 +1,29 @@
+- name: DAA
+  type: instruction
+  short_description: Decimal Adjust after Addition
+  description: Adjusts the value in the AL register into a packed BCD result and sets the CF and AF flags in the rFLAGS register to indicate a decimal carry out of either nibble of AL. Use this instruction to adjust the result of a byte ADD instruction that performed the binary addition of one 2-digit packed BCD values to another. The instruction performs the adjustment by adding 06h to AL if the lower nibble is greater than 9 or if AF = 1. Then 60h is added to AL if the original AL was greater than 99h or if CF = 1. If the lower nibble of AL was adjusted, the AF flag is set to 1. Otherwise AF is not modified. If the upper nibble of AL was adjusted, the CF flag is set to 1. Otherwise, CF is not modified. SF, ZF, and PF are set according to the final value of AL. Using this instruction in 64-bit mode generates an invalid-opcode (#UD) exception.
+  forms:
+  - mnemonic: DAA
+    opcode: '27'
+    description: Decimal adjust AL. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 214
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: This instruction was executed in 64-bit mode.
+  sources:
+  - volume: 3
+    pages:
+    - 214
+    title: DAA
+  reference: Vol3[p. 214]
+  flags:
+    rflags:
+      OF: U
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M

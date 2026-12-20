@@ -1,0 +1,41 @@
+- name: VPDPWSSD
+  type: instruction
+  short_description: Dot Product of Signed and Signed Words Summed into Doubleword
+  description: 'For each 32-bit lane, multiply each signed word in that lane in source 2 with the corresponding signed word in source 3, sum the products into the signed doubleword in source 1, which is also the destination. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register, which is also the destination. The second source operand is an XMM register. The third source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register, which is also the destination. The second source operand is a YMM register. The third source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM
+    Encoding The first source operand is a ZMM register, which is also the destination. The second source operand is a ZMM register. The third source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPDPWSSD xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.2 0.vvvv.0.01 52 /r
+    volume: 4
+    page: 1384
+  - mnemonic: VPDPWSSD ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.2 0.vvvv.1.01 52 /r
+    volume: 4
+    page: 1384
+  - mnemonic: VPDPWSSD xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.00.b.V'.aaa 52 /r
+    volume: 4
+    page: 1384
+  - mnemonic: VPDPWSSD ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.01.b.V'.aaa 52 /r
+    volume: 4
+    page: 1384
+  - mnemonic: VPDPWSSD zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.10.b.V'.aaa 52 /r
+    volume: 4
+    page: 1384
+  support:
+  - form: VEX VPDPWSSD
+    subset: AVX VNNI
+  - form: EVEX VPDPWSSD 128-bit EVEX VPDPWSSD 256-bit
+    subset: AVX512 VNNI, AVX512VL
+  - form: EVEX VPDPWSSD 512-bit
+    subset: AVX512 VNNI
+  sources:
+  - volume: 4
+    pages:
+    - 1384
+    - 1385
+    title: VPDPWSSD
+  reference: Vol4[pp. 1384-1385]
+  related: VPDPBUSD, VPDPBUSDS, VPDPWSSDS

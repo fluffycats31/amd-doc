@@ -1,0 +1,39 @@
+- name: VGETEXPPD
+  type: instruction
+  short_description: Extract Exponents from Double Precision Floating Point Values and Convert to Double Precision Floating Point Values
+  description: 'Extract exponents from the double precision floating point elements, unbias them, convert them to double precision floating point values, and write them to a double precision floating point element. Special cases Input Data Result NaN qNaN +/- Inf +Inf +/- 0 -Inf Exponent is extracted, unbi-Other ased, and converted There are only extended forms of this instruction: VGETEXPPD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a second XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a second YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination
+    are cleared. ZMM Encoding The source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a second ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VGETEXPPD zmm1 {k}{z}, zmm2 {sae}
+    opcode: 62 RXBR'.2 1.1111.01 z.rc.1.1.aaa 42 /r
+    volume: 4
+    page: 1224
+  - mnemonic: VGETEXPPD xmm1 {k}{z}, xmm2/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.00.b.1.aaa 42 /r
+    volume: 4
+    page: 1224
+  - mnemonic: VGETEXPPD ymm1 {k}{z}, ymm2/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.01.b.1.aaa 42 /r
+    volume: 4
+    page: 1224
+  - mnemonic: VGETEXPPD zmm1 {k}{z}, zmm2/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.10.b.1.aaa 42 /r
+    volume: 4
+    page: 1224
+  support:
+  - form: EVEX VGETEXPPD 128-bit EVEX VGETEXPPD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VGETEXPPD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1224
+    - 1225
+    title: VGETEXPPD
+  reference: Vol4[pp. 1224-1225]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: VGETEXPSS, VGETEXPSD, VGETEXPPS, VGETMANTPD

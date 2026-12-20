@@ -1,0 +1,31 @@
+- name: VPRORVD
+  type: instruction
+  short_description: Variable Rotate Right Doublewords
+  description: 'Set each doubleword in the result to the corresponding doubleword in source 1 rotated right (down) by a number of bits specified by the lower 5 bits of the corresponding doubleword in source 2. Bits rotated below bit 0 are rotated back into bit 31. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand
+    is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPRORVD xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.00.b.V'.aaa 14 /r
+    volume: 4
+    page: 1615
+  - mnemonic: VPRORVD ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.01.b.V'.aaa 14 /r
+    volume: 4
+    page: 1615
+  - mnemonic: VPRORVD zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.10.b.V'.aaa 14 /r
+    volume: 4
+    page: 1615
+  support:
+  - form: EVEX VPRORVD 128-bit EVEX VPRORVD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPRORVD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1615
+    - 1616
+    title: VPRORVD
+  reference: Vol4[pp. 1615-1616]
+  related: VPRORVQ, VPRORD, VPROLVD

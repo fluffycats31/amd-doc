@@ -1,0 +1,20 @@
+- name: CDQE
+  type: instruction
+  short_description: Convert to Sign-Extended
+  description: Copies the sign bit in the AL or eAX register to the upper bits of the rAX register. The effect of this instruction is to convert a signed byte, word, or doubleword in the AL or eAX register into a signed word, doubleword, or quadword in the rAX register. This action helps avoid overflow problems in signed number arithmetic. The CDQE mnemonic is meaningful only in 64-bit mode.
+  forms:
+  - mnemonic: CDQE
+    opcode: '98'
+    description: Sign-extend EAX into RAX.
+    volume: 3
+    page: 184
+  aliases:
+  - CBW
+  - CWDE
+  sources:
+  - volume: 3
+    pages:
+    - 184
+    title: CBW CWDE CDQE
+  reference: Vol3[p. 184]
+  related: CWD, CDQ, CQO

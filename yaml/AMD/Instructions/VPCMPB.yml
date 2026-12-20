@@ -1,0 +1,31 @@
+- name: VPCMPB
+  type: instruction
+  short_description: Compare Signed Bytes to Mask
+  description: 'Compare each signed byte value in source 1 with the corresponding signed byte in source 2. The comparison operation is determined by the immediate byte. A true comparison results in a ''1'' bit being written to the destination mask register. A false comparison results in a ''0'' bit being written to the destination mask register. Bits [2:0] of the immediate byte determine the comparison operation. Bits [7:3] are reserved. Imm[2:0] Comparison src1 == src2 src1 < src2 src1 <= src2 false src1 != src2 src1 >= src2 src1 > src2 true This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a K register. Bits above bit 15 of the destination K register are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a K register.
+    Bits above bit 31 of the destination K register are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a K register. The results bits are AND-ed with the supplied k mask to produce the final value written to the destination k register. This instruction supports memory fault suppression.'
+  forms:
+  - mnemonic: VPCMPB k1 {k}, xmm2, xmm3/mem128, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 0.00.0.V'.aaa 3F /r ib
+    volume: 4
+    page: 1324
+  - mnemonic: VPCMPB k1 {k}, ymm2, ymm3/mem256, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 0.01.0.V'.aaa 3F /r ib
+    volume: 4
+    page: 1324
+  - mnemonic: VPCMPB k1 {k}, zmm2, zmm3/mem512, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 0.10.0.V'.aaa 3F /r ib
+    volume: 4
+    page: 1324
+  support:
+  - form: EVEX VPCMPB 128-bit EVEX VPCMPB 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPCMPB 512-bit
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 1324
+    - 1325
+    title: VPCMPB
+  reference: Vol4[pp. 1324-1325]
+  related: VPCMPW, VPCMPD, VPCMPQ, VPCMPUB

@@ -1,0 +1,37 @@
+- name: FLDZ
+  type: instruction
+  short_description: Floating-Point Load +0.0
+  description: Pushes +0.0 onto the x87 register stack.
+  forms:
+  - mnemonic: FLDZ
+    opcode: D9 EE
+    description: Push zero onto the x87 register stack.
+    volume: 5
+    page: 305
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack overflow occurred.
+  sources:
+  - volume: 5
+    pages:
+    - 305
+    title: FLDZ
+  reference: Vol5[p. 305]
+  related: FLD, FLD1, FLDPI, FLDL2T, FLDL2E, FLDLG2, FLDLN2

@@ -1,0 +1,79 @@
+- name: VMOVDQA32
+  type: instruction
+  short_description: Move Aligned Double Quadword
+  description: 'Moves aligned packed integer values. Values can be moved from a register or a memory location to a register, or from a register to a register or a memory location. A memory operand that is not aligned causes a general-protection exception. There are legacy and extended forms of the instruction: MOVDQA Moves two aligned quadwords (128-bit move). There are two encodings. • The source operand is an XMM register. The destination is an XMM register or a 128-bit memory location. • The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VMOVDQA The extended form of the instruction has 128-bit and 256-bit encodings. XMM Encoding Moves two aligned quadwords (128-bit move). There are two encodings. • The source operand is an XMM register. The destination is an XMM register or a 128-bit memory location. • The source operand is an XMM register
+    or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Moves four aligned quadwords (256-bit move). There are two encodings. • The source operand is a YMM register. The destination is a YMM register or a 256-bit memory location. • The source operand is a YMM register or a 256-bit memory location. The destination is a YMM register. The EVEX encoded versions of the VMOVDQA32 instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression. The EVEX encoded versions of the VMOVDQA64 instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VMOVDQA32 xmm1 {k}{z}, xmm2/mem128
+    opcode: 62 RXBR'.1 0.1111.01 z.00.0.1.aaa 6F /r
+    volume: 4
+    page: 347
+  - mnemonic: VMOVDQA32 ymm1 {k}{z}, ymm2/mem256
+    opcode: 62 RXBR'.1 0.1111.01 z.01.0.1.aaa 6F /r
+    volume: 4
+    page: 347
+  - mnemonic: VMOVDQA32 zmm1 {k}{z}, zmm2/mem512
+    opcode: 62 RXBR'.1 0.1111.01 z.10.0.1.aaa 6F /r
+    volume: 4
+    page: 347
+  - mnemonic: VMOVDQA32 xmm1 {k}{z}/mem128 {k}, xmm2
+    opcode: 62 RXBR'.1 0.1111.01 0.00.0.1.aaa 7F /r
+    volume: 4
+    page: 347
+  - mnemonic: VMOVDQA32 ymm1 {k}{z}/mem256 {k}, ymm2
+    opcode: 62 RXBR'.1 0.1111.01 0.01.0.1.aaa 7F /r
+    volume: 4
+    page: 347
+  - mnemonic: VMOVDQA32 zmm1 {k}{z}/mem512 {k}, zmm2
+    opcode: 62 RXBR'.1 0.1111.01 0.10.0.1.aaa 7F /r
+    volume: 4
+    page: 347
+  support:
+  - form: EVEX VMOVDQAnn 128-bit EVEX VMOVDQAnn 256-bit
+    subset: AVX512VL AVX512F, AVX512F
+  - form: EVEX VMOVDQAnn 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - MOVDQA
+  - VMOVDQA
+  - VMOVDQA64
+  sources:
+  - volume: 4
+    pages:
+    - 347
+    - 348
+    - 349
+    - 350
+    title: MOVDQA VMOVDQA VMOVDQA32 VMOVDQA64
+  reference: Vol4[pp. 347-350]
+  related: (V)MOVD, (V)MOVDQU, (V)MOVQ

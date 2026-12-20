@@ -1,0 +1,32 @@
+- name: SAVEPREVSSP
+  type: instruction
+  short_description: Save Previous Shadow Stack Pointer
+  description: Saves a restore shadow stack token to previous shadow stack. The previous SSP pointer is taken from the previous SSP token found at the top of the current shadow stack. The previous SSP token is then popped from the current shadow stack.
+  forms:
+  - mnemonic: SAVEPREVSSP
+    opcode: F3 0F 01 EA
+    description: Push restore shadow stack token to the previous shadow stack
+    volume: 3
+    page: 506
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: Instruction is only recognized in protected mode.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: The SSP was not 8-byte aligned.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  sources:
+  - volume: 3
+    pages:
+    - 506
+    - 507
+    title: SAVEPREVSSP
+  reference: Vol3[pp. 506-507]
+  related: RSTORSSP

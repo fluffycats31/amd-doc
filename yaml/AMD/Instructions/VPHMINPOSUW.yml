@@ -1,0 +1,58 @@
+- name: VPHMINPOSUW
+  type: instruction
+  short_description: Horizontal Minimum and Position
+  description: 'Finds the minimum unsigned 16-bit value in the source operand and copies it to the low order word element of the destination. Writes the source position index of the value to bits [18:16] of the destination and clears bits[127:19] of the destination. There are legacy and extended forms of the instruction: PHMINPOSUW The source operand is an XMM register or 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPHMINPOSUW The extended form of the instruction has a 128-bit encoding only. The source operand is an XMM register or 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VPHMINPOSUW xmm1, xmm2/mem128
+    opcode: C4 RXB.02 X.1111.0.01 41 /r
+    volume: 4
+    page: 549
+  support:
+  - form: VEX VPHMINPOSUW
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PHMINPOSUW
+  sources:
+  - volume: 4
+    pages:
+    - 549
+    - 550
+    title: PHMINPOSUW VPHMINPOSUW
+  reference: Vol4[pp. 549-550]
+  related: (V)PMINSB, (V)PMINSD, (V)PMINSW, (V)PMINUB, (V)PMINUD, (V)PMINUW

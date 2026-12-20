@@ -1,0 +1,19 @@
+- name: VBROADCASTI64X4
+  type: instruction
+  short_description: Broadcast 4 Quadword Integer Values
+  description: Loads 4 quadword integer point values from a 256-bit memory location and writes them to the 8 64-bit elements of a ZMM register. The data written is masked per 64-bit element by the mask register. ZMM Encoding The source operand is a 256-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.
+  forms:
+  - mnemonic: VBROADCASTI64X4 zmm1 {k}{z}, mem256
+    opcode: 62 RXBR'.2 1.1111.01 z.10.0.1.aaa 5B /r
+    volume: 4
+    page: 897
+  support:
+  - form: EVEX VBROADCASTI64X4 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 897
+    title: VBROADCASTI64X4
+  reference: Vol4[p. 897]
+  related: VBROADCASTI32X2, VBROADCASTI32X4, VBROADCASTI32X8, VBROADCASTI64X2, VBROADCASTF32X4, VBROADCASTI128, VBROADCASTSS, VBROADCASTSD

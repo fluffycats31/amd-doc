@@ -1,0 +1,45 @@
+- name: ENTER
+  type: instruction
+  short_description: Create Procedure Stack Frame
+  description: 'Creates a stack frame for a procedure. The first operand specifies the size of the stack frame allocated by the instruction. The second operand specifies the nesting level (0 to 31-the value is automatically masked to 5 bits). For nesting levels of 1 or greater, the processor copies earlier stack frame pointers before adjusting the stack pointer. This action provides a called procedure with access points to other nested stack frames. The 32-bit enter N, 0 (a nesting level of 0) instruction is equivalent to the following 32-bit instruction sequence: push ebp ; save current EBP mov ebp, esp ; set stack frame pointer value sub esp, N ; allocate space for local variables The ENTER and LEAVE instructions provide support for block structured languages. The LEAVE instruction releases the stack frame on returning from a procedure. In 64-bit mode, the operand size of ENTER defaults to 64 bits, and there is no prefix available for encoding a 32-bit operand size.'
+  forms:
+  - mnemonic: ENTER imm16, 0
+    opcode: C8 iw 00
+    description: Create a procedure stack frame.
+    volume: 3
+    page: 220
+  - mnemonic: ENTER imm16, 1
+    opcode: C8 iw 01
+    description: Create a nested stack frame for a procedure.
+    volume: 3
+    page: 220
+  - mnemonic: ENTER imm16, imm8
+    opcode: C8 iw ib
+    description: Create a nested stack frame for a procedure.
+    volume: 3
+    page: 220
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack-segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 220
+    - 221
+    title: ENTER
+  reference: Vol3[pp. 220-221]
+  related: LEAVE

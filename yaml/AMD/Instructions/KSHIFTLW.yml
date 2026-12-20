@@ -1,0 +1,19 @@
+- name: KSHIFTLW
+  type: instruction
+  short_description: Shift Left Mask Register Word
+  description: Shifts bits 15:0 of the source mask register to the left by the count specified in the immediate operand and writes the result to bits 15:0 of the destination mask register. Zeroes are shifted into the low-order bits. Bits 63:16 of the destination mask register are cleared.
+  forms:
+  - mnemonic: KSHIFTLW k1, k2, imm8
+    opcode: C4 RXB.3 1.1111.0.01 32 /r ib
+    volume: 4
+    page: 282
+  support:
+  - form: VEX KSHIFTLW
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 282
+    title: KSHIFTLW
+  reference: Vol4[p. 282]
+  related: KSHIFTLB, KSHIFTLD, KSHIFTLQ

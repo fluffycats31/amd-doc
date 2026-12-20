@@ -1,0 +1,23 @@
+- name: VMOVW
+  type: instruction
+  short_description: Move Word
+  description: 'Move a 16-bit value between an XMM register and a General Purpose Register or a memory location. There are only extended forms of this instruction: VMOVW The extended form of the instruction has two 128-bit encodings: • The source operand is a general purpose register or a 16-bit memory location. The destination is an XMM register. Bits [127:16] of the destination and bits above bit 127 of the ZMM/YMM reg-ister corresponding to the destination are cleared. • The source operand is an XMM register. The destination is either a general purpose register or a 16-bit memory location. If the destination is a general purpose register, bits above bit 15 of the destination register are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VMOVW xmm1 {k}{z}, xmm2/mem16
+    opcode: 62 RXBR'.5 x.1111.01 0.00.0.1.000 6e /r
+    volume: 4
+    page: 1279
+  - mnemonic: VMOVW xmm1 {k}{z}/mem16 {k}, xmm2
+    opcode: 62 RXBR'.5 x.1111.01 0.00.0.1.000 7e /r
+    volume: 4
+    page: 1279
+  support:
+  - form: VMOVW
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1279
+    title: VMOVW
+  reference: Vol4[p. 1279]
+  related: VMOVD, VMOVQ rFlags Affected

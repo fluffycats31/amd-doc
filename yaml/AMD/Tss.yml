@@ -1,0 +1,351 @@
+- name: TSS
+  type: group
+  description: Task-state segment (TSS) layouts, descriptor type encodings, interrupt-stack-table index, and I/O-permission/interrupt-redirection bitmaps.
+  reference: Vol2[pp. 432-444]
+  fields:
+  - name: TSS32_DEBUG_TRAP_WORD
+    type: bitfield
+    size: 16
+    description: Layout of the 16-bit word at bytes +64h-+65h of the 32-bit TSS.
+    reference: Vol2[pp. 439-440]
+    fields:
+    - name: DEBUG_TRAP
+      bit: 0
+      description: T (trap) bit; when set, causes a debug exception (#DB) on a task switch.
+    - name: RESERVED12
+      bit: 1-15
+      description: Reserved, ignored.
+  - name: TSS32
+    type: struct
+    size: 864
+    tag: Packed
+    description: Legacy 32-bit task-state segment (TSS). The processor reads and writes the first 68h (104) bytes during a task switch; with shadow stacks enabled (CR4.CET=1) the minimum TSS size is 6Ch (108) bytes to include the SSP field.
+    reference: Vol2[pp. 439-440]
+    fields:
+    - name: BACKLINK
+      type: struct_field
+      size: 16
+      description: 'Link: selector of the previously executed task (bytes +00h-+01h).'
+    - name: RESERVED1
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +02h-+03h), ignored.
+    - name: ESP0
+      type: struct_field
+      size: 32
+      description: Privilege-level 0 stack pointer ESP0 (bytes +04h-+07h).
+    - name: SS0
+      type: struct_field
+      size: 16
+      description: Privilege-level 0 stack segment selector SS0 (bytes +08h-+09h).
+    - name: RESERVED2
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +0Ah-+0Bh), ignored.
+    - name: ESP1
+      type: struct_field
+      size: 32
+      description: Privilege-level 1 stack pointer ESP1 (bytes +0Ch-+0Fh).
+    - name: SS1
+      type: struct_field
+      size: 16
+      description: Privilege-level 1 stack segment selector SS1 (bytes +10h-+11h).
+    - name: RESERVED3
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +12h-+13h), ignored.
+    - name: ESP2
+      type: struct_field
+      size: 32
+      description: Privilege-level 2 stack pointer ESP2 (bytes +14h-+17h).
+    - name: SS2
+      type: struct_field
+      size: 16
+      description: Privilege-level 2 stack segment selector SS2 (bytes +18h-+19h).
+    - name: RESERVED4
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +1Ah-+1Bh), ignored.
+    - name: CR3
+      type: struct_field
+      size: 32
+      description: Page-translation-table base address CR3 for the task (bytes +1Ch-+1Fh).
+    - name: EIP
+      type: struct_field
+      size: 32
+      description: Instruction pointer EIP for the next instruction of the task (bytes +20h-+23h).
+    - name: EFLAGS
+      type: struct_field
+      size: 32
+      description: EFLAGS image at the point the task was suspended (bytes +24h-+27h).
+    - name: EAX
+      type: struct_field
+      size: 32
+      description: General-purpose register EAX (bytes +28h-+2Bh).
+    - name: ECX
+      type: struct_field
+      size: 32
+      description: General-purpose register ECX (bytes +2Ch-+2Fh).
+    - name: EDX
+      type: struct_field
+      size: 32
+      description: General-purpose register EDX (bytes +30h-+33h).
+    - name: EBX
+      type: struct_field
+      size: 32
+      description: General-purpose register EBX (bytes +34h-+37h).
+    - name: ESP
+      type: struct_field
+      size: 32
+      description: General-purpose register ESP (bytes +38h-+3Bh).
+    - name: EBP
+      type: struct_field
+      size: 32
+      description: General-purpose register EBP (bytes +3Ch-+3Fh).
+    - name: ESI
+      type: struct_field
+      size: 32
+      description: General-purpose register ESI (bytes +40h-+43h).
+    - name: EDI
+      type: struct_field
+      size: 32
+      description: General-purpose register EDI (bytes +44h-+47h).
+    - name: ES
+      type: struct_field
+      size: 16
+      description: ES segment selector (bytes +48h-+49h).
+    - name: RESERVED5
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +4Ah-+4Bh), ignored.
+    - name: CS
+      type: struct_field
+      size: 16
+      description: CS segment selector (bytes +4Ch-+4Dh).
+    - name: RESERVED6
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +4Eh-+4Fh), ignored.
+    - name: SS
+      type: struct_field
+      size: 16
+      description: SS segment selector (bytes +50h-+51h).
+    - name: RESERVED7
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +52h-+53h), ignored.
+    - name: DS
+      type: struct_field
+      size: 16
+      description: DS segment selector (bytes +54h-+55h).
+    - name: RESERVED8
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +56h-+57h), ignored.
+    - name: FS
+      type: struct_field
+      size: 16
+      description: FS segment selector (bytes +58h-+59h).
+    - name: RESERVED9
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +5Ah-+5Bh), ignored.
+    - name: GS
+      type: struct_field
+      size: 16
+      description: GS segment selector (bytes +5Ch-+5Dh).
+    - name: RESERVED10
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +5Eh-+5Fh), ignored.
+    - name: LDTR
+      type: struct_field
+      size: 16
+      description: LDT segment selector for the task (bytes +60h-+61h).
+    - name: RESERVED11
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +62h-+63h), ignored.
+    - name: DEBUG_TRAP_WORD
+      type: struct_field
+      size: 16
+      description: T (trap) bit and reserved bits at bytes +64h-+65h; see TSS32_DEBUG_TRAP_WORD.
+    - name: IO_MAP_BASE
+      type: struct_field
+      size: 16
+      description: 16-bit offset from the TSS base to the I/O-permission bitmap, at bytes +66h-+67h. Also marks the end of the interrupt-redirection bitmap.
+    - name: SSP
+      type: struct_field
+      size: 32
+      description: 32-bit shadow stack pointer (SSP) for the task at bytes +68h-+6Bh; present when CR4.CET=1.
+  - name: TSS64
+    type: struct
+    size: 832
+    tag: Packed
+    description: Long-mode 64-bit task-state segment (TSS). Hardware task switching is not supported in long mode, but system software must create at least one 64-bit TSS and load TR with it using LTR in 64-bit mode.
+    reference: Vol2[pp. 442-444]
+    fields:
+    - name: RESERVED1
+      type: struct_field
+      size: 32
+      description: Reserved (bytes +00h-+03h), ignored.
+    - name: RSP0
+      type: struct_field
+      size: 64
+      description: Privilege-level 0 stack pointer RSP0, full 64-bit canonical form (bytes +04h-+0Bh).
+    - name: RSP1
+      type: struct_field
+      size: 64
+      description: Privilege-level 1 stack pointer RSP1, full 64-bit canonical form (bytes +0Ch-+13h).
+    - name: RSP2
+      type: struct_field
+      size: 64
+      description: Privilege-level 2 stack pointer RSP2, full 64-bit canonical form (bytes +14h-+1Bh).
+    - name: RESERVED2
+      type: struct_field
+      size: 64
+      description: Reserved (bytes +1Ch-+23h), ignored.
+    - name: IST1
+      type: struct_field
+      size: 64
+      description: Interrupt-stack-table pointer IST1, full 64-bit canonical form (bytes +24h-+2Bh).
+    - name: IST2
+      type: struct_field
+      size: 64
+      description: Interrupt-stack-table pointer IST2, full 64-bit canonical form (bytes +2Ch-+33h).
+    - name: IST3
+      type: struct_field
+      size: 64
+      description: Interrupt-stack-table pointer IST3, full 64-bit canonical form (bytes +34h-+3Bh).
+    - name: IST4
+      type: struct_field
+      size: 64
+      description: Interrupt-stack-table pointer IST4, full 64-bit canonical form (bytes +3Ch-+43h).
+    - name: IST5
+      type: struct_field
+      size: 64
+      description: Interrupt-stack-table pointer IST5, full 64-bit canonical form (bytes +44h-+4Bh).
+    - name: IST6
+      type: struct_field
+      size: 64
+      description: Interrupt-stack-table pointer IST6, full 64-bit canonical form (bytes +4Ch-+53h).
+    - name: IST7
+      type: struct_field
+      size: 64
+      description: Interrupt-stack-table pointer IST7, full 64-bit canonical form (bytes +54h-+5Bh).
+    - name: RESERVED3
+      type: struct_field
+      size: 64
+      description: Reserved (bytes +5Ch-+63h), ignored.
+    - name: RESERVED4
+      type: struct_field
+      size: 16
+      description: Reserved (bytes +64h-+65h, bits 15:0 of dword +64h), ignored.
+    - name: IO_MAP_BASE
+      type: struct_field
+      size: 16
+      description: 16-bit offset from the 64-bit TSS base to the I/O-permission bitmap (bytes +66h-+67h).
+  - name: TSS_TYPE
+    type: enum
+    description: System-segment descriptor type-field encodings (bits 11:8, S=0) for TSS descriptors. Types 01h and 03h (16-bit TSS) are illegal in long mode; types 09h and 0Bh are redefined from 32-bit TSS to 64-bit TSS in long mode.
+    reference: Vol2[pp. 160, 165, 436]
+    fields:
+    - value: 1
+      name: AVAILABLE_16_BIT_TSS
+      description: Available 16-bit TSS (legacy mode).
+    - value: 3
+      name: BUSY_16_BIT_TSS
+      description: Busy 16-bit TSS (legacy mode).
+    - value: 9
+      name: AVAILABLE_32_BIT_TSS
+      description: Available 32-bit TSS (legacy mode).
+    - value: 11
+      name: BUSY_32_BIT_TSS
+      description: Busy 32-bit TSS (legacy mode).
+    - value: 9
+      name: AVAILABLE_64_BIT_TSS
+      description: Available 64-bit TSS (long mode; redefines type 09h).
+      alias_of: AVAILABLE_32_BIT_TSS
+    - value: 11
+      name: BUSY_64_BIT_TSS
+      description: Busy 64-bit TSS (long mode; redefines type 0Bh).
+      alias_of: BUSY_32_BIT_TSS
+  - name: IST_INDEX
+    type: enum
+    description: Interrupt-stack-table (IST) index encoded in the 3-bit IST field of long-mode interrupt and trap gate descriptors; 0 selects the legacy stack-switching mechanism, 1-7 select the corresponding ISTn pointer in the 64-bit TSS.
+    reference: Vol2[pp. 168, 443]
+    fields:
+    - value: 0
+      name: NO_IST
+      description: No IST entry; use the legacy stack-switching mechanism (reserved in legacy mode).
+    - value: 1
+      name: IST1
+      description: Interrupt-stack-table pointer IST1 in TSS64 (offset +24h).
+    - value: 2
+      name: IST2
+      description: Interrupt-stack-table pointer IST2 in TSS64 (offset +2Ch).
+    - value: 3
+      name: IST3
+      description: Interrupt-stack-table pointer IST3 in TSS64 (offset +34h).
+    - value: 4
+      name: IST4
+      description: Interrupt-stack-table pointer IST4 in TSS64 (offset +3Ch).
+    - value: 5
+      name: IST5
+      description: Interrupt-stack-table pointer IST5 in TSS64 (offset +44h).
+    - value: 6
+      name: IST6
+      description: Interrupt-stack-table pointer IST6 in TSS64 (offset +4Ch).
+    - value: 7
+      name: IST7
+      description: Interrupt-stack-table pointer IST7 in TSS64 (offset +54h).
+  - name: IO_PERMISSION_BITMAP
+    type: struct
+    size: 65536
+    tag: Packed
+    description: 'I/O-permission bitmap (IOPB): up to 8 Kbytes located at the offset given by the TSS I/O map base address. The bitmap must start above byte 103 and within the first 64 Kbytes of the TSS; an extra byte containing 0FFh must follow the last bitmap byte. When all 64K ports are supported, the base address must not exceed 0DFFFh.'
+    reference: Vol2[pp. 440-442]
+    fields:
+    - name: PORT_PERMISSION
+      type: struct_field
+      size: 65536
+      description: 'One permission bit per 8-bit I/O port address (up to 64K ports). A clear bit grants access; a set bit causes a #GP. Word and doubleword port accesses use two and four consecutive bits respectively and require all corresponding bits to be clear.'
+  - name: INTERRUPT_REDIRECTION_BITMAP
+    type: struct
+    size: 256
+    tag: Packed
+    description: 'Interrupt-redirection bitmap (IRB): eight 32-bit locations (32 bytes) in the legacy 32-bit TSS, with one bit per software interrupt vector for virtual-8086 mode. It is located above byte 103 within the first 64 Kbytes of the TSS and ends at the I/O-permission bitmap base address.'
+    reference: Vol2[pp. 439-441]
+    fields:
+    - name: IRB0
+      type: struct_field
+      size: 32
+      description: Interrupt-redirection bits for software interrupt vectors 0-31.
+    - name: IRB1
+      type: struct_field
+      size: 32
+      description: Interrupt-redirection bits for software interrupt vectors 32-63.
+    - name: IRB2
+      type: struct_field
+      size: 32
+      description: Interrupt-redirection bits for software interrupt vectors 64-95.
+    - name: IRB3
+      type: struct_field
+      size: 32
+      description: Interrupt-redirection bits for software interrupt vectors 96-127.
+    - name: IRB4
+      type: struct_field
+      size: 32
+      description: Interrupt-redirection bits for software interrupt vectors 128-159.
+    - name: IRB5
+      type: struct_field
+      size: 32
+      description: Interrupt-redirection bits for software interrupt vectors 160-191.
+    - name: IRB6
+      type: struct_field
+      size: 32
+      description: Interrupt-redirection bits for software interrupt vectors 192-223.
+    - name: IRB7
+      type: struct_field
+      size: 32
+      description: Interrupt-redirection bits for software interrupt vectors 224-255.

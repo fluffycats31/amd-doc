@@ -1,0 +1,31 @@
+- name: VPMOVUSDB
+  type: instruction
+  short_description: Packed Move with Saturation Unsigned Doubleword to Byte
+  description: 'Converts four, eight, or sixteen 32-bit unsigned integer values in the source register to bytes and writes the unsigned values to the destination. Input values greater than the maximum possible output value are saturated to the maximum possible output value. There are only extended forms of this instruction: VPMOVUSDB The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register. The destination is an XMM register or a 32-bit memory location. Bits [127:32] of the destination and bits above bit 127 of the corresponding ZMM/YMM register are cleared. YMM Encoding The source operand is a YMM register. The destination is an XMM register or a 64-bit memory location. Bits [127:64] of the destination and bits above bit 127 of the corresponding ZMM/YMM register are cleared. ZMM Encoding The source operand is a ZMM register. The destination is an XMM register or a 128-bit memory location. Bits above bit 127 of the
+    corresponding ZMM/YMM register are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPMOVUSDB xmm1 {k}{z}/mem32 {k}, xmm2
+    opcode: 62 RXBR'.2 0.1111.10 0.00.0.1.aaa 11 /r
+    volume: 4
+    page: 1569
+  - mnemonic: VPMOVUSDB xmm1 {k}{z}/mem64 {k}, ymm2
+    opcode: 62 RXBR'.2 0.1111.10 0.01.0.1.aaa 11 /r
+    volume: 4
+    page: 1569
+  - mnemonic: VPMOVUSDB xmm1 {k}{z}/mem128 {k}, zmm2
+    opcode: 62 RXBR'.2 0.1111.10 0.10.0.1.aaa 11 /r
+    volume: 4
+    page: 1569
+  support:
+  - form: EVEX VPMOVUSDB 128-bit EVEX VPMOVUSDB 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPMOVUSDB 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1569
+    - 1570
+    title: VPMOVUSDB
+  reference: Vol4[pp. 1569-1570]
+  related: VPMOVUSDW, VPMOVDB, VPMOVSDB

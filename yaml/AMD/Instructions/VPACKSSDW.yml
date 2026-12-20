@@ -1,0 +1,82 @@
+- name: VPACKSSDW
+  type: instruction
+  short_description: Pack with Signed Saturation Doubleword to Word
+  description: 'Converts four, eight, or sixteen 32-bit signed integers from the first source operand and the second source operand into 16-bit signed integers and packs the results into the destination. Positive source value greater than 7FFFh are saturated to 7FFFh; negative source values less than 8000h are saturated to 8000h. Converted values from the first source operand are packed into the low-order words of the destination; converted values from the second source operand are packed into the high-order words of the destination. There are legacy and extended forms of the instruction: PACKSSDW The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPACKSSDW The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand
+    is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPACKSSDW xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 6B /r
+    volume: 4
+    page: 437
+  - mnemonic: VPACKSSDW ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.01 X.src1.1.01 6B /r
+    volume: 4
+    page: 437
+  - mnemonic: VPACKSSDW xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.1 0.vvvv.01 z.00.b.V'.aaa 6B /r
+    volume: 4
+    page: 437
+  - mnemonic: VPACKSSDW ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.1 0.vvvv.01 z.01.b.V'.aaa 6B /r
+    volume: 4
+    page: 437
+  - mnemonic: VPACKSSDW zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.1 0.vvvv.01 z.10.b.V'.aaa 6B /r
+    volume: 4
+    page: 437
+  support:
+  - form: VEX VPACKSSDW 128-bit
+    subset: AVX
+  - form: EVEX VPACKSSDW 256-bit
+    subset: AVX2
+  - form: EVEX VPACKSSDW 128-bit EVEX VPACKSSDW 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPACKSSDW 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PACKSSDW
+  sources:
+  - volume: 4
+    pages:
+    - 437
+    - 438
+    - 439
+    title: PACKSSDW VPACKSSDW
+  reference: Vol4[pp. 437-439]
+  related: (V)PACKSSWB, (V)PACKUSDW, (V)PACKUSWB

@@ -1,0 +1,35 @@
+- name: INCSSPD
+  type: instruction
+  short_description: Increment Shadow Stack Pointer
+  description: Increments SSP by the operand size of the instruction multiplied by the unsigned 8-bit value in bits [7:0] of the register operand. The operand size is 8 bytes in 64-bit mode (when REX.W = 1) and is 4 bytes in all other cases. Before incrementing SSP, the first and last elements of the shadow stack in the range specified by the register operand are read and discarded.
+  forms:
+  - mnemonic: INCSSPD reg32
+    opcode: F3 0F AE /05
+    description: Increment SSP by 4*(reg32[7:0]).
+    volume: 3
+    page: 426
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: Instruction is only recognized in protected mode.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault occurred when touching the first or last element of the shadow stack in the range specified.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: In long mode, the address of the memory operand was non-canonical.
+  aliases:
+  - INCSSP
+  - INCSSPQ
+  sources:
+  - volume: 3
+    pages:
+    - 426
+    - 427
+    title: INCSSP
+  reference: Vol3[pp. 426-427]
+  related: RDSSP, RSTORSSP

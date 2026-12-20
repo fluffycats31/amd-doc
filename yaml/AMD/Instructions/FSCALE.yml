@@ -1,0 +1,68 @@
+- name: FSCALE
+  type: instruction
+  short_description: Floating-Point Scale
+  description: Multiplies the floating-point value in ST(0) by 2 to the power of the integer portion of the floating-point value in ST(1). This instruction provides an efficient method of multiplying (or dividing) by integral powers of 2 because, typically, it simply adds the integer value to the exponent of the value in ST(0), leaving the significand unaffected. However, if the value in ST(0) is a denormal value, the mantissa is also modified and the result may end up being a normalized number. Likewise, if overflow or underflow results from a scale operation, the mantissa of the resulting value will be different from that of the source. The FSCALE instruction performs the reverse operation to that of the FXTRACT instruction.
+  forms:
+  - mnemonic: FSCALE
+    opcode: D9 FD
+    description: Replace ST(0) with ST(0) ∗ 2rndint(ST(1))
+    volume: 5
+    page: 324
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) is set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Overflow exception (OE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too large to fit into the format of the destination operand.
+  - exception: Underflow exception (UE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too small to fit into the format of the destination operand.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  sources:
+  - volume: 5
+    pages:
+    - 324
+    - 325
+    title: FSCALE
+  reference: Vol5[pp. 324-325]
+  related: FSQRT, FPREM, FPREM1, FRNDINT, FXTRACT, FABS, FCHS

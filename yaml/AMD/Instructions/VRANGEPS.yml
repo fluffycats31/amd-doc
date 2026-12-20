@@ -1,0 +1,39 @@
+- name: VRANGEPS
+  type: instruction
+  short_description: VRANGEPS
+  description: 'Compare each single precision floating point value in source 1 with the corresponding value in source 2 using the comparison operation and intermediate result selected based on imm[1:0]. The intermediate result may have its sign changed based on imm[3:2] to produce the single precision floating point result. Refer to the VRANGEPD instruction for details on the immediate values and further information on this instruction. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory
+    location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VRANGEPS zmm1 {k}{z}, zmm2, zmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.rc.1.V'.aaa 50 /r ib
+    volume: 4
+    page: 1723
+  - mnemonic: VRANGEPS xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.00.b.V'.aaa 50 /r ib
+    volume: 4
+    page: 1723
+  - mnemonic: VRANGEPS ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.01.b.V'.aaa 50 /r ib
+    volume: 4
+    page: 1723
+  - mnemonic: VRANGEPS zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.10.b.V'.aaa 50 /r ib
+    volume: 4
+    page: 1723
+  support:
+  - form: EVEX VRANGEPS 128-bit EVEX VRANGEPS 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VRANGEPS 512-bit
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1723
+    - 1724
+    title: VRANGEPS
+  reference: Vol4[pp. 1723-1724]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: VRANGEPD, VRANGESD, VRANGESS

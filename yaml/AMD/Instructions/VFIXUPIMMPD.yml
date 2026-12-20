@@ -1,0 +1,40 @@
+- name: VFIXUPIMMPD
+  type: instruction
+  short_description: Fix-Up Packed Double Precision Floating Point Values
+  description: 'Generate fix-up values for various special cases of input double precision floating point data based on the type of date. The instruction first processes MXCSR.DAZ on each input element in the first source operand. Each element of the data is then classified into one of the following 8 classifications: Input Value Classification Value ''c'' QNaN SNaN Zero +1.0 -Infinity +Infinity Negative Value Positive Value Note that these classifications are mutually exclusive except for the value +1.0, which will classify with value 3. All input values will fall into one of these classifications. The classification value (''c'', values 0-7) is then used to look up 4 bits in a 32-bit lookup table contained in the second source operand element. The bits looked up are [3+4*c:4*c]. These bits are then decoded to determine how to generate the output element: Lookup Table Bits Output Element 0000b dest (destination remains unchanged) 0001b src1 element after DAZ processing QNaN based on src1
+    element after DAZ process-0010b ing 0011b QNaN Indefinite 0100b -Inf 0101b +Inf Infinity with sign of src1 element after DAZ pro-0110b cessing 0111b -0 1000b +0 1001b -1 1010b +1 1011b +1/2 1100b 90.0'
+  forms:
+  - mnemonic: VFIXUPIMMPD zmm1 {k}{z}, zmm2, zmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.rc.1.V'.aaa 54 /r ib
+    volume: 4
+    page: 1078
+  - mnemonic: VFIXUPIMMPD xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.00.b.V'.aaa 54 /r ib
+    volume: 4
+    page: 1078
+  - mnemonic: VFIXUPIMMPD ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.01.b.V'.aaa 54 /r ib
+    volume: 4
+    page: 1078
+  - mnemonic: VFIXUPIMMPD zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.10.b.V'.aaa 54 /r ib
+    volume: 4
+    page: 1078
+  support:
+  - form: EVEX VFIXUPIMMPD 128-bit EVEX VFIXUPIMMPD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VFIXUPIMMPD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1078
+    - 1079
+    - 1080
+    title: VFIXUPIMMPD
+  reference: Vol4[pp. 1078-1080]
+  flags:
+    mxcsr:
+      ZE: M
+      IE: M
+  related: VFIXUPIMMPS, VFIXUPIMMSD, VFPCLASSPD

@@ -1,0 +1,37 @@
+- name: FCHS
+  type: instruction
+  short_description: Floating-Point Change Sign
+  description: Compliments the sign bit of ST(0), changing the value from negative to positive or vice versa. This operation applies to positive and negative floating point values, as well as -0 and +0, NaNs, and +∞ and -∞.
+  forms:
+  - mnemonic: FCHS
+    opcode: D9 E0
+    description: Reverse the sign bit of ST(0).
+    volume: 5
+    page: 259
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  sources:
+  - volume: 5
+    pages:
+    - 259
+    title: FCHS
+  reference: Vol5[p. 259]
+  related: FABS, FPREM, FRNDINT, FXTRACT

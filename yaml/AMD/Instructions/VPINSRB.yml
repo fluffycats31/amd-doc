@@ -1,0 +1,65 @@
+- name: VPINSRB
+  type: instruction
+  short_description: Packed Insert Byte
+  description: 'Inserts a byte from an 8-bit memory location or the low-order byte of a 32-bit general-purpose register into a destination register. Bits [3:0] of an immediate byte operand select the location where the byte is to be inserted: Value of imm8 [3:0] Insertion Location [7:0] [15:8] [23:16] [31:24] [39:32] [47:40] [55:48] [63:56] [71:64] [79:72] [87:80] [95:88] [103:96] [111:104] [119:112] [127:120] There are legacy and extended forms of the instruction: PINSRB The source operand is an 8-bit memory location or the low-order byte of a 32-bit general-purpose register and the destination an XMM register. The other bytes of the destination are not affected. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPINSRB The extended form of the instruction has a 128-bit encoding only. There are two source operands. The first source operand is an 8-bit memory location or the low-order byte of a 32-bit general-purpose register and the second
+    source operand is an XMM register. The destination is a second XMM register. All the bytes of the second source other than the byte that corresponds to the location of the inserted byte are copied to the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPINSRB xmm, reg/mem8, xmm, imm8
+    opcode: C4 RXB.03 X.1111.0.01 20 /r ib
+    volume: 4
+    page: 559
+  - mnemonic: VPINSRB xmm1, xmm2, reg32/mem8, imm8
+    opcode: 62 RXBR'.3 x.vvvv.01 0.00.0.V'.000 20 /r ib
+    volume: 4
+    page: 559
+  support:
+  - form: VEX VPINSRB
+    subset: AVX
+  - form: EVEX VPINSRB
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - PINSRB
+  sources:
+  - volume: 4
+    pages:
+    - 559
+    - 560
+    - 561
+    title: PINSRB VPINSRB
+  reference: Vol4[pp. 559-561]
+  related: (V)PEXTRB, (V)PEXTRD, (V)PEXTRQ, (V)PEXTRW, (V)PINSRD, (V)PINSRQ, (V)PINSRW

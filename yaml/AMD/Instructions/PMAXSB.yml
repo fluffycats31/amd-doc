@@ -1,0 +1,61 @@
+- name: PMAXSB
+  type: instruction
+  short_description: Packed Maximum Signed Bytes
+  description: 'Compares each packed 8-bit signed integer value of the first source operand to the corresponding value of the second source operand and writes the numerically greater value into the corresponding byte of the destination. The 128-bit form of the instruction compares 16 pairs of 8 bit signed integer values; the 256-bit form compares 32 pairs, and the 512-bit form compares 64 pairs. There are legacy and extended forms of the instruction: PMAXSB The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source operand is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VPMAXSB The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above
+    bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, or a 512-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: PMAXSB xmm1, xmm2/mem128
+    opcode: 66 0F 38 3C /r 16
+    description: Compares pairs of packed 8-bit values in xmm1 and xmm2 or mem128 and writes the greater values to the corresponding positions in xmm1.
+    volume: 4
+    page: 575
+  support:
+  - form: PMAXSB
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPMAXSB
+  sources:
+  - volume: 4
+    pages:
+    - 575
+    - 576
+    - 577
+    title: PMAXSB VPMAXSB
+  reference: Vol4[pp. 575-577]
+  related: (V)PMAXSD, (V)PMAXSW, VPMAXSQ, (V)PMAXUB, (V)PMAXUD, (V)PMAXUW, VPMAXUQ

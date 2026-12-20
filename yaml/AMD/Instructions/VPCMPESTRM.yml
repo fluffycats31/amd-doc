@@ -1,0 +1,69 @@
+- name: VPCMPESTRM
+  type: instruction
+  short_description: Explicit Length Strings Return Mask
+  description: 'Compares character string data in the first and second source operands. Comparison operations are carried out as specified by values encoded in the immediate operand. Writes a mask value to the YMM0/XMM0 register. Source operands are formatted as a packed characters in one of two supported widths: 8 or 16 bits. Characters may be treated as either signed or unsigned values. Each operand has associated with it a separate integer value specifying the length of the string. The absolute value of the data in the EAX/RAX register represents the length of the character string in the first source operand; the absolute value of the data in the EDX/RDX register represents the length of the character string in the second source operand. If the absolute value of the data in either register is greater than the maximum string length that fits in 128 bits, the length is set to the maximum: 8, for 16-bit characters, or 16, for 8-bit characters. The comparison operations between the two operand
+    strings are summarized in an intermediate result-a comparison summary bit vector that is post-processed to produce the final output. Data fields within the immediate byte specify the source data format, comparison type, comparison summary bit vector post-processing, and output option selection. Depending on the output option selected, the post-processed comparison summary bit vector is either zero-extended to 128 bits or expanded into a byte/word-mask and then written to XMM0. See Section 1.5, "String Compare Instructions" for information about source string data format, comparison operations, comparison summary bit vector generation, post-processing, and output selection options. The rFLAGS are set to indicate the following conditions: Flag Condition CF Cleared if the comparison summary bit vector is zero; otherwise set. PF cleared. AF cleared. ZF Set if the specified length of the second string is less than the maximum; otherwise cleared. SF Set if the specified length of the first
+    string is less than the maximum; otherwise cleared. OF Equal to the value of the lsb of the post-processed summary bit vector. There are legacy and extended forms of the instruction: PCMPESTRM The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The mask result is written to the XMM0 register. VPCMPESTRM The extended form of the instruction has a 128-bit encoding only.'
+  forms:
+  - mnemonic: VPCMPESTRM xmm1, xmm2/mem128, imm8
+    opcode: C4 RXB.00011 X.1111.0.01 60 /r ib
+    volume: 4
+    page: 508
+  support:
+  - form: VEX VPCMPESTRM
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PCMPESTRM
+  sources:
+  - volume: 4
+    pages:
+    - 508
+    - 509
+    - 510
+    title: PCMPESTRM VPCMPESTRM
+  reference: Vol4[pp. 508-510]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: '0'
+      PF: '0'
+      CF: M
+  related: (V)PCMPESTRI, (V)PCMPISTRI, (V)PCMPISTRM

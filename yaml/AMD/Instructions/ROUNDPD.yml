@@ -1,0 +1,82 @@
+- name: ROUNDPD
+  type: instruction
+  short_description: Round Packed Double-Precision Floating-Point
+  description: Rounds two or four double-precision floating-point values as specified by an immediate byte operand. Source values are rounded to integral values and written to the destination as double-precision floating-point values. SNaN source values are converted to QNaN. When DAZ =1, denormals are converted to zero before rounding. The immediate byte operand is defined as follows. Reserved P O RC Bits
+  forms:
+  - mnemonic: ROUNDPD xmm1, xmm2/mem128, imm8
+    opcode: 66 0F 3A 09 /r ib
+    description: Rounds double-precision floating-point values in xmm2 or mem128. Writes rounded double- precision values to xmm1.
+    volume: 4
+    page: 784
+  support:
+  - form: ROUNDPD
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - VROUNDPD
+  sources:
+  - volume: 4
+    pages:
+    - 784
+    - 785
+    - 786
+    title: ROUNDPD VROUNDPD
+  reference: Vol4[pp. 784-786]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: (V)ROUNDPS, (V)ROUNDSD, (V)ROUNDSS

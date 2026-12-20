@@ -1,0 +1,113 @@
+- name: VADDSS
+  type: instruction
+  short_description: Add Scalar Single-Precision Floating-Point
+  description: 'Adds the single-precision floating-point value in the low-order doubleword of the first source oper-and to the corresponding value in the low-order doubleword of the second source operand and writes the result into the low-order doubleword of the destination. There are legacy and extended forms of the instruction: ADDSS The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VADDSS The extended forms of the instruction have 128-bit encodings only. XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits [127:32] of the first source operand are copied to bits [127:32] of the destination. Bits above bit 127 of the YMM/ZMM register that corresponds
+    to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VADDSS xmm1, xmm2, xmm3/mem32
+    opcode: C4 RXB.00001 X.src.X.10 58 /r
+    volume: 4
+    page: 89
+  - mnemonic: VADDSS xmm1 {k}{z}, xmm2, xmm3 {er}
+    opcode: 62 RXBR'.1 0.vvvv.10 z.rc.1.V'.aaa 58 /r
+    volume: 4
+    page: 89
+  - mnemonic: VADDSS xmm1 {k}{z}, xmm2, xmm3/mem32
+    opcode: 62 RXBR'.1 0.vvvv.10 z.xx.0.V'.aaa 58 /r
+    volume: 4
+    page: 89
+  support:
+  - form: VEX VADDSS
+    subset: AVX
+  - form: EVEX VADDSS
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Overflow, OE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too large to fit into the format of the destination operand.
+  - exception: Underflow, UE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too small to fit into the format of the destination operand.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - ADDSS
+  sources:
+  - volume: 4
+    pages:
+    - 89
+    - 90
+    - 91
+    - 92
+    title: ADDSS VADDSS
+  reference: Vol4[pp. 89-92]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: (V)ADDPD, (V)ADDPS, (V)ADDSD

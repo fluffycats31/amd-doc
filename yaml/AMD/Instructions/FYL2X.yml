@@ -1,0 +1,74 @@
+- name: FYL2X
+  type: instruction
+  short_description: Floating-Point y ∗ Log2 (x)
+  description: Computes (ST(1) ∗ log2(ST(0))), stores the result in ST(1), and pops the x87 register stack. The value in ST(0) must be greater than zero. If the zero-divide-exception mask (ZM) bit in the x87 control word is set to 1 and ST(0) contains ±zero, the instruction returns ∞ with the opposite sign of the value in register ST(1).
+  forms:
+  - mnemonic: FYL2X
+    opcode: D9 F1
+    description: Replace ST(1) with ST(1) ∗ log2(ST(0)), then pop the x87 register stack.
+    volume: 5
+    page: 357
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Zero-divide exception (ZE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The source operand in ST(0) was ±zero and the source operand in ST(1) was a finite value.
+  - exception: Overflow exception (OE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too large to fit into the format of the destination operand.
+  - exception: Underflow exception (UE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too small to fit into the format of the destination operand.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  sources:
+  - volume: 5
+    pages:
+    - 357
+    - 358
+    title: FYL2X
+  reference: Vol5[pp. 357-358]
+  related: FYL2XP1, F2XM1

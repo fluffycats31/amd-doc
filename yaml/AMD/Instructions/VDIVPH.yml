@@ -1,0 +1,43 @@
+- name: VDIVPH
+  type: instruction
+  short_description: Divide Packed Half-Precision Floating-Point
+  description: 'Divides eight, sixteen, or thirty-two packed half-precision floating-point values of the first source operand by the corresponding packed half-precision floating-point value of the second source operand and writes the quotient of each division into the corresponding elements of the destination. There are only extended forms of the instruction: VDIVPH The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is a third YMM register.
+    Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VDIVPH zmm1 {k}{z}, zmm2, zmm3 {er}
+    opcode: 62 RXBR'.5 0.vvvv.00 z.rc.1.V'.aaa 5e /r
+    volume: 4
+    page: 1045
+  - mnemonic: VDIVPH xmm1 {k}{z}, xmm2, xmm3/mem128/mem16bcst
+    opcode: 62 RXBR'.5 0.vvvv.00 z.00.b.V'.aaa 5e /r
+    volume: 4
+    page: 1045
+  - mnemonic: VDIVPH ymm1 {k}{z}, ymm2, ymm3/mem256/mem16bcst
+    opcode: 62 RXBR'.5 0.vvvv.00 z.01.b.V'.aaa 5e /r
+    volume: 4
+    page: 1045
+  - mnemonic: VDIVPH zmm1 {k}{z}, zmm2, zmm3/mem512/mem16bcst
+    opcode: 62 RXBR'.5 0.vvvv.00 z.10.b.V'.aaa 5e /r
+    volume: 4
+    page: 1045
+  support:
+  - form: VDIVPH 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VDIVPH 512
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1045
+    - 1046
+    title: VDIVPH
+  reference: Vol4[pp. 1045-1046]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      ZE: M
+      DE: M
+      IE: M
+  related: (V)DIVPD, (V)DIVSD, (V)DIVSS, VDIVPS

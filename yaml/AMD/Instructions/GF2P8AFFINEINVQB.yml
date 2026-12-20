@@ -1,0 +1,24 @@
+- name: GF2P8AFFINEINVQB
+  type: instruction
+  short_description: Perform a Galois Inverse Affine Transformation
+  description: 'Perform a Galois inverse affine transformation on 64-bit qword blocks of byte data. Each bit (bit_n) in each byte (byte_n) in each result 64-bit block is a function of the two corresponding 64-bit source blocks in source operands 1 and 2 (src1blk, src2blk) and the immediate byte (imm8): result.byte[byte_n].bit[bit_n] = odd_parity(src2blk.byte[7-bit_n] & inverse(src1blk.byte[byte_n])) ^ imm8.bit[bit_n] The odd_parity function is defined as 1 if the input byte has an odd number of 1 bits in it, and 0 otherwise. The inverse function takes a byte as input and returns the byte from the following hexadecimal table as output: Input Byte [3:0] _0 _1 _2 _3 _4 _5 _6 _7 _8 _9 _A _B -C _D _E _F 0_ 8D F6 CB 7B D1 E8 4F C0 B0 E1 E5 C7 1_ B4 AA 4B 2B 5F 3F FD CC FF EE B2 2_ 3A 6E 5A F1 4D A8 C9 C1 0A A2 C2 3_ 2C 6C F3 F2 6F BB 4_ 1D FE 2D F5 A7 AB E9 Input Byte [7:4] 5_ ED 5C CA 4C BF 3E F0 EC 6_ 5E AF D3 A6 F4 DF 3B 7_ B7 B5 BA 3C B6 D0 A1 FA 8_ 7E 7F BE 9B 9E D9 F7 B9 A4 9_ DE 6A 6D D8
+    8A 2A 9F F9 DC 9A A_ FB 7C 2E C3 8F B8 C8 4A CE E7 D2 B_ 0C E0 1F EF A5 8E 3D BD BC C_ 0B 2F A3 DA D4 E4 0F A9 1B FC AC E6 D_ 7A AE C5 DB E2 EA 8B C4 D5 9D F8 6B E_ B1 0D D6 EB C6 0E CF AD 4E D7 E3 5D 1E B3 F_ 5B 5B 8C DD 9C 7D A0 CD 1A 1C There are legacy and extended forms of this instruction: GF2P8AFFINEINVQB The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VGF2P8AFFINEINVQB The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings:'
+  forms:
+  - mnemonic: GF2P8AFFINEINVQB xmm1, xmm2/mem128, imm8
+    opcode: CF /r ib
+    volume: 4
+    page: 228
+  support:
+  - form: GF2P8AFFINEINVQB
+    subset: GFNI
+  aliases:
+  - VGF2P8AFFINEINVQB
+  sources:
+  - volume: 4
+    pages:
+    - 228
+    - 229
+    - 230
+    title: GF2P8AFFINEINVQB VGF2P8AFFINEINVQB
+  reference: Vol4[pp. 228-230]
+  related: VGF2P8AFFINEQB, VGF2P8MULB

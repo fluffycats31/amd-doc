@@ -1,0 +1,29 @@
+- name: VGETEXPSH
+  type: instruction
+  short_description: Extract Exponent from Half-Precision Floating Point Value and Convert to Half-Precision Floating Point Value
+  description: 'Extract exponent from the second source operand low order half-precision floating point element, unbias it, convert it to a half-precision floating point value, and write it to a half-precision floating point element. Special cases Input Data Result NaN qNaN +/- Inf +Inf +/- 0 -Inf Exponent is extracted, unbi-Other ased, and converted There are only extended forms of this instruction: VGETEXPSH The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 32-bit memory location. The destination is a third XMM register. Bits [127:16] of the first source operand are copied to bits [127:16] of the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 16-bit memory location. The destination is a
+    third YMM register. Bits [127:16] of the first source operand are copied to bits [127:16] of the destination. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register or a 16-bit memory location. The destination is a third ZMM register. Bits [127:16] of the first source operand are copied to bits [127:16] of the destination. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VGETEXPSH xmm1 {k}{z}, xmm2, xmm3 {sae}
+    opcode: 62 RXBR'.6 0.vvvv.01 z.rc.1.V'.aaa 43 /r
+    volume: 4
+    page: 1232
+  - mnemonic: VGETEXPSH xmm1 {k}{z}, xmm2, xmm3/mem16
+    opcode: 62 RXBR'.6 0.vvvv.01 z.xx.0.V'.aaa 43 /r
+    volume: 4
+    page: 1232
+  support:
+  - form: VGETEXPSH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1232
+    - 1233
+    title: VGETEXPSH
+  reference: Vol4[pp. 1232-1233]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: VGETEXPSD, VGETEXPPS, VGETEXPPD, VGETMANTSS, VGETEXPSS

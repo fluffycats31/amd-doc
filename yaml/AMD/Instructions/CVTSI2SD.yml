@@ -1,0 +1,82 @@
+- name: CVTSI2SD
+  type: instruction
+  short_description: Convert Signed Doubleword or Quadword Integer to Scalar Double-Precision Floating-Point
+  description: 'Converts a signed integer value to a double-precision floating-point value and writes the converted value to a destination register. When the result of the conversion is an inexact value, the value is rounded as specified by MXCSR.RC. There are legacy and extended forms of the instruction: CVTSI2SD The legacy form as two encodings. • In non-64-bit modes, or in 64-bit mode when REX.W = 0, converts a signed doubleword integer value from a 32-bit source general-purpose register or a 32-bit memory location to a double-precision floating-point value and writes the converted value to the low-order 64 bits of an XMM register. Bits [127:64] of the destination XMM register and bits above 127 of the corresponding YMM register are not affected. • In 64-bit mode, when REX.W = 1, converts a signed quadword integer value from a 64-bit source general-purpose register or a 64-bit memory location to a 64-bit double-precision floating-point value and writes the converted value to the low-order
+    64 bits of an XMM register. Bits [127:64] of the destination XMM register and bits above 127 of the corresponding YMM register are not affected. VCVTSI2SD The extended form of the instruction has two 128-bit encodings. • In non-64-bit modes, or in 64-bit mode when (E)VEX.W = 0, converts a signed doubleword integer value from a 32-bit source general-purpose register or a 32-bit memory location to a double-precision floating-point value and writes the converted value to the low-order 64 bits of the destination XMM register. Bits [127:64] of the first source XMM register are copied to the destination XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. • In 64-bit mode when (E)VEX.W = 1, converts a signed quadword integer value from a 64-bit source general-purpose register or a 64-bit memory location to a double-precision floating-point value and writes the converted value to the low-order 64 bits of the destination XMM register. Bits
+    [127:64] of the first source XMM register are copied to the destination XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression. Note that these EVEX instructions encodings allow for {er} to be specified, even when no rounding is done. It is recommended that {er} not be specified under these circumstances since different assemblers may or may not allow {er} when it is unused.'
+  forms:
+  - mnemonic: CVTSI2SD xmm1, reg32/mem32
+    opcode: F2 0F 2A /r
+    description: Converts a doubleword integer in reg32 or mem32 to a double-precision floating-point value in xmm1.
+    volume: 4
+    page: 181
+  - mnemonic: CVTSI2SD xmm1, reg64/mem64
+    opcode: F2 0F 2A /r
+    description: Converts a quadword integer in reg64 or mem64 to a double-precision floating-point value in xmm1.
+    volume: 4
+    page: 181
+  support:
+  - form: CVTSI2SD
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - VCVTSI2SD
+  sources:
+  - volume: 4
+    pages:
+    - 181
+    - 182
+    - 183
+    - 184
+    title: CVTSI2SD VCVTSI2SD
+  reference: Vol4[pp. 181-184]
+  flags:
+    mxcsr:
+      PE: M
+  related: (V)CVTDQ2PD, (V)CVTPD2DQ, CVTPI2PD, (V)CVTSD2SI, (V)CVTTPD2DQ, (V)CVTTSD2SI

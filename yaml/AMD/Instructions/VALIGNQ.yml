@@ -1,0 +1,31 @@
+- name: VALIGNQ
+  type: instruction
+  short_description: Align Quadword Elements
+  description: 'Concatenates [source1:source2] and right shifts the concatenated values the number of quadword elements specified by the immediate operand. Writes the shifted result to the destination based on the specified k mask. Only the necessary least significant bits of the immediate operand are considered: 1, 2 or 3 bits for XMM, YMM, or ZMM encodings respectively. Other immediate bits above these are ignored. XMM Encoding The first source operand is n XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is n YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register
+    that corresponds to the destination are cleared. ZMM Encoding The first source operand is n ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VALIGNQ xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.00.b.V'.aaa 03 /r ib
+    volume: 4
+    page: 867
+  - mnemonic: VALIGNQ ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.01.b.V'.aaa 03 /r ib
+    volume: 4
+    page: 867
+  - mnemonic: VALIGNQ zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.10.b.V'.aaa 03 /r ib
+    volume: 4
+    page: 867
+  support:
+  - form: EVEX VALIGNQ 128-bit EVEX VALIGNQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VALIGNQ 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 867
+    - 868
+    title: VALIGNQ
+  reference: Vol4[pp. 867-868]
+  related: VALIGND

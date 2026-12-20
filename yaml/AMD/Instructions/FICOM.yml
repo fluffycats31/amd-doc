@@ -1,0 +1,79 @@
+- name: FICOM
+  type: instruction
+  short_description: Floating-Point Integer Compare
+  description: Converts a 16-bit or 32-bit signed integer value to double-extended-precision format, compares it to the value in ST(0), and sets the C0, C2, and C3 condition code flags in the x87 status word to reflect the results. The comparison operation ignores the sign of zero (-0.0 = +0.0). After performing the comparison operation, the FICOMP instruction pops the x87 register stack. If ST(0) is a NaN or is in an unsupported format, the instruction sets the condition flags to "unordered."
+  forms:
+  - mnemonic: FICOM mem16int
+    opcode: DE /2
+    description: Convert the contents of mem16int to double-extended- precision format, compare the result to the contents of ST(0), and set condition flags to reflect the results of the comparison.
+    volume: 5
+    page: 280
+  - mnemonic: FICOM mem32int
+    opcode: DA /2
+    description: Convert the contents of mem32int to double-extended- precision format, compare the result to the contents of ST(0), and set condition flags to reflect the results of the comparison.
+    volume: 5
+    page: 280
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value, a QNaN value, or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  aliases:
+  - FICOMP
+  sources:
+  - volume: 5
+    pages:
+    - 280
+    - 281
+    title: FICOM FICOMP
+  reference: Vol5[pp. 280-281]
+  related: FCOM, FCOMPP, FCOMI, FCOMIP, FTST, FUCOMI, FUCOMIP, FXAM

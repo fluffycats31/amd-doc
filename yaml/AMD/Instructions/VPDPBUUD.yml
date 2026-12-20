@@ -1,0 +1,50 @@
+- name: VPDPBUUD
+  type: instruction
+  short_description: Dot Product of Unsigned and Unsigned Bytes Summed into Doubleword
+  description: 'For each 32-bit lane, multiply each unsigned byte in that lane in source 2 with the corresponding unsigned byte in source 3, sum the products into the unsigned doubleword in source 1, which is also the destination. If the result overflows an unsigned 32-bit doubleword, it wraps. There are only extended forms of this instruction: VPDPBUUD The extended form of the instruction has 128-bit, 256-bit and 512-bit encodings: XMM Encoding The first source operand, which is also the destination, is an XMM register. The second source operand, is an XMM register. The third source operand, is an XMM register or a 128-bit memory location. Bits above bit 127 of the YMM/ZMM register corresponding to the destination are cleared. YMM Encoding The first source operand, which is also the destination, is a YMM register. The second source operand, is a YMM register. The third source operand, is a YMM register or a 256-bit memory location. Bits above bit 255 of the ZMM register corresponding to
+    the destination are cleared. ZMM Encoding The first source operand, which is also the destination, is a ZMM register. The second source operand, is a ZMM register. The third source operand, is a ZMM register or a 512-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPDPBUUD xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.2 0.vvvv.0.10 50 /r
+    volume: 4
+    page: 1380
+  - mnemonic: VPDPBUUD xmm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.2 0.vvvv.1.10 50 /r
+    volume: 4
+    page: 1380
+  support:
+  - form: VPDPBUUD
+    subset: AVX VNNI INT8
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1380
+    - 1381
+    title: VPDPBUUD
+  reference: Vol4[pp. 1380-1381]
+  related: VPDPBUUDS, VPDPBSUD, VPDPBUSD

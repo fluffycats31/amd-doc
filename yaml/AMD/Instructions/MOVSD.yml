@@ -1,0 +1,102 @@
+- name: MOVSD
+  type: instruction
+  short_description: Move String
+  description: Moves a byte, word, doubleword, or quadword from the memory location pointed to by DS:rSI to the memory location pointed to by ES:rDI, and then increments or decrements the rSI and rDI registers according to the state of the DF flag in the rFLAGS register. If the DF flag is 0, the instruction increments both pointers; otherwise, it decrements them. It increments or decrements the pointers by 1, 2, 4, or 8, depending on the size of the operands. The forms of the MOVSx instruction with explicit operands address the first operand at seg:[rSI]. The value of seg defaults to the DS segment, but can be overridden by a segment prefix. These instructions always address the second operand at ES:[rDI] (ES may not be overridden). The explicit operands serve only to specify the type (size) of the value being moved. The no-operands forms of the instruction use the DS:[rSI] and ES:[rDI] registers to point to the value to be moved (they do not allow a segment prefix). The mnemonic determines
+    the size of the operands. Do not confuse this MOVSD instruction with the same-mnemonic MOVSD (move scalar double-precision floating-point) instruction in the 128-bit media instruction set. Assemblers can distinguish the instructions by the number and type of operands. The MOVSx instructions support the REP prefixes. For details about the REP prefixes, see "Repeat Prefixes" on page 12.
+  forms:
+  - mnemonic: MOVSD
+    opcode: A5
+    description: Move doubleword at DS:rSI to ES:rDI, and then increment or decrement rSI and rDI.
+    volume: 3
+    page: 297
+  - mnemonic: MOVSD xmm1, xmm2/mem64
+    opcode: F2 0F 10 /r
+    description: Moves a 64-bit value from xmm2 or mem64 to xmm1. Zero extends to 128 bits when source operand is memory.
+    volume: 4
+    page: 386
+  - mnemonic: MOVSD xmm1/mem64, xmm2
+    opcode: F2 0F 11 /r
+    description: Moves a 64-bit value from xmm2 to xmm1 or mem64. Encoding
+    volume: 4
+    page: 386
+  support:
+  - form: MOVSD
+    subset: SSE2
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - MOVS
+  - MOVSB
+  - MOVSQ
+  - MOVSW
+  - VMOVSD
+  sources:
+  - volume: 3
+    pages:
+    - 297
+    - 298
+    title: MOVS MOVSB MOVSW MOVSD MOVSQ
+  - volume: 4
+    pages:
+    - 386
+    - 387
+    - 388
+    - 389
+    title: MOVSD VMOVSD
+  reference: Vol3[pp. 297-298]; Vol4[pp. 386-389]
+  related: MOV, LODSx, STOSx

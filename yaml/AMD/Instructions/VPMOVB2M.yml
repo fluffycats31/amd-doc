@@ -1,0 +1,30 @@
+- name: VPMOVB2M
+  type: instruction
+  short_description: Set Mask from Most Significant Bit of Each Byte
+  description: 'Set each bit of the destination mask register to the value of the most significant bit of each byte in the source register. There are only extended forms of this instruction. VPMOVB2M The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register. The destination is a K register. Bits above bit 15 of the destination K register are cleared. YMM Encoding The source operand is a YMM register. The destination is a K register. Bits above bit 31 of the destination K register are cleared. ZMM Encoding The source operand is a ZMM register. The destination is a K mask register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPMOVB2M k1, xmm2
+    opcode: 62 RXBR'.2 0.1111.10 0.00.0.1.000 29 /r
+    volume: 4
+    page: 1533
+  - mnemonic: VPMOVB2M k1, ymm2
+    opcode: 62 RXBR'.2 0.1111.10 0.01.0.1.000 29 /r
+    volume: 4
+    page: 1533
+  - mnemonic: VPMOVB2M k1, zmm2
+    opcode: 62 RXBR'.2 0.1111.10 0.10.0.1.000 29 /r
+    volume: 4
+    page: 1533
+  support:
+  - form: EVEX VPMOVB2M 128-bit EVEX VPMOVB2M 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPMOVB2M 512-bit
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 1533
+    - 1534
+    title: VPMOVB2M
+  reference: Vol4[pp. 1533-1534]
+  related: VPMOVD2M, VPMOVQ2M, VPMOVW2M

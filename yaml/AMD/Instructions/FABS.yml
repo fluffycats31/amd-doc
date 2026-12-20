@@ -1,0 +1,38 @@
+- name: FABS
+  type: instruction
+  short_description: Floating-Point Absolute Value
+  description: 'Converts the value in ST(0) to its absolute value by clearing the sign bit. The resulting value depends upon the type of number used as the source value: Source Value (ST(0)) Result (ST(0)) -∞ +∞ -FiniteReal +FiniteReal -0 +0 +0 +0 +FiniteReal +FiniteReal +∞ +∞ NaN NaN This operation applies even if the value in ST(0) is negative zero or negative infinity.'
+  forms:
+  - mnemonic: FABS
+    opcode: D9 E1
+    description: Replace ST(0) with its absolute value.
+    volume: 5
+    page: 250
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  sources:
+  - volume: 5
+    pages:
+    - 250
+    - 251
+    title: FABS
+  reference: Vol5[pp. 250-251]
+  related: FPREM, FRNDINT, FXTRACT, FCHS

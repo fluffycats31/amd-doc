@@ -1,0 +1,31 @@
+- name: FWAIT
+  type: instruction
+  short_description: Wait for Unmasked x87 Floating-Point Exceptions
+  description: Wait for Unmasked x87 Floating-Point Exceptions
+  forms:
+  - mnemonic: FWAIT
+    opcode: 9B
+    description: Check for any pending floating-point exceptions.
+    volume: 5
+    page: 351
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The monitor coprocessor bit (MP) and the task switch bit (TS) of the control register (CR0) were both set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  aliases:
+  - WAIT
+  sources:
+  - volume: 5
+    pages:
+    - 351
+    title: FWAIT (WAIT)
+  reference: Vol5[p. 351]

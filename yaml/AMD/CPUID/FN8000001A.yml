@@ -1,0 +1,24 @@
+- name: FN8000001A
+  type: definition
+  children_name_with_prefix: FN8000001A
+  short_description: Instruction Optimizations
+  description: Instruction Optimizations
+  reference: Vol3[p. 700]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: FP128
+      bit: 0
+      description: The internal FP/SIMD execution data path is 128 bits wide.
+    - name: MOVU
+      bit: 1
+      description: MOVU SSE instructions are more efficient and should be preferred to SSE MOVL/MOVH. MOVUPS is more efficient than MOVLPS/MOVHPS. MOVUPD is more efficient than MOVLPD/MOVHPD.
+    - name: FP256
+      bit: 2
+      description: The internal FP/SIMD execution data path is 256 bits wide.
+    - name: FP512
+      bit: 3
+      description: The internal FP/SIMD execution data path is 512 bits wide.
+  value: 2147483674

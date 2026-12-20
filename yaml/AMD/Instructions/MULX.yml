@@ -1,0 +1,43 @@
+- name: MULX
+  type: instruction
+  short_description: Multiply Unsigned
+  description: 'Computes the unsigned product of the specified source operand and the implicit source operand rDX. Writes the upper half of the product to the first destination and the lower half to the second. Does not affect the arithmetic flags. This instruction has three operands: MULX dest1, dest2, src In 64-bit mode, the operand size is determined by the value of VEX.W. If VEX.W is 1, the operand size is 64 bits; if VEX.W is 0, the operand size is 32 bits. In 32-bit mode, VEX.W is ignored. 16-bit operands are not supported. The first and second operands (dest1 and dest2) are general purpose registers. The specified source operand (src) is either a general purpose register or a memory operand. If the first and second operands specify the same register, the register receives the upper half of the product. This instruction is a BMI2 instruction. Support for this instruction is indicated by CPUID Fn0000_0007_EBX_x0[BMI2] = 1. For more information on using the CPUID instruction, see the
+    instruction reference page for the CPUID instruction on page 171. For a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.'
+  forms:
+  - mnemonic: MULX reg32, reg32, reg/mem32
+    opcode: C4 RXB.02 0.dest2.0.11 F6 /r
+    volume: 3
+    page: 304
+  - mnemonic: MULX reg64, reg64, reg/mem64
+    opcode: C4 RXB.02 1.dest2.0.11 F6 /r
+    volume: 3
+    page: 304
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: BMI2 instructions are only recognized in protected mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 304
+    - 305
+    title: MULX
+  reference: Vol3[pp. 304-305]

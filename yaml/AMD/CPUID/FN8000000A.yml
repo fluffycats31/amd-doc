@@ -1,0 +1,132 @@
+- name: FN8000000A
+  type: definition
+  children_name_with_prefix: FN8000000A
+  short_description: SVM Features
+  description: SVM Features
+  reference: Vol3[p. 697]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: SvmRev
+      bit: 0-7
+      description: SVM revision number.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: NASID
+      bit: 0-31
+      description: Number of available address space identifiers (ASID).
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: GAAT
+      bit: 0
+      description: Guest Alternate Address Translation supported. See “Guest Alternate Address Translation.”
+    - name: PW
+      bit: 1
+      description: Paging-Write supported. See “Paging-Write.”
+    - name: VPW
+      bit: 2
+      description: Verify Paging-Write supported. See “Verify Paging-Write.”
+    - name: GuestPmcFiltering
+      bit: 3
+      description: Guest PMC Event Filtering supported. See “Guest PMC Event Filtering.”
+    - name: PML
+      bit: 4
+      description: Page Modification Logging supported. See “Page Modification Logging.”
+    - name: EnhancedTlbi
+      bit: 5
+      description: INVLPGB and TLBSYNC instructions support IOMMU invalidate. See bit EnhancedTlbi in Extended Feature Enable Register (EFER).
+    - name: x2AVIC_EXT
+      bit: 6
+      description: 4096 vCPUs supported in x2AVIC mode.
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: NP
+      bit: 0
+      description: Nested paging. Indicates support for nested paging. See “Nested Paging.”
+    - name: LbrVirt
+      bit: 1
+      description: LBR virtualization. Indicates support for LBR Virtualization. See “Hardware Acceleration for LBR Virtualization" in Section 15.23.1 of APM Volume 2
+    - name: SVML
+      bit: 2
+      description: SVM lock. Indicates support for SVM-Lock. See “Enabling SVM.”
+    - name: NRIPS
+      bit: 3
+      description: 'NRIP save. Indicates support for NRIP save on #VMEXIT. See “State Saved on Exit.”'
+    - name: TscRateMsr
+      bit: 4
+      description: MSR based TSC rate control. Indicates support for MSR TSC ratio MSRC000 0104. See “TSC Ratio MSR (C000 0104h).”
+    - name: VmcbClean
+      bit: 5
+      description: VMCB clean bits. Indicates support for VMCB clean bits. See “VMCB Clean Bits.”
+    - name: FlushByAsid
+      bit: 6
+      description: Flush by ASID. Indicates that TLB flush events, including CR3 writes and CR4.PGE toggles, flush only the current ASID's TLB entries. Also indicates support for the extended VMCB TLB Control. See “TLB Control.”
+    - name: DecodeAssists
+      bit: 7
+      description: Decode assists. Indicates support for the decode assists. See “Decode Assists.”
+    - name: PmcVirt
+      bit: 8
+      description: PMC virtualization. See “Performance Monitoring Counter Virtualization.”
+    - name: PauseFilter
+      bit: 10
+      description: Pause intercept filter. Indicates support for the pause intercept filter. See “Pause Intercept Filtering.”
+    - name: PauseFilterThreshold
+      bit: 12
+      description: PAUSE filter threshold. Indicates support for the PAUSE filter cycle count threshold. See “Pause Intercept Filtering.”
+    - name: AVIC
+      bit: 13
+      description: Support for the AMD advanced virtual interrupt controller. See “Advanced Virtual Interrupt Controller.”
+    - name: VMSAVEvirt
+      bit: 15
+      description: VMSAVE and VMLOAD virtualization. See “Nested Virtualization.”
+    - name: VGIF
+      bit: 16
+      description: Virtualize the Global Interrupt Flag. See “Nested Virtualization.”
+    - name: GMET
+      bit: 17
+      description: Guest Mode Execution Trap.
+    - name: x2AVIC
+      bit: 18
+      description: Support for the AMD advanced virtual interrupt controller for x2APIC mode. See “Advanced Virtual Interrupt Controller.”
+    - name: SSSCheck
+      bit: 19
+      description: SVM supervisor shadow stack restrictions. See “Supervisor Shadow Stack Restrictions.”
+    - name: SpecCtrl
+      bit: 20
+      description: SPEC CTRL virtualization.
+    - name: ROGPT
+      bit: 21
+      description: Read-Only Guest Page Table feature support. See “Nested Table Walk.”
+    - name: HOST_MCE_OVERRIDE
+      bit: 23
+      description: When host CR4.MCE=1 and guest CR4.MCE=0, machine check exceptions (#MC) in a guest do not cause shutdown and are always intercepted.
+    - name: TlbiCtl
+      bit: 24
+      description: INVLPGB/TLBSYNC hypervisor enable in VMCB and TLBSYNC intercept support.
+    - name: VNMI
+      bit: 25
+      description: NMI Virtualization. See “NMI Virtualization.”
+    - name: IbsVirt
+      bit: 26
+      description: IBS Virtualization. See “Instruction-Based Sampling Virtualization.”
+    - name: ExtLvtAvicAccessChg
+      bit: 27
+      description: Extended Interrupt Local Vector Table Register AVIC Access changes. See “Virtual APIC Register Accesses.”
+    - name: NestedVirtVmcbAddrChk
+      bit: 28
+      description: Guest VMCB address check.
+    - name: BusLockThreshold
+      bit: 29
+      description: Bus Lock Threshold.
+    - name: IdleHltIntercept
+      bit: 30
+      description: Idle HLT intercept.
+  value: 2147483658

@@ -1,0 +1,123 @@
+- name: FN80000008
+  type: definition
+  children_name_with_prefix: FN80000008
+  short_description: Processor Capacity Parameters and Extended Feature Identification
+  description: Processor Capacity Parameters and Extended Feature Identification
+  reference: Vol3[p. 694]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: PhysAddrSize
+      bit: 0-7
+      description: Maximum physical address size in bits. When GuestPhysAddrSize is zero, this field also indicates the maximum guest physical address size.
+    - name: LinAddrSize
+      bit: 8-15
+      description: Maximum linear address size in bits.
+    - name: GuestPhysAddrSize
+      bit: 16-23
+      description: Maximum guest physical address size in bits. This number applies only to guests using nested paging. When this field is zero, refer to the PhysAddrSize field for the maximum guest physical address size. See “Secure Virtual Machine” in APM Volume 2.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CLZERO
+      bit: 0
+      description: CLZERO instruction supported.
+    - name: InstRetCntMsr
+      bit: 1
+      description: Instruction Retired Counter MSR available.
+    - name: RstrFpErrPtrs
+      bit: 2
+      description: FP Error Pointers Restored by XRSTOR.
+    - name: INVLPGB
+      bit: 3
+      description: INVLPGB and TLBSYNC instruction supported.
+    - name: RDPRU
+      bit: 4
+      description: RDPRU instruction supported.
+    - name: BE
+      bit: 6
+      description: Bandwidth Enforcement Extension.
+    - name: MCOMMIT
+      bit: 8
+      description: MCOMMIT instruction supported.
+    - name: WBNOINVD
+      bit: 9
+      description: WBNOINVD instruction supported.
+    - name: IBPB
+      bit: 12
+      description: Indirect Branch Prediction Barrier.
+    - name: INT_WBINVD
+      bit: 13
+      description: WBINVD/WBNOINVD instructions are interruptible.
+    - name: IBRS
+      bit: 14
+      description: Indirect Branch Restricted Speculation.
+    - name: STIBP
+      bit: 15
+      description: Single Thread Indirect Branch Prediction mode.
+    - name: IbrsAlwaysOn
+      bit: 16
+      description: Setting IBRS to 1 once is recommended.
+    - name: StibpAlwaysOn
+      bit: 17
+      description: Setting STIBP to 1 once is recommended.
+    - name: IbrsPreferred
+      bit: 18
+      description: IBRS is preferred to software solution.
+    - name: IbrsSameMode
+      bit: 19
+      description: IBRS provides same mode speculation limits.
+    - name: EferLmsleUnsupported
+      bit: 20
+      description: EFER.LMSLE is unsupported.
+    - name: INVLPGBnestedPages
+      bit: 21
+      description: INVLPGB support for invalidating guest nested translations.
+    - name: SSBD
+      bit: 24
+      description: Speculative Store Bypass Disable.
+    - name: SsbdVirtSpecCtrl
+      bit: 25
+      description: Use VIRT SPEC CTL MSR (C001 011Fh) for SSBD.
+    - name: SsbdNotRequired
+      bit: 26
+      description: SSBD not needed on this processor.
+    - name: CPPC
+      bit: 27
+      description: Collaborative Processor Performance Control.
+    - name: PSFD
+      bit: 28
+      description: Predictive Store Forward Disable.
+    - name: BTC_NO
+      bit: 29
+      description: The processor is not affected by branch type confusion.
+    - name: IBPB_RET
+      bit: 30
+      description: IBPB clears return address predictor.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: NC
+      bit: 0-7
+      description: Number of physical threads - 1. The number of threads in the processor is NC+1 (e.g., if NC = 0, then there is one thread). See “Legacy Method” on page 683.
+    - name: ApicIdSize
+      bit: 12-15
+      description: APIC ID size. The number of bits in the initial APIC20[ApicId] value that indicate logical processor ID within a package. The size of this field determines the maximum number of logical processors (MNLP) that the package could theoretically support, and not the actual number of logical processors that are implemented or enabled in the package, as indicated by CPUID Fn8000 0008 ECX[NC]. A value of zero indicates that legacy methods must be _ _ used to determine the maximum number of logical processors, as indicated by CPUID Fn8000 0008 ECX[NC]. _ _ if (ApicIdSize[3:0] == 0) { // Used by legacy dual-core/single-core processors MNLP = CPUID Fn8000 0008 ECX[NC] + 1; _ _ } else { // use ApicIdSize[3:0] field MNLP = (2 raised to the power of ApicIdSize[3:0]); }
+    - name: PerfTscSize
+      bit: 16-17
+      description: Performance time-stamp counter size. Indicates the size of MSRC001 0280[PTSC]. _ Bits Description 00b 40 bits 01b 48 bits 10b 56 bits 11b 64 bits
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: InvlpgbCountMax
+      bit: 0-15
+      description: Maximum page count for INVLPGB instruction.
+    - name: MaxRdpruID
+      bit: 16-31
+      description: The maximum ECX value recognized by RDPRU.
+  value: 2147483656

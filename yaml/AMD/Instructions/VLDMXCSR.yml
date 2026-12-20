@@ -1,0 +1,74 @@
+- name: VLDMXCSR
+  type: instruction
+  short_description: Load MXCSR Control/Status Register
+  description: Loads the MXCSR register with a 32-bit value from memory. For both legacy LDMXCSR and extended VLDMXCSR forms of the instruction, the source operand is a 32-bit memory location and the destination operand is the MXCSR. If an MXCSR load clears a SIMD floating-point exception mask bit and sets the corresponding exception flag bit, a SIMD floating-point exception is not generated immediately. An exception is generated only when the next instruction that operates on an XMM or YMM register operand and causes that particular SIMD floating-point exception to be reported executes. A general protection exception occurs if the instruction attempts to load non-zero values into reserved MXCSR bits. Software can use MXCSR_MASK to determine which bits are reserved. For details, see "128-Bit, 64-Bit, and x87 Programming" in Volume 2. The MXCSR register is described in "Registers" in Volume 1.
+  forms:
+  - mnemonic: VLDMXCSR mem32
+    opcode: C4 RXB.00001 X.1111.0.00 AE /2
+    volume: 4
+    page: 304
+  support:
+  - form: VEX VLDMXCSR
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - LDMXCSR
+  sources:
+  - volume: 4
+    pages:
+    - 304
+    - 305
+    title: LDMXCSR VLDMXCSR
+  reference: Vol4[pp. 304-305]
+  flags:
+    mxcsr:
+      MM: M
+      FZ: M
+      RC: M
+      PM: M
+      UM: M
+      OM: M
+      ZM: M
+      DM: M
+      IM: M
+      DAZ: M
+      PE: M
+      UE: M
+      OE: M
+      ZE: M
+      DE: M
+      IE: M
+  related: (V)STMXCSR

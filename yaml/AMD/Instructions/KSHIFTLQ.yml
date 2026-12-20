@@ -1,0 +1,19 @@
+- name: KSHIFTLQ
+  type: instruction
+  short_description: Shift Left Mask Register Quadword
+  description: Shifts bits 63:0 of the source mask register to the left by the count specified in the immediate operand and writes the result to bits 63:0 of the destination mask register. Zeroes are shifted into the low-order bits.
+  forms:
+  - mnemonic: KSHIFTLQ k1, k2, imm8
+    opcode: C4 RXB.3 1.1111.0.01 33 /r ib
+    volume: 4
+    page: 281
+  support:
+  - form: VEX KSHIFTLQ
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 281
+    title: KSHIFTLQ
+  reference: Vol4[p. 281]
+  related: KSHIFTLB, KSHIFTLD, KSHIFTLW

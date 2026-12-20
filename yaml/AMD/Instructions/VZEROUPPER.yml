@@ -1,0 +1,28 @@
+- name: VZEROUPPER
+  type: instruction
+  short_description: Zero All YMM Registers Upper
+  description: Clears all but the lowest octword of YMM0-15/ZMM0-15 registers. The corresponding XMM registers (lowest octword of each YMM0-5/ZMM0-15 register) are not affected. In 64-bit mode, the instruction operates on registers YMM0-15/ZMM0-15. In legacy and compatibility mode, the instruction operates on YMM0-7/ZMM0-7. The contents of the MXCSR is unaffected. ZMM16-31 are unaffected.
+  forms:
+  - mnemonic: VZEROUPPER
+    opcode: C4 RXB.01 X.1111.0.00 77
+    volume: 4
+    page: 1816
+  support:
+  - form: VEX VZEROUPPER
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  sources:
+  - volume: 4
+    pages:
+    - 1816
+    title: VZEROUPPER
+  reference: Vol4[p. 1816]
+  related: VZEROALL

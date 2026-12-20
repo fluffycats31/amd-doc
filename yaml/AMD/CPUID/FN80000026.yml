@@ -1,0 +1,57 @@
+- name: FN80000026
+  type: definition
+  children_name_with_prefix: FN80000026
+  short_description: Extended CPU Topology
+  description: Extended CPU Topology. ECX selects the hierarchy level input (ECX[7:0], reported in InputEcx) for the current hierarchy level.
+  reference: Vol3[p. 716]
+  fields:
+  - name: XN_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: MaskWidth
+      bit: 0-4
+      description: Number of bits to shift Extended APIC ID right to get a unique topology ID of the current hierarchy level.
+    - name: EfficiencyRankingAvailable
+      bit: 29
+      description: Set to 1 if processor power efficiency ranking (PwrEfficiencyRanking) is available and varies between cores. Only valid for LevelType = 1h (Core).
+    - name: HeterogeneousCores
+      bit: 30
+      description: Set to 1 if all components at the current hierarchy level do not consist of the cores that report the same core type (CoreType).
+    - name: AsymmetricTopology
+      bit: 31
+      description: Set to 1 if all components at the current hierarchy level do not report the same number of logical processors (NumLogProc).
+  - name: XN_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: NumLogProc
+      bit: 0-15
+      description: Number of logical processors at the current hierarchy level.
+    - name: PwrEfficiencyRanking
+      bit: 16-23
+      description: Reports a static efficiency ranking between cores of a specific core type, where a lower value indicates comparatively lower power consumption and lower performance. Only valid for LevelType = 1h (Core).
+    - name: NativeModelID
+      bit: 24-27
+      description: Reports a value that may be used to further differentiate implementation specific features. Native mode ID is used in conjunction with the family, model, and stepping identifiers. Refer to the Processor Programming Reference Manual applicable to your product for a list of Native Mode IDs. Only valid for LevelType = 1h (Core).
+    - name: CoreType
+      bit: 28-31
+      description: Reports a value that may be used to distinguish between cores with different architectural and microarchitectural properties (for example, cores with different performance or power characteristics). Refer to the Processor Programming Reference Manual applicable to your product for a list of the available core types. Only valid for LevelType = 1h (Core).
+  - name: XN_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: InputEcx
+      bit: 0-7
+      description: Input ECX[7:0].
+    - name: LevelType
+      bit: 8-15
+      description: Encoded hierarchy level type. Value Description 0h Reserved 1h Core 2h Complex 3h Die 4h Socket FFh-05h Reserved
+  - name: XN_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: ExtendedApicId
+      bit: 0-31
+      description: Extended APIC ID of the logical processor.
+  value: 2147483686

@@ -1,0 +1,112 @@
+- name: PUNPCKHDQ
+  type: instruction
+  short_description: Unpack and Interleave High Doublewords
+  description: 'Unpacks the two high-order doublewords of each octword of the first and second source operands and interleaves the doublewords as they are copied to the destination. The low-order doublewords of each octword of the source operands are ignored. Doublewords are interleaved in ascending order from the least-significant doubleword of the high quadword of each octword with doublewords from the first source operand occupying the lower doubleword of each pair copied to the destination. For the 128-bit form of the instruction, the following operations are performed: dest[31:0] = src1[95:64] dest[63:32] = src2[95:64] dest[95:64] = src1[127:96] dest[127:96] = src2[127:96] Additionally, for the 256-bit form of the instruction, the following operations are performed: dest[159:128] = src1[223:192] dest[191:160] = src2[223:192] dest[223:192] = src1[255:224] dest[255:224] = src2[255:224] When the second source operand is all 0s, the destination effectively receives the 2 high-order doublewords
+    from the first source operand or the 2 high-order doublewords from both octwords of the first source operand zero-extended to 64 bits. This operation is useful for expanding unsigned 32-bit values to unsigned 64-bit operands for subsequent processing that requires higher precision. There are legacy and extended forms of the instruction: PUNPCKHDQ The first source operand is an XMM register. The second source operand is an XMM register or 128-bit memory location. The first source operand is also the destination register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPUNPCKHDQ The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds
+    to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third ZMM register.'
+  forms:
+  - mnemonic: PUNPCKHDQ xmm1, xmm2/mem128
+    opcode: 66 0F 6A /r
+    description: Unpacks and interleaves the high-order doublewords of xmm1 and xmm2 or mem128. Writes the doublewords to xmm1.
+    volume: 4
+    page: 756
+  - mnemonic: PUNPCKHDQ mmx1, mmx2/mem64
+    opcode: 0F 6A /r
+    description: Unpacks the high-order doubleword in an MMX register and another MMX register or 64-bit memory location and packs them into interleaved doublewords in the destination MMX register.
+    volume: 5
+    page: 235
+  support:
+  - form: PUNPCKHDQ
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - VPUNPCKHDQ
+  sources:
+  - volume: 4
+    pages:
+    - 756
+    - 757
+    - 758
+    title: PUNPCKHDQ VPUNPCKHDQ
+  - volume: 5
+    pages:
+    - 235
+    - 236
+    title: PUNPCKHDQ
+  reference: Vol4[pp. 756-758]; Vol5[pp. 235-236]
+  related: (V)PUNPCKHBW, (V)PUNPCKHQDQ, (V)PUNPCKHWD, (V)PUNPCKLBW, (V)PUNPCKLDQ, (V)PUNPCKLQDQ, (V)PUNPCKLWD

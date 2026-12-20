@@ -1,0 +1,58 @@
+- name: VPSLLDQ
+  type: instruction
+  short_description: Packed Shift Left Logical Double Quadword
+  description: 'Left-shifts the one or each of the two double quadword values in the source operand the number of bytes specified by an immediate byte operand and writes the shifted values to the destination. The immediate byte operand supplies an unsigned shift count. Low-order bytes emptied by shifting are cleared. When the shift value is greater than 15, the destination is cleared. For the 256-bit form of the instruction, the shift count is applied to both the upper and the lower double quadword. Bytes shifted out of the lower 128 bits are not shifted into the upper. There are legacy and extended forms of the instruction: PSLLDQ The source XMM register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPSLLDQ The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register. The destination is an XMM register specified by VEX.vvvv. Bits above bit 127
+    of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register. The destination is a YMM register specified by VEX.vvvv. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register. The destination is a ZMM register specified by VEX.vvvv. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPSLLDQ xmm1, xmm2, imm8
+    opcode: C4 RXB.01 x.dest.0.01 73 /7 ib
+    volume: 4
+    page: 701
+  - mnemonic: VPSLLDQ ymm1, ymm2, imm8
+    opcode: C4 RXB.01 x.dest.1.01 73 /7 ib
+    volume: 4
+    page: 701
+  - mnemonic: VPSLLDQ xmm1, xmm2/mem128, imm8
+    opcode: 62 RXBR'.1 x.vvvv.01 0.00.0.V'.000 73 /7 ib
+    volume: 4
+    page: 701
+  - mnemonic: VPSLLDQ ymm1, ymm2/mem256, imm8
+    opcode: 62 RXBR'.1 x.vvvv.01 0.01.0.V'.000 73 /7 ib
+    volume: 4
+    page: 701
+  - mnemonic: VPSLLDQ zmm1, zmm2/mem512, imm8
+    opcode: 62 RXBR'.1 x.vvvv.01 0.10.0.V'.000 73 /7 ib
+    volume: 4
+    page: 701
+  support:
+  - form: VEX VPSLLDQ 128-bit
+    subset: AVX
+  - form: VEX VPSLLDQ 256-bit
+    subset: AVX2
+  - form: EVEX VPSLLDQ 128-bit EVEX VPSLLDQ 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPSLLDQ 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  aliases:
+  - PSLLDQ
+  sources:
+  - volume: 4
+    pages:
+    - 701
+    - 702
+    title: PSLLDQ VPSLLDQ
+  reference: Vol4[pp. 701-702]
+  related: (V)PSLLD, (V)PSLLQ, (V)PSLLW, (V)PSRAD, (V)PSRAW, (V)PSRLD, (V)PSRLDQ, (V)PSRLQ, (V)PSRLW, VPSLLVD, VPSLLVQ, VPSRAVD, VPSRLVD, VPSRLVQ

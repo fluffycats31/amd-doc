@@ -1,0 +1,19 @@
+- name: KORTESTQ
+  type: instruction
+  short_description: Test (OR) Mask Register Quadword
+  description: Performs a bitwise OR of bits 63:0 in the first source mask register with the corresponding bits in the second source mask register. ZF and CF are modified based on the result. If the result of the OR operation is all zeros, then ZF is set, else ZF is cleared. If the result of the OR operation is all ones, then CF is set, else CF is cleared. AF, OF, PF, and SF are unconditionally cleared.
+  forms:
+  - mnemonic: KORTESTQ k1, k2
+    opcode: C4 RXB.1 1.1111.0.00 98 /r
+    volume: 4
+    page: 276
+  support:
+  - form: VEX KORTESTQ
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 276
+    title: KORTESTQ
+  reference: Vol4[p. 276]
+  related: KORTESTB, KORTESTD, KORTESTW

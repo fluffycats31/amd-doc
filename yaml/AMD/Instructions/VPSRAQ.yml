@@ -1,0 +1,44 @@
+- name: VPSRAQ
+  type: instruction
+  short_description: Shift Right Arithmetic Quadwords
+  description: 'Performs a right arithmetic shift of each signed 64-bit integer in the first source operand by a count specified in a shift-count operand and writes the shifted values to the destination. The shift-count operand can be an immediate byte or the corresponding quadword in a second register or a memory location. When using an immediate byte, all values are shifted by the same amount, otherwise, each value may be shifted independently. The shift count is treated as an unsigned integer. Acopy of the sign bit is shifted into the most-significant bit of the element on each right-shift. Low order bits shifted out of each element are discarded. If a quadword contains a positive integer and the shift count is greater than 63, that quadword is cleared in the destination. If a quadword contains a negative integer and the shift count is greater than 63, that quadword is set to all ''1'' bits in the destination. For the immediate operand encodings, the destination is specified by (E)VEX.vvvv.
+    There are only extended forms of the instruction: VPSRAQ The extended forms of the instruction have 128-bit, 256-bit, and 512-bit encodings: XMM Encoding There are two 128-bit encodings. These differ based on the type of count operand. The first source operand is an XMM register or (for EVEX encodings) a broadcast 64-bit memory location. The shift count is specified by either a second XMM register, a 128-bit memory location, or an immediate 8-bit operand. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding There are two 256-bit encodings. These differ based on the type of count operand. The first source operand is a YMM register or (for EVEX encodings) a broadcast 64-bit memory location. The shift count is specified by either a second YMM register, a 256-bit memory location, or an immediate 8-bit operand. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to
+    the destination are cleared. ZMM Encoding There are two 512-bit encodings. These differ based on the type of count operand. The first source operand is a ZMM register or (for EVEX encodings) a broadcast 64-bit memory location. The shift count is specified by either a second ZMM register, a 512-bit memory location, or an immediate 8-bit operand. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSRAQ xmm1 {k}{z}, xmm2/mem128/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.00.b.V'.aaa 72 /4 ib
+    volume: 4
+    page: 1683
+  - mnemonic: VPSRAQ ymm1 {k}{z}, ymm2/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.01.b.V'.aaa 72 /4 ib
+    volume: 4
+    page: 1683
+  - mnemonic: VPSRAQ zmm1 {k}{z}, zmm2/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.10.b.V'.aaa 72 /4 ib
+    volume: 4
+    page: 1683
+  - mnemonic: VPSRAQ xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 1.vvvv.01 z.00.0.V'.aaa E2 /r
+    volume: 4
+    page: 1683
+  - mnemonic: VPSRAQ ymm1 {k}{z}, ymm2, xmm3/mem128
+    opcode: 62 RXBR'.1 1.vvvv.01 z.01.0.V'.aaa E2 /r
+    volume: 4
+    page: 1683
+  - mnemonic: VPSRAQ zmm1 {k}{z}, zmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 1.vvvv.01 z.10.0.V'.aaa E2 /r
+    volume: 4
+    page: 1683
+  support:
+  - form: EVEX VPSRAQ 128-bit EVEX VPSRAQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPSRAQ 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1683
+    - 1684
+    title: VPSRAQ
+  reference: Vol4[pp. 1683-1684]
+  related: VPSRAD, VPSRAW, VPSRAVQ, VPSRLQ

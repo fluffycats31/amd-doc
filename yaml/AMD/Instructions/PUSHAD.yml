@@ -1,0 +1,40 @@
+- name: PUSHAD
+  type: instruction
+  short_description: Push All GPRs onto Stack
+  description: Pushes the contents of the eAX, eCX, eDX, eBX, eSP (original value), eBP, eSI, and eDI general-purpose registers onto the stack in that order. This instruction decrements the stack pointer by 16 or 32 depending on operand size. Using the PUSHA or PUSHAD instruction in 64-bit mode generates an invalid-opcode exception.
+  forms:
+  - mnemonic: PUSHAD
+    opcode: '60'
+    description: Push the contents of the EAX, ECX, EDX, EBX, original ESP, EBP, ESI, and EDI registers onto the stack. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 337
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: This instruction was executed in 64-bit mode.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - PUSHA
+  sources:
+  - volume: 3
+    pages:
+    - 337
+    title: PUSHA PUSHAD
+  reference: Vol3[p. 337]
+  related: POPA, POPAD

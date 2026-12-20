@@ -1,0 +1,99 @@
+- name: VCVTDQ2PS
+  type: instruction
+  short_description: Convert Packed Doubleword Integers to Packed Single-Precision Floating-Point
+  description: 'Converts packed 32-bit signed integer values to packed single-precision floating-point values and writes the converted values to the destination. When the result is an inexact value, it is rounded as specified by MXCSR.RC. There are legacy and extended forms of the instruction: CVTDQ2PS Converts four packed 32-bit signed integer values in an XMM register, a 128-bit memory location to four packed single-precision floating-point values and writes the converted values to an XMM register. Bits above 127 of the YMM/ZMM register that corresponds to the destination are not affected. VCVTDQ2PS The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts four packed 32-bit signed integer values in an XMM register, a 128-bit memory location to four packed single-precision floating-point values, or (for EVEX encodings) a broadcast 32-bit memory location and writes the converted values to an XMM register. Bits above bit 127 of the YMM/ZMM register
+    that corresponds to the destination are cleared. YMM Encoding Converts eight packed 32-bit signed integer values in a YMM register, a 256-bit memory location to eight single-precision floating-point values, or (for EVEX encodings) a broadcast 32-bit memory location and writes the converted values to a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Converts sixteen packed 32-bit signed integer values in a ZMM register or a 512-bit memory location to sixteen packed single-precision floating-point values and writes the converted values to a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTDQ2PS xmm1, xmm2/mem128
+    opcode: C4 RXB.00001 X.1111.0.00 5B /r
+    volume: 4
+    page: 160
+  - mnemonic: VCVTDQ2PS ymm1, ymm2/mem256
+    opcode: C4 RXB.00001 X.1111.1.00 5B /r
+    volume: 4
+    page: 160
+  - mnemonic: VCVTDQ2PS zmm1 {k}{z}, zmm2 {er}
+    opcode: 62 RXBR'.1 0.1111.00 z.rc.1.1.aaa 5B /r
+    volume: 4
+    page: 160
+  - mnemonic: VCVTDQ2PS xmm1 {k}{z}, xmm2/mem128/mem32bcst
+    opcode: 62 RXBR'.1 0.1111.00 z.00.b.1.aaa 5B /r
+    volume: 4
+    page: 160
+  - mnemonic: VCVTDQ2PS ymm1 {k}{z}, ymm2/mem256/mem32bcst
+    opcode: 62 RXBR'.1 0.1111.00 z.01.b.1.aaa 5B /r
+    volume: 4
+    page: 160
+  - mnemonic: VCVTDQ2PS zmm1 {k}{z}, zmm2/mem512/mem32bcst
+    opcode: 62 RXBR'.1 0.1111.00 z.10.b.1.aaa 5B /r
+    volume: 4
+    page: 160
+  support:
+  - form: VEX VCVTDQ2PS
+    subset: AVX
+  - form: EVEX VCVTDQ2PS 128-bit EVEX VCVTDQ2PS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VCVTDQ2PS 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - CVTDQ2PS
+  sources:
+  - volume: 4
+    pages:
+    - 160
+    - 161
+    - 162
+    title: CVTDQ2PS VCVTDQ2PS
+  reference: Vol4[pp. 160-162]
+  flags:
+    mxcsr:
+      PE: M
+  related: (V)CVTPS2DQ, (V)CVTSI2SS, (V)CVTSS2SI, (V)CVTTPS2DQ, (V)CVTTSS2SI

@@ -1,0 +1,31 @@
+- name: VPOPCNTD
+  type: instruction
+  short_description: Count 1 Bits in Doublewords
+  description: 'Set each doubleword in the result to the number of ''1'' bits in the corresponding doubleword in the source. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a second XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a second YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a second ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k
+    mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPOPCNTD xmm1 {k}{z}, xmm2/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.1111.01 z.00.b.1.aaa 55 /r
+    volume: 4
+    page: 1591
+  - mnemonic: VPOPCNTD ymm1 {k}{z}, ymm2/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.1111.01 z.01.b.1.aaa 55 /r
+    volume: 4
+    page: 1591
+  - mnemonic: VPOPCNTD zmm1 {k}{z}, zmm2/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.1111.01 z.10.b.1.aaa 55 /r
+    volume: 4
+    page: 1591
+  support:
+  - form: EVEX VPOPCNTD 128-bit EVEX VPOPCNTD 256-bit
+    subset: AVX512 VPOPCNTDQ, AVX512VL
+  - form: EVEX VPOPCNTD 512-bit
+    subset: AVX512 VPOPCNTDQ
+  sources:
+  - volume: 4
+    pages:
+    - 1591
+    - 1592
+    title: VPOPCNTD
+  reference: Vol4[pp. 1591-1592]
+  related: VPOPCNTB, VPOPCNTW, VPOPCNTQ

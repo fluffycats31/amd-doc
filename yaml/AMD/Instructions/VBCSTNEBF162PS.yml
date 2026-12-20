@@ -1,0 +1,49 @@
+- name: VBCSTNEBF162PS
+  type: instruction
+  short_description: Convert a BFloat-16 Value to a Single Precision Value and Broadcast it to All Lanes
+  description: 'Convert a bfloat-16 value from the source 16-bit memory into a single-precision floating point value and broadcast (copy) it to all lanes of the destination. MXCSR is neither consulted nor updated. No Floating-point exceptions are generated. No rounding is required. There are only extended forms of this instruction: VBCSTNEBF162PS The extended form of the instruction has 128-bit and 256-bit encodings: XMM Encoding The source operand is a 16-bit memory location. The destination is an XMM register. Bits above bit 127 of the YMM/ZMM register corresponding to the destination are cleared. YMM Encoding The source operand is a 16-bit memory location. The destination is a YMM register. Bits above bit 256 of the ZMM register corresponding to the destination are cleared.'
+  forms:
+  - mnemonic: VBCSTNEBF162PS xmm1, mem16
+    opcode: C4 RXB.2 0.1111.0.10 b1 /r
+    volume: 4
+    page: 869
+  - mnemonic: VBCSTNEBF162PS ymm1, mem16
+    opcode: C4 RXB.2 0.1111.1.10 b1 /r
+    volume: 4
+    page: 869
+  support:
+  - form: VBCSTNEBF162PS
+    subset: AVX NE CONVERT
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 869
+    - 870
+    title: VBCSTNEBF162PS
+  reference: Vol4[pp. 869-870]
+  related: VBCSTNESH2PS VCVTNEEBF162PS VCVTNEOBF162PS

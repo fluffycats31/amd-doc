@@ -1,0 +1,68 @@
+- name: VPSLLVQ
+  type: instruction
+  short_description: Variable Shift Left Logical Quadwords
+  description: 'Left-shifts the bits of each quadword in the first source operand by a count specified in the corresponding quadword of a second source operand and writes the shifted values to the destination. The second source operand is treated as an array of unsigned 64-bit integers. Each integer specifies the shift count of the corresponding quadword of the first source operand. Each quadword is shifted independently. Low-order bits emptied by shifting are cleared. High-order bits shifted out of each quadword are discarded. When the shift count for any quadword is greater than 63, that quadword is cleared in the destination. This instruction has 128-bit, 256-bit, and 512-bit encoding: XMM Encoding The first source operand is an XMM register. The shift count array is specified by a second XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to
+    the destination are cleared. YMM Encoding The first source operand is a YMM register. The shift count array is specified by a second YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The shift count array is specified by a second ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSLLVQ xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.02 1.src1.0.01 47 /r
+    volume: 4
+    page: 1679
+  - mnemonic: VPSLLVQ ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.02 1.src1.1.01 47 /r
+    volume: 4
+    page: 1679
+  - mnemonic: VPSLLVQ xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.b.V'.aaa 47 /r
+    volume: 4
+    page: 1679
+  - mnemonic: VPSLLVQ ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.b.V'.aaa 47 /r
+    volume: 4
+    page: 1679
+  - mnemonic: VPSLLVQ zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.b.V'.aaa 47 /r
+    volume: 4
+    page: 1679
+  support:
+  - form: VEX VPSLLVQ
+    subset: AVX2
+  - form: EVEX VPSLLVQ 128-bit EVEX VPSLLVQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPSLLVQ 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: A
+      virtual_8086: A
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: 'Alignment checking enabled and: 256-bit memory operand not 32-byte aligned or 128-bit memory operand not 16-byte aligned.'
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1679
+    - 1680
+    title: VPSLLVQ
+  reference: Vol4[pp. 1679-1680]
+  related: (V)PSLLD, (V)PSLLDQ, (V)PSLLQ, (V)PSLLW, (V)PSRAD, (V)PSRAW, (V)PSRLD, (V)PSRLDQ, (V)PSRLQ, (V)PSRLW, VPSLLVD, VPSRAVD, VPSRLVD, VPSRLVQ

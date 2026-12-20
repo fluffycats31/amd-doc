@@ -1,0 +1,31 @@
+- name: VALIGND
+  type: instruction
+  short_description: Align Doubleword Elements
+  description: 'Concatenates [source1:source2] and right shifts the concatenated values the number of doubleword elements specified by the immediate operand. Writes the shifted result to the destination based on the specified k mask. Ony the necessary least significant bits of the immediate operand are considered: 2, 3 or 4 bits for XMM, YMM, or ZMM encodings respectively. Other immediate bits above these are ignored. XMM Encoding The first source operand is n XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is n YMM register. The second source operand is an XMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register
+    that corresponds to the destination are cleared. ZMM Encoding The first source operand is n ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VALIGND xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.00.b.V'.aaa 03 /r ib
+    volume: 4
+    page: 865
+  - mnemonic: VALIGND ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.01.b.V'.aaa 03 /r ib
+    volume: 4
+    page: 865
+  - mnemonic: VALIGND zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.10.b.V'.aaa 03 /r ib
+    volume: 4
+    page: 865
+  support:
+  - form: EVEX VALIGND 128-bit EVEX VALIGND 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VALIGND 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 865
+    - 866
+    title: VALIGND
+  reference: Vol4[pp. 865-866]
+  related: VALIGNQ

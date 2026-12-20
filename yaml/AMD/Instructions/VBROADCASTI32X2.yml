@@ -1,0 +1,30 @@
+- name: VBROADCASTI32X2
+  type: instruction
+  short_description: Broadcast 2 Doubleword Integer Values
+  description: Takes 2 doubleword integer values from an XMM register or a 64-bit memory location and writes them to the 4, 8 or sixteen 32-bit elements of an XMM, YMM or ZMM register. The data written is masked per 32-bit element by the mask register. XMM Encoding The source operand is a 64-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a 64-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a 64-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.
+  forms:
+  - mnemonic: VBROADCASTI32X2 xmm1 {k}{z}, xmm2/mem64
+    opcode: 62 RXBR'.2 0.1111.01 z.00.0.1.aaa 59 /r
+    volume: 4
+    page: 892
+  - mnemonic: VBROADCASTI32X2 ymm1 {k}{z}, xmm2/mem64
+    opcode: 62 RXBR'.2 0.1111.01 z.01.0.1.aaa 59 /r
+    volume: 4
+    page: 892
+  - mnemonic: VBROADCASTI32X2 zmm1 {k}{z}, xmm2/mem64
+    opcode: 62 RXBR'.2 0.1111.01 z.10.0.1.aaa 59 /r
+    volume: 4
+    page: 892
+  support:
+  - form: EVEX VBROADCASTI32X2 128-bit EVEX VBROADCASTI32X2 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VBROADCASTI32X2 512-bit
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 892
+    - 893
+    title: VBROADCASTI32X2
+  reference: Vol4[pp. 892-893]
+  related: VBROADCASTI32X4, VBROADCASTI32X8, VBROADCASTI64X2, VBROADCASTI64X4, VBROADCASTF32X4, VBROADCASTI128, VBROADCASTSS, VBROADCASTSD

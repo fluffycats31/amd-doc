@@ -1,0 +1,19 @@
+- name: KNOTD
+  type: instruction
+  short_description: NOT Mask Register Doubleword
+  description: Performs a bitwise NOT of the low doubleword value in the source mask register and write the results to the low doubleword of the destination register. Bits above the low doubleword are set to zero.
+  forms:
+  - mnemonic: KNOTD k1, k2
+    opcode: C4 RXB.1 1.1111.0.01 44 /r
+    volume: 4
+    page: 268
+  support:
+  - form: VEX KNOTD
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 268
+    title: KNOTD
+  reference: Vol4[p. 268]
+  related: KNOTB, KNOTW, KNOTQ

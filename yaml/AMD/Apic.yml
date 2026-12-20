@@ -1,0 +1,1005 @@
+- name: APIC
+  type: group
+  description: Local APIC and x2APIC registers, bitfields, and encodings from AMD64 APM Volume 2, Chapter 16.
+  reference: Vol2[pp. 726, 727, 728, 729, 730, 731, 732, 733, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 745, 746, 747, 748, 749, 751, 754, 756, 757, 758, 759]
+  fields:
+  - name: APIC_REGISTER_OFFSET
+    type: enum
+    description: Local APIC register offsets from the APIC Base Address (xAPIC MMIO space, Table 16-2).
+    reference: Vol2[p. 727]
+    fields:
+    - value: 32
+      name: APIC_ID
+      description: APIC ID Register.
+    - value: 48
+      name: APIC_VERSION
+      description: APIC Version Register.
+    - value: 128
+      name: APIC_TPR
+      description: Task Priority Register (TPR).
+    - value: 144
+      name: APIC_APR
+      description: Arbitration Priority Register (APR).
+    - value: 160
+      name: APIC_PPR
+      description: Processor Priority Register (PPR).
+    - value: 176
+      name: APIC_EOI
+      description: End of Interrupt Register (EOI).
+    - value: 192
+      name: APIC_REMOTE_READ
+      description: Remote Read Register.
+    - value: 208
+      name: APIC_LDR
+      description: Logical Destination Register (LDR).
+    - value: 224
+      name: APIC_DFR
+      description: Destination Format Register (DFR).
+    - value: 240
+      name: APIC_SVR
+      description: Spurious Interrupt Vector Register.
+    - value: 256
+      name: APIC_ISR
+      description: In-Service Register (ISR), 100h-170h (eight 32-bit registers).
+    - value: 384
+      name: APIC_TMR
+      description: Trigger Mode Register (TMR), 180h-1F0h (eight 32-bit registers).
+    - value: 512
+      name: APIC_IRR
+      description: Interrupt Request Register (IRR), 200h-270h (eight 32-bit registers).
+    - value: 640
+      name: APIC_ESR
+      description: Error Status Register (ESR).
+    - value: 768
+      name: APIC_ICR_LOW
+      description: Interrupt Command Register Low (bits 31:0).
+    - value: 784
+      name: APIC_ICR_HIGH
+      description: Interrupt Command Register High (bits 63:32).
+    - value: 800
+      name: APIC_LVT_TIMER
+      description: Timer Local Vector Table Entry.
+    - value: 816
+      name: APIC_LVT_THERMAL
+      description: Thermal Local Vector Table Entry.
+    - value: 832
+      name: APIC_LVT_PERF
+      description: Performance Counter Local Vector Table Entry.
+    - value: 848
+      name: APIC_LVT_LINT0
+      description: Local Interrupt 0 Vector Table Entry.
+    - value: 864
+      name: APIC_LVT_LINT1
+      description: Local Interrupt 1 Vector Table Entry.
+    - value: 880
+      name: APIC_LVT_ERROR
+      description: Error Vector Table Entry.
+    - value: 896
+      name: APIC_TIMER_ICR
+      description: Timer Initial Count Register.
+    - value: 912
+      name: APIC_TIMER_CCR
+      description: Timer Current Count Register.
+    - value: 992
+      name: APIC_TIMER_DIVIDE_CONFIG
+      description: Timer Divide Configuration Register.
+    - value: 1024
+      name: APIC_EXT_FEATURE
+      description: Extended APIC Feature Register.
+    - value: 1040
+      name: APIC_EXT_CONTROL
+      description: Extended APIC Control Register.
+    - value: 1056
+      name: APIC_SEOI
+      description: Specific End of Interrupt Register (SEOI).
+    - value: 1152
+      name: APIC_IER
+      description: Interrupt Enable Registers (IER), 480h-4F0h (eight 32-bit registers).
+    - value: 1280
+      name: APIC_EXT_LVT
+      description: Extended Interrupt [7:0] Local Vector Table Registers, 500h-570h.
+  - name: APIC_X2APIC_MSR
+    type: enum
+    description: x2APIC register MSR addresses in the range 800h-8FFh (Table 16-6).
+    reference: Vol2[p. 754]
+    fields:
+    - value: 2050
+      name: APIC_X2APIC_ID
+      description: x2APIC ID Register [31:0] (MMIO offset 20h).
+    - value: 2051
+      name: APIC_X2APIC_VERSION
+      description: APIC Version Register (MMIO offset 30h).
+    - value: 2056
+      name: APIC_X2APIC_TPR
+      description: Task Priority Register (TPR) (MMIO offset 80h).
+    - value: 2057
+      name: APIC_X2APIC_APR
+      description: Arbitration Priority Register (APR) (MMIO offset 90h).
+    - value: 2058
+      name: APIC_X2APIC_PPR
+      description: Processor Priority Register (PPR) (MMIO offset A0h).
+    - value: 2059
+      name: APIC_X2APIC_EOI
+      description: End of Interrupt Register (EOI) (MMIO offset B0h).
+    - value: 2061
+      name: APIC_X2APIC_LDR
+      description: Logical Destination Register (LDR) (MMIO offset D0h).
+    - value: 2063
+      name: APIC_X2APIC_SVR
+      description: Spurious Interrupt Vector Register (MMIO offset F0h).
+    - value: 2064
+      name: APIC_X2APIC_ISR
+      description: In-Service Register (ISR), 810h-817h (MMIO offsets 100h-170h).
+    - value: 2072
+      name: APIC_X2APIC_TMR
+      description: Trigger Mode Register (TMR), 818h-81Fh (MMIO offsets 180h-1F0h).
+    - value: 2080
+      name: APIC_X2APIC_IRR
+      description: Interrupt Request Register (IRR), 820h-827h (MMIO offsets 200h-270h).
+    - value: 2088
+      name: APIC_X2APIC_ESR
+      description: Error Status Register (ESR) (MMIO offset 280h).
+    - value: 2096
+      name: APIC_X2APIC_ICR
+      description: Interrupt Command Register (64-bit, MMIO offsets 300h-310h).
+    - value: 2098
+      name: APIC_X2APIC_LVT_TIMER
+      description: Timer Local Vector Table Entry (MMIO offset 320h).
+    - value: 2099
+      name: APIC_X2APIC_LVT_THERMAL
+      description: Thermal Local Vector Table Entry (MMIO offset 330h).
+    - value: 2100
+      name: APIC_X2APIC_LVT_PERF
+      description: Performance Counter Local Vector Table Entry (MMIO offset 340h).
+    - value: 2101
+      name: APIC_X2APIC_LVT_LINT0
+      description: Local Interrupt 0 Vector Table Entry (MMIO offset 350h).
+    - value: 2102
+      name: APIC_X2APIC_LVT_LINT1
+      description: Local Interrupt 1 Vector Table Entry (MMIO offset 360h).
+    - value: 2103
+      name: APIC_X2APIC_LVT_ERROR
+      description: Error Vector Table Entry (MMIO offset 370h).
+    - value: 2104
+      name: APIC_X2APIC_TIMER_ICR
+      description: Timer Initial Count Register (MMIO offset 380h).
+    - value: 2105
+      name: APIC_X2APIC_TIMER_CCR
+      description: Timer Current Count Register (MMIO offset 390h).
+    - value: 2110
+      name: APIC_X2APIC_TIMER_DIVIDE_CONFIG
+      description: Timer Divide Configuration Register (MMIO offset 3E0h).
+    - value: 2111
+      name: APIC_X2APIC_SELF_IPI
+      description: Self IPI Register (x2APIC-only, write-only).
+    - value: 2112
+      name: APIC_X2APIC_EXT_FEATURE
+      description: Extended APIC Feature Register (MMIO offset 400h).
+    - value: 2113
+      name: APIC_X2APIC_EXT_CONTROL
+      description: Extended APIC Control Register (MMIO offset 410h).
+    - value: 2114
+      name: APIC_X2APIC_SEOI
+      description: Specific End of Interrupt Register (SEOI) (MMIO offset 420h).
+    - value: 2120
+      name: APIC_X2APIC_IER
+      description: Interrupt Enable Registers (IER), 848h-84Fh (MMIO offsets 480h-4F0h).
+    - value: 2128
+      name: APIC_X2APIC_EXT_LVT
+      description: Extended Interrupt [7:0] LVT Registers, 850h-857h (MMIO offsets 500h-570h).
+  - name: APIC_DELIVERY_MODE
+    type: enum
+    description: ICR/LVT Message Type (MT) encodings (bits 10:8).
+    reference: Vol2[pp. 731, 738, 739]
+    fields:
+    - value: 0
+      name: APIC_DELIVERY_MODE_FIXED
+      description: 'Fixed: deliver the vector specified in VEC.'
+    - value: 1
+      name: APIC_DELIVERY_MODE_LOWEST_PRIORITY
+      description: 'Lowest Priority: deliver to the lowest-priority matching local APIC.'
+    - value: 2
+      name: APIC_DELIVERY_MODE_SMI
+      description: System Management Interrupt; VEC must be 00h.
+    - value: 3
+      name: APIC_DELIVERY_MODE_REMOTE_READ
+      description: 'Remote Read: read an APIC register in the target local APIC.'
+    - value: 4
+      name: APIC_DELIVERY_MODE_NMI
+      description: Non-Maskable Interrupt; VEC is ignored.
+    - value: 5
+      name: APIC_DELIVERY_MODE_INIT
+      description: INIT request; VEC must be 00h.
+    - value: 6
+      name: APIC_DELIVERY_MODE_STARTUP
+      description: Startup IPI (SIPI); VEC specifies the start-up vector.
+    - value: 7
+      name: APIC_DELIVERY_MODE_EXTERNAL_INTERRUPT
+      description: External interrupt.
+  - name: APIC_DESTINATION_MODE
+    type: enum
+    description: ICR Destination Mode (DM) encodings (bit 11).
+    reference: Vol2[p. 739]
+    fields:
+    - value: 0
+      name: PHYSICAL
+      description: 'Physical destination: Destination field holds a local APIC ID.'
+    - value: 1
+      name: LOGICAL
+      description: 'Logical destination: Destination field holds a logical destination ID.'
+  - name: APIC_TRIGGER_MODE
+    type: enum
+    description: ICR/LVT Trigger Mode (TGM) encodings (bit 15).
+    reference: Vol2[pp. 732, 739]
+    fields:
+    - value: 0
+      name: EDGE
+      description: Edge-triggered.
+    - value: 1
+      name: LEVEL
+      description: Level-sensitive.
+  - name: APIC_DESTINATION_SHORTHAND
+    type: enum
+    description: ICR Destination Shorthand (DSH) encodings (bits 19:18).
+    reference: Vol2[pp. 739-740]
+    fields:
+    - value: 0
+      name: DESTINATION
+      description: Destination field specifies the destination.
+    - value: 1
+      name: SELF
+      description: The issuing APIC is the only destination.
+    - value: 2
+      name: ALL_INCLUDING_SELF
+      description: All local APICs including self (destination field=FFh).
+    - value: 3
+      name: ALL_EXCLUDING_SELF
+      description: All local APICs excluding self (destination field=FFh).
+  - name: APIC_REMOTE_READ_STATUS
+    type: enum
+    description: ICR Remote Read Status (RRS) encodings (bits 17:16).
+    reference: Vol2[p. 739]
+    fields:
+    - value: 0
+      name: APIC_REMOTE_READ_STATUS_INVALID
+      description: Read was invalid.
+    - value: 1
+      name: APIC_REMOTE_READ_STATUS_DELIVERY_PENDING
+      description: Delivery pending.
+    - value: 2
+      name: APIC_REMOTE_READ_STATUS_DELIVERY_DONE
+      description: Delivery done and access was valid; data in Remote Read Register.
+    - value: 3
+      name: APIC_REMOTE_READ_STATUS_RESERVED
+      description: Reserved.
+  - name: APIC_TIMER_MODE
+    type: enum
+    description: LVT Timer Mode (TMM) encoding (bit 17).
+    reference: Vol2[p. 732]
+    fields:
+    - value: 0
+      name: ONE_SHOT
+      description: One-shot timer operation.
+    - value: 1
+      name: PERIODIC
+      description: Periodic timer operation.
+  - name: APIC_TIMER_DIVIDE_VALUE
+    type: enum
+    description: Timer Divide Configuration encodings, formed from DV[2] (bit 3) and DV[1:0] (bits 1:0).
+    reference: Vol2[pp. 733-734]
+    fields:
+    - value: 0
+      name: DIVIDE_BY_2
+      description: Divide by 2 (DV[2]=0, DV[1:0]=00b).
+    - value: 1
+      name: DIVIDE_BY_4
+      description: Divide by 4 (DV[2]=0, DV[1:0]=01b).
+    - value: 2
+      name: DIVIDE_BY_8
+      description: Divide by 8 (DV[2]=0, DV[1:0]=10b).
+    - value: 3
+      name: DIVIDE_BY_16
+      description: Divide by 16 (DV[2]=0, DV[1:0]=11b).
+    - value: 4
+      name: DIVIDE_BY_32
+      description: Divide by 32 (DV[2]=1, DV[1:0]=00b).
+    - value: 5
+      name: DIVIDE_BY_64
+      description: Divide by 64 (DV[2]=1, DV[1:0]=01b).
+    - value: 6
+      name: DIVIDE_BY_128
+      description: Divide by 128 (DV[2]=1, DV[1:0]=10b).
+    - value: 7
+      name: DIVIDE_BY_1
+      description: Divide by 1 (DV[2]=1, DV[1:0]=11b).
+  - name: APIC_DFR_MODEL
+    type: enum
+    description: Destination Format Register Model (MOD) encodings (bits 31:28).
+    reference: Vol2[p. 742]
+    fields:
+    - value: 0
+      name: CLUSTER
+      description: Cluster model.
+    - value: 15
+      name: FLAT
+      description: Flat model.
+  - name: APIC_BASE_ADDRESS
+    type: bitfield
+    size: 64
+    description: APIC Base Address Register (MSR 0000_001Bh) fields.
+    reference: Vol2[pp. 726, 751]
+    fields:
+    - name: BSC
+      bit: 8
+      description: 'Boot Strap CPU Core (Access: RO)'
+      access: RO
+    - name: EXTD
+      bit: 10
+      description: 'x2APIC Mode Enable (Access: R/W)'
+      access: R/W
+    - name: AE
+      bit: 11
+      description: 'APIC Enable (Access: R/W)'
+      access: R/W
+    - name: ABA
+      bit: 12-51
+      description: 'APIC Base Address (Access: R/W)'
+      access: R/W
+  - name: APIC_ID
+    type: bitfield
+    size: 32
+    description: APIC ID Register (APIC offset 20h).
+    reference: Vol2[p. 728]
+    fields:
+    - name: AID
+      bit: 24-31
+      description: 'APIC ID (Access: R/W)'
+      access: R/W
+  - name: APIC_APIC_ID
+    type: bitfield
+    size: 32
+    description: APIC ID value layout (same as APIC_ID, Figure 16-3).
+    reference: Vol2[p. 728]
+    fields:
+    - name: AID
+      bit: 24-31
+      description: 'APIC ID (Access: R/W)'
+      access: R/W
+  - name: APIC_VERSION
+    type: bitfield
+    size: 32
+    description: APIC Version Register (APIC offset 30h).
+    reference: Vol2[pp. 728-729]
+    fields:
+    - name: VER
+      bit: 0-7
+      description: 'Version (Access: RO)'
+      access: RO
+    - name: MLE
+      bit: 16-23
+      description: 'Max LVT Entries (number of LVT entries minus one) (Access: RO)'
+      access: RO
+    - name: EAS
+      bit: 31
+      description: 'Extended APIC Register Space Present (Access: RO)'
+      access: RO
+  - name: APIC_TPR
+    type: bitfield
+    size: 32
+    description: Task Priority Register (APIC offset 80h).
+    reference: Vol2[pp. 746-747]
+    fields:
+    - name: TPS
+      bit: 0-3
+      description: 'Task Priority Sub-class (Access: R/W)'
+      access: R/W
+    - name: TP
+      bit: 4-7
+      description: 'Task Priority (Access: R/W)'
+      access: R/W
+  - name: APIC_APR
+    type: bitfield
+    size: 32
+    description: Arbitration Priority Register (APIC offset 90h).
+    reference: Vol2[p. 743]
+    fields:
+    - name: APS
+      bit: 0-3
+      description: 'Arbitration Priority Sub-class (Access: RO)'
+      access: RO
+    - name: AP
+      bit: 4-7
+      description: 'Arbitration Priority (Access: RO)'
+      access: RO
+  - name: APIC_PPR
+    type: bitfield
+    size: 32
+    description: Processor Priority Register (APIC offset A0h).
+    reference: Vol2[p. 747]
+    fields:
+    - name: PPS
+      bit: 0-3
+      description: Processor Priority Sub-class
+      access: RO
+    - name: PP
+      bit: 4-7
+      description: Processor Priority
+      access: RO
+  - name: APIC_EOI
+    type: bitfield
+    size: 32
+    description: End of Interrupt Register (APIC offset B0h).
+    reference: Vol2[p. 748]
+    fields:
+    - name: EOI
+      bit: 0-31
+      description: 'End of Interrupt (Access: WO)'
+      access: WO
+  - name: APIC_REMOTE_READ
+    type: bitfield
+    size: 32
+    description: Remote Read Register (APIC offset C0h).
+    reference: Vol2[p. 740]
+    fields:
+    - name: RRD
+      bit: 0-31
+      description: 'Remote Read Data (Access: RO)'
+      access: RO
+  - name: APIC_LDR
+    type: bitfield
+    size: 32
+    description: Logical Destination Register (APIC offset D0h).
+    reference: Vol2[p. 741]
+    fields:
+    - name: DLID
+      bit: 24-31
+      description: 'Destination Logical ID (Access: R/W)'
+      access: R/W
+  - name: APIC_DFR
+    type: bitfield
+    size: 32
+    description: Destination Format Register (APIC offset E0h).
+    reference: Vol2[p. 742]
+    fields:
+    - name: MOD
+      bit: 28-31
+      description: 'Model (0h=cluster, Fh=flat) (Access: R/W)'
+      access: R/W
+  - name: APIC_SVR
+    type: bitfield
+    size: 32
+    description: Spurious Interrupt Vector Register (APIC offset F0h).
+    reference: Vol2[p. 737]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Spurious interrupt vector (Access: R/W)'
+      access: R/W
+    - name: ASE
+      bit: 8
+      description: 'APIC Software Enable (Access: R/W)'
+      access: R/W
+    - name: FCC
+      bit: 9
+      description: 'Focus CPU Core Checking (Access: R/W)'
+      access: R/W
+  - name: APIC_ISR
+    type: struct
+    size: 256
+    tag: Packed
+    description: 'In-Service Register (APIC offsets 100h-170h): bit n set when vector n is in service; bits 15:0 of ISR0 are reserved. Represented as eight 32-bit registers.'
+    reference: Vol2[p. 745]
+    fields:
+    - name: ISR0
+      type: struct_field
+      size: 32
+      description: Bits 31:0; bit n of the 256-bit register is bit (n mod 32) of register 0.
+    - name: ISR1
+      type: struct_field
+      size: 32
+      description: Bits 63:32; bit n of the 256-bit register is bit (n mod 32) of register 1.
+    - name: ISR2
+      type: struct_field
+      size: 32
+      description: Bits 95:64; bit n of the 256-bit register is bit (n mod 32) of register 2.
+    - name: ISR3
+      type: struct_field
+      size: 32
+      description: Bits 127:96; bit n of the 256-bit register is bit (n mod 32) of register 3.
+    - name: ISR4
+      type: struct_field
+      size: 32
+      description: Bits 159:128; bit n of the 256-bit register is bit (n mod 32) of register 4.
+    - name: ISR5
+      type: struct_field
+      size: 32
+      description: Bits 191:160; bit n of the 256-bit register is bit (n mod 32) of register 5.
+    - name: ISR6
+      type: struct_field
+      size: 32
+      description: Bits 223:192; bit n of the 256-bit register is bit (n mod 32) of register 6.
+    - name: ISR7
+      type: struct_field
+      size: 32
+      description: Bits 255:224; bit n of the 256-bit register is bit (n mod 32) of register 7.
+  - name: APIC_TMR
+    type: struct
+    size: 256
+    tag: Packed
+    description: 'Trigger Mode Register (APIC offsets 180h-1F0h): bit n indicates edge (0) or level (1) trigger for vector n; bits 15:0 of TMR0 are reserved. Represented as eight 32-bit registers.'
+    reference: Vol2[pp. 745-746]
+    fields:
+    - name: TMR0
+      type: struct_field
+      size: 32
+      description: Bits 31:0; bit n of the 256-bit register is bit (n mod 32) of register 0.
+    - name: TMR1
+      type: struct_field
+      size: 32
+      description: Bits 63:32; bit n of the 256-bit register is bit (n mod 32) of register 1.
+    - name: TMR2
+      type: struct_field
+      size: 32
+      description: Bits 95:64; bit n of the 256-bit register is bit (n mod 32) of register 2.
+    - name: TMR3
+      type: struct_field
+      size: 32
+      description: Bits 127:96; bit n of the 256-bit register is bit (n mod 32) of register 3.
+    - name: TMR4
+      type: struct_field
+      size: 32
+      description: Bits 159:128; bit n of the 256-bit register is bit (n mod 32) of register 4.
+    - name: TMR5
+      type: struct_field
+      size: 32
+      description: Bits 191:160; bit n of the 256-bit register is bit (n mod 32) of register 5.
+    - name: TMR6
+      type: struct_field
+      size: 32
+      description: Bits 223:192; bit n of the 256-bit register is bit (n mod 32) of register 6.
+    - name: TMR7
+      type: struct_field
+      size: 32
+      description: Bits 255:224; bit n of the 256-bit register is bit (n mod 32) of register 7.
+  - name: APIC_IRR
+    type: struct
+    size: 256
+    tag: Packed
+    description: 'Interrupt Request Register (APIC offsets 200h-270h): bit n set when vector n is pending; bits 15:0 of IRR0 are reserved. Represented as eight 32-bit registers.'
+    reference: Vol2[p. 744]
+    fields:
+    - name: IRR0
+      type: struct_field
+      size: 32
+      description: Bits 31:0; bit n of the 256-bit register is bit (n mod 32) of register 0.
+    - name: IRR1
+      type: struct_field
+      size: 32
+      description: Bits 63:32; bit n of the 256-bit register is bit (n mod 32) of register 1.
+    - name: IRR2
+      type: struct_field
+      size: 32
+      description: Bits 95:64; bit n of the 256-bit register is bit (n mod 32) of register 2.
+    - name: IRR3
+      type: struct_field
+      size: 32
+      description: Bits 127:96; bit n of the 256-bit register is bit (n mod 32) of register 3.
+    - name: IRR4
+      type: struct_field
+      size: 32
+      description: Bits 159:128; bit n of the 256-bit register is bit (n mod 32) of register 4.
+    - name: IRR5
+      type: struct_field
+      size: 32
+      description: Bits 191:160; bit n of the 256-bit register is bit (n mod 32) of register 5.
+    - name: IRR6
+      type: struct_field
+      size: 32
+      description: Bits 223:192; bit n of the 256-bit register is bit (n mod 32) of register 6.
+    - name: IRR7
+      type: struct_field
+      size: 32
+      description: Bits 255:224; bit n of the 256-bit register is bit (n mod 32) of register 7.
+  - name: APIC_ESR
+    type: bitfield
+    size: 32
+    description: APIC Error Status Register (APIC offset 280h).
+    reference: Vol2[p. 736]
+    fields:
+    - name: SAE
+      bit: 2
+      description: 'Sent Accept Error (Access: R/W)'
+      access: R/W
+    - name: RAE
+      bit: 3
+      description: 'Receive Accept Error (Access: R/W)'
+      access: R/W
+    - name: SIV
+      bit: 5
+      description: 'Sent Illegal Vector (Access: R/W)'
+      access: R/W
+    - name: RIV
+      bit: 6
+      description: 'Received Illegal Vector (Access: R/W)'
+      access: R/W
+    - name: IRA
+      bit: 7
+      description: 'Illegal Register Address (Access: R/W)'
+      access: R/W
+  - name: APIC_ICR_LOW
+    type: bitfield
+    size: 32
+    description: Interrupt Command Register Low, bits 31:0 (APIC offset 300h).
+    reference: Vol2[p. 738]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Vector (Access: R/W)'
+      access: R/W
+    - name: MT
+      bit: 8-10
+      description: 'Message Type (Access: R/W)'
+      access: R/W
+    - name: DM
+      bit: 11
+      description: 'Destination Mode (Access: R/W)'
+      access: R/W
+    - name: DS
+      bit: 12
+      description: 'Delivery Status (Access: RO)'
+      access: RO
+    - name: L
+      bit: 14
+      description: 'Level (Access: R/W)'
+      access: R/W
+    - name: TGM
+      bit: 15
+      description: 'Trigger Mode (Access: R/W)'
+      access: R/W
+    - name: RRS
+      bit: 16-17
+      description: 'Remote Read Status (Access: RO)'
+      access: RO
+    - name: DSH
+      bit: 18-19
+      description: 'Destination Shorthand (Access: R/W)'
+      access: R/W
+  - name: APIC_ICR_HIGH
+    type: bitfield
+    size: 32
+    description: Interrupt Command Register High, bits 63:32 (APIC offset 310h).
+    reference: Vol2[p. 738]
+    fields:
+    - name: DES
+      bit: 24-31
+      description: 'Destination (ICR bits 63:56) (Access: R/W)'
+      access: R/W
+  - name: APIC_LVT_CMCI
+    type: bitfield
+    size: 32
+    description: Corrected Machine Check Interrupt LVT entry; uses the General Local Vector Table Register Format (Figure 16-7). AMD APM Vol2 does not define a dedicated CMCI LVT register.
+    reference: Vol2[p. 731]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Vector (Access: R/W)'
+      access: R/W
+    - name: MT
+      bit: 8-10
+      description: 'Message Type (Access: R/W)'
+      access: R/W
+    - name: DS
+      bit: 12
+      description: 'Delivery Status (Access: RO)'
+      access: RO
+    - name: RIR
+      bit: 14
+      description: 'Remote IRR (Access: RO)'
+      access: RO
+    - name: TGM
+      bit: 15
+      description: 'Trigger Mode (Access: R/W)'
+      access: R/W
+    - name: M
+      bit: 16
+      description: 'Mask (Access: R/W)'
+      access: R/W
+    - name: TMM
+      bit: 17
+      description: 'Timer Mode (Access: R/W)'
+      access: R/W
+  - name: APIC_LVT_TIMER
+    type: bitfield
+    size: 32
+    description: Timer Local Vector Table Register (APIC offset 320h).
+    reference: Vol2[p. 732]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Vector (Access: R/W)'
+      access: R/W
+    - name: MT
+      bit: 8-10
+      description: 'Message Type (Access: R/W)'
+      access: R/W
+    - name: DS
+      bit: 12
+      description: 'Delivery Status (Access: RO)'
+      access: RO
+    - name: M
+      bit: 16
+      description: 'Mask (Access: R/W)'
+      access: R/W
+    - name: TMM
+      bit: 17
+      description: 'Timer Mode (Access: R/W)'
+      access: R/W
+  - name: APIC_LVT_THERMAL
+    type: bitfield
+    size: 32
+    description: Thermal Sensor Local Vector Table Register (APIC offset 330h).
+    reference: Vol2[p. 735]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Vector (Access: R/W)'
+      access: R/W
+    - name: MT
+      bit: 8-10
+      description: 'Message Type (Access: R/W)'
+      access: R/W
+    - name: DS
+      bit: 12
+      description: 'Delivery Status (Access: RO)'
+      access: RO
+    - name: M
+      bit: 16
+      description: 'Mask (Access: R/W)'
+      access: R/W
+  - name: APIC_LVT_PERF
+    type: bitfield
+    size: 32
+    description: Performance Monitor Counter Local Vector Table Register (APIC offset 340h).
+    reference: Vol2[p. 734]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Vector (Access: R/W)'
+      access: R/W
+    - name: MT
+      bit: 8-10
+      description: 'Message Type (Access: R/W)'
+      access: R/W
+    - name: DS
+      bit: 12
+      description: 'Delivery Status (Access: RO)'
+      access: RO
+    - name: M
+      bit: 16
+      description: 'Mask (Access: R/W)'
+      access: R/W
+  - name: APIC_LVT_LINT0
+    type: bitfield
+    size: 32
+    description: Local Interrupt 0 (LINT0) Local Vector Table Register (APIC offset 350h).
+    reference: Vol2[p. 734]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Vector (Access: R/W)'
+      access: R/W
+    - name: MT
+      bit: 8-10
+      description: 'Message Type (Access: R/W)'
+      access: R/W
+    - name: DS
+      bit: 12
+      description: 'Delivery Status (Access: RO)'
+      access: RO
+    - name: RIR
+      bit: 14
+      description: 'Remote IRR (Access: RO)'
+      access: RO
+    - name: TGM
+      bit: 15
+      description: 'Trigger Mode (Access: R/W)'
+      access: R/W
+    - name: M
+      bit: 16
+      description: 'Mask (Access: R/W)'
+      access: R/W
+  - name: APIC_LVT_LINT1
+    type: bitfield
+    size: 32
+    description: Local Interrupt 1 (LINT1) Local Vector Table Register (APIC offset 360h).
+    reference: Vol2[p. 734]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Vector (Access: R/W)'
+      access: R/W
+    - name: MT
+      bit: 8-10
+      description: 'Message Type (Access: R/W)'
+      access: R/W
+    - name: DS
+      bit: 12
+      description: 'Delivery Status (Access: RO)'
+      access: RO
+    - name: RIR
+      bit: 14
+      description: 'Remote IRR (Access: RO)'
+      access: RO
+    - name: TGM
+      bit: 15
+      description: 'Trigger Mode (Access: R/W)'
+      access: R/W
+    - name: M
+      bit: 16
+      description: 'Mask (Access: R/W)'
+      access: R/W
+  - name: APIC_LVT_ERROR
+    type: bitfield
+    size: 32
+    description: APIC Error Local Vector Table Register (APIC offset 370h).
+    reference: Vol2[p. 735]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Vector (Access: R/W)'
+      access: R/W
+    - name: MT
+      bit: 8-10
+      description: 'Message Type (Access: R/W)'
+      access: R/W
+    - name: DS
+      bit: 12
+      description: 'Delivery Status (Access: RO)'
+      access: RO
+    - name: M
+      bit: 16
+      description: 'Mask (Access: R/W)'
+      access: R/W
+  - name: APIC_TIMER_ICR
+    type: bitfield
+    size: 32
+    description: Timer Initial Count Register (APIC offset 380h).
+    reference: Vol2[p. 733]
+    fields:
+    - name: APICTIC
+      bit: 0-31
+      description: 'APIC Timer Initial Count (Access: R/W)'
+      access: R/W
+  - name: APIC_TIMER_CCR
+    type: bitfield
+    size: 32
+    description: Timer Current Count Register (APIC offset 390h).
+    reference: Vol2[p. 733]
+    fields:
+    - name: APICTCC
+      bit: 0-31
+      description: 'APIC Timer Current Count (Access: RO)'
+      access: RO
+  - name: APIC_TIMER_DIVIDE_CONFIG
+    type: bitfield
+    size: 32
+    description: Timer Divide Configuration Register (APIC offset 3E0h).
+    reference: Vol2[p. 733]
+    fields:
+    - name: DV_LOW
+      bit: 0-1
+      description: 'Divide Value[1:0] (Access: R/W)'
+      access: R/W
+    - name: DV_HIGH
+      bit: 3
+      description: 'Divide Value[2] (Access: R/W)'
+      access: R/W
+  - name: APIC_EXT_FEATURE
+    type: bitfield
+    size: 32
+    description: Extended APIC Feature Register (APIC offset 400h).
+    reference: Vol2[p. 729]
+    fields:
+    - name: INC
+      bit: 0
+      description: 'Interrupt Enable Register Capable (Access: RO)'
+      access: RO
+    - name: SNIC
+      bit: 1
+      description: 'Specific End of Interrupt Capable (Access: RO)'
+      access: RO
+    - name: XAIDC
+      bit: 2
+      description: 'Extended APIC ID Capable (Access: RO)'
+      access: RO
+    - name: XLC
+      bit: 16-23
+      description: 'Extended LVT Count (Access: RO)'
+      access: RO
+  - name: APIC_EXT_CONTROL
+    type: bitfield
+    size: 32
+    description: Extended APIC Control Register (APIC offset 410h).
+    reference: Vol2[p. 730]
+    fields:
+    - name: IERN
+      bit: 0
+      description: 'Enable Interrupt Enable Registers (Access: R/W)'
+      access: R/W
+    - name: SN
+      bit: 1
+      description: 'Enable SEOI Generation (Access: R/W)'
+      access: R/W
+    - name: XAIDN
+      bit: 2
+      description: 'Extended APIC ID Enable (Access: R/W)'
+      access: R/W
+  - name: APIC_SEOI
+    type: bitfield
+    size: 32
+    description: Specific End of Interrupt Register (APIC offset 420h).
+    reference: Vol2[pp. 748-749]
+    fields:
+    - name: VECTOR
+      bit: 0-7
+      description: 'Vector Number of Interrupt (Access: R/W)'
+      access: R/W
+  - name: APIC_IER
+    type: struct
+    size: 256
+    tag: Packed
+    description: 'Interrupt Enable Register (APIC offsets 480h-4F0h): bit n enables interrupt vector n; bits 15:0 of IER0 are reserved. Represented as eight 32-bit registers.'
+    reference: Vol2[p. 749]
+    fields:
+    - name: IER0
+      type: struct_field
+      size: 32
+      description: Bits 31:0; bit n of the 256-bit register is bit (n mod 32) of register 0.
+    - name: IER1
+      type: struct_field
+      size: 32
+      description: Bits 63:32; bit n of the 256-bit register is bit (n mod 32) of register 1.
+    - name: IER2
+      type: struct_field
+      size: 32
+      description: Bits 95:64; bit n of the 256-bit register is bit (n mod 32) of register 2.
+    - name: IER3
+      type: struct_field
+      size: 32
+      description: Bits 127:96; bit n of the 256-bit register is bit (n mod 32) of register 3.
+    - name: IER4
+      type: struct_field
+      size: 32
+      description: Bits 159:128; bit n of the 256-bit register is bit (n mod 32) of register 4.
+    - name: IER5
+      type: struct_field
+      size: 32
+      description: Bits 191:160; bit n of the 256-bit register is bit (n mod 32) of register 5.
+    - name: IER6
+      type: struct_field
+      size: 32
+      description: Bits 223:192; bit n of the 256-bit register is bit (n mod 32) of register 6.
+    - name: IER7
+      type: struct_field
+      size: 32
+      description: Bits 255:224; bit n of the 256-bit register is bit (n mod 32) of register 7.
+  - name: APIC_SELF_IPI
+    type: bitfield
+    size: 32
+    description: Self_IPI Register (MSR 83Fh, x2APIC mode only).
+    reference: Vol2[p. 759]
+    fields:
+    - name: VEC
+      bit: 0-7
+      description: 'Interrupt Vector (Access: WO)'
+      access: WO
+  - name: APIC_X2APIC_ID
+    type: bitfield
+    size: 32
+    description: x2APIC_ID Register (MSR 802h).
+    reference: Vol2[p. 756]
+    fields:
+    - name: X2APIC_ID
+      bit: 0-31
+      description: 'x2APIC ID (Access: RO)'
+      access: RO

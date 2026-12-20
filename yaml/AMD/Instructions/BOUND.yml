@@ -1,0 +1,59 @@
+- name: BOUND
+  type: instruction
+  short_description: Check Array Bound
+  description: Checks whether an array index (first operand) is within the bounds of an array (second operand). The array index is a signed integer in the specified register. If the operand-size attribute is 16, the array operand is a memory location containing a pair of signed word-integers; if the operand-size attribute is 32, the array operand is a pair of signed doubleword-integers. The first word or doubleword specifies the lower bound of the array and the second word or doubleword specifies the upper bound. The array index must be greater than or equal to the lower bound and less than or equal to the upper bound. If the index is not within the specified bounds, the processor generates a BOUND range-exceeded exception (#BR). The bounds of an array, consisting of two words or doublewords containing the lower and upper limits of the array, usually reside in a data structure just before the array itself, making the limits addressable through a constant offset from the beginning of the
+    array. With the address of the array in a register, this practice reduces the number of bus cycles required to determine the effective address of the array bounds.
+  forms:
+  - mnemonic: BOUND reg16, mem16&mem16
+    opcode: 62 /r
+    description: Test whether a 16-bit array index is within the bounds specified by the two 16-bit values in mem16&mem16. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 159
+  - mnemonic: BOUND reg32, mem32&mem32
+    opcode: 62 /r
+    description: Test whether a 32-bit array index is within the bounds specified by the two 32-bit values in mem32&mem32. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 159
+  exceptions:
+  - exception: 'Bound range, #BR'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The bound range was exceeded.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The source operand was a register.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 159
+    - 160
+    title: BOUND
+  reference: Vol3[pp. 159-160]
+  related: INT, INT3, INTO

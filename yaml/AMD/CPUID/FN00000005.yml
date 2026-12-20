@@ -1,0 +1,32 @@
+- name: FN00000005
+  type: definition
+  children_name_with_prefix: FN00000005
+  short_description: Monitor and MWait Features
+  description: Monitor and MWait Features
+  reference: Vol3[p. 670]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: MonLineSizeMin
+      bit: 0-15
+      description: Smallest monitor-line size in bytes.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: MonLineSizeMax
+      bit: 0-15
+      description: Largest monitor-line size in bytes.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: EMX
+      bit: 0
+      description: 'Enumerate MONITOR/MWAIT extensions: Indicates enumeration MONITOR/MWAIT extensions are supported.'
+    - name: IBE
+      bit: 1
+      description: Interrupt break-event. Indicates MWAIT can use ECX bit 0 to allow interrupts to cause an exit from the monitor event pending state, even if EFLAGS.IF=0.
+  value: 5

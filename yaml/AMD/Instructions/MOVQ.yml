@@ -1,0 +1,95 @@
+- name: MOVQ
+  type: instruction
+  short_description: Move Quadword
+  description: 'Moves 64-bit values. A value can be moved from the low 64 bits of an XMM register, a general-purpose register or memory location to the low-order bits of an XMM register, with zero-extension to 128 bits; or from the low-order bits of an XMM register to the low-order bits of an XMM register, a general-purpose register or memory location. Note that some developer tools use different mnemonics for the (V)MOVD and (V)MOVQ instructions. There are legacy and extended forms of the instruction: MOVQ There are several legacy encodings: • The source operand is an XMM register, a 64-bit general-purpose register or a 64-bit memory location. The destination is an XMM register. The 64-bit value is zero-extended to 128 bits. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. • The source operand is an XMM register. The destination is an XMM register, a 64-bit general-purpose register or a 64-bit memory location. VMOVQ The extended form of the
+    instruction has several 128-bit encodings: • The source operand is an XMM register, a 64-bit general-purpose register or a 64-bit memory location. The destination is an XMM register. The 64-bit value is zero-extended to 128 bits. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. • The source operand is an XMM register. The destination is an XMM register, a 64-bit general-purpose register or a 64-bit memory location. If the destination is an XMM register, the 64-bit value is zero-extended to 128 bits and bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: MOVQ xmm1, xmm2/mem64
+    opcode: F3 0F 7E /r
+    description: Move a zero-extended 64-bit value from xmm2 or mem64 to xmm1.
+    volume: 4
+    page: 384
+  - mnemonic: MOVQ xmm1/mem64, xmm2
+    opcode: 66 0F D6 /r
+    description: Move a 64-bit value from xmm2 to xmm1 or mem64. Zero-extends for register destination.
+    volume: 4
+    page: 384
+  - mnemonic: MOVQ reg64/mem64, xmm
+    opcode: 66 0F 7E /r
+    description: Move a 64-bit value from xmm to reg64/mem64.
+    volume: 4
+    page: 384
+  - mnemonic: MOVQ xmm, reg64/mem64
+    opcode: 66 0F 6E /r
+    description: Move a 64-bit value from reg64/mem64 to xmm.
+    volume: 4
+    page: 384
+  - mnemonic: MOVQ mmx1, mmx2/mem64
+    opcode: 0F 6F /r
+    description: Moves 64-bit value from an MMX register or memory location to an MMX register.
+    volume: 5
+    page: 68
+  - mnemonic: MOVQ mmx1/mem64, mmx2
+    opcode: 0F 7F /r
+    description: Moves 64-bit value from an MMX register to an MMX register or memory location.
+    volume: 5
+    page: 68
+  support:
+  - form: MOVQ
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeds the stack segment limit or is non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - VMOVQ
+  sources:
+  - volume: 4
+    pages:
+    - 384
+    - 385
+    title: MOVQ VMOVQ
+  - volume: 5
+    pages:
+    - 68
+    - 69
+    title: MOVQ
+  reference: Vol4[pp. 384-385]; Vol5[pp. 68-69]
+  related: (V)MOVD, (V)MOVDQA, (V)MOVDQU

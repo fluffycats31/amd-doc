@@ -1,0 +1,53 @@
+- name: MOVNTI
+  type: instruction
+  short_description: Move Non-Temporal Doubleword or Quadword
+  description: Stores a value in a 32-bit or 64-bit general-purpose register (second operand) in a memory location (first operand). This instruction indicates to the processor that the data is non-temporal and is unlikely to be used again soon. The processor treats the store as a write-combining (WC) memory write, which minimizes cache pollution. The exact method by which cache pollution is minimized depends on the hardware implementation of the instruction. For further information, see "Memory Optimization" in APM Volume 1. The MOVNTI instruction is weakly-ordered with respect to other instructions that operate on memory. Software should use an SFENCE instruction to force strong memory ordering of MOVNTI with respect to other stores. The MOVNTI instruction is an SSE2 instruction. Support for SSE2 instructions is indicated by CPUID Fn0000_0001_EDX[SSE2] = 1. For more information on using the CPUID instruction, see the instruction reference page for the CPUID instruction on page 171. For
+    a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.
+  forms:
+  - mnemonic: MOVNTI mem32, reg32
+    opcode: 0F C3 /r
+    description: Stores a 32-bit general-purpose register value into a 32- bit memory location, minimizing cache pollution.
+    volume: 3
+    page: 295
+  - mnemonic: MOVNTI mem64, reg64
+    opcode: 0F C3 /r
+    description: Stores a 64-bit general-purpose register value into a 64- bit memory location, minimizing cache pollution.
+    volume: 3
+    page: 295
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: SSE2 instructions are not supported, as indicated by CPUID Fn0000 0001 EDX[SSE2] = 0.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 295
+    - 296
+    title: MOVNTI
+  reference: Vol3[pp. 295-296]
+  related: MOVNTDQ, MOVNTPD, MOVNTPS, MOVNTQ

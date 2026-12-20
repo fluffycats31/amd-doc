@@ -1,0 +1,77 @@
+- name: INT3
+  type: instruction
+  short_description: Interrupt to Debug Vector
+  description: 'Calls the debug exception handler. This instruction maps to a 1-byte opcode (CC) that raises a #BP exception. The INT 3 instruction is normally used by debug software to set instruction breakpoints by replacing the first byte of the instruction opcode bytes with the INT 3 opcode. This one-byte INT 3 instruction behaves differently from the two-byte INT 3 instruction (opcode CD 03) (see "INT" in Chapter 3 "General Purpose Instructions" for further information) in two ways: The #BP exception is handled without any IOPL checking in virtual x86 mode. (IOPL mismatches will not trigger an exception.) • In VME mode, the #BP exception is not redirected via the interrupt redirection table. (Instead, it is handled by a protected mode handler.)'
+  forms:
+  - mnemonic: INT 3
+    opcode: CC
+    description: Trap to debugger at Interrupt 3.
+    volume: 3
+    page: 428
+  exceptions:
+  - exception: 'Breakpoint, #BP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: INT 3 instruction was executed.
+  - exception: 'Invalid TSS, #TS (selector)'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: As part of a stack switch, the target stack segment selector or rSP in the TSS that was beyond the TSS limit.
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: The accessed code segment, interrupt gate, trap gate, task gate, or TSS was not present.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Stack, #SS (selector)'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: After a stack switch, a memory address exceeded the stack segment limit or was non-canonical and a stack switch occurred.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the data segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The interrupt vector was beyond the limit of IDT.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 428
+    - 429
+    - 430
+    title: INT 3
+  reference: Vol3[pp. 428-430]
+  flags:
+    rflags:
+      AC: M
+      VM: '0'
+      RF: '0'
+      NT: M
+      IF: M
+      TF: '0'
+  related: INT, INTO, IRET

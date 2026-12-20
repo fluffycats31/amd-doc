@@ -1,0 +1,31 @@
+- name: VPTERNLOGD
+  type: instruction
+  short_description: VPTERNLOGD
+  description: 'Each bit of source 1, which is also the destination, is assembled with the corresponding bits of sources 2 and 3 to create a 3-bit selector - the source 1 bit in position [2], the source 2 bit in position [1], and the source 3 bit in position [0]. This 3 bit selector is used to select a bit in the immediate byte to be the result bit. This extended instruction has 128-bit, 256-bit and 512-bit encodings: XMM Encoding The first source operand, which is also the destination, is an XMM register. The second source operand is an XMM register. The third source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand, which is also the destination, is a YMM register. The second source operand is a YMM register. The third source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings)
+    a broadcast 32-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand, which is also the destination, is a ZMM register. The second source operand is a ZMM register. The third source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPTERNLOGD xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.00.b.V'.aaa 25 /r ib
+    volume: 4
+    page: 1697
+  - mnemonic: VPTERNLOGD ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.01.b.V'.aaa 25 /r ib
+    volume: 4
+    page: 1697
+  - mnemonic: VPTERNLOGD zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.10.b.V'.aaa 25 /r ib
+    volume: 4
+    page: 1697
+  support:
+  - form: EVEX VPTERNLOGD 128-bit EVEX VPTERNLOGD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPTERNLOGD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1697
+    - 1698
+    title: VPTERNLOGD
+  reference: Vol4[pp. 1697-1698]
+  related: VPTERNLOGQ

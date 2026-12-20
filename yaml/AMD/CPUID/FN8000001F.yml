@@ -1,0 +1,138 @@
+- name: FN8000001F
+  type: definition
+  children_name_with_prefix: FN8000001F
+  short_description: SEV Capabilities
+  description: SEV Capabilities
+  reference: Vol3[p. 707]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: SME
+      bit: 0
+      description: Secure Memory Encryption supported.
+    - name: SEV
+      bit: 1
+      description: Secure Encrypted Virtualization supported.
+    - name: PageFlushMsr
+      bit: 2
+      description: Page Flush MSR available.
+    - name: SEV_ES
+      bit: 3
+      description: SEV Encrypted State supported.
+    - name: SEV_SNP
+      bit: 4
+      description: SEV Secure Nested Paging supported.
+    - name: VMPL
+      bit: 5
+      description: VM Permission Levels supported.
+    - name: RMPQUERY
+      bit: 6
+      description: RMPQUERY Instruction supported
+    - name: VmplSSS
+      bit: 7
+      description: VMPL Supervisor Shadow Stack supported.
+    - name: SecureTsc
+      bit: 8
+      description: Secure TSC supported.
+    - name: TscAuxVirtualization
+      bit: 9
+      description: TSC AUX Virtualization supported.
+    - name: HwEnfCacheCoh
+      bit: 10
+      description: Hardware cache coherency across encryption domains enforced.
+    - name: Field_64BitHost
+      bit: 11
+      description: SEV guest execution only allowed from a 64-bit host.
+    - name: RestrictedInjection
+      bit: 12
+      description: Restricted Injection supported.
+    - name: AlternateInjection
+      bit: 13
+      description: Alternate Injection supported.
+    - name: DebugVirt
+      bit: 14
+      description: Full debug state virtualization supported for SEV-ES and SEV-SNP guests.
+    - name: PreventHostIbs
+      bit: 15
+      description: Disallowing IBS use by the host supported.
+    - name: VTE
+      bit: 16
+      description: Virtual Transparent Encryption supported.
+    - name: VmgexitParameter
+      bit: 17
+      description: VMGEXIT Parameter supported.
+    - name: VirtualTomMsr
+      bit: 18
+      description: Virtual TOM MSR supported.
+    - name: IbsVirtGuestCtl
+      bit: 19
+      description: IBS Virtualization supported for SEV-ES and SEV-SNP guests.
+    - name: PmcVirtGuestCtl
+      bit: 20
+      description: PMC Virtualization supported for SEV-ES and SEV-SNP guests.
+    - name: RMPREAD
+      bit: 21
+      description: RMPREAD Instruction supported.
+    - name: GuestInterceptCtl
+      bit: 22
+      description: Guest intercept control supported.
+    - name: SegmentedRmp
+      bit: 23
+      description: Segmented RMP supported.
+    - name: VmsaRegProt
+      bit: 24
+      description: VMSA Register Protection supported.
+    - name: SmtProtection
+      bit: 25
+      description: SMT Protection supported.
+    - name: SecureAvic
+      bit: 26
+      description: Secure AVIC supported.
+    - name: AllowedSevFeatures
+      bit: 27
+      description: Allowed SEV Features supported.
+    - name: SvsmCommPageMsr
+      bit: 28
+      description: SVSM Communication Page MSR (C001 F000h) is supported.
+    - name: NestedVirtSnpMsr
+      bit: 29
+      description: VIRT RMPUPDATE MSR (C001 F001h) and VIRT PSMASH MSR _ _ _ (C001 F002h) supported. When CPUID Fn8000 001F EAX[RMPREAD] = _ _ _ 1, this field also indicates that VIRT RMPREAD MSR (C001 F003h) is _ _ supported.
+    - name: HvInUseWrAllowed
+      bit: 30
+      description: Writes to Hypervisor-Owned pages are allowed when marked in-use.
+    - name: IbpbOnEntry
+      bit: 31
+      description: IBPB on Entry supported.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CbitPosition
+      bit: 0-5
+      description: C-bit location in page table entry.
+    - name: PhysAddrReduction
+      bit: 6-11
+      description: Physical Address bit reduction.
+    - name: NumVMPL
+      bit: 12-15
+      description: Number of VM Permission Levels supported.
+    - name: COHERENCY_SFW_NO
+      bit: 31
+      description: Indicates that software workaround is not needed for the SEV-SNP Cache Coherency Vulnerability described in security bulletin AMD-SB-3014.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: NumEncryptedGuests
+      bit: 0-31
+      description: Number of encrypted guests supported simultaneously.
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: MinSevNoEsAsid
+      bit: 0-31
+      description: Minimum ASID value for an SEV enabled, SEV-ES disabled guest.
+  value: 2147483679

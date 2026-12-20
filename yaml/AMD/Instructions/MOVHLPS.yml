@@ -1,0 +1,37 @@
+- name: MOVHLPS
+  type: instruction
+  short_description: Move High to Low Packed Single-Precision Floating-Point
+  description: 'Moves two packed single-precision floating-point values from the high quadword of an XMM register to the low quadword of an XMM register. There are legacy and extended forms of the instruction: MOVHLPS The source operand is bits [127:64] of an XMM register. The destination is bits [63:0] of an XMM register. Bits [127:64] of the destination are not affected. Bits above bit 127 of the YMM/ZMM regis-ter that corresponds to the destination are not affected. VMOVHLPS The extended form of the instruction has only 128-bit encoding: The source operands are bits [127:64] of two XMM registers. The destination is a third XMM register. Bits [127:64] of the first source are moved to bits [127:64] of the destination; bits [127:64] of the second source are moved to bits [63:0] of the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support
+    memory fault suppression.'
+  forms:
+  - mnemonic: MOVHLPS xmm1, xmm2
+    opcode: 0F 12 /r
+    description: Moves two packed single-precision floating-point values from xmm2[127:64] to xmm1[63:0].
+    volume: 4
+    page: 356
+  support:
+  - form: MOVHLPS
+    subset: SSE
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  aliases:
+  - VMOVHLPS
+  sources:
+  - volume: 4
+    pages:
+    - 356
+    - 357
+    title: MOVHLPS VMOVHLPS
+  reference: Vol4[pp. 356-357]
+  related: (V)MOVAPS, (V)MOVHPS, (V)MOVLHPS, (V)MOVLPS, (V)MOVMSKPS, (V)MOVSS, (V)MOVUPS

@@ -1,0 +1,61 @@
+- name: PALIGNR
+  type: instruction
+  short_description: Packed Align Right
+  description: 'For each 128-byte block of the sources/destination, concatenates [source1:source2] in a temporary 256-bit location and right-shifts the concatenated value the number of bytes specified by the unsigned immediate operand. Writes the shifted result to the 128-bit block of the destination. The binary value of the immediate operand determines the byte shift value. For byte shifts greater than 16 bytes, the upper bytes of the destination are zero-filled; when the byte shift is greater than 32 bytes, the destination is zeroed. There are two forms of the instruction. PALIGNR The first source operand is an XMM register. The second source operand is another XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPALIGNR The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM
+    register. The second source operand is another XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. Bits [511:128] of the ZMM register that corresponds to the destination are cleared. One 128-bit block is processed. YMM Encoding The first source operand is a YMM register. The second source operand is another YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. Two 128-bit blocks are processed. ZMM Encoding The first source operand is a ZMM register. The second source operand is another ZMM register or a 512-bit memory location. The destination is a third ZMM register. Four 128-bit blocks are processed. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and do not support memory fault
+    suppression.'
+  forms:
+  - mnemonic: PALIGNR xmm1, xmm2/mem128, imm8
+    opcode: 66 0F 3A 0F /r ib
+    description: Right-shifts xmm1:xmm2/mem128 imm8 bytes. Writes shifted result to xmm1.
+    volume: 4
+    page: 473
+  support:
+  - form: PALIGNR
+    subset: SSSE3
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPALIGNR
+  sources:
+  - volume: 4
+    pages:
+    - 473
+    - 474
+    - 475
+    title: PALIGNR VPALIGNR
+  reference: Vol4[pp. 473-475]

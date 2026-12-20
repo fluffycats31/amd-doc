@@ -1,0 +1,170 @@
+- name: MOVD
+  type: instruction
+  short_description: Move Doubleword or Quadword
+  description: 'Moves a 32-bit or 64-bit value in one of the following ways: • from a 32-bit or 64-bit general-purpose register or memory location to the low-order 32 or 64 bits of an XMM register, with zero-extension to 128 bits • from the low-order 32 or 64 bits of an XMM to a 32-bit or 64-bit general-purpose register or memory location • from a 32-bit or 64-bit general-purpose register or memory location to the low-order 32 bits (with zero-extension to 64 bits) or the full 64 bits of an MMX register • from the low-order 32 or the full 64 bits of an MMX register to a 32-bit or 64-bit general-purpose register or memory location Figure 3-1 on page 246 illustrates the operation of the MOVD instruction. The MOVD instruction form that moves data to or from MMX registers is part of the MMX instruction subset. Support for MMX instructions is indicated by CPUID Fn0000_0001_EDX[MMX] or Fn0000_0001_EDX[MMX] = 1. The MOVD instruction form that moves data to or from XMM registers is part of the SSE2
+    instruction subset. Support for SSE2 instructions is indicated by CPUID Fn0000_0001_EDX[SSE2] = 1. For more information on using the CPUID instruction, see the instruction reference page for the CPUID instruction on page 171. For a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.'
+  forms:
+  - mnemonic: MOVD xmm, reg/mem32
+    opcode: 66 0F 6E /r
+    description: Move 32-bit value from a general-purpose register or 32-bit memory location to an XMM register.
+    volume: 3
+    page: 283
+  - mnemonic: MOVD xmm, reg/mem64
+    opcode: 66 0F 6E /r
+    description: Move 64-bit value from a general-purpose register or 64-bit memory location to an XMM register.
+    volume: 3
+    page: 283
+  - mnemonic: MOVD reg/mem32, xmm
+    opcode: 66 0F 7E /r
+    description: Move 32-bit value from an XMM register to a 32-bit general-purpose register or memory location.
+    volume: 3
+    page: 283
+  - mnemonic: MOVD reg/mem64, xmm
+    opcode: 66 0F 7E /r
+    description: Move 64-bit value from an XMM register to a 64-bit general-purpose register or memory location.
+    volume: 3
+    page: 283
+  - mnemonic: MOVD mmx, reg/mem32
+    opcode: 0F 6E /r
+    description: Move 32-bit value from a general-purpose register or 32-bit memory location to an MMX register.
+    volume: 3
+    page: 283
+  - mnemonic: MOVD mmx, reg/mem64
+    opcode: 0F 6E /r
+    description: Move 64-bit value from a general-purpose register or 64-bit memory location to an MMX register.
+    volume: 3
+    page: 283
+  - mnemonic: MOVD reg/mem32, mmx
+    opcode: 0F 7E /r
+    description: Move 32-bit value from an MMX register to a 32-bit general-purpose register or memory location.
+    volume: 3
+    page: 283
+  - mnemonic: MOVD reg/mem64, mmx
+    opcode: 0F 7E /r
+    description: Move 64-bit value from an MMX register to a 64-bit general-purpose register or memory location.
+    volume: 3
+    page: 283
+  - mnemonic: MOVD xmm, reg32/mem32
+    opcode: 66 0F 6E /r
+    description: Move a 32-bit value from reg32/mem32 to xmm.
+    volume: 4
+    page: 341
+  - mnemonic: MOVD reg32/mem32, xmm
+    opcode: 66 0F 7E /r
+    description: Move a 32-bit value from xmm to reg32/mem32.
+    volume: 4
+    page: 341
+  support:
+  - form: MOVD
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: MMX instructions are not supported, as indicated by CPUID Fn0000 0001 EDX[MMX] or Fn0000 0001 EDX[MMX] = 0.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 floating-point exception was pending and the instruction referenced an MMX register.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The MMX™ instructions are not supported, as indicated by EDX[MMX] = 0 returned by CPUID function 0000 0001h or 8000 0001h.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  aliases:
+  - VMOVD
+  sources:
+  - volume: 3
+    pages:
+    - 283
+    - 284
+    - 285
+    - 286
+    title: MOVD
+  - volume: 4
+    pages:
+    - 341
+    - 342
+    - 343
+    title: MOVD VMOVD
+  - volume: 5
+    pages:
+    - 61
+    - 62
+    - 63
+    title: MOVD
+  reference: Vol3[pp. 283-286]; Vol4[pp. 341-343]; Vol5[pp. 61-63]
+  related: MOVDQA, MOVDQU, MOVDQ2Q, MOVQ, MOVQ2DQ

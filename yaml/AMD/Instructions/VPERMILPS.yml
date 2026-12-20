@@ -1,0 +1,89 @@
+- name: VPERMILPS
+  type: instruction
+  short_description: Permute Single-Precision
+  description: 'Within each 128-bit block, permute the 4 doublewords in that block. The selection of which doubleword is the source for each doubleword result is determined by a 2-bit selector. For the forms of the instruction that have an immediate operand: The immediate byte contains 4 2-bit selectors in bits [1:0], [3:2], [5:4] and [7:6], selecting a doubleword for the destination block bits [31:0], [63:32], [95:64], and [127:96] respectively. The selector values 00b, 01b, 10b, and 11b select the doubleword from the source operand block bits [31:0], [63:32], [95:64], and [127:96] respectively. The same selectors are used for every 128-bit block. For the forms of the instruction that do not have an immediate operand: The 2-bit selectors are in bits [1:0], [33:32], [65:64] and [97:96] of the second source operand block, selecting a doubleword for the destination block bits [31:0], [63:32], [95:64], and [127:96] respectively. The selector values 00b, 01b, 10b, and 11b select the doubleword
+    from the first source operand block bits [31:0], [63:32], [95:64], and [127:96] respectively. Different selectors are used for every 128-bit block. This extended-form instruction has 128-bit, 256-bit, and 512-bit encodings operating on 1, 2, and 4 blocks respectively: XMM Encoding There are two encodings, one for each selection method. The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third XMM register. The first source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is an XMM register. There is a third, immediate byte operand. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding There are two encodings, one for each selection method. The first source operand is a YMM register. The second source operand
+    is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third YMM register. The first source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a YMM register. There is a third, immediate byte operand. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding There are two encodings, one for each selection method. The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third ZMM register. The first source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a ZMM register. There is a third, immediate byte operand. The EVEX encoded versions of this instruction write to the destination
+    based on the supplied k mask per 32-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPERMILPS xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.02 0.src1.0.01 0C /r
+    volume: 4
+    page: 1419
+  - mnemonic: VPERMILPS ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.02 0.src1.1.01 0C /r
+    volume: 4
+    page: 1419
+  - mnemonic: VPERMILPS xmm1, xmm2/mem128, imm8
+    opcode: C4 RXB.03 0.1111.0.01 04 /r ib
+    volume: 4
+    page: 1419
+  - mnemonic: VPERMILPS ymm1, ymm2/mem256, imm8
+    opcode: C4 RXB.03 0.1111.1.01 04 /r ib
+    volume: 4
+    page: 1419
+  - mnemonic: VPERMILPS xmm1 {k}{z}, xmm2/mem128/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.00.b.1.aaa 04 /r ib
+    volume: 4
+    page: 1419
+  - mnemonic: VPERMILPS ymm1 {k}{z}, ymm2/mem256/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.01.b.1.aaa 04 /r ib
+    volume: 4
+    page: 1419
+  - mnemonic: VPERMILPS zmm1 {k}{z}, zmm2/mem512/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.10.b.1.aaa 04 /r ib
+    volume: 4
+    page: 1419
+  - mnemonic: VPERMILPS xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.00.b.V'.aaa 0C /r
+    volume: 4
+    page: 1419
+  - mnemonic: VPERMILPS ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.01.b.V'.aaa 0C /r
+    volume: 4
+    page: 1419
+  - mnemonic: VPERMILPS zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.10.b.V'.aaa 0C /r
+    volume: 4
+    page: 1419
+  support:
+  - form: VEX VPERMILPS
+    subset: AVX
+  - form: EVEX VPERMILPS 128-bit EVEX VPERMILPS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPERMILPS 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1419
+    - 1420
+    - 1421
+    title: VPERMILPS
+  reference: Vol4[pp. 1419-1421]
+  related: VPERM2F128, VPERMIL2PD, VPERMIL2PS, VPERMILPD, VPPERM

@@ -1,0 +1,70 @@
+- name: FILD
+  type: instruction
+  short_description: Floating-Point Load Integer
+  description: Converts a signed-integer in memory to double-extended-precision format and pushes the value onto the x87 register stack. The value can be a 16-bit, 32-bit, or 64-bit integer value. Signed values from memory can always be represented exactly in x87 registers without rounding.
+  forms:
+  - mnemonic: FILD mem16int
+    opcode: DF /0
+    description: Push the contents of mem16int onto the x87 register stack.
+    volume: 5
+    page: 282
+  - mnemonic: FILD mem32int
+    opcode: DB /0
+    description: Push the contents of mem32int onto the x87 register stack.
+    volume: 5
+    page: 282
+  - mnemonic: FILD mem64int
+    opcode: DF /5
+    description: Push the contents of mem64int onto the x87 register stack.
+    volume: 5
+    page: 282
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) is set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack overflow occurred.
+  sources:
+  - volume: 5
+    pages:
+    - 282
+    - 283
+    title: FILD
+  reference: Vol5[pp. 282-283]
+  related: FLD, FST, FSTP, FIST, FISTP, FBLD, FBSTP

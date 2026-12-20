@@ -1,0 +1,31 @@
+- name: VPABSQ
+  type: instruction
+  short_description: Packed Absolute Value Quadword
+  description: 'Computes the absolute value of two, four or eight packed 64-bit signed integers in the source operand. Each quadword of the destination receives an unsigned 64-bit integer that is the absolute value of the signed 64-bit integer in the corresponding quadword of the source operand. This instruction has only extended forms and has 128-bit, 256-bit and 512-bit encodings: XMM Encoding The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register, a 512-bit memory location, or (for EVEX
+    encodings) a broadcast 64-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPABSQ xmm1 {k}{z}, xmm2/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.00.b.1.aaa 1F /r
+    volume: 4
+    page: 1287
+  - mnemonic: VPABSQ ymm1 {k}{z}, ymm2/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.01.b.1.aaa 1F /r
+    volume: 4
+    page: 1287
+  - mnemonic: VPABSQ zmm1 {k}{z}, zmm2/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.10.b.1.aaa 1F /r
+    volume: 4
+    page: 1287
+  support:
+  - form: EVEX VPABSQ 128-bit EVEX VPABSQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPABSQ 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1287
+    - 1288
+    title: VPABSQ
+  reference: Vol4[pp. 1287-1288]
+  related: (V)PABSB, (V)PABSW, (V)PABSD

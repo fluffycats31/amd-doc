@@ -1,0 +1,83 @@
+- name: VPCMPGTB
+  type: instruction
+  short_description: Packed Compare Greater Than Signed Bytes
+  description: 'Compares 16, 32 or 64 packed byte values in the first source operand to corresponding values in the second source operand and writes the result of each comparison to the corresponding elements in the destination. There are legacy, VEX-encoded, and EVEX-encoded forms of the instruction. Legacy and VEX-encoded Forms The destination is an XMM or a YMM register. When a value in the first operand is greater than a value in the second operand, all 8 bits of the destination element are set; when a value in the first operand is less than or equal to a value in the second operand, all 8 bits of the destination are cleared. PCMPGTB The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VPCMPGTB, VEX-Encoded Form The VEX-encoded form of the instruction has 128-bit and 256-bit
+    encoding: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, or a 256-bit memory location. The destination is a third YMM register. VPCMPGTB, EVEX-encoded Form The destination is a first mask register ''k'', updated according to a second mask register ''k1''. When a value in the first operand is greater than a value in the second operand, the corresponding bit in the destination mask register is set to 1; when a value in the first operand is less than or equal to a value in the second operand, the corresponding bit in the destination mask register is set to 0. The EVEX form of the instruction has 128-bit, 256-bit, and 512-bit encodings. Memory fault suppression is supported. XMM Encoding The first source operand is an XMM register. The second source operand is an
+    XMM register or a 128-bit memory location. The destination is a mask register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, or a 256-bit memory location. The destination is a mask register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, or a 512-bit memory location. The destination is a mask register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPCMPGTB xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 64 /r
+    volume: 4
+    page: 511
+  - mnemonic: VPCMPGTB ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.01 X.src1.1.01 64 /r
+    volume: 4
+    page: 511
+  - mnemonic: VPCMPGTB k1 {k}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 x.vvvv.01 0.00.0.V'.aaa 64 /r
+    volume: 4
+    page: 511
+  - mnemonic: VPCMPGTB k1 {k}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.1 x.vvvv.01 0.01.0.V'.aaa 64 /r
+    volume: 4
+    page: 511
+  - mnemonic: VPCMPGTB k1 {k}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.1 x.vvvv.01 0.10.0.V'.aaa 64 /r
+    volume: 4
+    page: 511
+  support:
+  - form: VEX VPCMPGTB 128-bit
+    subset: AVX
+  - form: VEX VPCMPGTB 256-bit
+    subset: AVX2
+  - form: EVEX VPCMPGTB 128-bit EVEX VPCMPGTB 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPCMPGTB 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PCMPGTB
+  sources:
+  - volume: 4
+    pages:
+    - 511
+    - 512
+    - 513
+    title: PCMPGTB VPCMPGTB
+  reference: Vol4[pp. 511-513]
+  related: (V)PCMPEQB, (V)PCMPEQD, (V)PCMPEQW, (V)PCMPGTD, (V)PCMPGTW

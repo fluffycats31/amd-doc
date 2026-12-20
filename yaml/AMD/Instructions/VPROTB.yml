@@ -1,0 +1,54 @@
+- name: VPROTB
+  type: instruction
+  short_description: Packed Rotate Bytes
+  description: 'Rotates each byte of the source as specified by a count operand and writes the result to the corresponding byte of the destination. There are two versions of the instruction, one for each source of the count byte: • VPROTB dest, src, fixed-count • VPROTB dest, src, variable-count For both versions of the instruction, the destination (dest) operand is an XMM register specified by ModRM.reg. The fixed-count version of the instruction rotates each byte of the source (src) the number of bits specified by the immediate fixed-count byte. All bytes are rotated the same amount. The source XMM register or memory location is selected by the ModRM.r/m field. The variable-count version of the instruction rotates each byte of the source the amount specified in the corresponding byte element of the variable-count. Both src and variable-count are configured by XOP.W. • When XOP.W = 0, variable-count is an XMM register specified by XOP.vvvv and src is an XMM register or a 128-bit memory
+    location specified by ModRM.r/m. • When XOP.W = 1, variable-count is an XMM register or a 128-bit memory location specified by ModRM.r/m and src is an XMM register specified by XOP.vvvv. When the count value is positive, bits are rotated to the left (toward the more significant bit positions). The bits rotated out left of the most significant bit are rotated back in at the right end (least-significant bit) of the byte. When the count value is negative, bits are rotated to the right (toward the least significant bit positions). The bits rotated to the right out of the least significant bit are rotated back in at the left end (most-significant bit) of the byte. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VPROTB xmm1, xmm2/mem128, xmm3
+    opcode: 8F RXB.09 0.count.0.00 90 /r
+    volume: 4
+    page: 1619
+  - mnemonic: VPROTB xmm1, xmm2, xmm3/mem128
+    opcode: 8F RXB.09 1.src.0.00 90 /r
+    volume: 4
+    page: 1619
+  - mnemonic: VPROTB xmm1, xmm2/mem128, imm8
+    opcode: 8F RXB.08 0.1111.0.00 C0 /r ib
+    volume: 4
+    page: 1619
+  support:
+  - form: VPROTB
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1619
+    - 1620
+    title: VPROTB
+  reference: Vol4[pp. 1619-1620]
+  related: VPROTW, VPROTD, VPROTQ,VPSHLB, VPSHLW, VPSHLD, VPSHLQ, VPSHAB, VPSHAW, VPSHAD, VPSHAQ

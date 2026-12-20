@@ -1,0 +1,19 @@
+- name: VINSERTI64X4
+  type: instruction
+  short_description: Insert 4 Packed 64-bit Integers
+  description: Copies 256 bits from the second source operand into a 256-bit field of the destination operand as indicated by an immediate operand. Other bits of the destination register are copied from the first source operand. ZMM Encoding The first source operand is a ZMM register. The second source operand is an XMM register or a 256-bit memory location. The destination is a ZMM register. Bit [0] of the immediate operand selectS which half of the destination register is written with the data from the second source operand. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and do not support memory fault suppression.
+  forms:
+  - mnemonic: VINSERTI64X4 zmm1 {k}{z}, zmm2, ymm3/mem256, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.10.0.V'.aaa 3A /r ib
+    volume: 4
+    page: 1265
+  support:
+  - form: EVEX VINSERTI64X4
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1265
+    title: VINSERTI64X4
+  reference: Vol4[p. 1265]
+  related: VINSERTI32X4, VINSERTI32X8, VINSERTI64X2

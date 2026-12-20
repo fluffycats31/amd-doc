@@ -1,0 +1,112 @@
+- name: VCVTSD2SS
+  type: instruction
+  short_description: Convert Scalar Double-Precision Floating-Point to Scalar Single-Precision Floating-Point
+  description: 'Converts a scalar double-precision floating-point value to a scalar single-precision floating-point value and writes the converted value to the low-order 32 bits of the destination. When the result is an inexact value, it is rounded as specified by MXCSR.RC. There are legacy and extended forms of the instruction: CVTSD2SS Converts a scalar double-precision floating-point value in the low-order 64 bits of the second source XMM register or a 64-bit memory location to a scalar single-precision floating-point value and writes the converted value to the low-order 32 bits of a destination XMM register. Bits [127:32] of the destination are not affected. Bits [511:128] of the ZMM/YMM register that corresponds to the destination are not affected. VCVTSD2SS The extended form of the instruction has a 128-bit encoding only. Converts a scalar double-precision floating-point value in the low-order 64 bits of a source XMM register or a 64-bit memory location to a scalar single-precision
+    floating-point value and writes the converted value to the low-order 32 bits of the destination XMM register. For EVEX encodings, the value is written only if the k mask register bit 0 is a ''1.'' Bits [127:32] of the destination are copied from the first source XMM register. Bits [511:128] of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTSD2SS xmm1, xmm2, xmm3/mem64
+    opcode: C4 RXB.00001 X.src.X.11 5A /r
+    volume: 4
+    page: 178
+  - mnemonic: VCVTSD2SS xmm1 {k}{z}, xmm2, xmm3 {er}
+    opcode: 62 RXBR'.1 1.vvvv.11 z.rc.1.V'.aaa 5A /r
+    volume: 4
+    page: 178
+  - mnemonic: VCVTSD2SS xmm1 {k}{z}, xmm2, xmm3/mem64
+    opcode: 62 RXBR'.1 1.vvvv.11 z.xx.0.V'.aaa 5A /r
+    volume: 4
+    page: 178
+  support:
+  - form: VEX VCVTSD2SS
+    subset: AVX
+  - form: EVEX VCVTSD2SS
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Overflow, OE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too large to fit into the format of the destination operand.
+  - exception: Underflow, UE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too small to fit into the format of the destination operand.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - CVTSD2SS
+  sources:
+  - volume: 4
+    pages:
+    - 178
+    - 179
+    - 180
+    title: CVTSD2SS VCVTSD2SS
+  reference: Vol4[pp. 178-180]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: (V)CVTPD2PS, (V)CVTPS2PD, (V)CVTSS2SD

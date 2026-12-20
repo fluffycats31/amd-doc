@@ -1,0 +1,40 @@
+- name: VREDUCEPS
+  type: instruction
+  short_description: Reduction Transformation on Packed Single Precision Floating Point
+  description: 'Perform a reduction transformation on each single precision floating point value to produce single precision floating point results. The reduction transformation is defined as: the source value minus the source value rounded to an integer plus M (imm[7:4]) fractional bits. This rounding is equivalent to adding M to the exponent, rounding to an integer, and then subtracting M from the exponent. A precision exception in the rounding portion of this instruction is suppressed. The subtract portion of the instruction may generate a precision exception which is suppressed if the SPE bit (imm[3]) is set. Suppressed means that MXCSR.PE is not set and no PE exception is taken. The rounding mode used is controlled by rounding control bits from either MXCSR.RC if the RS bit (imm[2]) is 1, or the RCO bits (imm[1:0]) if the RS bit is 0. RCO is encoded the same as MXCSR.RC. A source value of +/- Infinity causes +0 to be the result. The immediate byte is used as follows: imm[7:4] M = Number
+    bits to round; 0-15 are legal values imm[3] SPE = Suppress Precision Exception RS = Rounding Select; 0 = Use imm[1:0]; 1 = Use imm[2] MXCSR.RC RCO = Rounding Control Override - used if imm[2] == imm[1:0] This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a second XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a second YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a second ZMM register. The EVEX encoded
+    versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VREDUCEPS zmm1 {k}{z}, zmm2 {sae}, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.rc.1.1.aaa 56 /r ib
+    volume: 4
+    page: 1743
+  - mnemonic: VREDUCEPS xmm1 {k}{z}, xmm2/mem128/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.00.b.1.aaa 56 /r ib
+    volume: 4
+    page: 1743
+  - mnemonic: VREDUCEPS ymm1 {k}{z}, ymm2/mem256/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.01.b.1.aaa 56 /r ib
+    volume: 4
+    page: 1743
+  - mnemonic: VREDUCEPS zmm1 {k}{z}, zmm2/mem512/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 z.10.b.1.aaa 56 /r ib
+    volume: 4
+    page: 1743
+  support:
+  - form: EVEX VREDUCEPS 128-bit EVEX VREDUCEPS 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VREDUCEPS 512-bit
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1743
+    - 1744
+    title: VREDUCEPS
+  reference: Vol4[pp. 1743-1744]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: VREDUCEPD, VREDUCESD, VREDUCESS, VRNDSCALEPS

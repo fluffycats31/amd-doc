@@ -1,0 +1,31 @@
+- name: VPSHUFBITQMB
+  type: instruction
+  short_description: Select Bits from Quadword to Mask
+  description: 'For each quadword in the data, for each byte in that quadword, use the bottom 6 bits of the byte in source 2 to select a bit in the corresponding quadword in source 1, producing 1 bit of the result. The result bits are ANDed with the specified K Mask Register before being written to the destination K register. There are only extended forms of this instruction. The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The destination is a K mask register. The first source operand is an XMM register. The second source is an XMM register or a 128-bit memory location. Bits above bit 15 of the K mask destination register are cleared. YMM Encoding The destination is a K mask register. The first source operand is a YMM register. The second source is a YMM register or a 256-bit memory location. Bits above bit 31 of the K mask destination register are cleared. ZMM Encoding The destination is a K mask register. The first source operand is a ZMM
+    register. The second source is a ZMM register or a 512-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSHUFBITQMB k1 {k}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.2 0.vvvv.01 0.00.0.V'.aaa 8F /r
+    volume: 4
+    page: 1675
+  - mnemonic: VPSHUFBITQMB k1 {k}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.2 0.vvvv.01 0.01.0.V'.aaa 8F /r
+    volume: 4
+    page: 1675
+  - mnemonic: VPSHUFBITQMB k1 {k}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.2 0.vvvv.01 0.10.0.V'.aaa 8F /r
+    volume: 4
+    page: 1675
+  support:
+  - form: EVEX VPSHUFBITQMB 128-bit EVEX VPSHUFBITQMB 256-bit
+    subset: AVX512 BITALG, AVX512VL
+  - form: EVEX VPSHUFBITQMB 512-bit
+    subset: AVX512 BITALG
+  sources:
+  - volume: 4
+    pages:
+    - 1675
+    - 1676
+    title: VPSHUFBITQMB
+  reference: Vol4[pp. 1675-1676]
+  related: None.

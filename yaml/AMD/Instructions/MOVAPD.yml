@@ -1,0 +1,61 @@
+- name: MOVAPD
+  type: instruction
+  short_description: Move Aligned Packed Double-Precision Floating-Point
+  description: 'Moves packed double-precision floating-point values. Values can be moved from a register or memory location to a register; or from a register to a register or memory location. A memory operand that is not aligned causes a general-protection exception. There are legacy and extended forms of the instruction: MOVAPD Moves two double-precision floating-point values. There are encodings for each type of move. The source operand is an XMM register or a 128-bit memory location. The destination operand is an XMM register. The source operand is an XMM register. The destination operand is an XMM register or a 128-bit memory location. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VMOVAPD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Moves two double-precision floating-point values. There are encodings for each type of move. The source operand is an XMM register or a 128-bit memory location.
+    The destination operand is an XMM register. The source operand is an XMM register. The destination operand is an XMM register or a 128-bit memory location. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding Moves four double-precision floating-point values. There are encodings for each type of move. The source operand is a YMM register or a 256-bit memory location. The destination operand is a YMM register. The source operand is a YMM register. The destination operand is a YMM register or a 256-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Moves eight double-precision floating-point values. There are encodings for each type of move. The source operand is a ZMM register or a 512-bit memory location. The destination operand is a ZMM register. The source operand is a ZMM register. The destination operand is a ZMM register or a 512-bit memory location. The EVEX
+    encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: MOVAPD xmm1, xmm2/mem128
+    opcode: 66 0F 28 /r
+    description: Moves two packed double-precision floating-point values from xmm2 or mem128 to xmm1.
+    volume: 4
+    page: 335
+  - mnemonic: MOVAPD xmm1/mem128, xmm2
+    opcode: 66 0F 29 /r
+    description: Moves two packed double-precision floating-point values from xmm1 or mem128 to xmm2.
+    volume: 4
+    page: 335
+  support:
+  - form: MOVAPD
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VMOVAPD
+  sources:
+  - volume: 4
+    pages:
+    - 335
+    - 336
+    - 337
+    title: MOVAPD VMOVAPD
+  reference: Vol4[pp. 335-337]
+  related: (V)MOVHPD, (V)MOVLPD, (V)MOVMSKPD, (V)MOVSD, (V)MOVUPD

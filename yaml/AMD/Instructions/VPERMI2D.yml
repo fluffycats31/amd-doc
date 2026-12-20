@@ -1,0 +1,32 @@
+- name: VPERMI2D
+  type: instruction
+  short_description: Permute Doubleword values from Two Tables Overwrite Index
+  description: 'Each destination doubleword is copied from a doubleword in either the second source operand (table0) or the third source operand (table1) based on the value of a selector from a doubleword in the first source operand. The first source operand is also the destination and provides selectors that are 3-bits for 128-bit operations, 4-bits for 256-bit operations, or 5-bits for 512-bit operations. Each selector occupies the least-significant bits of a doubleword and specifies the source and index position of the doubleword to be copied to the destination. The position of the doubleword containing the selector corresponds to the doubleword it controls in the destination. The second source operand is the first source table. The third source operand is the second source table. The top bit of the selector selects the source of the data for that lane. A 0 selects the second source operand and a 1 selects the third source operand. The remaining bits of the selector select which doubleword
+    lane in that source from which to copy the data. The selector may be the same in multiple lanes. This results in multiple copies of the same source doubleword being copied to the destination. This instruction has 128-bit, 256-bit, and 512-bit forms: VPERMI2D The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The destination/first source operand is an XMM register. The second source operand is an XMM register. The third source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The destination/first source operand is a YMM register. The second source operand is a YMM register. The third source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination
+    are cleared. ZMM Encoding The destination/first source operand is a ZMM register. The second source operand is a ZMM register. The third source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPERMI2D xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.00.b.V'.aaa 76 /r
+    volume: 4
+    page: 1398
+  - mnemonic: VPERMI2D ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.01.b.V'.aaa 76 /r
+    volume: 4
+    page: 1398
+  - mnemonic: VPERMI2D zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.10.b.V'.aaa 76 /r
+    volume: 4
+    page: 1398
+  support:
+  - form: EVEX VPERMI2D 128-bit EVEX VPERMI2D 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPERMI2D 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1398
+    - 1399
+    title: VPERMI2D
+  reference: Vol4[pp. 1398-1399]
+  related: VPERMT2D, VPERMI2B, VPERMI2W, VPERMI2Q, VPERMI2PS, VPERMI2PD

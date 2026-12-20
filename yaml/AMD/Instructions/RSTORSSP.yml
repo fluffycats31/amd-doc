@@ -1,0 +1,40 @@
+- name: RSTORSSP
+  type: instruction
+  short_description: Restore Saved Shadow Stack Pointer
+  description: Restores SSP using the shadow stack restore token pointed to by the memory operand. If the token validation checks pass, SSP is set to the linear address of the memory operand and the restore token is replaced with a previous SSP token. If a return to the previous shadow stack is required, the SAVEPREVSSP instruction can be used to save the previous SSP token to the previous stack. Otherwise, the INCSSP instruction can be used to pop the unneeded previous SSP token from the shadow stack. If the restored SSP is 4-byte aligned and not 8-byte aligned, CF is set to 1 indicating an alignment hole. The INCSSP instruction can be used to increment SSP past the alignment hole.
+  forms:
+  - mnemonic: RSTORSSP mem64
+    opcode: F3 0F 01 /5
+    description: Restore SSP and create previous SSP token.
+    volume: 3
+    page: 503
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: CR4.CET = 0
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: The linear address was not 8-byte aligned.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Control Protection, #CP'
+    modes:
+      protected: X
+    cause: The mode bit (bit 0) in the token did not match the current mode.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: The linear address was not a shadow stack page.
+  sources:
+  - volume: 3
+    pages:
+    - 503
+    - 504
+    - 505
+    title: RSTORSSP
+  reference: Vol3[pp. 503-505]
+  related: SAVEPREVSSP

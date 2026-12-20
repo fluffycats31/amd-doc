@@ -1,0 +1,42 @@
+- name: RMPCHKD
+  type: instruction
+  short_description: Check RMP Dirty
+  description: 'The RMPCHKD instruction checks one or more guest private 4KB pages to determine whether a page is marked dirty in the RMP. A page is considered dirty if the Not-Dirty bit is 0. The guest physical address of the first 4KB page to check is specified in RAX, and the number of 4KB pages to check is specified in RCX. The RMPCHKD instruction completes when either a dirty page is found or all pages have been checked. RCX is decremented by 1 and RAX is incremented by 0x1000 after each iteration that finds a page marked not-dirty. When the instruction completes, rFLAGS.ZF indicates whether a dirty page was found. If rFLAGS.ZF is 1, no dirty pages were found. If rFLAGS.ZF is 0, a dirty page was found. In this case, RAX contains the guest physical address of the dirty page, and rFLAGS.CF indicates the size of that page in the RMP entry. If rFLAGS.CF is 1, it indicates a 2MB page while 0 indicates a 4KB page. If no dirty page is found, rFLAGS.CF is cleared to 0. Guest pages are assumed
+    to be private during nested page table translations. The RMPCHKD instruction generates a #VMEXIT(NPF) if a nested translation error occurs or if the translated address is outside the range of memory covered by the RMP. The RMPCHKD instruction can be suspended by an exception or interrupt. When this happens, RAX holds the value of the next guest physical page, RCX holds the remaining number of 4KB pages to check, and RIP continues to point to the RMPCHKD instruction, allowing the instruction to be resumed after returning from the exception or interrupt handler. This is a privileged instruction. Attempted execution at a privilege level other than CPL0 results in a #GP(0) exception. In addition, this instruction is valid only in 64-bit mode in an SNP-active (SEV-SNP) guest; in all other modes, a #UD exception will be generated. Support for this instruction is indicated by CPUID Fn8000_0025_EDX[RmpDirty]=1.'
+  forms:
+  - mnemonic: RMPCHKD
+    opcode: F3 0F 01 FC
+    description: Checks RMP Dirty status of guest pages
+    volume: 3
+    page: 488
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported as indicated by CPUID Fn8000 0025 EDX[RmpDirty] = 0
+  - exception: 'General Protection, #GP'
+    modes:
+      protected: X
+    cause: CPL was not 0
+  - exception: 'VMM Communication, #VC'
+    modes:
+      protected: X
+    cause: RMP.VALIDATED was not set to 1 Error code GPA NOT VALIDATED (0x408)
+  sources:
+  - volume: 3
+    pages:
+    - 488
+    - 489
+    title: RMPCHKD
+  reference: Vol3[pp. 488-489]
+  flags:
+    rflags:
+      OF: U
+      SF: U
+      ZF: M
+      AF: U
+      PF: U
+      CF: M
+  related: RMPADJUST, RMPQUERY, PVALIDATE, RMPUPDATE

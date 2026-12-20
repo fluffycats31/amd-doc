@@ -1,0 +1,17 @@
+- name: CLD
+  type: instruction
+  short_description: Clear Direction Flag
+  description: Clears the direction flag (DF) in the rFLAGS register to zero. If the DF flag is 0, each iteration of a string instruction increments the data pointer (index registers rSI or rDI). If the DF flag is 1, the string instruction decrements the pointer. Use the CLD instruction before a string instruction to make the data pointer increment.
+  forms:
+  - mnemonic: CLD
+    opcode: FC
+    description: Clear the direction flag (DF) to zero.
+    volume: 3
+    page: 187
+  sources:
+  - volume: 3
+    pages:
+    - 187
+    title: CLD
+  reference: Vol3[p. 187]
+  related: CMPSx, INSx, LODSx, MOVSx, OUTSx, SCASx, STD, STOSx

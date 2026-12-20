@@ -1,0 +1,69 @@
+- name: VTESTPD
+  type: instruction
+  short_description: Packed Bit Test
+  description: 'Performs two different logical operations on the sign bits of the first and second packed floating-point operands and updates the ZF and CF flags based on the results. First performs a bitwise AND of the sign bits of each double-precision floating-point element of the first source operand with the sign bits of the corresponding elements of the second source operand. Sets rFLAGS.ZF when all bit operations = 0; else, clears ZF. Second performs a bitwise AND of the complements (NOT) of the sign bits of each double-precision floating-point element of the first source with the sign bits of the corresponding elements of the second source operand. Sets rFLAGS.CF when all bit operations = 0; else, clears CF. Neither source operand is modified. This extended-form instruction has 128-bit and encoding: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. YMM Encoding The first source operand is a YMM register.
+    The second source operand is a YMM register or a 256-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VTESTPD xmm1, xmm2/mem128
+    opcode: C4 RXB.02 0.1111.0.01 0F /r
+    volume: 4
+    page: 1809
+  - mnemonic: VTESTPD ymm1, ymm2/mem256
+    opcode: C4 RXB.02 0.1111.1.01 0F /r
+    volume: 4
+    page: 1809
+  support:
+  - form: VEX VTESTPD
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1809
+    - 1810
+    title: VTESTPD
+  reference: Vol4[pp. 1809-1810]
+  flags:
+    rflags:
+      OF: '0'
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M
+  related: PTEST, VTESTPS

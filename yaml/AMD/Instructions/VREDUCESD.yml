@@ -1,0 +1,29 @@
+- name: VREDUCESD
+  type: instruction
+  short_description: Reduction Transformation on Scalar Double Precision Floating Point
+  description: 'Perform a reduction transformation on the low double precision floating point value to produce a double precision floating point result. The reduction transformation is defined as: the source value minus the source value rounded to an integer plus M (imm[7:4]) fractional bits. This rounding is equivalent to adding M to the exponent, rounding to an integer, and then subtracting M from the exponent. A precision exception in the rounding portion of this instruction is suppressed. The subtract portion of the instruction may generate a precision exception which is suppressed if the SPE bit (imm[3]) is set. Suppressed means that MXCSR.PE is not set and no PE exception is taken. The rounding mode used is controlled by rounding control bits from either MXCSR.RC if the RS bit (imm[2]) is 1, or the RCO bits (imm[1:0]) if the RS bit is 0. RCO is encoded the same as MXCSR.RC. A source value of +/- Infinity causes +0 to be the result. The immediate byte is used as follows: imm[7:4] M
+    = Number bits to round; 0-15 are legal values imm[3] SPE = Suppress Precision Exception RS = Rounding Select; 0 = Use imm[1:0]; 1 = Use imm[2] MXCSR.RC RCO = Rounding Control Override - used if imm[2] == imm[1:0] This instruction has a 128-bit encoding only: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 64-bit memory location. The destination is an XMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VREDUCESD xmm1 {k}{z}, xmm2, xmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.rc.1.V'.aaa 57 /r ib
+    volume: 4
+    page: 1745
+  - mnemonic: VREDUCESD xmm1 {k}{z}, xmm2, xmm3/mem64, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.xx.0.V'.aaa 57 /r ib
+    volume: 4
+    page: 1745
+  support:
+  - form: EVEX VREDUCESD
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1745
+    - 1746
+    title: VREDUCESD
+  reference: Vol4[pp. 1745-1746]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: VREDUCEPD, VREDUCEPS, VREDUCESS, VRNDSCALESD

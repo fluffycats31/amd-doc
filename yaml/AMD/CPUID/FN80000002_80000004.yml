@@ -1,0 +1,40 @@
+- name: FN80000002_80000004
+  type: definition
+  children_name_with_prefix: FN80000002_80000004
+  short_description: Extended Processor Name String
+  description: |-
+    Extended Processor Name String
+
+    Applies to CPUID functions 0x80000002-0x80000004.
+  reference: Vol3[p. 688]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: ProcName
+      bit: 0-31
+      description: Four characters of the extended processor name string.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: ProcName
+      bit: 0-31
+      description: Four characters of the extended processor name string.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: ProcName
+      bit: 0-31
+      description: Four characters of the extended processor name string.
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: ProcName
+      bit: 0-31
+      description: Four characters of the extended processor name string.
+  value: 2147483650
+  remarks: Function range 0x80000002-0x80000004.

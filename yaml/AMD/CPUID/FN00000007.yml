@@ -1,0 +1,189 @@
+- name: FN00000007
+  type: definition
+  children_name_with_prefix: FN00000007
+  short_description: Structured Extended Feature Identifiers
+  description: Structured Extended Feature Identifiers
+  reference: Vol3[p. 671]
+  fields:
+  - name: X0_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: MaxSubFn
+      bit: 0-31
+      description: Returns the number of subfunctions supported.
+  - name: X0_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: FSGSBASE
+      bit: 0
+      description: FS and GS base read/write instruction support.
+    - name: TSCADJUST
+      bit: 1
+      description: TSC Adjust MSR (3Bh) support.
+    - name: BMI1
+      bit: 3
+      description: Bit manipulation group 1 instruction support.
+    - name: AVX2
+      bit: 5
+      description: AVX2 instruction subset support.
+    - name: SMEP
+      bit: 7
+      description: Supervisor mode execution prevention.
+    - name: BMI2
+      bit: 8
+      description: Bit manipulation group 2 instruction support.
+    - name: ERMS
+      bit: 9
+      description: Enhanced REP MOVSB/STOSB support.
+    - name: INVPCID
+      bit: 10
+      description: INVPCID instruction support.
+    - name: PQM
+      bit: 12
+      description: Platform QOS Monitoring support. See Platform Quality of Service Extensions in APM Volume 2.
+    - name: PQE
+      bit: 15
+      description: Platform QOS Enforcement support. See Platform Quality of Service Extensions in APM Volume 2.
+    - name: AVX512F
+      bit: 16
+      description: AVX512 Foundation
+    - name: AVX512DQ
+      bit: 17
+      description: AVX512 Doubleword/Quadword Packed Integer instructions
+    - name: RDSEED
+      bit: 18
+      description: RDSEED instruction support.
+    - name: ADX
+      bit: 19
+      description: ADCX, ADOX instruction support.
+    - name: SMAP
+      bit: 20
+      description: Supervisor mode access prevention.
+    - name: AVX512_IFMA
+      bit: 21
+      description: AVX512 Integer Fused Multiply-Add instructions support.
+    - name: CLFLUSHOPT
+      bit: 23
+      description: CLFLUSHOPT instruction support.
+    - name: CLWB
+      bit: 24
+      description: CLWB instruction support.
+    - name: AVX512CD
+      bit: 28
+      description: AVX512 Conflict Detection for Vectorizing Loops
+    - name: SHA
+      bit: 29
+      description: Secure Hash Algorithm instruction extension.
+    - name: AVX512BW
+      bit: 30
+      description: AVX512 Byte/Word Packed Integer instructions
+    - name: AVX512VL
+      bit: 31
+      description: AVX512 instructions are extended to 128 and 256 bits
+  - name: X0_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: AVX512_VBMI
+      bit: 1
+      description: AVX512 vector byte permutation instructions support.
+    - name: UMIP
+      bit: 2
+      description: User mode instruction prevention support.
+    - name: PKU
+      bit: 3
+      description: Memory Protection Keys supported.
+    - name: OSPKE
+      bit: 4
+      description: OS has enabled Memory Protection Keys and use of the RDPKRU/WRPKRU instructions by setting CR4.PKE=1.
+    - name: AVX512_VBMI2
+      bit: 6
+      description: AVX512 vector byte permutation instruction 2 support.
+    - name: CET_SS
+      bit: 7
+      description: Shadow Stacks supported.
+    - name: GFNI
+      bit: 8
+      description: Galois Field New instructions support.
+    - name: VAES
+      bit: 9
+      description: VAES 256-bit instructions support.
+    - name: VPCMULQDQ
+      bit: 10
+      description: VPCLMULQDQ 256-bit instruction support.
+    - name: AVX512_VNNI
+      bit: 11
+      description: AVX512 vector neural network instructions support.
+    - name: AVX512_BITALG
+      bit: 12
+      description: AVX512 bit algorithm instructions VPSHUFBITQMB and VPOPCNTB/W support.
+    - name: AVX512_VPOPC_NTDQ
+      bit: 14
+      description: AVX-512 VPOPCNTD/Q instruction support.
+    - name: LA57
+      bit: 16
+      description: 5-Level paging support.
+    - name: RDPID
+      bit: 22
+      description: RDPID instruction and TSC AUX MSR support.
+    - name: BUSLOCKTRAP
+      bit: 24
+      description: Bus Lock Trap (#DB) support.
+    - name: MOVDIRI
+      bit: 27
+      description: MOVDIRI instruction support.
+    - name: MOVDIR64B
+      bit: 28
+      description: MOVDIR64B instruction support.
+  - name: X0_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: AVX512_FP16
+      bit: 23
+      description: Half-precision floating-point (FP16) instruction support.
+    - name: L1D_FLUSH
+      bit: 28
+      description: L1D FLUSH in FLUSH CMD MSR support.
+  - name: X1_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: AVX_VNNI
+      bit: 4
+      description: AVX Neural Network instructions
+    - name: AVX512_BF16
+      bit: 5
+      description: AVX512 BFloat16 instructions
+    - name: FRED
+      bit: 17
+      description: FRED transitions, return instructions and MSRs
+    - name: LKGS
+      bit: 18
+      description: LKGS instruction
+    - name: AVX_IFMA
+      bit: 23
+      description: AVX IFMA instruction support
+  - name: X1_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: AVX_VNNI_INT8
+      bit: 4
+      description: AVX VNNI INT8 instruction support
+    - name: AVX_NE_CONVERT
+      bit: 5
+      description: AVX NE CONVERT instruction support
+  - name: SUBLEAF_X0
+    type: definition
+    value: 0
+    short_description: Structured extended feature identifiers subleaf 0.
+    reference: Vol3[p. 671]
+  - name: SUBLEAF_X1
+    type: definition
+    value: 1
+    short_description: Structured extended feature identifiers subleaf 1.
+    reference: Vol3[p. 671]
+  value: 7

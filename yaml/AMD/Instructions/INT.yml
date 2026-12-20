@@ -1,0 +1,77 @@
+- name: INT
+  type: instruction
+  short_description: Interrupt to Vector
+  description: 'Transfers execution to the interrupt handler specified by an 8-bit unsigned immediate value. This value is an interrupt vector number (00h to FFh), which the processor uses as an index into the interrupt-descriptor table (IDT). For detailed descriptions of the steps performed by INTn instructions, see the following: • Legacy-Mode Interrupts: "Virtual-8086 Mode Interrupt Control Transfers" in APM Volume 2. • Long-Mode Interrupts: "Long-Mode Interrupt Control Transfers" in APM Volume 2. See also the descriptions of the INT3 instruction on page 391 and the INTO instruction on page 202.'
+  forms:
+  - mnemonic: INT imm8
+    opcode: CD ib
+    description: Call interrupt service routine specified by interrupt vector imm8.
+    volume: 3
+    page: 232
+  exceptions:
+  - exception: 'Invalid TSS, #TS (selector)'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: As part of a stack switch, the target stack segment selector or rSP in the TSS was beyond the TSS limit.
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: The accessed code segment, interrupt gate, trap gate, task gate, or TSS was not present.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical, and no stack switch occurred.
+  - exception: 'Stack, #SS (selector)'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: After a stack switch, a memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The interrupt vector was beyond the limit of IDT.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 232
+    - 233
+    - 234
+    - 235
+    - 236
+    - 237
+    - 238
+    - 239
+    title: INT
+  reference: Vol3[pp. 232-239]
+  flags:
+    rflags:
+      VIF: M
+      AC: M
+      VM: M
+      RF: '0'
+      NT: M
+      IF: M
+      TF: '0'
+  related: INT 3, INTO, BOUND

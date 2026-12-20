@@ -1,0 +1,75 @@
+- name: STMXCSR
+  type: instruction
+  short_description: Store MXCSR
+  description: Saves the content of the MXCSR extended control/status register to a 32-bit memory location. Reserved bits are stored as zeroes. The MXCSR is described in "Registers" in Volume 1. For both legacy STMXCSR and extended VSTMXCSR forms of the instruction, the source operand is the MXCSR and the destination is a 32-bit memory location. There is one encoding for each instruction form.
+  forms:
+  - mnemonic: STMXCSR mem32
+    opcode: 0F AE /3
+    description: Stores content of MXCSR in mem32.
+    volume: 4
+    page: 833
+  support:
+  - form: STMXCSR
+    subset: SSE
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VSTMXCSR
+  sources:
+  - volume: 4
+    pages:
+    - 833
+    - 834
+    title: STMXCSR VSTMXCSR
+  reference: Vol4[pp. 833-834]
+  flags:
+    mxcsr:
+      MM: M
+      FZ: M
+      RC: M
+      PM: M
+      UM: M
+      OM: M
+      ZM: M
+      DM: M
+      IM: M
+      DAZ: M
+      PE: M
+      UE: M
+      OE: M
+      ZE: M
+      DE: M
+      IE: M
+  related: (V)LDMXCSR

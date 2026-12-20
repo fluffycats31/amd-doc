@@ -1,0 +1,31 @@
+- name: VRSQRT14PD
+  type: instruction
+  short_description: Approximate Reciprocal Square Root Packed Double Precision Floating Point
+  description: 'Calculate a double precision approximation of the reciprocal of the square root of each double precision floating point source value. The maximum relative error of each result is < 2-14. MXCSR.RC is not consulted. The MXCSR exception bits (ie: *E bits) are not set and no exceptions are generated. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a second XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a second YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register, a 512-bit memory location, or (for
+    EVEX encodings) a broadcast 64-bit memory location. The destination is a second ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VRSQRT14PD xmm1 {k}{z}, xmm2/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.00.b.1.aaa 4E /r
+    volume: 4
+    page: 1763
+  - mnemonic: VRSQRT14PD ymm1 {k}{z}, ymm2/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.01.b.1.aaa 4E /r
+    volume: 4
+    page: 1763
+  - mnemonic: VRSQRT14PD zmm1 {k}{z}, zmm2/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.10.b.1.aaa 4E /r
+    volume: 4
+    page: 1763
+  support:
+  - form: EVEX VRSQRT14PD 128-bit EVEX VRSQRT14PD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VRSQRT14PD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1763
+    - 1764
+    title: VRSQRT14PD
+  reference: Vol4[pp. 1763-1764]
+  related: VRSQRT14PS, VRSQRT14SD, VRSQRT14SS, VRCP14PD

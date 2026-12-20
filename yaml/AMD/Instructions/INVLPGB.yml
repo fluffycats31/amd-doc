@@ -1,0 +1,31 @@
+- name: INVLPGB
+  type: instruction
+  short_description: Invalidate TLB Entry(s) with Broadcast
+  description: 'Invalidates the TLB entry or entries specified by the descriptor in the rAX:EDX register pair. Invalidations are done both in the local TLB and broadcast to all processors to perform the same invalidations. The virtual (linear) address is specified in the implicit register operand rAX. The portion of rAX used to form the address is determined by the effective address size. The TLB control field is specified in rAX[6:0]. It determines which components of the address (VA, PCID, ASID) are valid for comparison in the TLB and whether to include global entries or the IOMMU in the invalidation process. If rAX[4] is set, only the final translation is invalidated and not the cached upper level TLB entries that lead to the final page. This ability may not be possible with all processors in which case the bit is ignored. If rAX[5] is set, all nested translations that could be used for guest translation selected in rAX[4:0] are flushed. rAX[5] can only be set if CPUID Fn8000_0008_EBX[21]
+    =1. If rAX[6] is set, TLB entries in the IOMMU are also targeted for invalidation. rAX[6] can only be set when EFER[EnhancedTlbi] = 1. ECX provides a count of the number of pages to include in invalidation with the specified address and the page size at which to increment the specified address. The descriptor in rAX has the following format: rAX Attributes Valid VA Valid PCID Valid ASID Include Global Final Translation Only Include Nested Translations Include IOMMU Cached Translations 11:7 Reserved, MBZ 63:12 or 31:12 VA rAX[3:0] provides for various types of invalidations. A few examples are listed in the following table, but all values are legal. rAX [3:0] Action Invalidate all TLB entries that match {ASID, PCID, VA} 0xF including Global Invalidate all TLB entries that match {ASID} including 0xC Global Invalidate all TLB entries that match {ASID, VA} including 0xD Global'
+  forms:
+  - mnemonic: INVLPGB
+    opcode: 0F 01 FE
+    description: Invalidates TLB entry(s) with Broadcast.
+    volume: 3
+    page: 434
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: This instruction is only recognized in protected mode.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: CPL was not 0.
+  sources:
+  - volume: 3
+    pages:
+    - 434
+    - 435
+    - 436
+    - 437
+    title: INVLPGB
+  reference: Vol3[pp. 434-437]
+  related: TLBSYNC, INVLPG, INVLPGA, INVPCID

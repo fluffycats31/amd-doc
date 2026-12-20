@@ -1,0 +1,74 @@
+- name: SHLD
+  type: instruction
+  short_description: Shift Left Double
+  description: Shifts the bits of a register or memory location (first operand) to the left by the number of bit positions in an unsigned immediate value or the CL register (third operand), and shifts in a bit pattern (second operand) from the right. At the end of the shift operation, the CF flag contains the last bit shifted out of the first operand. The processor masks the upper three bits of the count operand, thus restricting the count to a number between 0 and 31. When the destination is 64 bits wide, the processor masks the upper two bits of the count, providing a count in the range of 0 to 63. If the masked count is greater than the operand size, the result in the destination register is undefined. If the shift count is 0, no flags are modified. If the count is 1 and the sign of the operand being shifted changes, the instruction sets the OF flag to 1. If the count is greater than 1, OF is undefined.
+  forms:
+  - mnemonic: SHLD reg/mem16, reg16, imm8
+    opcode: 0F A4 /r ib
+    description: Shift bits of a 16-bit destination register or memory operand to the left the number of bits specified in an 8- bit immediate value, while shifting in bits from the second operand.
+    volume: 3
+    page: 378
+  - mnemonic: SHLD reg/mem16, reg16, CL
+    opcode: 0F A5 /r
+    description: Shift bits of a 16-bit destination register or memory operand to the left the number of bits specified in the CL register, while shifting in bits from the second operand.
+    volume: 3
+    page: 378
+  - mnemonic: SHLD reg/mem32, reg32, imm8
+    opcode: 0F A4 /r ib
+    description: Shift bits of a 32-bit destination register or memory operand to the left the number of bits specified in an 8- bit immediate value, while shifting in bits from the second operand.
+    volume: 3
+    page: 378
+  - mnemonic: SHLD reg/mem32, reg32, CL
+    opcode: 0F A5 /r
+    description: Shift bits of a 32-bit destination register or memory operand to the left the number of bits specified in the CL register, while shifting in bits from the second operand.
+    volume: 3
+    page: 378
+  - mnemonic: SHLD reg/mem64, reg64, imm8
+    opcode: 0F A4 /r ib
+    description: Shift bits of a 64-bit destination register or memory operand to the left the number of bits specified in an 8- bit immediate value, while shifting in bits from the second operand.
+    volume: 3
+    page: 378
+  - mnemonic: SHLD reg/mem64, reg64, CL
+    opcode: 0F A5 /r
+    description: Shift bits of a 64-bit destination register or memory operand to the left the number of bits specified in the CL register, while shifting in bits from the second operand.
+    volume: 3
+    page: 378
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 378
+    - 379
+    title: SHLD
+  reference: Vol3[pp. 378-379]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: U
+      PF: M
+      CF: M
+  related: SHRD, SAL, SAR, SHR, SHL

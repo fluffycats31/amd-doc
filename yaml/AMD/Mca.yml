@@ -1,0 +1,1107 @@
+- name: MCA
+  type: group
+  description: 'AMD64 Machine Check Architecture (MCA): global registers, per-bank legacy MCA and MCAX/Scalable MCA bank registers, error classification, and watchdog timer configuration.'
+  reference: Vol2[pp. 367-385]
+  fields:
+  - name: MCG_CAP
+    type: bitfield
+    size: 64
+    description: Machine-Check Global-Capabilities Register (MSR 0179h). Read-only register specifying machine-check mechanism capabilities.
+    reference: Vol2[p. 368]
+    fields:
+    - name: BANK_CNT
+      bit: 0-7
+      description: Number of error-reporting register banks supported by the processor implementation.
+      access: R
+    - name: CTLP
+      bit: 8
+      description: MCG_CTL register present. 1=MCG_CTL is supported; 0=unsupported.
+      access: R
+  - name: MCG_STATUS
+    type: bitfield
+    size: 64
+    description: Machine-Check Global-Status Register (MSR 017Ah). Provides basic processor-state information after a machine-check error.
+    reference: Vol2[p. 369]
+    fields:
+    - name: RIPV
+      bit: 0
+      description: Restart-IP Valid. 1=interrupted program can be reliably restarted at the instruction addressed by the pushed instruction pointer.
+      access: R/W
+    - name: EIPV
+      bit: 1
+      description: Error-IP Valid. 1=the interrupted thread caused the error, at the privilege level indicated by the pushed CS selector.
+      access: R/W
+    - name: MCIP
+      bit: 2
+      description: Machine Check In-Progress. 1=a machine-check error is in progress; another machine-check error while set causes shutdown. Software clears after handling.
+      access: R/W
+  - name: MCG_CTL
+    type: bitfield
+    size: 64
+    description: Machine-Check Global-Control Register (MSR 017Bh). Software enables or disables logging and reporting of machine-check errors from implemented error-reporting banks. Setting all bits to 1 enables all implemented banks.
+    reference: Vol2[p. 370]
+    fields:
+    - name: EN0
+      bit: 0
+      description: Error-reporting register-bank enable bit for bank 0.
+    - name: EN1
+      bit: 1
+      description: Error-reporting register-bank enable bit for bank 1.
+    - name: EN2
+      bit: 2
+      description: Error-reporting register-bank enable bit for bank 2.
+    - name: EN3
+      bit: 3
+      description: Error-reporting register-bank enable bit for bank 3.
+    - name: EN4
+      bit: 4
+      description: Error-reporting register-bank enable bit for bank 4.
+    - name: EN5
+      bit: 5
+      description: Error-reporting register-bank enable bit for bank 5.
+    - name: EN6
+      bit: 6
+      description: Error-reporting register-bank enable bit for bank 6.
+    - name: EN7
+      bit: 7
+      description: Error-reporting register-bank enable bit for bank 7.
+    - name: EN8
+      bit: 8
+      description: Error-reporting register-bank enable bit for bank 8.
+    - name: EN9
+      bit: 9
+      description: Error-reporting register-bank enable bit for bank 9.
+    - name: EN10
+      bit: 10
+      description: Error-reporting register-bank enable bit for bank 10.
+    - name: EN11
+      bit: 11
+      description: Error-reporting register-bank enable bit for bank 11.
+    - name: EN12
+      bit: 12
+      description: Error-reporting register-bank enable bit for bank 12.
+    - name: EN13
+      bit: 13
+      description: Error-reporting register-bank enable bit for bank 13.
+    - name: EN14
+      bit: 14
+      description: Error-reporting register-bank enable bit for bank 14.
+    - name: EN15
+      bit: 15
+      description: Error-reporting register-bank enable bit for bank 15.
+    - name: EN16
+      bit: 16
+      description: Error-reporting register-bank enable bit for bank 16.
+    - name: EN17
+      bit: 17
+      description: Error-reporting register-bank enable bit for bank 17.
+    - name: EN18
+      bit: 18
+      description: Error-reporting register-bank enable bit for bank 18.
+    - name: EN19
+      bit: 19
+      description: Error-reporting register-bank enable bit for bank 19.
+    - name: EN20
+      bit: 20
+      description: Error-reporting register-bank enable bit for bank 20.
+    - name: EN21
+      bit: 21
+      description: Error-reporting register-bank enable bit for bank 21.
+    - name: EN22
+      bit: 22
+      description: Error-reporting register-bank enable bit for bank 22.
+    - name: EN23
+      bit: 23
+      description: Error-reporting register-bank enable bit for bank 23.
+    - name: EN24
+      bit: 24
+      description: Error-reporting register-bank enable bit for bank 24.
+    - name: EN25
+      bit: 25
+      description: Error-reporting register-bank enable bit for bank 25.
+    - name: EN26
+      bit: 26
+      description: Error-reporting register-bank enable bit for bank 26.
+    - name: EN27
+      bit: 27
+      description: Error-reporting register-bank enable bit for bank 27.
+    - name: EN28
+      bit: 28
+      description: Error-reporting register-bank enable bit for bank 28.
+    - name: EN29
+      bit: 29
+      description: Error-reporting register-bank enable bit for bank 29.
+    - name: EN30
+      bit: 30
+      description: Error-reporting register-bank enable bit for bank 30.
+    - name: EN31
+      bit: 31
+      description: Error-reporting register-bank enable bit for bank 31.
+    - name: EN32
+      bit: 32
+      description: Error-reporting register-bank enable bit for bank 32.
+    - name: EN33
+      bit: 33
+      description: Error-reporting register-bank enable bit for bank 33.
+    - name: EN34
+      bit: 34
+      description: Error-reporting register-bank enable bit for bank 34.
+    - name: EN35
+      bit: 35
+      description: Error-reporting register-bank enable bit for bank 35.
+    - name: EN36
+      bit: 36
+      description: Error-reporting register-bank enable bit for bank 36.
+    - name: EN37
+      bit: 37
+      description: Error-reporting register-bank enable bit for bank 37.
+    - name: EN38
+      bit: 38
+      description: Error-reporting register-bank enable bit for bank 38.
+    - name: EN39
+      bit: 39
+      description: Error-reporting register-bank enable bit for bank 39.
+    - name: EN40
+      bit: 40
+      description: Error-reporting register-bank enable bit for bank 40.
+    - name: EN41
+      bit: 41
+      description: Error-reporting register-bank enable bit for bank 41.
+    - name: EN42
+      bit: 42
+      description: Error-reporting register-bank enable bit for bank 42.
+    - name: EN43
+      bit: 43
+      description: Error-reporting register-bank enable bit for bank 43.
+    - name: EN44
+      bit: 44
+      description: Error-reporting register-bank enable bit for bank 44.
+    - name: EN45
+      bit: 45
+      description: Error-reporting register-bank enable bit for bank 45.
+    - name: EN46
+      bit: 46
+      description: Error-reporting register-bank enable bit for bank 46.
+    - name: EN47
+      bit: 47
+      description: Error-reporting register-bank enable bit for bank 47.
+    - name: EN48
+      bit: 48
+      description: Error-reporting register-bank enable bit for bank 48.
+    - name: EN49
+      bit: 49
+      description: Error-reporting register-bank enable bit for bank 49.
+    - name: EN50
+      bit: 50
+      description: Error-reporting register-bank enable bit for bank 50.
+    - name: EN51
+      bit: 51
+      description: Error-reporting register-bank enable bit for bank 51.
+    - name: EN52
+      bit: 52
+      description: Error-reporting register-bank enable bit for bank 52.
+    - name: EN53
+      bit: 53
+      description: Error-reporting register-bank enable bit for bank 53.
+    - name: EN54
+      bit: 54
+      description: Error-reporting register-bank enable bit for bank 54.
+    - name: EN55
+      bit: 55
+      description: Error-reporting register-bank enable bit for bank 55.
+    - name: EN56
+      bit: 56
+      description: Error-reporting register-bank enable bit for bank 56.
+    - name: EN57
+      bit: 57
+      description: Error-reporting register-bank enable bit for bank 57.
+    - name: EN58
+      bit: 58
+      description: Error-reporting register-bank enable bit for bank 58.
+    - name: EN59
+      bit: 59
+      description: Error-reporting register-bank enable bit for bank 59.
+    - name: EN60
+      bit: 60
+      description: Error-reporting register-bank enable bit for bank 60.
+    - name: EN61
+      bit: 61
+      description: Error-reporting register-bank enable bit for bank 61.
+    - name: EN62
+      bit: 62
+      description: Error-reporting register-bank enable bit for bank 62.
+    - name: EN63
+      bit: 63
+      description: Error-reporting register-bank enable bit for bank 63.
+  - name: MCA_INTR_CFG
+    type: bitfield
+    size: 64
+    description: Machine-Check Exception Configuration Register (MSR C000_0410h). Configures APIC LVT interrupts for corrected-error thresholding and deferred errors.
+    reference: Vol2[p. 370]
+    fields:
+    - name: DEFERRED_LVT_OFFSET
+      bit: 4-7
+      description: 'DeferredLvtOffset. APIC LVT entry address for deferred error interrupts: LVT address = (DeferredLvtOffset << 4) + 500h.'
+      access: R/W
+    - name: THRESHOLD_LVT_OFFSET
+      bit: 12-15
+      description: 'ThresholdLvtOffset. APIC LVT entry address for error thresholding interrupts: LVT address = (ThresholdLvtOffset << 4) + 500h.'
+      access: R/W
+  - name: CPU_WATCHDOG_TIMER
+    type: bitfield
+    size: 64
+    description: CPU Watchdog Timer Register. Generates a machine-check condition when an instruction does not complete within the configured period.
+    reference: Vol2[p. 371]
+    fields:
+    - name: EN
+      bit: 0
+      description: CPU Watchdog Timer Enable. 1=timer increments and generates a machine check when it expires; 0=timer does not increment.
+      access: R/W
+    - name: TB
+      bit: 1-2
+      description: CPU Watchdog Timer Time Base. Selects the time base for the time-out period (see CPU_WATCHDOG_TIMER_TIME_BASE).
+      access: R/W
+    - name: CS
+      bit: 3-6
+      description: CPU Watchdog Timer Count Select. Time period is this value times the selected time base (see CPU_WATCHDOG_TIMER_COUNT_SELECT).
+      access: R/W
+  - name: MCA_QUERY0
+    type: bitfield
+    size: 64
+    description: 'MCA Query Register 0 (MSR C000_0420h). Read-only; each bit reports MCi_STATUS[VAL] for MCA banks 0 to 63. Writes raise #GP.'
+    reference: Vol2[p. 372]
+    fields:
+    - name: BANK_VAL
+      bit: 0-63
+      description: Bit n reports the current value of MCi_STATUS[VAL] for MCA bank n (banks 0 through 63).
+      access: R
+  - name: MCA_QUERY1
+    type: bitfield
+    size: 64
+    description: MCA Query Register 1 (MSR C000_0421h). Reserved for future use.
+    reference: Vol2[p. 372]
+    fields:
+    - name: RESERVED
+      bit: 0-63
+      description: Reserved for future use.
+      access: R
+  - name: MCA_QUERY2
+    type: bitfield
+    size: 64
+    description: MCA Query Register 2 (MSR C000_0422h). Reserved for future use.
+    reference: Vol2[p. 372]
+    fields:
+    - name: RESERVED
+      bit: 0-63
+      description: Reserved for future use.
+      access: R
+  - name: MCA_QUERY3
+    type: bitfield
+    size: 64
+    description: MCA Query Register 3 (MSR C000_0423h). Reserved for future use.
+    reference: Vol2[p. 372]
+    fields:
+    - name: RESERVED
+      bit: 0-63
+      description: Reserved for future use.
+      access: R
+  - name: MCA_CTL
+    type: bitfield
+    size: 64
+    description: Machine-Check Control Register (MCi_CTL; MSR 0400h+4i legacy, C000_2000h+10h*i MCAX). Contains an enable bit for each error source in the bank. Programming FFFF_FFFF_FFFF_FFFFh is recommended.
+    reference: Vol2[p. 374]
+    fields:
+    - name: EN0
+      bit: 0
+      description: Error-source enable bit for error-reporting bank feature 0.
+    - name: EN1
+      bit: 1
+      description: Error-source enable bit for error-reporting bank feature 1.
+    - name: EN2
+      bit: 2
+      description: Error-source enable bit for error-reporting bank feature 2.
+    - name: EN3
+      bit: 3
+      description: Error-source enable bit for error-reporting bank feature 3.
+    - name: EN4
+      bit: 4
+      description: Error-source enable bit for error-reporting bank feature 4.
+    - name: EN5
+      bit: 5
+      description: Error-source enable bit for error-reporting bank feature 5.
+    - name: EN6
+      bit: 6
+      description: Error-source enable bit for error-reporting bank feature 6.
+    - name: EN7
+      bit: 7
+      description: Error-source enable bit for error-reporting bank feature 7.
+    - name: EN8
+      bit: 8
+      description: Error-source enable bit for error-reporting bank feature 8.
+    - name: EN9
+      bit: 9
+      description: Error-source enable bit for error-reporting bank feature 9.
+    - name: EN10
+      bit: 10
+      description: Error-source enable bit for error-reporting bank feature 10.
+    - name: EN11
+      bit: 11
+      description: Error-source enable bit for error-reporting bank feature 11.
+    - name: EN12
+      bit: 12
+      description: Error-source enable bit for error-reporting bank feature 12.
+    - name: EN13
+      bit: 13
+      description: Error-source enable bit for error-reporting bank feature 13.
+    - name: EN14
+      bit: 14
+      description: Error-source enable bit for error-reporting bank feature 14.
+    - name: EN15
+      bit: 15
+      description: Error-source enable bit for error-reporting bank feature 15.
+    - name: EN16
+      bit: 16
+      description: Error-source enable bit for error-reporting bank feature 16.
+    - name: EN17
+      bit: 17
+      description: Error-source enable bit for error-reporting bank feature 17.
+    - name: EN18
+      bit: 18
+      description: Error-source enable bit for error-reporting bank feature 18.
+    - name: EN19
+      bit: 19
+      description: Error-source enable bit for error-reporting bank feature 19.
+    - name: EN20
+      bit: 20
+      description: Error-source enable bit for error-reporting bank feature 20.
+    - name: EN21
+      bit: 21
+      description: Error-source enable bit for error-reporting bank feature 21.
+    - name: EN22
+      bit: 22
+      description: Error-source enable bit for error-reporting bank feature 22.
+    - name: EN23
+      bit: 23
+      description: Error-source enable bit for error-reporting bank feature 23.
+    - name: EN24
+      bit: 24
+      description: Error-source enable bit for error-reporting bank feature 24.
+    - name: EN25
+      bit: 25
+      description: Error-source enable bit for error-reporting bank feature 25.
+    - name: EN26
+      bit: 26
+      description: Error-source enable bit for error-reporting bank feature 26.
+    - name: EN27
+      bit: 27
+      description: Error-source enable bit for error-reporting bank feature 27.
+    - name: EN28
+      bit: 28
+      description: Error-source enable bit for error-reporting bank feature 28.
+    - name: EN29
+      bit: 29
+      description: Error-source enable bit for error-reporting bank feature 29.
+    - name: EN30
+      bit: 30
+      description: Error-source enable bit for error-reporting bank feature 30.
+    - name: EN31
+      bit: 31
+      description: Error-source enable bit for error-reporting bank feature 31.
+    - name: EN32
+      bit: 32
+      description: Error-source enable bit for error-reporting bank feature 32.
+    - name: EN33
+      bit: 33
+      description: Error-source enable bit for error-reporting bank feature 33.
+    - name: EN34
+      bit: 34
+      description: Error-source enable bit for error-reporting bank feature 34.
+    - name: EN35
+      bit: 35
+      description: Error-source enable bit for error-reporting bank feature 35.
+    - name: EN36
+      bit: 36
+      description: Error-source enable bit for error-reporting bank feature 36.
+    - name: EN37
+      bit: 37
+      description: Error-source enable bit for error-reporting bank feature 37.
+    - name: EN38
+      bit: 38
+      description: Error-source enable bit for error-reporting bank feature 38.
+    - name: EN39
+      bit: 39
+      description: Error-source enable bit for error-reporting bank feature 39.
+    - name: EN40
+      bit: 40
+      description: Error-source enable bit for error-reporting bank feature 40.
+    - name: EN41
+      bit: 41
+      description: Error-source enable bit for error-reporting bank feature 41.
+    - name: EN42
+      bit: 42
+      description: Error-source enable bit for error-reporting bank feature 42.
+    - name: EN43
+      bit: 43
+      description: Error-source enable bit for error-reporting bank feature 43.
+    - name: EN44
+      bit: 44
+      description: Error-source enable bit for error-reporting bank feature 44.
+    - name: EN45
+      bit: 45
+      description: Error-source enable bit for error-reporting bank feature 45.
+    - name: EN46
+      bit: 46
+      description: Error-source enable bit for error-reporting bank feature 46.
+    - name: EN47
+      bit: 47
+      description: Error-source enable bit for error-reporting bank feature 47.
+    - name: EN48
+      bit: 48
+      description: Error-source enable bit for error-reporting bank feature 48.
+    - name: EN49
+      bit: 49
+      description: Error-source enable bit for error-reporting bank feature 49.
+    - name: EN50
+      bit: 50
+      description: Error-source enable bit for error-reporting bank feature 50.
+    - name: EN51
+      bit: 51
+      description: Error-source enable bit for error-reporting bank feature 51.
+    - name: EN52
+      bit: 52
+      description: Error-source enable bit for error-reporting bank feature 52.
+    - name: EN53
+      bit: 53
+      description: Error-source enable bit for error-reporting bank feature 53.
+    - name: EN54
+      bit: 54
+      description: Error-source enable bit for error-reporting bank feature 54.
+    - name: EN55
+      bit: 55
+      description: Error-source enable bit for error-reporting bank feature 55.
+    - name: EN56
+      bit: 56
+      description: Error-source enable bit for error-reporting bank feature 56.
+    - name: EN57
+      bit: 57
+      description: Error-source enable bit for error-reporting bank feature 57.
+    - name: EN58
+      bit: 58
+      description: Error-source enable bit for error-reporting bank feature 58.
+    - name: EN59
+      bit: 59
+      description: Error-source enable bit for error-reporting bank feature 59.
+    - name: EN60
+      bit: 60
+      description: Error-source enable bit for error-reporting bank feature 60.
+    - name: EN61
+      bit: 61
+      description: Error-source enable bit for error-reporting bank feature 61.
+    - name: EN62
+      bit: 62
+      description: Error-source enable bit for error-reporting bank feature 62.
+    - name: EN63
+      bit: 63
+      description: Error-source enable bit for error-reporting bank feature 63.
+  - name: MCA_STATUS
+    type: bitfield
+    size: 64
+    description: Machine-Check Status Register (MCi_STATUS; MSR 0401h+4i legacy, C000_2001h+10h*i MCAX). Hardware writes error information and sets VAL=1. System software can only clear bits to 0 (R/W*).
+    reference: Vol2[pp. 375-377]
+    fields:
+    - name: MCA_ERROR_CODE
+      bit: 0-15
+      description: 'MCA Error Code. Encodes information about the error: transaction type, memory-hierarchy level, request type, and related information. Format is implementation-specific; see BKDG/PPR.'
+      access: R/W
+    - name: EXTENDED_ERROR_CODE
+      bit: 16-31
+      description: Model-Specific Extended Error Code. Model-specific information about the error.
+      access: R/W
+    - name: IMPLEMENTATION_SPECIFIC_32_42
+      bit: 32-42
+      description: Implementation-specific error information.
+      access: R/W
+    - name: POISON
+      bit: 43
+      description: Poison. 1=uncorrected error condition reported is due to attempted use of data previously detected as in error (known-bad).
+      access: R/W
+    - name: DEFERRED
+      bit: 44
+      description: 'Deferred error. 1=hardware determined the logged error has not affected execution of any instruction stream; no #MC is signaled until the error impacts a thread.'
+      access: R/W
+    - name: IMPLEMENTATION_SPECIFIC_45_52
+      bit: 45-52
+      description: Implementation-specific error information.
+      access: R/W
+    - name: SYNDV
+      bit: 53
+      description: Syndrome Register Valid. 1=contents of the corresponding syndrome register (MCA_SYND) are valid.
+      access: R/W
+    - name: PHYSADDRV
+      bit: 54
+      description: Error-Address Register Physical Address Valid. 1 with ADDRV=1 indicates MCi_ADDR contains a system physical address.
+      access: R/W
+    - name: TCC
+      bit: 55
+      description: Task-Context Corrupt. 1=hardware context of the process thread may be corrupted; meaningful only when PCC=0.
+      access: R/W
+    - name: IMPLEMENTATION_SPECIFIC_56
+      bit: 56
+      description: Implementation-specific error information.
+      access: R/W
+    - name: PCC
+      bit: 57
+      description: Processor-Context Corrupt. 1=processor state is likely corrupt due to an uncorrected error; processor clears RIPV and EIPV in MCG_STATUS.
+      access: R/W
+    - name: ADDRV
+      bit: 58
+      description: Error-Address Register Valid. 1=contents of MCi_ADDR are valid.
+      access: R/W
+    - name: MISCV
+      bit: 59
+      description: Miscellaneous-Error Register Valid. 1=additional error information is saved in MCi_MISC0.
+      access: R/W
+    - name: EN
+      bit: 60
+      description: 'Error Condition Enabled. 1=error condition is enabled in the corresponding MCi_CTL; errors disabled by MCi_CTL do not cause #MC.'
+      access: R/W
+    - name: UC
+      bit: 61
+      description: Uncorrected Error. 1=logged error is uncorrected; when 0, Deferred selects corrected (clear) or deferred (set).
+      access: R/W
+    - name: OVER
+      bit: 62
+      description: Status Register Overflow. Set by hardware when VAL is already 1 as new error information is written.
+      access: R/W
+    - name: VAL
+      bit: 63
+      description: Valid. Set by hardware when MCi_STATUS contents are valid; software clears it after reading.
+      access: R/W
+  - name: MCA_ADDR
+    type: bitfield
+    size: 64
+    description: Machine-Check Address Register (MCi_ADDR; MSR 0402h+4i legacy, C000_2002h+10h*i MCAX). Reports the address or location associated with the logged error.
+    reference: Vol2[p. 377]
+    fields:
+    - name: ADDRESS
+      bit: 0-63
+      description: Error address or location associated with the logged error; may hold a virtual (linear) address, a physical address, or an internal physical location. Valid only if MCi_STATUS[ADDRV]=1.
+      access: R/W
+  - name: MCA_MISC0
+    type: bitfield
+    size: 64
+    description: Machine-Check Miscellaneous-Error Information Register 0 (MCi_MISC0; MSR 0403h+4i legacy, C000_2003h+10h*i MCAX). Format shown when used as an error-thresholding register. Always contains VAL at bit 63 and BLKP at bits 31:24.
+    reference: Vol2[p. 379]
+    fields:
+    - name: BLKP
+      bit: 24-31
+      description: Block pointer for additional MISC registers. Valid when VAL=1. Non-zero indicates presence of additional MCi_MISC registers.
+      access: R
+    - name: ERRCT
+      bit: 32-47
+      description: Error Counter. Implementation-dependent threshold counter; increments when errors are logged and does not roll over. Maintained through warm reset.
+      access: R/W
+    - name: OF
+      bit: 48
+      description: Overflow. Set by hardware when the error counter reaches its maximum implementation-supported value (threshold level). Maintained through warm reset.
+      access: R/W
+    - name: INTT
+      bit: 49-50
+      description: Interrupt Type. 00b=no interrupt, 01b=APIC-based interrupt, 10b/11b=Reserved.
+      access: R/W
+    - name: CNTE
+      bit: 51
+      description: Counter Enable. 1=counting of implementation-dependent errors is enabled.
+      access: R/W
+    - name: LVTOFF
+      bit: 52-55
+      description: LVT Offset. Address of the APIC LVT entry used to deliver the threshold counter interrupt; aliased to MCA_INTR_CFG[ThresholdLvtOffset].
+      access: R/W
+    - name: INTP
+      bit: 60
+      description: Thresholding Interrupt Supported. 1=reporting of threshold overflow via interrupt is supported; interrupt type is determined by INTT.
+      access: R
+    - name: LKD
+      bit: 61
+      description: Locked. 1=threshold counter is not available for OS use; writes to bits 60:0 are ignored without fault. Write-enabled by HWCR[MCSTATUSWrEn].
+      access: R/W
+    - name: CNTP
+      bit: 62
+      description: Counter Present. 1=threshold counter is present.
+      access: R
+    - name: VAL
+      bit: 63
+      description: Valid. 1=CNTP and BLKP fields in this register are valid.
+      access: R
+  - name: MCA_MISC1
+    type: bitfield
+    size: 64
+    description: Machine-Check Miscellaneous-Error Information Register 1 (MCA_MISC1; MSR C000_2001h+10h*i MCAX). Format is the same as MCA_MISC0.
+    reference: Vol2[pp. 385, 379]
+    fields:
+    - name: BLKP
+      bit: 24-31
+      description: Block pointer for additional MISC registers. Valid when VAL=1. Non-zero indicates presence of additional MCi_MISC registers.
+      access: R
+    - name: ERRCT
+      bit: 32-47
+      description: Error Counter. Implementation-dependent threshold counter; increments when errors are logged and does not roll over. Maintained through warm reset.
+      access: R/W
+    - name: OF
+      bit: 48
+      description: Overflow. Set by hardware when the error counter reaches its maximum implementation-supported value (threshold level). Maintained through warm reset.
+      access: R/W
+    - name: INTT
+      bit: 49-50
+      description: Interrupt Type. 00b=no interrupt, 01b=APIC-based interrupt, 10b/11b=Reserved.
+      access: R/W
+    - name: CNTE
+      bit: 51
+      description: Counter Enable. 1=counting of implementation-dependent errors is enabled.
+      access: R/W
+    - name: LVTOFF
+      bit: 52-55
+      description: LVT Offset. Address of the APIC LVT entry used to deliver the threshold counter interrupt; aliased to MCA_INTR_CFG[ThresholdLvtOffset].
+      access: R/W
+    - name: INTP
+      bit: 60
+      description: Thresholding Interrupt Supported. 1=reporting of threshold overflow via interrupt is supported; interrupt type is determined by INTT.
+      access: R
+    - name: LKD
+      bit: 61
+      description: Locked. 1=threshold counter is not available for OS use; writes to bits 60:0 are ignored without fault. Write-enabled by HWCR[MCSTATUSWrEn].
+      access: R/W
+    - name: CNTP
+      bit: 62
+      description: Counter Present. 1=threshold counter is present.
+      access: R
+    - name: VAL
+      bit: 63
+      description: Valid. 1=CNTP and BLKP fields in this register are valid.
+      access: R
+  - name: MCA_MISC2
+    type: bitfield
+    size: 64
+    description: Machine-Check Miscellaneous-Error Information Register 2 (MCA_MISC2; MSR C000_2002h+10h*i MCAX). Format is the same as MCA_MISC0.
+    reference: Vol2[pp. 385, 379]
+    fields:
+    - name: BLKP
+      bit: 24-31
+      description: Block pointer for additional MISC registers. Valid when VAL=1. Non-zero indicates presence of additional MCi_MISC registers.
+      access: R
+    - name: ERRCT
+      bit: 32-47
+      description: Error Counter. Implementation-dependent threshold counter; increments when errors are logged and does not roll over. Maintained through warm reset.
+      access: R/W
+    - name: OF
+      bit: 48
+      description: Overflow. Set by hardware when the error counter reaches its maximum implementation-supported value (threshold level). Maintained through warm reset.
+      access: R/W
+    - name: INTT
+      bit: 49-50
+      description: Interrupt Type. 00b=no interrupt, 01b=APIC-based interrupt, 10b/11b=Reserved.
+      access: R/W
+    - name: CNTE
+      bit: 51
+      description: Counter Enable. 1=counting of implementation-dependent errors is enabled.
+      access: R/W
+    - name: LVTOFF
+      bit: 52-55
+      description: LVT Offset. Address of the APIC LVT entry used to deliver the threshold counter interrupt; aliased to MCA_INTR_CFG[ThresholdLvtOffset].
+      access: R/W
+    - name: INTP
+      bit: 60
+      description: Thresholding Interrupt Supported. 1=reporting of threshold overflow via interrupt is supported; interrupt type is determined by INTT.
+      access: R
+    - name: LKD
+      bit: 61
+      description: Locked. 1=threshold counter is not available for OS use; writes to bits 60:0 are ignored without fault. Write-enabled by HWCR[MCSTATUSWrEn].
+      access: R/W
+    - name: CNTP
+      bit: 62
+      description: Counter Present. 1=threshold counter is present.
+      access: R
+    - name: VAL
+      bit: 63
+      description: Valid. 1=CNTP and BLKP fields in this register are valid.
+      access: R
+  - name: MCA_MISC3
+    type: bitfield
+    size: 64
+    description: Machine-Check Miscellaneous-Error Information Register 3 (MCA_MISC3; MSR C000_2003h+10h*i MCAX). Format is the same as MCA_MISC0.
+    reference: Vol2[pp. 385, 379]
+    fields:
+    - name: BLKP
+      bit: 24-31
+      description: Block pointer for additional MISC registers. Valid when VAL=1. Non-zero indicates presence of additional MCi_MISC registers.
+      access: R
+    - name: ERRCT
+      bit: 32-47
+      description: Error Counter. Implementation-dependent threshold counter; increments when errors are logged and does not roll over. Maintained through warm reset.
+      access: R/W
+    - name: OF
+      bit: 48
+      description: Overflow. Set by hardware when the error counter reaches its maximum implementation-supported value (threshold level). Maintained through warm reset.
+      access: R/W
+    - name: INTT
+      bit: 49-50
+      description: Interrupt Type. 00b=no interrupt, 01b=APIC-based interrupt, 10b/11b=Reserved.
+      access: R/W
+    - name: CNTE
+      bit: 51
+      description: Counter Enable. 1=counting of implementation-dependent errors is enabled.
+      access: R/W
+    - name: LVTOFF
+      bit: 52-55
+      description: LVT Offset. Address of the APIC LVT entry used to deliver the threshold counter interrupt; aliased to MCA_INTR_CFG[ThresholdLvtOffset].
+      access: R/W
+    - name: INTP
+      bit: 60
+      description: Thresholding Interrupt Supported. 1=reporting of threshold overflow via interrupt is supported; interrupt type is determined by INTT.
+      access: R
+    - name: LKD
+      bit: 61
+      description: Locked. 1=threshold counter is not available for OS use; writes to bits 60:0 are ignored without fault. Write-enabled by HWCR[MCSTATUSWrEn].
+      access: R/W
+    - name: CNTP
+      bit: 62
+      description: Counter Present. 1=threshold counter is present.
+      access: R
+    - name: VAL
+      bit: 63
+      description: Valid. 1=CNTP and BLKP fields in this register are valid.
+      access: R
+  - name: MCA_MISC4
+    type: bitfield
+    size: 64
+    description: Machine-Check Miscellaneous-Error Information Register 4 (MCA_MISC4; MSR C000_2004h+10h*i MCAX). Format is the same as MCA_MISC0.
+    reference: Vol2[pp. 385, 379]
+    fields:
+    - name: BLKP
+      bit: 24-31
+      description: Block pointer for additional MISC registers. Valid when VAL=1. Non-zero indicates presence of additional MCi_MISC registers.
+      access: R
+    - name: ERRCT
+      bit: 32-47
+      description: Error Counter. Implementation-dependent threshold counter; increments when errors are logged and does not roll over. Maintained through warm reset.
+      access: R/W
+    - name: OF
+      bit: 48
+      description: Overflow. Set by hardware when the error counter reaches its maximum implementation-supported value (threshold level). Maintained through warm reset.
+      access: R/W
+    - name: INTT
+      bit: 49-50
+      description: Interrupt Type. 00b=no interrupt, 01b=APIC-based interrupt, 10b/11b=Reserved.
+      access: R/W
+    - name: CNTE
+      bit: 51
+      description: Counter Enable. 1=counting of implementation-dependent errors is enabled.
+      access: R/W
+    - name: LVTOFF
+      bit: 52-55
+      description: LVT Offset. Address of the APIC LVT entry used to deliver the threshold counter interrupt; aliased to MCA_INTR_CFG[ThresholdLvtOffset].
+      access: R/W
+    - name: INTP
+      bit: 60
+      description: Thresholding Interrupt Supported. 1=reporting of threshold overflow via interrupt is supported; interrupt type is determined by INTT.
+      access: R
+    - name: LKD
+      bit: 61
+      description: Locked. 1=threshold counter is not available for OS use; writes to bits 60:0 are ignored without fault. Write-enabled by HWCR[MCSTATUSWrEn].
+      access: R/W
+    - name: CNTP
+      bit: 62
+      description: Counter Present. 1=threshold counter is present.
+      access: R
+    - name: VAL
+      bit: 63
+      description: Valid. 1=CNTP and BLKP fields in this register are valid.
+      access: R
+  - name: MCA_CONFIG
+    type: bitfield
+    size: 64
+    description: MCA Configuration Register (MCA_CONFIG; MSR C000_2004h+10h*i MCAX). Holds configuration and capability information for the MCA bank.
+    reference: Vol2[pp. 381-383]
+    fields:
+    - name: MCAX
+      bit: 0
+      description: MCAX Capable. Set by hardware if this MCA bank provides Machine Check Architecture Extensions.
+      access: R
+    - name: DEFERRED_LOGGING_SUPPORTED
+      bit: 2
+      description: Deferred Error Logging Supported. 1=MCA_CONFIG[LogDeferredEn] in this bank controls logging behavior for deferred errors.
+      access: R
+    - name: DEFERRED_INT_TYPE_SUPPORTED
+      bit: 5
+      description: Deferred Interrupt Type Supported. 1=MCA_CONFIG[DeferredIntType] controls the type of interrupt generated on a deferred error.
+      access: R
+    - name: FATAL_MASK_SUPPORTED
+      bit: 6
+      description: System fatal error event supported.
+      access: R
+    - name: DE_STAT_ERR_CODE_SUPPORTED
+      bit: 7
+      description: Deferred Error Status Error Code Supported. 1=MCA_DESTAT contains an MCA Error Code and Model-specific Extended Error Code.
+      access: R
+    - name: LSB_IN_STAT_SUPPORTED
+      bit: 8
+      description: Address LSB in MCA_STATUS Supported. 1=MCA_STATUS[29:24] and MCA_DESTAT[29:24] contain the least significant valid bit of the address logged in MCA_ADDR and MCA_DEADDR.
+      access: R
+    - name: FRU_TEXT_IN_MCA
+      bit: 9
+      description: MCA FruText Supported. 1=MCA_SYND1 and MCA_SYND2 contain an ASCII-formatted Field Replaceable Unit (FRU) identifier; 0=implementation-specific information.
+      access: R/W
+    - name: PHYS_ADDR_V_SUPPORTED
+      bit: 11
+      description: PHYSADDRV bits in MCA_STATUS and MCA_DESTAT are supported.
+      access: R
+    - name: MCAX_EN
+      bit: 32
+      description: MCAX Enable. 1=system software acknowledges support for the MCAX feature set; 0=not acknowledged and all uncorrected/fatal errors cause a system fatal event.
+      access: R/W
+    - name: LOG_DEFERRED_EN
+      bit: 34
+      description: Deferred Error Logging Enable. 0=log deferred errors only in MCA_DESTAT and MCA_DEADDR; 1=also log in MCA_STATUS and MCA_ADDR. Does not affect MCA_SYND or MCA_MISCx.
+      access: R/W
+    - name: DEFERRED_INT_TYPE
+      bit: 37-38
+      description: 'Deferred Error Interrupt Type. When MCA_CONFIG[McaxEn]=1, selects interrupt on deferred error: 00b=no interrupt, 01b=APIC-based, 10b=SMI, 11b=Reserved (see MCA_DEFERRED_INT_TYPE).'
+      access: R/W
+    - name: INT_EN
+      bit: 40
+      description: Interrupt Enable. 1 (with IntPresent=1) generates an interrupt on a corrected error to the vector configured in MCA_INTR_CFG[ThresholdLvtOffset]; 0=no interrupt for corrected errors.
+      access: R/W
+  - name: MCA_IPID
+    type: bitfield
+    size: 64
+    description: MCA IP Identification Register (MCA_IPID; MSR C000_2005h+10h*i MCAX). Identifies the specific bank type, hardware ID, and instance ID.
+    reference: Vol2[pp. 383-384]
+    fields:
+    - name: INSTANCE_ID
+      bit: 0-31
+      description: Instance identification for the MCA bank (low bits).
+      access: R/W
+    - name: HWID
+      bit: 32-43
+      description: MCA bank hardware identification.
+      access: R/W
+    - name: INSTANCE_ID_HI
+      bit: 44-47
+      description: High bits of the Instance identification for the MCA bank.
+      access: R/W
+    - name: MCA_TYPE
+      bit: 48-63
+      description: MCA bank type. Used with MCA_IPID[Hwid] to identify the MCA bank type; see PPR.
+      access: R/W
+  - name: MCA_SYND
+    type: bitfield
+    size: 64
+    description: MCA Syndrome Register (MCA_SYND; MSR C000_2006h+10h*i MCAX). Stores implementation-dependent syndrome information for the logged error.
+    reference: Vol2[p. 384]
+    fields:
+    - name: SYNDROME
+      bit: 0-63
+      description: Syndrome associated with the error logged in MCA_STATUS or MCA_DESTAT. Format and contents are implementation-dependent. Valid if MCA_STATUS[SYNDV]=1 or MCA_DESTAT[SYNDV]=1.
+      access: R/W
+  - name: MCA_DESTAT
+    type: bitfield
+    size: 64
+    description: MCA Deferred Error Status Register (MCA_DESTAT; MSR C000_2008h+10h*i MCAX). Holds status information for deferred errors so software sees them even if a later error of higher severity occurs.
+    reference: Vol2[pp. 384-385]
+    fields:
+    - name: MCA_ERROR_CODE
+      bit: 0-15
+      description: MCA Error Code for the error logged in MCA_DESTAT. Valid if MCA_CONFIG[DeStatErrCodeSupported]=1, else Reserved.
+      access: R/W
+    - name: EXTENDED_ERROR_CODE
+      bit: 16-31
+      description: Model-Specific Extended Error Code. Model-specific error information; valid if MCA_CONFIG[DeStatErrCodeSupported]=1, else Reserved.
+      access: R/W
+    - name: MODEL_DEPENDENT_32_43
+      bit: 32-43
+      description: Model Dependent.
+      access: R/W
+    - name: DEFERRED
+      bit: 44
+      description: Deferred. Indicates the logged error is a deferred error.
+      access: R/W
+    - name: MODEL_DEPENDENT_45_52
+      bit: 45-52
+      description: Model Dependent.
+      access: R/W
+    - name: SYNDV
+      bit: 53
+      description: Syndrome Valid. MCA_SYND contains error syndrome information associated with this deferred error.
+      access: R/W
+    - name: PHYSADDRV
+      bit: 54
+      description: A system physical address is contained in MCA_DEADDR.
+      access: R/W
+    - name: MODEL_DEPENDENT_55_57
+      bit: 55-57
+      description: Model Dependent (Figure 9-12 shows bits 57:55; field table lists 57:56 and omits bit 55).
+      access: R/W
+    - name: ADDRV
+      bit: 58
+      description: An address is contained in MCA_DEADDR.
+      access: R/W
+    - name: MODEL_DEPENDENT_59_61
+      bit: 59-61
+      description: Model Dependent.
+      access: R/W
+    - name: OVERFLOW
+      bit: 62
+      description: Overflow. One or more deferred errors was not logged.
+      access: R/W
+    - name: VALID
+      bit: 63
+      description: Valid. A valid deferred error is contained in this register.
+      access: R/W
+  - name: MCA_DEADDR
+    type: bitfield
+    size: 64
+    description: MCA Deferred Error Address Register (MCA_DEADDR; MSR C000_2009h+10h*i MCAX). Format is the same as MCA_ADDR.
+    reference: Vol2[p. 385]
+    fields:
+    - name: ADDRESS
+      bit: 0-63
+      description: Address associated with the error logged in MCA_DESTAT. Meaningful only if MCA_DESTAT[VALID]=1 and MCA_DESTAT[ADDRV]=1.
+      access: R/W
+  - name: MCA_SYND1
+    type: bitfield
+    size: 64
+    description: MCA Syndrome Register 1 (MCA_SYND1; MSR C000_200Eh+10h*i MCAX). Same purpose and validity rules as MCA_SYND.
+    reference: Vol2[p. 385]
+    fields:
+    - name: SYNDROME
+      bit: 0-63
+      description: Error information associated with MCA_STATUS or MCA_DESTAT; format is implementation-dependent (or ASCII FRU identifier when MCA_CONFIG[FruTextInMca]=1). Valid if MCA_STATUS[SYNDV]=1 or MCA_DESTAT[SYNDV]=1.
+      access: R/W
+  - name: MCA_SYND2
+    type: bitfield
+    size: 64
+    description: MCA Syndrome Register 2 (MCA_SYND2; MSR C000_200Fh+10h*i MCAX). Same purpose and validity rules as MCA_SYND.
+    reference: Vol2[p. 385]
+    fields:
+    - name: SYNDROME
+      bit: 0-63
+      description: Error information associated with MCA_STATUS or MCA_DESTAT; format is implementation-dependent (or ASCII FRU identifier when MCA_CONFIG[FruTextInMca]=1). Valid if MCA_STATUS[SYNDV]=1 or MCA_DESTAT[SYNDV]=1.
+      access: R/W
+  - name: MCA_ERROR_TYPE
+    type: enum
+    description: Machine-check error classes. Hardware classifies errors as corrected, uncorrected, or deferred. MCA_STATUS[UC]=1 identifies uncorrected errors; with UC=0, MCA_STATUS[Deferred] distinguishes corrected (0) from deferred (1).
+    reference: Vol2[pp. 364, 377]
+    fields:
+    - value: 0
+      name: CORRECTED
+      description: 'Error corrected by hardware; no #MC exception is generated.'
+    - value: 1
+      name: DEFERRED
+      description: Error not corrected but with no immediate impact on architectural state or any executing thread; logged and monitored, escalated to uncorrected when it would impact execution.
+    - value: 2
+      name: UNCORRECTED
+      description: 'Error that cannot be corrected; may be reported via #MC if reporting is enabled.'
+  - name: MCA_DEFERRED_INT_TYPE
+    type: enum
+    description: MCA_CONFIG[DeferredIntType] encoding for the type of interrupt generated on a deferred error.
+    reference: Vol2[p. 382]
+    fields:
+    - value: 0
+      name: MCA_DEFERRED_INT_TYPE_NO_INTERRUPT
+      description: No interrupt.
+    - value: 1
+      name: MCA_DEFERRED_INT_TYPE_APIC
+      description: APIC-based interrupt.
+    - value: 2
+      name: MCA_DEFERRED_INT_TYPE_SMI
+      description: System Management Interrupt (SMI).
+    - value: 3
+      name: MCA_DEFERRED_INT_TYPE_RESERVED
+      description: Reserved.
+  - name: MCA_MISC_INTERRUPT_TYPE
+    type: enum
+    description: MCA_MISC0[INTT] encoding for the type of interrupt signaled when the threshold overflow bit changes from 0 to 1.
+    reference: Vol2[p. 380]
+    fields:
+    - value: 0
+      name: MCA_MISC_INTERRUPT_TYPE_NO_INTERRUPT
+      description: No interrupt.
+    - value: 1
+      name: MCA_MISC_INTERRUPT_TYPE_APIC
+      description: APIC-based interrupt.
+    - value: 2
+      name: MCA_MISC_INTERRUPT_TYPE_RESERVED_2
+      description: Reserved.
+    - value: 3
+      name: MCA_MISC_INTERRUPT_TYPE_RESERVED_3
+      description: Reserved.
+  - name: CPU_WATCHDOG_TIMER_TIME_BASE
+    type: enum
+    description: CPU_WATCHDOG_TIMER[TB] time-base encodings (Table 9-1).
+    reference: Vol2[p. 371]
+    fields:
+    - value: 0
+      name: CPU_WATCHDOG_TIMER_TIME_BASE_ONE_MILLISECOND
+      description: 1 millisecond.
+    - value: 1
+      name: CPU_WATCHDOG_TIMER_TIME_BASE_ONE_MICROSECOND
+      description: 1 microsecond.
+    - value: 2
+      name: CPU_WATCHDOG_TIMER_TIME_BASE_RESERVED_2
+      description: Reserved.
+    - value: 3
+      name: CPU_WATCHDOG_TIMER_TIME_BASE_RESERVED_3
+      description: Reserved.
+  - name: CPU_WATCHDOG_TIMER_COUNT_SELECT
+    type: enum
+    description: CPU_WATCHDOG_TIMER[CS] count-select encodings (Table 9-2). Time period is the selected value multiplied by the time base.
+    reference: Vol2[pp. 371-372]
+    fields:
+    - value: 0
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_4095
+      description: '4095'
+    - value: 1
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_2047
+      description: '2047'
+    - value: 2
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_1023
+      description: '1023'
+    - value: 3
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_511
+      description: '511'
+    - value: 4
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_255
+      description: '255'
+    - value: 5
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_127
+      description: '127'
+    - value: 6
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_63
+      description: '63'
+    - value: 7
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_31
+      description: '31'
+    - value: 8
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_8191
+      description: '8191'
+    - value: 9
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_COUNT_16383
+      description: '16383'
+    - value: 10
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_RESERVED_10
+      description: Reserved.
+    - value: 11
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_RESERVED_11
+      description: Reserved.
+    - value: 12
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_RESERVED_12
+      description: Reserved.
+    - value: 13
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_RESERVED_13
+      description: Reserved.
+    - value: 14
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_RESERVED_14
+      description: Reserved.
+    - value: 15
+      name: CPU_WATCHDOG_TIMER_COUNT_SELECT_RESERVED_15
+      description: Reserved.

@@ -1,0 +1,61 @@
+- name: INSERTPS
+  type: instruction
+  short_description: Insert Packed Single-Precision Floating-Point
+  description: 'Copies a selected single-precision floating-point value from a source operand to a selected location in a destination register and optionally clears selected elements of the destination. The legacy and extended forms of the instruction treat the remaining elements of the destination in different ways. Selections are specified by three fields of an immediate 8-bit operand: COUNT_S COUNT_D ZMASK COUNT_S - The binary value of the field specifies a 32-bit element of a source register, counting upward from the low-order doubleword. COUNT_S is used only for register source; when the source is a memory operand, COUNT_S = 0. COUNT_D - The binary value of the field specifies a 32-bit destination element, counting upward from the low-order doubleword. ZMASK - Set a bit to clear a 32-bit element of the destination. There are legacy and extended forms of the instruction: INSERTPS The source operand is an XMM register or a 32-bit memory location. The destination is an XMM register. Bits
+    above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. When the source operand is a register, the instruction copies the 32-bit element of the source specified by Count_S to the location in the destination specified by Count_D, and clears destination elements as specified by ZMask. Elements of the destination that are not cleared are not affected. When the source operand is a memory location, the instruction copies a 32-bit value from memory, to the location in the destination specified by Count_D, and clears destination elements as specified by ZMask. Elements of the destination that are not cleared are not affected. VINSERTPS The extended form of the instruction has a 128-bit encoding only. The first source operand is an XMM register. The second source operand is an XMM register or a 32-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. When the second
+    source operand is a register, the instruction copies the 32-bit element of the source specified by Count_S to the location in the destination specified by Count_D. The other elements of the destination are either copied from the first source operand or cleared as specified by ZMask. When the second source operand is a memory location, the instruction copies a 32-bit value from the source to the location in the destination specified by Count_D. The other elements of the destination are either copied from the first source operand or cleared as specified by ZMask. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: INSERTPS xmm1, xmm2/mem32, imm8
+    opcode: 66 0F 3A 21 /r ib
+    description: Insert a selected single-precision floating- point value from xmm2 or from mem32 at a selected location in xmm1 and clear selected elements of xmm1. Selections specified by imm8.
+    volume: 4
+    page: 246
+  support:
+  - form: INSERTPS
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VINSERTPS
+  sources:
+  - volume: 4
+    pages:
+    - 246
+    - 247
+    - 248
+    title: INSERTPS VINSERTPS
+  reference: Vol4[pp. 246-248]
+  related: (V)EXTRACTPS

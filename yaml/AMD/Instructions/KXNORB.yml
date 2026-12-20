@@ -1,0 +1,19 @@
+- name: KXNORB
+  type: instruction
+  short_description: XNOR Mask Register Byte
+  description: Performs a bitwise exclusive NOR (X-NOR) of the low byte value in the source mask register and write the results to the low byte of the destination register. Bits above the low byte are set to zero.
+  forms:
+  - mnemonic: KXNORB k1, k2, k3
+    opcode: C4 RXB.1 0.vvvv.1.01 46 /r
+    volume: 4
+    page: 294
+  support:
+  - form: VEX KXNORB
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 294
+    title: KXNORB
+  reference: Vol4[p. 294]
+  related: KXNORQ, KXNORD, KXNORW

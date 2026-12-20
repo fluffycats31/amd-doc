@@ -1,0 +1,31 @@
+- name: VPSHRDVQ
+  type: instruction
+  short_description: Variable Shift Right 2 Quadwords
+  description: 'For each quadword in the data, create an octword from the corresponding source 1 quadword in [127:64] and corresponding source 2 quadword in [63:0], shift the octword right by the number of bits indicated by the lowest 6 bits of the corresponding source 3 quadword, and extract the quadword from the octword [63:0] to create the quadword result. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register. The third source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register. The third source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a
+    broadcast 64-bit memory location. The first source register is also the destination. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register. The third source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The first source register is also the destination. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSHRDVQ xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.b.V'.aaa 73 /r
+    volume: 4
+    page: 1669
+  - mnemonic: VPSHRDVQ ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.b.V'.aaa 73 /r
+    volume: 4
+    page: 1669
+  - mnemonic: VPSHRDVQ zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.b.V'.aaa 73 /r
+    volume: 4
+    page: 1669
+  support:
+  - form: EVEX VPSHRDVQ 128-bit EVEX VPSHRDVQ 256-bit
+    subset: AVX512 VBMI2, AVX512VL
+  - form: EVEX VPSHRDVQ 512-bit
+    subset: AVX512 VBMI2
+  sources:
+  - volume: 4
+    pages:
+    - 1669
+    - 1670
+    title: VPSHRDVQ
+  reference: Vol4[pp. 1669-1670]
+  related: VPSHRDVD, VPSHRDVW, VPSHRDQ, VPSHLDVQ

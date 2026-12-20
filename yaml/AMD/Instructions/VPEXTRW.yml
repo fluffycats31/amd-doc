@@ -1,0 +1,73 @@
+- name: VPEXTRW
+  type: instruction
+  short_description: Extract Packed Word
+  description: 'Extracts a word from a source register and writes it to a 16-bit memory location or to the low-order word of a general-purpose register, with zero-extension to 32 or 64 bits. Bits [3:0] of an immediate byte operand select the word to be extracted: Value of imm8 [2:0] Source Bits Extracted [15:0] [31:16] [47:32 [63:48] [79:64] [95:80] [111:96] [127:112] There are legacy and extended forms of the instruction: PEXTRW The legacy form of the instruction has SSE2 and SSE4.1 encodings. The source operand is an XMM register and the destination is the low-order word of a general-purpose register. The extracted word is zero-extended to 32 or 64 bits. The source operand is an XMM register and the destination is an 16-bit memory location or the low-order word of a general-purpose register. When the destination is a general-purpose register, the extracted word is zero-extended to 32 or 64 bits. VPEXTRW The extended form of the instruction has two 128-bit encodings that correspond to the
+    two legacy encodings. The source operand is an XMM register and the destination is the low-order word of a general-purpose register. The extracted word is zero-extended to 32 or 64 bits. The source operand is an XMM register and the destination is an 16-bit memory location or the low-order word of a general-purpose register. When the destination is a general-purpose register, the extracted word is zero-extended to 32 or 64 bits. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPEXTRW reg, xmm, imm8
+    opcode: C4 RXB.01 X.1111.0.01 C5 /r ib
+    volume: 4
+    page: 538
+  - mnemonic: VPEXTRW reg/mem16, xmm, imm8
+    opcode: C4 RXB.03 X.1111.0.01 15 /r ib
+    volume: 4
+    page: 538
+  - mnemonic: VPEXTRW reg32/mem16, xmm2, imm8
+    opcode: 62 RXBR'.3 x.1111.01 0.00.0.1.000 15 /r ib
+    volume: 4
+    page: 538
+  - mnemonic: VPEXTRW reg32, xmm2, imm8
+    opcode: 62 RXBR'.1 x.1111.01 0.00.0.1.000 C5 /r ib
+    volume: 4
+    page: 538
+  support:
+  - form: VEX VPEXTRW
+    subset: AVX
+  - form: EVEX VPEXTRW
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - PEXTRW
+  sources:
+  - volume: 4
+    pages:
+    - 538
+    - 539
+    - 540
+    title: PEXTRW VPEXTRW
+  reference: Vol4[pp. 538-540]
+  related: (V)PEXTRB, (V)PEXTRD, (V)PEXTRQ, (V)PINSRB, (V)PINSRD, (V)PINSRW, (V)PINSRQ

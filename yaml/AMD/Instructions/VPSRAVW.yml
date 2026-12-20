@@ -1,0 +1,31 @@
+- name: VPSRAVW
+  type: instruction
+  short_description: Variable Shift Right Arithmetic Words
+  description: 'Performs a right arithmetic shift of each signed 16-bit integer in the first source operand by a count specified in the corresponding word of a second source operand and writes the shifted values to the destination. The second source operand is treated as an array of unsigned 16-bit integers. Each integer specifies the shift count of the corresponding word of the first source operand. Each word is shifted independently. A copy of the sign bit is shifted into the most-significant bit of the element on each right-shift. Low order bits shifted out of each element are discarded. If a word contains a positive integer and the shift count is greater than 15, that word is cleared in the destination. If a word contains a negative integer and the shift count is greater than 15, that doubleword is set to -1 in the destination. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register
+    or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSRAVW xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.0.V'.aaa 11 /r
+    volume: 4
+    page: 1689
+  - mnemonic: VPSRAVW ymm1 {k}{z}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.2 1.vvvv.01 11 /r z.01.0.V'.aaa
+    volume: 4
+    page: 1689
+  - mnemonic: VPSRAVW zmm1 {k}{z}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.0.V'.aaa 11 /r
+    volume: 4
+    page: 1689
+  support:
+  - form: EVEX VPSRAVW 128-bit EVEX VPSRAVW 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPSRAVW 512-bit
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 1689
+    - 1690
+    title: VPSRAVW
+  reference: Vol4[pp. 1689-1690]
+  related: VPSRAVD, VPSRAVQ, VPSRAW, VPSRLVW

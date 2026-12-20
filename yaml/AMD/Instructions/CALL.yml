@@ -1,0 +1,131 @@
+- name: CALL
+  type: instruction
+  short_description: Near Procedure Call
+  description: Pushes the offset of the next instruction onto the stack and branches to the target address, which contains the first instruction of the called procedure. The target operand can specify a register, a memory location, or a label. A procedure accessed by a near CALL is located in the same code segment as the CALL instruction. If the CALL target is specified by a register or memory location, then a 16-, 32-, or 64-bit rIP is read from the operand, depending on the operand size. A 16-or 32-bit rIP is zero-extended to 64 bits. If the CALL target is specified by a displacement, the signed displacement is added to the rIP (of the following instruction), and the result is truncated to 16, 32, or 64 bits, depending on the operand size. The signed displacement is 16 or 32 bits, depending on the operand size. In all cases, the rIP of the instruction after the CALL is pushed on the stack, and the size of the stack push (16, 32, or 64 bits) depends on the operand size of the CALL instruction.
+    For near calls in 64-bit mode, the operand size defaults to 64 bits. The E8 opcode results in RIP = RIP + 32-bit signed displacement and the FF /2 opcode results in RIP = 64-bit offset from register or memory. No prefix is available to encode a 32-bit operand size in 64-bit mode. At the end of the called procedure, RET is used to return control to the instruction following the original CALL. When RET is executed, the rIP is popped off the stack, which returns control to the instruction after the CALL. See CALL (Far) for information on far calls-calls to procedures located outside of the current code segment. For details about control-flow instructions, see "Control Transfers" in APM Volume 1, and "Control-Transfer Privilege Checks" in APM Volume 2.
+  forms:
+  - mnemonic: CALL rel16off
+    opcode: E8 iw
+    description: Near call with the target specified by a 16-bit relative displacement.
+    volume: 3
+    page: 174
+  - mnemonic: CALL rel32off
+    opcode: E8 id
+    description: Near call with the target specified by a 32-bit relative displacement.
+    volume: 3
+    page: 174
+  - mnemonic: CALL reg/mem16
+    opcode: FF /2
+    description: Near call with the target specified by reg/mem16.
+    volume: 3
+    page: 174
+  - mnemonic: CALL reg/mem32
+    opcode: FF /2
+    description: Near call with the target specified by reg/mem32. (There is no prefix for encoding this in 64-bit mode.)
+    volume: 3
+    page: 174
+  - mnemonic: CALL reg/mem64
+    opcode: FF /2
+    description: Near call with the target specified by reg/mem64.
+    volume: 3
+    page: 174
+  - mnemonic: CALL FAR pntr16:16
+    opcode: 9A cd
+    description: Far call direct, with the target specified by a far pointer contained in the instruction. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 177
+  - mnemonic: CALL FAR pntr16:32
+    opcode: 9A cp
+    description: Far call direct, with the target specified by a far pointer contained in the instruction. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 177
+  - mnemonic: CALL FAR mem16:16
+    opcode: FF /3
+    description: Far call indirect, with the target specified by a far pointer in memory.
+    volume: 3
+    page: 177
+  - mnemonic: CALL FAR mem16:32
+    opcode: FF /3
+    description: Far call indirect, with the target specified by a far pointer in memory.
+    volume: 3
+    page: 177
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Alignment Check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'Page Fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The far CALL indirect opcode (FF /3) had a register operand.
+  - exception: 'Invalid TSS, #TS (selector)'
+    modes:
+      protected: X
+    cause: As part of a stack switch, the target stack segment selector or rSP in the TSS was beyond the TSS limit.
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      protected: X
+    cause: The accessed code segment, call gate, task gate, or TSS was not present.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical, and no stack switch occurred.
+  - exception: 'Stack, #SS (selector)'
+    modes:
+      protected: X
+    cause: After a stack switch, a memory access exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      protected: X
+    cause: The target code segment selector was a null selector.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 174
+    - 175
+    - 176
+    title: CALL (Near)
+  - volume: 3
+    pages:
+    - 177
+    - 178
+    - 179
+    - 180
+    - 181
+    - 182
+    - 183
+    title: CALL (Far)
+  reference: Vol3[pp. 174-176]; Vol3[pp. 177-183]
+  related: CALL(Far), RET(Near), RET(Far)

@@ -1,0 +1,31 @@
+- name: VADDSH
+  type: instruction
+  short_description: Add Scalar Half-Precision Floating-Point
+  description: 'Adds the half-precision floating-point value in the low-order word of the first source operand to the corresponding value in the low-order word of the second source operand and writes the result into the low-order word of the destination. There are only extended forms of the instruction: VADDSH The extended forms of the instruction have 128-bit encodings only. XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits [127:32] of the first source operand are copied to bits [127:32] of the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VADDSH xmm1 {k}{z}, xmm2, xmm3 {er}
+    opcode: 62 RXBR'.5 0.vvvv.10 z.rc.1.V'.aaa 58 /r
+    volume: 4
+    page: 863
+  - mnemonic: VADDSH xmm1 {k}{z}, xmm2, xmm3/mem16
+    opcode: 62 RXBR'.5 0.vvvv.10 z.xx.0.V'.aaa 58 /r
+    volume: 4
+    page: 863
+  support:
+  - form: VADDSH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 863
+    - 864
+    title: VADDSH
+  reference: Vol4[pp. 863-864]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: (V)ADDPD, (V)ADDPS, (V)ADDSD, VADDSS

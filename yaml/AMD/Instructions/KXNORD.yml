@@ -1,0 +1,19 @@
+- name: KXNORD
+  type: instruction
+  short_description: XNOR Mask Register Doubleword
+  description: Performs a bitwise exclusive NOR (X-NOR) of the low doubleword value in the source mask register and write the results to the low doubleword of the destination register. Bits above the low doubleword are set to zero.
+  forms:
+  - mnemonic: KXNORD k1, k2, k3
+    opcode: C4 RXB.1 1.vvvv.1.01 46 /r
+    volume: 4
+    page: 295
+  support:
+  - form: VEX KXNORD
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 295
+    title: KXNORD
+  reference: Vol4[p. 295]
+  related: KXNORB, KXNORQ, KXNORW

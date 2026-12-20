@@ -1,0 +1,62 @@
+- name: PMADDUBSW
+  type: instruction
+  short_description: Packed Multiply and Add Unsigned Byte to Signed Word
+  description: 'Multiplies and adds sets of two packed 8-bit unsigned values from the first source operand and two packed 8-bit signed values from the second source operand, with signed saturation; writes eight 16-bit sums to the destination. For the 128-bit form of the instruction, the following operations are performed: dest is the destination register - either an XMM register or the corresponding YMM register. src1 is the first source operand. src2 is the second source operand. Ssum is a function that returns the saturated 16-bit signed sum of its arguments. dest[15:0] = Ssum(src1[7:0] * src2[7:0], src1[15:8] * src2[15:8]) dest[31:16] = Ssum(src1[23:16] * src2[23:16], src1[31:24] * src2[31:24]) dest[47:32] = Ssum(src1[39:32] * src2[39:32], src1[47:40] * src2[47:40]) dest[63:48] = Ssum(src1[55:48] * src2[55:48], src1[63:56] * src2[63:56]) dest[79:64] = Ssum(src1[71:64] * src2[71:64], src1[79:72] * src2[79:72]) dest[95:80] = Ssum(src1[87:80] * src2[87:80], src1[95:88] * src2[95:88]) dest[111:96]
+    = Ssum(src1[103:96] * src2[103:96]], src1[111:104] * src2[111:104]) dest[127:112] = Ssum(src1[119:112] * src2[119:112], src1[127:120] * src2[127:120]) Additionally, for the 256-bit form of the instruction, the following operations are performed: dest[143:128] = Ssum(src1[135:128] * src2[135:128], src1[143:136] * src2[143:136]) dest[159:144] = Ssum(src1[151:144] * src2[151:144], src1[159:152] * src2[159:152]) dest[175:160] = Ssum(src1[167:160] * src2[167:160], src1[175:168] * src2[175:168]) dest[191:176] = Ssum(src1[183:176] * src2[183:176], src1[191:184] * src2[191:184]) dest[207:192] = Ssum(src1[199:192] * src2[199:192], src1[207:200] * src2[207:200]) dest[223:208] = Ssum(src1[215:208] * src2[215:208], src1[223:216] * src2[223:216]) dest[239:224] = Ssum(src1[231:224] * src2[231:224], src1[239:232] * src2[239:232]) dest[255:240] = Ssum(src1[247:240] * src2[247:240], src1[255:248] * src2[255:248]) There are legacy and extended forms of the instruction: PMADDUBSW The first source operand
+    is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPMADDUBSW The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: PMADDUBSW xmm1, xmm2/mem128
+    opcode: 66 0F 38 04 /r
+    description: Multiplies packed 8-bit unsigned values in xmm1 and packed 8-bit signed values xmm2 / mem128, adds the products, and writes saturated sums to xmm1.
+    volume: 4
+    page: 569
+  support:
+  - form: PMADDUBSW
+    subset: SSSE3
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPMADDUBSW
+  sources:
+  - volume: 4
+    pages:
+    - 569
+    - 570
+    - 571
+    title: PMADDUBSW VPMADDUBSW
+  reference: Vol4[pp. 569-571]
+  related: (V)PMADDWD

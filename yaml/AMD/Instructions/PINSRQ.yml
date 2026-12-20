@@ -1,0 +1,59 @@
+- name: PINSRQ
+  type: instruction
+  short_description: Packed Insert Quadword
+  description: 'Inserts a quadword from a 64-bit memory location or a 64-bit general-purpose register into a destination register. Bit [0] of an immediate byte operand selects the location where the doubleword is to be inserted: Value of imm8 [0] Insertion Location [63:0] [127:64] There are legacy and extended forms of the instruction: PINSRQ The encoding is the same as PINSRD, with REX.W = 1. The source operand is a 64-bit memory location or a 64-bit general-purpose register and the destination an XMM register. The other quadwords of the destination are not affected. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPINSRQ The extended form of the instruction has a 128-bit encoding only. The encoding is the same as VPINSRD, with VEX.W = 1. There are two source operands. The first source operand is a 64-bit memory location or a 64-bit general-purpose register and the second source operand is an XMM register. The destination is a second XMM
+    register. All the quadwords of the second source other than the quadword that corresponds to the location of the inserted quadword are copied to the destination. Bits [255:128] of the YMM register that corresponds to the destination XMM registers are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: PINSRQ xmm, reg64/mem64, imm8 66
+    opcode: 0F 3A 22 /r ib
+    description: Inserts a 64-bit value selected by imm8 from reg64 or mem64 into xmm.
+    volume: 4
+    page: 565
+  support:
+  - form: PINSRQ
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VPINSRQ
+  sources:
+  - volume: 4
+    pages:
+    - 565
+    - 566
+    title: PINSRQ VPINSRQ
+  reference: Vol4[pp. 565-566]
+  related: (V)PEXTRB, (V)PEXTRD, (V)PEXTRQ, (V)PEXTRW, (V)PINSRB, (V)PINSRD, (V)PINSRW

@@ -1,0 +1,28 @@
+- name: INVLPGA
+  type: instruction
+  short_description: Invalidate TLB Entry in a Specified ASID
+  description: 'Invalidates the TLB mapping for a given virtual page and a given ASID. The virtual (linear) address is specified in the implicit register operand rAX. The portion of rAX used to form the address is determined by the effective address size (current execution mode and optional address size prefix). The ASID is taken from ECX. The INVLPGA instruction may invalidate any number of additional TLB entries, in addition to the targeted entry. The INVLPGA instruction is a serializing instruction and a privileged instruction. The current privilege level must be 0 to execute this instruction. This is a Secure Virtual Machine (SVM) instruction. Support for the SVM architecture and the SVM instructions is indicated by CPUID Fn8000_0001_ECX[SVM] = 1. For more information on using the CPUID instruction, see the reference page for the CPUID instruction on page 171. This instruction generates a #UD exception if SVM is not enabled. See "Enabling SVM" in APM Volume 2.'
+  forms:
+  - mnemonic: INVLPGA rAX, ECX
+    opcode: 0F 01 DF
+    description: Invalidates the TLB mapping for the virtual page specified in rAX and the ASID specified in ECX.
+    volume: 3
+    page: 433
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The SVM instructions are not supported as indicated by CPUID Fn8000 0001 ECX[SVM] = 0.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: CPL was not 0.
+  sources:
+  - volume: 3
+    pages:
+    - 433
+    title: INVLPGA
+  reference: Vol3[p. 433]
+  related: INVLPG, INVLPGB, INVPCID

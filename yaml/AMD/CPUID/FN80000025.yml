@@ -1,0 +1,41 @@
+- name: FN80000025
+  type: definition
+  children_name_with_prefix: FN80000025
+  short_description: SEV Capabilities 2
+  description: SEV Capabilities 2
+  reference: Vol3[p. 715]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: MinRmpSegSize
+      bit: 0-5
+      description: Minimum supported RMP segment size
+    - name: MaxRmpSegSize
+      bit: 6-11
+      description: Maximum supported RMP segment size
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: NumCachedSegments
+      bit: 0-9
+      description: Number of cached RMP segment definitions
+    - name: NumSegReduction
+      bit: 10
+      description: Number of RMP segments is reduced
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: RmpOpt
+      bit: 0
+      description: RMPOPT feature and instruction
+    - name: EnhSmtProtection
+      bit: 1
+      description: Enhanced SMT Protection
+    - name: RmpDirty
+      bit: 2
+      description: RMP Dirty feature and RMPCHKD instruction
+  value: 2147483685

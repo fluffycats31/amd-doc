@@ -1,0 +1,8 @@
+- name: FN0000000C
+  type: definition
+  children_name_with_prefix: FN0000000C
+  short_description: Reserved
+  description: Reserved
+  reference: Vol3[p. 676]
+  fields: []
+  value: 12

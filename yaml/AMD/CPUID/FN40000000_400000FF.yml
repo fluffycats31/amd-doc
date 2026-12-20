@@ -1,0 +1,12 @@
+- name: FN40000000_400000FF
+  type: definition
+  children_name_with_prefix: FN40000000_400000FF
+  short_description: Reserved for Hypervisor Use
+  description: |-
+    Reserved for Hypervisor Use
+
+    Applies to CPUID functions 0x40000000-0x400000FF.
+  reference: Vol3[p. 683]
+  fields: []
+  value: 1073741824
+  remarks: Function range 0x40000000-0x400000FF.

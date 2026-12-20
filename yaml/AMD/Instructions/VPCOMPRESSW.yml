@@ -1,0 +1,31 @@
+- name: VPCOMPRESSW
+  type: instruction
+  short_description: Compressed Packed Word Data
+  description: 'Select word elements of the source register whose associated bit of the mask register are ''1'', and write these selected elements as a single block to the destination. Note that the K mask register specified by EVEX.aaa does not operate exactly as it normally does for most instructions. Instead it is used to select elements of the source, and then the mask value is compressed (by moving all of the ''1'' bits in the mask down to the lowest bits of the mask) to create a compressed mask to write the destination. When the destination is a register, this compressed mask is used and normal merging masking or zeroing masking occurs. When the destination is memory, this compressed mask is used to write only the selected elements as one block and memory fault suppression is supported and EVEX.z must be 0. See the VPCOMPRESSB instruction for an example of how the VPCOMPRESSx instructions work. The VPEXPANDW instruction is effectively the opposite of the VPCOMPRESSW instruction. This
+    instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register. The destination is an XMM register or a 128-bit memory location. YMM Encoding The source operand is a YMM register. The destination is a YMM register or a 256-bit memory location. ZMM Encoding The source operand is a ZMM register. The destination is a ZMM register or a 512-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the compressed k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPCOMPRESSW xmm1 {k}{z}/mem128 {k}, xmm2
+    opcode: 62 RXBR'.2 1.1111.01 0.00.0.1.aaa 63 /r
+    volume: 4
+    page: 1350
+  - mnemonic: VPCOMPRESSW ymm1 {k}{z}/mem256 {k}, ymm2
+    opcode: 62 RXBR'.2 1.1111.01 0.01.0.1.aaa 63 /r
+    volume: 4
+    page: 1350
+  - mnemonic: VPCOMPRESSW zmm1 {k}{z}/mem512 {k}, zmm2
+    opcode: 62 RXBR'.2 1.1111.01 0.10.0.1.aaa 63 /r
+    volume: 4
+    page: 1350
+  support:
+  - form: EVEX VPCOMPRESSW 128-bit EVEX VPCOMPRESSW 256-bit
+    subset: AVX512 VBMI2, AVX512VL
+  - form: EVEX VPCOMPRESSW 512-bit
+    subset: AVX512 VBMI2
+  sources:
+  - volume: 4
+    pages:
+    - 1350
+    - 1351
+    title: VPCOMPRESSW
+  reference: Vol4[pp. 1350-1351]
+  related: VCOMPRESSPS, VCOMPRESSPD, VPCOMPRESSB, VPCOMPRESSW, VPCOMPRESSD, VPCOMPRESSQ, VPEXPANDB, VPEXPANDD, VPEXPANDQ

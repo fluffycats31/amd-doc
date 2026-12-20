@@ -1,0 +1,72 @@
+- name: VCMPSH
+  type: instruction
+  short_description: Compare Scalar Half-Precision Floating-Point
+  description: 'Compares a half-precision floating-point value in the low-order 32 bits of the first source operand with a half-precision floating-point value in the low-order 32 bits of the second source operand and writes the result to the low-order bits of the destination. When a comparison is TRUE, bits of the destination element are set; when a comparison is FALSE, bits of the destination element are cleared. Comparison type is specified by an immediate byte operand. Signed comparisons return TRUE only when both operands are valid numbers and the numbers have the relation specified by the type of comparison operation. Ordered comparison returns TRUE when both operands are valid numbers, or FALSE when either operand is a NaN. Unordered comparison returns TRUE only when one or both operands are NaN and FALSE otherwise. QNaN operands generate an Invalid Operation Exception (IE) only when the comparison type is not Equal, Unequal, Ordered, or Unordered. SNaN operands always generate an
+    IE. There are only extended forms of the instruction: VCMPSH This instruction has extended 128-bit encodings only: XMM Encoding The first source operand is an XMM register. The second source operand is another XMM register or a 16-bit memory location. The destination is a K mask register. Bits [63:1] of the destination are cleared. Bit [0] of the destination is set or cleared based on the result of the comparison. Comparison type is specified by bits [4:0] of the immediate byte operand. If a K mask register is specified in EVEX.aaa, bit 0 of that register will be used to mask the result with zero masking the effect is to AND mask bit 0 with the comparison result before it is written to the destination. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression. Immediate Operand Encoding VCMPSD uses bits [4:0] of the 8-bit immediate operand. Although VCMPSD supports 20h encoding values, the
+    comparison types echo those of CMPSS on 4-bit boundaries. The following table shows the immediate operand value for CMPSS and each of the VCMPSD echoes. Some comparison operations that are not directly supported by immediate-byte encodings can be implemented by swapping the contents of the source and destination operands and executing the appropriate comparison of the swapped values. These additional comparison operations are shown with the directly supported comparison operations. When operands are swapped, the first source XMM register is overwritten by the result.'
+  forms:
+  - mnemonic: VCMPSH k1 {k}, xmm2, xmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 0.rc.1.V'.aaa c2 /r ib
+    volume: 4
+    page: 905
+  - mnemonic: VCMPSH k1 {k}, xmm2, xmm3/mem16, imm8
+    opcode: 62 RXBR'.3 0.vvvv.10 0.xx.0.V'.aaa c2 /r ib
+    volume: 4
+    page: 905
+  support:
+  - form: VCMPSH
+    subset: AVX512 FP16
+  exceptions:
+  - exception: 00h, 08h, 10h, 18h
+    modes:
+      real: Equal
+      virtual_8086: 'FALSE'
+      protected: 'No'
+  - exception: 01h, 09h, 11h, 19h
+    modes:
+      real: Less than
+      virtual_8086: 'FALSE'
+      protected: 'Yes'
+  - exception: 02h, 0Ah, 12h, 1Ah
+    modes:
+      real: Less than or equal
+      virtual_8086: 'FALSE'
+      protected: 'Yes'
+  - exception: 03h, 0Bh, 13h, 1Bh
+    modes:
+      real: Unordered
+      virtual_8086: 'TRUE'
+      protected: 'No'
+  - exception: 04h, 0Ch, 14h, 1Ch
+    modes:
+      real: Not equal
+      virtual_8086: 'TRUE'
+      protected: 'No'
+  - exception: 05h, 0Dh, 15h, 1Dh
+    modes:
+      real: Not less than
+      virtual_8086: 'TRUE'
+      protected: 'Yes'
+  - exception: 06h, 0Eh, 16h, 1Eh
+    modes:
+      real: Not less than or equal
+      virtual_8086: 'TRUE'
+      protected: 'Yes'
+  - exception: 07h, 0Fh, 17h, 1Fh
+    modes:
+      real: Ordered
+      virtual_8086: 'FALSE'
+      protected: 'No'
+  sources:
+  - volume: 4
+    pages:
+    - 905
+    - 906
+    - 907
+    title: VCMPSH
+  reference: Vol4[pp. 905-907]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)CMPPD, (V)CMPPS, (V)CMPSD, (V)COMISD, (V)COMISS, (V)UCOMISD, (V)UCOMISS, VCMPSS

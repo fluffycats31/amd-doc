@@ -1,0 +1,30 @@
+- name: VPMULTISHIFTQB
+  type: instruction
+  short_description: Extract Bytes within Quadword
+  description: 'For each of the 2, 4 or 8 quadwords processed, for each destination byte in that quadword, use the lower 6 bits of the corresponding byte in src1 to indicate a bit number. Select 8 bits from the quadword in source 2 starting at the indicated bit number to copy to the result byte. If the 8 bits to copy include above bit 63 of the quadword, it wraps and copies the top bits starting at bit 0 of the quadword. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The
+    destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPMULTISHIFTQB xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.b.V'.aaa 83 /r
+    volume: 4
+    page: 1587
+  - mnemonic: VPMULTISHIFTQB ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.b.V'.aaa 83 /r
+    volume: 4
+    page: 1587
+  - mnemonic: VPMULTISHIFTQB zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.b.V'.aaa 83 /r
+    volume: 4
+    page: 1587
+  support:
+  - form: EVEX VPMULTISHIFTQB 128-bit EVEX VPMULTISHIFTQB256-bit
+    subset: AVX512VBMI, AVX512VL
+  - form: EVEX VPMULTISHIFTQB 512-bit
+    subset: AVX512VBMI
+  sources:
+  - volume: 4
+    pages:
+    - 1587
+    - 1588
+    title: VPMULTISHIFTQB
+  reference: Vol4[pp. 1587-1588]

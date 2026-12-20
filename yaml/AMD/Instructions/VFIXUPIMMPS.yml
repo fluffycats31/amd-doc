@@ -1,0 +1,39 @@
+- name: VFIXUPIMMPS
+  type: instruction
+  short_description: Fix-Up Packed Single Precision Floating Point Values
+  description: 'Generate fix-up values for various special cases of input single precision floating point data based on the type of data. See the VFIXUPIMMPD instruction for how the output of this instruction is generated and how exceptions are processed. VFIXUPIMMPS The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding
+    The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VFIXUPIMMPS zmm1 {k}{z}, zmm2, zmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.rc.1.V'.aaa 54 /r ib
+    volume: 4
+    page: 1081
+  - mnemonic: VFIXUPIMMPS xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.00.b.V'.aaa 54 /r ib
+    volume: 4
+    page: 1081
+  - mnemonic: VFIXUPIMMPS ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.01.b.V'.aaa 54 /r ib
+    volume: 4
+    page: 1081
+  - mnemonic: VFIXUPIMMPS zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.10.b.V'.aaa 54 /r ib
+    volume: 4
+    page: 1081
+  support:
+  - form: EVEX VFIXUPIMMPS 128-bit EVEX VFIXUPIMMPS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VFIXUPIMMPS 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1081
+    - 1082
+    title: VFIXUPIMMPS
+  reference: Vol4[pp. 1081-1082]
+  flags:
+    mxcsr:
+      ZE: M
+      IE: M
+  related: VFIXUPIMMPD, VFIXUPIMMSS, VFPCLASSPS

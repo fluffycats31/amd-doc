@@ -1,0 +1,64 @@
+- name: VEXTRACTPS
+  type: instruction
+  short_description: Extract Packed Single-Precision Floating-Point
+  description: 'Copies one of four packed single-precision floating-point values from a source XMM register to a general purpose register or a 32-bit memory location. Bits [1:0] of an immediate byte operand specify the location of the 32-bit value that is copied. 00b corresponds to the low word of the source register and 11b corresponds to the high word of the source register. Bits [7:2] of the immediate operand are ignored. There are legacy and extended forms of the instruction: EXTRACTPS The source operand is an XMM register. The destination can be a general-purpose register or a 32-bit memory location. A 32-bit single-precision value extracted to a general-purpose register is zero-extended to 64-bits. VEXTRACTPS The extended form of the instruction has a single 128-bit encoding. The source operand is an XMM register. The destination can be a general-purpose register or a 32-bit memory location. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do
+    not support memory fault suppression.'
+  forms:
+  - mnemonic: VEXTRACTPS reg32/mem32, xmm1, imm8
+    opcode: C4 RXB.00011 X.1111.0.01 17 /r ib
+    volume: 4
+    page: 224
+  - mnemonic: VEXTRACTPS reg32/mem32, xmm2, imm8
+    opcode: 62 RXBR'.3 x.1111.01 0.00.0.1.000 17 /r ib
+    volume: 4
+    page: 224
+  support:
+  - form: VEX VEXTRACTPS
+    subset: AVX
+  - form: EVEX VEXTRACTPS
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - EXTRACTPS
+  sources:
+  - volume: 4
+    pages:
+    - 224
+    - 225
+    title: EXTRACTPS VEXTRACTPS
+  reference: Vol4[pp. 224-225]
+  related: (V)INSERTPS

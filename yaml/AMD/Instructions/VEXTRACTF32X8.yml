@@ -1,0 +1,19 @@
+- name: VEXTRACTF32X8
+  type: instruction
+  short_description: Extract 8 Single Precision Floating Point Values
+  description: 'Copies 256 bits (8 single precision floating point values) from the source operand as specified by the immediate byte. Immediate Byte bit [0] is used to determine which half of the 512-bit source to copy. Higher bits in the immediate byte are ignored. There are only extended forms of the instruction: VEXTRACTF32X8 The extended form of the instruction has a 512-bit encoding: ZMM Encoding The source operand is a ZMM register. The destination is a YMM register or a 256-bit memory location. When the destination is a YMM register, bits above bit 255 of the ZMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VEXTRACTF32X8 ymm1 {k}{z}/mem256 {k}, zmm2, imm8
+    opcode: 62 RXBR'.3 0.1111.01 0.10.0.1.aaa 1B /r ib
+    volume: 4
+    page: 1058
+  support:
+  - form: EVEX VEXTRACTF32X8
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1058
+    title: VEXTRACTF32X8
+  reference: Vol4[p. 1058]
+  related: VEXTRACTI32X8, VEXTRACTF32X4, VEXTRACTF64X4

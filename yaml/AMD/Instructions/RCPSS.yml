@@ -1,0 +1,59 @@
+- name: RCPSS
+  type: instruction
+  short_description: Reciprocal Scalar Single-Precision Floating-Point
+  description: 'Computes the approximate reciprocal of the scalar single-precision floating-point value in a source operand and writes the results to the low-order doubleword of the destination. MXCSR.RC as no effect on the result. The maximum error is less than or equal to 1.5 * 2-12 times the true reciprocal. A source value that is ±zero or denormal returns an infinity of the source value sign. Results that underflow are changed to signed zero. For both SNaN and QNaN source operands, a QNaN is returned. There are legacy and extended forms of the instruction: RCPSS The source operand is an XMM register or a 32-bit memory location. The destination is an XMM register. Bits [127:32] of the destination are not affected. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VRCPSS The extended form of the instruction has a 128-bit encoding only. The first source operand and the destination are XMM registers. The second source operand is an XMM register
+    or a 32-bit memory location. Bits [31:0] of the destination contain the reciprocal; bits [127:32] of the destination are copied from the first source register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: RCPSS xmm1, xmm2/mem32
+    opcode: F3 0F 53 /r
+    description: Computes reciprocal of scalar single-precision floating-point value in xmm1 or mem32. Writes the result to xmm1.
+    volume: 4
+    page: 782
+  support:
+  - form: RCPSS
+    subset: SSE
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - VRCPSS
+  sources:
+  - volume: 4
+    pages:
+    - 782
+    - 783
+    title: RCPSS VRCPSS
+  reference: Vol4[pp. 782-783]
+  related: (V)RCPPS, (V)RSQRTPS, (V)RSQRTSS

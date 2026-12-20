@@ -1,0 +1,100 @@
+- name: RCR
+  type: instruction
+  short_description: Rotate Through Carry Right
+  description: Rotates the bits of a register or memory location (first operand) to the right (toward the less significant bit positions) and through the carry flag by the number of bit positions in an unsigned immediate value or the CL register (second operand). The bits rotated through the carry flag are rotated back in at the left end (msb) of the first operand location. The processor masks the upper three bits in the count operand, thus restricting the count to a number between 0 and 31. When the destination is 64 bits wide, the processor masks the upper two bits of the count, providing a count in the range of 0 to 63. For 1-bit rotates, the instruction sets the OF flag to the logical xor of the two most significant bits of the result. When the rotate count is greater than 1, the OF flag is undefined. When the rotate count is 0, no flags are affected.
+  forms:
+  - mnemonic: RCR reg/mem8, 1
+    opcode: D0 /3
+    description: Rotate the 9 bits consisting of the carry flag and an 8-bit register or memory location right 1 bit.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem8,CL
+    opcode: D2 /3
+    description: Rotate the 9 bits consisting of the carry flag and an 8-bit register or memory location right the number of bits specified in the CL register.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem8,imm8
+    opcode: C0 /3 ib
+    description: Rotate the 9 bits consisting of the carry flag and an 8-bit register or memory location right the number of bits specified by an 8-bit immediate value.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem16,1
+    opcode: D1 /3
+    description: Rotate the 17 bits consisting of the carry flag and a 16- bit register or memory location right 1 bit.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem16,CL
+    opcode: D3 /3
+    description: Rotate the17 bits consisting of the carry flag and a 16-bit register or memory location right the number of bits specified in the CL register.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem16, imm8
+    opcode: C1 /3 ib
+    description: Rotate the 17 bits consisting of the carry flag and a 16- bit register or memory location right the number of bits specified by an 8-bit immediate value.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem32,1
+    opcode: D1 /3
+    description: Rotate the 33 bits consisting of the carry flag and a 32- bit register or memory location right 1 bit.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem32,CL
+    opcode: D3 /3
+    description: Rotate 33 bits consisting of the carry flag and a 32-bit register or memory location right the number of bits specified in the CL register.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem32, imm8
+    opcode: C1 /3 ib
+    description: Rotate the 33 bits consisting of the carry flag and a 32- bit register or memory location right the number of bits specified by an 8-bit immediate value.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem64,1
+    opcode: D1 /3
+    description: Rotate the 65 bits consisting of the carry flag and a 64- bit register or memory location right 1 bit.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem64,CL
+    opcode: D3 /3
+    description: Rotate 65 bits consisting of the carry flag and a 64-bit register or memory location right the number of bits specified in the CL register.
+    volume: 3
+    page: 342
+  - mnemonic: RCR reg/mem64, imm8
+    opcode: C1 /3 ib
+    description: Rotate the 65 bits consisting of the carry flag and a 64- bit register or memory location right the number of bits specified by an 8-bit immediate value.
+    volume: 3
+    page: 342
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 342
+    - 343
+    title: RCR
+  reference: Vol3[pp. 342-343]
+  flags:
+    rflags:
+      OF: M
+      CF: M
+  related: RCL, ROR, ROL

@@ -1,0 +1,444 @@
+- name: DEBUG
+  type: group
+  description: AMD64 software debug registers, DebugCtl and LBR MSR layouts, and LBR stack entry format (APM Vol2 Chapter 13).
+  reference: Vol2[pp. 458, 459, 461, 462, 463, 464, 465, 466, 467, 468, 476, 477]
+  fields:
+  - name: DR0
+    type: bitfield
+    size: 64
+    description: Debug Address-Breakpoint Register 0 (DR0).
+    reference: Vol2[p. 458]
+    fields:
+    - name: BREAKPOINT_ADDRESS
+      bit: 0-63
+      description: 64-bit virtual (linear) breakpoint address for breakpoint 0.
+      access: R/W
+  - name: DR1
+    type: bitfield
+    size: 64
+    description: Debug Address-Breakpoint Register 1 (DR1).
+    reference: Vol2[p. 458]
+    fields:
+    - name: BREAKPOINT_ADDRESS
+      bit: 0-63
+      description: 64-bit virtual (linear) breakpoint address for breakpoint 1.
+      access: R/W
+  - name: DR2
+    type: bitfield
+    size: 64
+    description: Debug Address-Breakpoint Register 2 (DR2).
+    reference: Vol2[p. 458]
+    fields:
+    - name: BREAKPOINT_ADDRESS
+      bit: 0-63
+      description: 64-bit virtual (linear) breakpoint address for breakpoint 2.
+      access: R/W
+  - name: DR3
+    type: bitfield
+    size: 64
+    description: Debug Address-Breakpoint Register 3 (DR3).
+    reference: Vol2[p. 458]
+    fields:
+    - name: BREAKPOINT_ADDRESS
+      bit: 0-63
+      description: 64-bit virtual (linear) breakpoint address for breakpoint 3.
+      access: R/W
+  - name: DR4
+    type: bitfield
+    size: 64
+    description: Reserved Debug Register 4 (DR4), aliased to DR6.
+    reference: Vol2[p. 458]
+    fields:
+    - name: RESERVED_0_63
+      bit: 0-63
+      description: 'Reserved; aliased to DR6. Accesses cause #UD when CR4[DE] = 1.'
+  - name: DR5
+    type: bitfield
+    size: 64
+    description: Reserved Debug Register 5 (DR5), aliased to DR7.
+    reference: Vol2[p. 458]
+    fields:
+    - name: RESERVED_0_63
+      bit: 0-63
+      description: 'Reserved; aliased to DR7. Accesses cause #UD when CR4[DE] = 1.'
+  - name: DR6
+    type: bitfield
+    size: 64
+    description: 'Debug-Status Register (DR6). Loaded with debug status when an enabled debug condition causes a #DB exception.'
+    reference: Vol2[pp. 459-460]
+    fields:
+    - name: B0
+      bit: 0
+      description: 'Breakpoint #0 condition detected by DR0; cleared to 0 when no enabled breakpoint condition is detected.'
+      access: R/W
+    - name: B1
+      bit: 1
+      description: 'Breakpoint #1 condition detected by DR1; cleared to 0 when no enabled breakpoint condition is detected.'
+      access: R/W
+    - name: B2
+      bit: 2
+      description: 'Breakpoint #2 condition detected by DR2; cleared to 0 when no enabled breakpoint condition is detected.'
+      access: R/W
+    - name: B3
+      bit: 3
+      description: 'Breakpoint #3 condition detected by DR3; cleared to 0 when no enabled breakpoint condition is detected.'
+      access: R/W
+    - name: RESERVED_4_10
+      bit: 4-10
+      description: Reserved; must be set to 1 (RA1).
+      access: RA1
+    - name: BLD
+      bit: 11
+      description: 'Bus Lock Detected. Cleared by the processor when #DB is generated due to a bus lock; other #DB sources do not modify this bit.'
+      access: R/W
+    - name: RESERVED_12
+      bit: 12
+      description: Reserved; must be cleared to 0 (RAZ).
+      access: RAZ
+    - name: BD
+      bit: 13
+      description: Debug Register Access Detected. Set when software accesses DR0-DR7 while DR7[GD] = 1.
+      access: R/W
+    - name: BS
+      bit: 14
+      description: 'Single Step. Set when #DB occurs as a result of single-step mode (rFLAGS[TF] = 1).'
+      access: R/W
+    - name: BT
+      bit: 15
+      description: 'Task Switch. Set when #DB occurs due to a task switch to a task with the TSS T-bit set.'
+      access: R/W
+    - name: RESERVED_16_31
+      bit: 16-31
+      description: Reserved; must be set to 1 (RA1).
+      access: RA1
+    - name: RESERVED_32_63
+      bit: 32-63
+      description: Reserved; must be written with zeros (MBZ) in 64-bit mode.
+      access: MBZ
+  - name: DR7
+    type: bitfield
+    size: 64
+    description: Debug-Control Register (DR7). Establishes breakpoint conditions for DR0-DR3 and enables debug exceptions.
+    reference: Vol2[pp. 461-463]
+    fields:
+    - name: L0
+      bit: 0
+      description: 'Local Exact Breakpoint #0 Enabled. Enables breakpoints for DR0 for the current task; cleared by hardware task switch.'
+      access: R/W
+    - name: G0
+      bit: 1
+      description: 'Global Exact Breakpoint #0 Enabled. Enables breakpoints for DR0 for all tasks; never cleared by the processor.'
+      access: R/W
+    - name: L1
+      bit: 2
+      description: 'Local Exact Breakpoint #1 Enabled. Enables breakpoints for DR1 for the current task; cleared by hardware task switch.'
+      access: R/W
+    - name: G1
+      bit: 3
+      description: 'Global Exact Breakpoint #1 Enabled. Enables breakpoints for DR1 for all tasks; never cleared by the processor.'
+      access: R/W
+    - name: L2
+      bit: 4
+      description: 'Local Exact Breakpoint #2 Enabled. Enables breakpoints for DR2 for the current task; cleared by hardware task switch.'
+      access: R/W
+    - name: G2
+      bit: 5
+      description: 'Global Exact Breakpoint #2 Enabled. Enables breakpoints for DR2 for all tasks; never cleared by the processor.'
+      access: R/W
+    - name: L3
+      bit: 6
+      description: 'Local Exact Breakpoint #3 Enabled. Enables breakpoints for DR3 for the current task; cleared by hardware task switch.'
+      access: R/W
+    - name: G3
+      bit: 7
+      description: 'Global Exact Breakpoint #3 Enabled. Enables breakpoints for DR3 for all tasks; never cleared by the processor.'
+      access: R/W
+    - name: LE
+      bit: 8
+      description: Local Enable. Ignored by AMD64 implementations (all breakpoints except certain REP string operations are exact).
+      access: R/W
+    - name: GE
+      bit: 9
+      description: Global Enable. Ignored by AMD64 implementations (all breakpoints except certain REP string operations are exact).
+      access: R/W
+    - name: RESERVED_10
+      bit: 10
+      description: Reserved; must be set to 1 (RA1).
+      access: RA1
+    - name: RESERVED_11_12
+      bit: 11-12
+      description: Reserved; must be cleared to 0 (RAZ).
+      access: RAZ
+    - name: GD
+      bit: 13
+      description: 'General Detect Enabled. Causes #DB before a MOV DRn instruction accesses any debug register; cleared by the processor on #DB entry.'
+      access: R/W
+    - name: RESERVED_14_15
+      bit: 14-15
+      description: Reserved; must be cleared to 0 (RAZ).
+      access: RAZ
+    - name: R_W0
+      bit: 16-17
+      description: 'Read/Write condition for DR0: 00 = instruction execution, 01 = data write, 10 = I/O read/write (CR4[DE] = 1; undefined when CR4[DE] = 0), 11 = data read/write.'
+      access: R/W
+    - name: LEN0
+      bit: 18-19
+      description: 'Length/range for DR0: 00 = 1 byte, 01 = 2 bytes (word aligned), 10 = 8 bytes (quadword aligned, long mode only), 11 = 4 bytes (doubleword aligned).'
+      access: R/W
+    - name: R_W1
+      bit: 20-21
+      description: 'Read/Write condition for DR1: 00 = instruction execution, 01 = data write, 10 = I/O read/write (CR4[DE] = 1; undefined when CR4[DE] = 0), 11 = data read/write.'
+      access: R/W
+    - name: LEN1
+      bit: 22-23
+      description: 'Length/range for DR1: 00 = 1 byte, 01 = 2 bytes (word aligned), 10 = 8 bytes (quadword aligned, long mode only), 11 = 4 bytes (doubleword aligned).'
+      access: R/W
+    - name: R_W2
+      bit: 24-25
+      description: 'Read/Write condition for DR2: 00 = instruction execution, 01 = data write, 10 = I/O read/write (CR4[DE] = 1; undefined when CR4[DE] = 0), 11 = data read/write.'
+      access: R/W
+    - name: LEN2
+      bit: 26-27
+      description: 'Length/range for DR2: 00 = 1 byte, 01 = 2 bytes (word aligned), 10 = 8 bytes (quadword aligned, long mode only), 11 = 4 bytes (doubleword aligned).'
+      access: R/W
+    - name: R_W3
+      bit: 28-29
+      description: 'Read/Write condition for DR3: 00 = instruction execution, 01 = data write, 10 = I/O read/write (CR4[DE] = 1; undefined when CR4[DE] = 0), 11 = data read/write.'
+      access: R/W
+    - name: LEN3
+      bit: 30-31
+      description: 'Length/range for DR3: 00 = 1 byte, 01 = 2 bytes (word aligned), 10 = 8 bytes (quadword aligned, long mode only), 11 = 4 bytes (doubleword aligned).'
+      access: R/W
+    - name: RESERVED_32_63
+      bit: 32-63
+      description: Reserved; must be written with zeros (MBZ) in 64-bit mode.
+      access: MBZ
+  - name: DEBUG_CTL
+    type: bitfield
+    size: 64
+    description: Debug-Control MSR (DebugCtl). Provides debug controls over control-transfer recording and single stepping, and external-breakpoint reporting and trace messages. AMD64 defines LBR, BTF, BLCKDB, FLBRI, and FPMCI (no BTS/BTINT fields).
+    reference: Vol2[pp. 464-465]
+    fields:
+    - name: LBR
+      bit: 0
+      description: Last-Branch Record. Records source and target addresses of the last control transfer before a debug exception.
+      access: R/W
+    - name: BTF
+      bit: 1
+      description: Branch Single Step. When 1, rFLAGS[TF] controls single stepping on control transfers instead of every instruction.
+      access: R/W
+    - name: BLCKDB
+      bit: 2
+      description: 'Bus Lock #DB Trap enabled. Generates a #DB trap after a bus-locking read-modify-write with CPL > 0.'
+      access: R/W
+    - name: RESERVED_3_6
+      bit: 3-6
+      description: Reserved; MBZ.
+      access: MBZ
+    - name: RESERVED_7_10
+      bit: 7-10
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: FLBRI
+      bit: 11
+      description: Freeze LBR Stack on PMC interrupt.
+      access: R/W
+    - name: FPMCI
+      bit: 12
+      description: Freeze Core Performance Monitor Counters on PMC interrupt.
+      access: R/W
+    - name: RESERVED_13_63
+      bit: 13-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: LAST_BRANCH_FROM_IP
+    type: bitfield
+    size: 64
+    description: Control-transfer recording MSR (LastBranchFromIP); read-only and loaded automatically when DebugCtl[LBR] = 1.
+    reference: Vol2[p. 465]
+    fields:
+    - name: SEGMENT_OFFSET
+      bit: 0-63
+      description: 'LastBranchFromIP: 64-bit segment offset (RIP) recorded for the control transfer.'
+      access: R
+  - name: LAST_BRANCH_TO_IP
+    type: bitfield
+    size: 64
+    description: Control-transfer recording MSR (LastBranchToIP); read-only and loaded automatically when DebugCtl[LBR] = 1.
+    reference: Vol2[p. 465]
+    fields:
+    - name: SEGMENT_OFFSET
+      bit: 0-63
+      description: 'LastBranchToIP: 64-bit segment offset (RIP) recorded for the control transfer.'
+      access: R
+  - name: LAST_INT_FROM_IP
+    type: bitfield
+    size: 64
+    description: Control-transfer recording MSR (LastIntFromIP); read-only and loaded automatically when DebugCtl[LBR] = 1.
+    reference: Vol2[p. 465]
+    fields:
+    - name: SEGMENT_OFFSET
+      bit: 0-63
+      description: 'LastIntFromIP: 64-bit segment offset (RIP) recorded for the control transfer.'
+      access: R
+  - name: LAST_INT_TO_IP
+    type: bitfield
+    size: 64
+    description: Control-transfer recording MSR (LastIntToIP); read-only and loaded automatically when DebugCtl[LBR] = 1.
+    reference: Vol2[p. 465]
+    fields:
+    - name: SEGMENT_OFFSET
+      bit: 0-63
+      description: 'LastIntToIP: 64-bit segment offset (RIP) recorded for the control transfer.'
+      access: R
+  - name: DEBUG_EXTN_CTL
+    type: bitfield
+    size: 64
+    description: Debug-Extension-Control MSR (DebugExtnCtl). Provides control over Last Branch Record Stack recording.
+    reference: Vol2[p. 466]
+    fields:
+    - name: RESERVED_0_5
+      bit: 0-5
+      description: Reserved; MBZ.
+      access: MBZ
+    - name: LBRSE
+      bit: 6
+      description: 'LBR Stack Enable. Enables recording of control-transfer source and target addresses on the LBR stack; cleared by the processor on #DB.'
+      access: R/W
+    - name: RESERVED_7_63
+      bit: 7-63
+      description: Reserved; MBZ.
+      access: MBZ
+  - name: LAST_BRANCH_STACK_FROM_IP
+    type: bitfield
+    size: 64
+    description: Last Branch Record Stack From-IP MSR (LastBranchStackFromIp).
+    reference: Vol2[pp. 466-467]
+    fields:
+    - name: BRANCH_FROM_IP
+      bit: 0-56
+      description: Segment offset of the recorded branch source (or of the preceding instruction when branch fusion applies).
+      access: R/W
+    - name: RESERVED_57_62
+      bit: 57-62
+      description: Reserved.
+    - name: M
+      bit: 63
+      description: Mispredict. Set to 1 when the recorded branch was mispredicted.
+      access: R/W
+  - name: LAST_BRANCH_STACK_TO_IP
+    type: bitfield
+    size: 64
+    description: Last Branch Record Stack To-IP MSR (LastBranchStackToIp).
+    reference: Vol2[p. 467]
+    fields:
+    - name: BRANCH_TO_IP
+      bit: 0-56
+      description: Segment offset of the recorded branch target.
+      access: R/W
+    - name: RESERVED_57_61
+      bit: 57-61
+      description: Reserved.
+    - name: SPEC
+      bit: 62
+      description: Speculative. Set when the branch entry was recorded while a speculative performance feature was active.
+      access: R/W
+    - name: V
+      bit: 63
+      description: Valid. Set to 1 when the recorded branch entry is valid.
+      access: R/W
+  - name: LAST_BRANCH_STACK_SELECT
+    type: bitfield
+    size: 64
+    description: LastBranchStackSelect MSR. Controls which branch types are suppressed from Last Branch Record Stack recording.
+    reference: Vol2[p. 468]
+    fields:
+    - name: CPL_EQ0
+      bit: 0
+      description: Suppress recording of branches ending in CPL = 0.
+      access: R/W
+    - name: CPL_GT0
+      bit: 1
+      description: Suppress recording of branches ending in CPL > 0.
+      access: R/W
+    - name: JCC
+      bit: 2
+      description: Suppress recording of conditional near branches (Jcc, JrCXZ, LOOP, LOOPcc).
+      access: R/W
+    - name: CALL_NEAR_REL
+      bit: 3
+      description: Suppress recording of direct (relative) near calls.
+      access: R/W
+    - name: CALL_NEAR_IND
+      bit: 4
+      description: Suppress recording of indirect near calls.
+      access: R/W
+    - name: RET_NEAR
+      bit: 5
+      description: Suppress recording of near returns.
+      access: R/W
+    - name: JMP_NEAR_IND
+      bit: 6
+      description: Suppress recording of near indirect jumps.
+      access: R/W
+    - name: JMP_NEAR_REL
+      bit: 7
+      description: Suppress recording of near direct (relative) jumps.
+      access: R/W
+    - name: FAR_BRANCH
+      bit: 8
+      description: Suppress recording of far branches.
+      access: R/W
+    - name: RESERVED_9_63
+      bit: 9-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: LBR_STACK
+    type: struct
+    size: 128
+    tag: Packed
+    description: 'One Last Branch Record Stack entry: a 64-bit From-IP and a 64-bit To-IP MSR value, indexed by LBR stack entry i.'
+    reference: Vol2[pp. 476-477]
+    fields:
+    - name: FROM_IP
+      type: struct_field
+      size: 64
+      description: Source IP entry (LastBranchStackFromIp format).
+    - name: TO_IP
+      type: struct_field
+      size: 64
+      description: Target IP entry (LastBranchStackToIp format).
+  - name: DEBUG_BREAKPOINT_RW
+    type: enum
+    description: DR7 R/Wn field encodings (type of transaction to trap).
+    reference: Vol2[p. 462]
+    fields:
+    - value: 0
+      name: DEBUG_BREAKPOINT_RW_INSTRUCTION_EXECUTION
+      description: Breakpoint only on instruction execution.
+    - value: 1
+      name: DEBUG_BREAKPOINT_RW_DATA_WRITE
+      description: Breakpoint only on data write.
+    - value: 2
+      name: DEBUG_BREAKPOINT_RW_IO_READ_WRITE
+      description: I/O read or write when CR4[DE] = 1; undefined when CR4[DE] = 0.
+    - value: 3
+      name: DEBUG_BREAKPOINT_RW_DATA_READ_WRITE
+      description: Breakpoint on data read or data write.
+  - name: DEBUG_BREAKPOINT_LENGTH
+    type: enum
+    description: DR7 LENn field encodings (address-breakpoint comparison range).
+    reference: Vol2[pp. 462-463]
+    fields:
+    - value: 0
+      name: BYTES_1
+      description: 1 byte.
+    - value: 1
+      name: BYTES_2
+      description: 2 bytes; must be aligned on a word boundary.
+    - value: 2
+      name: BYTES_8
+      description: 8 bytes; must be aligned on a quadword boundary (long mode only; otherwise undefined).
+    - value: 3
+      name: BYTES_4
+      description: 4 bytes; must be aligned on a doubleword boundary.

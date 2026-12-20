@@ -1,0 +1,35 @@
+- name: FN8000001E
+  type: definition
+  children_name_with_prefix: FN8000001E
+  short_description: Processor Topology Information
+  description: Processor Topology Information
+  reference: Vol3[p. 706]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: ExtendedApicId
+      bit: 0-31
+      description: Extended APIC ID. If MSR0000 001B[ApicEn] = 0, this field is reserved.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: ComputeUnitId
+      bit: 0-7
+      description: Compute unit ID. Identifies a Compute Unit, which may be one or more physical cores that each implement one or more logical processors.
+    - name: ThreadsPerComputeUnit
+      bit: 8-15
+      description: 'Threads per compute unit (zero-based count). The actual number of threads per compute unit is the value of this field + 1. To determine which logical processors (threads) belong to a given Compute Unit, determine a ShareId for each processor as follows: ShareId = LocalApicId >> log2(ThreadsPerComputeUnit+1) Logical processors with the same ShareId then belong to the same Compute Unit. (If ThreadsPerComputeUnit+1 is not a power of two, round it up to the next power of two).'
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: NodeId
+      bit: 0-7
+      description: Specifies the ID of the node containing the current logical processor. NodeId values are unique across the system.
+    - name: NodesPerProcessor
+      bit: 8-10
+      description: Specifies the number of nodes in the package/socket in which this logical processor resides. Node in this context corresponds to a processor die. Encoding is N-1, where N is the number of nodes present in the socket.
+  value: 2147483678

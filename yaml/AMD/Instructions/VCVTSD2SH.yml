@@ -1,0 +1,32 @@
+- name: VCVTSD2SH
+  type: instruction
+  short_description: Convert Scalar Double-Precision Floating-Point to Scalar Half-Precision Floating-Point
+  description: 'Converts a scalar double-precision floating-point value to a scalar half-precision floating-point value and writes the converted value to the low-order 16 bits of the destination. When the result is an inexact value, it is rounded as specified by {er} (if specified) or by MXCSR.RC. There are only extended forms of the instruction: VCVTSD2SH The extended form of the instruction has a 128-bit encoding only. Converts a scalar double-precision floating-point value in the low-order 64 bits of a source XMM register or a 64-bit memory location to a scalar half-precision floating-point value and writes the converted value to the low-order 16 bits of the destination XMM register. For EVEX encodings, the value is written only if the k mask register bit 0 is a ''1.'' Bits [127:16] of the destination are copied from the first source XMM register. Bits [511:128] of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write
+    to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTSD2SH xmm1 {k}{z}, xmm2, xmm3 {er}
+    opcode: 62 RXBR'.5 1.vvvv.11 z.rc.1.V'.aaa 5a /r
+    volume: 4
+    page: 973
+  - mnemonic: VCVTSD2SH xmm1 {k}{z}, xmm2, xmm3/mem64
+    opcode: 62 RXBR'.5 1.vvvv.11 z.xx.0.V'.aaa 5a /r
+    volume: 4
+    page: 973
+  support:
+  - form: VCVTSD2SH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 973
+    - 974
+    title: VCVTSD2SH
+  reference: Vol4[pp. 973-974]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: (V)CVTPD2PS, (V)CVTPS2PD, (V)CVTSS2SD, VCVTSD2SS

@@ -1,0 +1,44 @@
+- name: SHLX
+  type: instruction
+  short_description: Shift Left Logical Extended
+  description: 'Shifts the bits of the first source operand left (toward the most-significant bit) by the number of bit positions specified in the second source operand and writes the result to the destination. Does not affect the arithmetic flags. This instruction has three operands: SHLX dest, src, shft_cnt On each left-shift, a zero is shifted into the least-significant bit position. This instruction performs a non-destructive operation; that is, the contents of the source operand are unaffected by the operation, unless the destination and source are the same general-purpose register. In 64-bit mode, the operand size is determined by the value of VEX.W. If VEX.W is 1, the operand size is 64 bits; if VEX.W is 0, the operand size is 32 bits. In 32-bit mode, VEX.W is ignored. 16-bit operands are not supported. The destination (dest) is a general-purpose register and the first source (src) is either a general-purpose register or a memory operand. The second source operand shft_cnt is a general-purpose
+    register. When the operand size is 32, bits [31:5] of shft_cnt are ignored; when the operand size is 64, bits [63:6] of shft_cnt are ignored. This instruction is a BMI2 instruction. Support for this instruction is indicated by CPUID Fn0000_0007_EBX_x0[BMI2] = 1. For more information on using the CPUID instruction, see the instruction reference page for the CPUID instruction on page 171. For a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.'
+  forms:
+  - mnemonic: SHLX reg32, reg/mem32, reg32
+    opcode: C4 RXB.02 0.src2.0.01 F7 /r
+    volume: 3
+    page: 380
+  - mnemonic: SHLX reg64, reg/mem64, reg64
+    opcode: C4 RXB.02 1.src2.0.01 F7 /r
+    volume: 3
+    page: 380
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: BMI2 instructions are only recognized in protected mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 380
+    - 381
+    title: SHLX
+  reference: Vol3[pp. 380-381]
+  related: RORX, SARX, SHRX

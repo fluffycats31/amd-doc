@@ -1,0 +1,77 @@
+- name: FN80000007
+  type: definition
+  children_name_with_prefix: FN80000007
+  short_description: Processor Power Management and RAS Capabilities
+  description: Processor Power Management and RAS Capabilities
+  reference: Vol3[p. 692]
+  fields:
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: McaOverflowRecov
+      bit: 0
+      description: MCA overflow recovery support. If set, indicates that MCA overflow conditions (MCi STATUS[Overflow]=1) are not fatal; software may safely ignore such _ conditions. If clear, MCA overflow conditions require software to shut down the system. See APM Volume 2, Chapter 9, “Handling Machine Check Exceptions”.
+    - name: SUCCOR
+      bit: 1
+      description: Software uncorrectable error containment and recovery capability. The processor supports software containment of uncorrectable errors through context synchronizing data poisoning and deferred error interrupts; see APM Volume 2, Chapter 9, “Determining Machine-Check Architecture Support”.
+    - name: HWA
+      bit: 2
+      description: Hardware assert support. Indicates support for MSRC001 10[DF:C0].
+    - name: ScalableMca
+      bit: 3
+      description: 0=MCAX is not supported. 1=MCAX is supported; the MCAX MSR addresses are supported; MCA Extension (MCAX) support. Indicates support for MCAX MSRs. MCA CONFIG[Mcax] is present in all MCA banks.
+    - name: MCA_QUERY_MSR
+      bit: 15
+      description: If set, MCA Query Registers are supported. See APM Volume 2, Chapter 9, Section 9.3.1.6, “MCA Query Registers”.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CpuPwrSampleTimeRatio
+      bit: 0-31
+      description: Specifies the ratio of the compute unit power accumulator sample period to the TSC counter period. Returns a value of 0 if not applicable for the system.
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: TS
+      bit: 0
+      description: Temperature sensor.
+    - name: FID
+      bit: 1
+      description: Frequency ID control. Function replaced by HwPstate.
+    - name: VID
+      bit: 2
+      description: Voltage ID control. Function replaced by HwPstate.
+    - name: TTP
+      bit: 3
+      description: THERMTRIP.
+    - name: TM
+      bit: 4
+      description: Hardware thermal control (HTC).
+    - name: Field_100MHzSteps
+      bit: 6
+      description: 100 MHz multiplier Control.
+    - name: HwPstate
+      bit: 7
+      description: Hardware P-state control. MSRC001 0061 [P-state Current Limit], _ MSRC001 0062 [P-state Control] and MSRC001 0063 [P-state Status] exist.
+    - name: TscInvariant
+      bit: 8
+      description: TSC invariant. The TSC rate is ensured to be invariant across all P-States, C- States, and stop grant transitions (such as STPCLK Throttling); therefore the TSC is suitable for use as a source of time. 0 = No such guarantee is made and software should avoid attempting to use the TSC as a source of time.
+    - name: CPB
+      bit: 9
+      description: Core performance boost.
+    - name: EffFreqRO
+      bit: 10
+      description: Read-only effective frequency interface. 1=Indicates presence of MSRC000 00E7 [Read-Only Max Performance Frequency Clock Count _ (MPerfReadOnly)] and MSRC000 00E8 [Read-Only Actual Performance _ Frequency Clock Count (APerfReadOnly)].
+    - name: ProcFeedbackInterface
+      bit: 11
+      description: 'Processor feedback interface. Value: 1. 1=Indicates support for processor feedback interface. Note: This feature is deprecated.'
+    - name: ProcPowerReporting
+      bit: 12
+      description: Processor power reporting interface supported.
+    - name: CppcPerfPriority
+      bit: 16
+      description: CPPC Performance Priority supported. See APM Volume 2, Section 17.6, “Collaborative Processor Performance Control”.
+  value: 2147483655

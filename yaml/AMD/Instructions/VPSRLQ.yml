@@ -1,0 +1,98 @@
+- name: VPSRLQ
+  type: instruction
+  short_description: Packed Shift Right Logical Quadwords
+  description: 'Right-shifts each packed 64-bit value in the source operand as specified by a shift-count operand and writes the shifted values to the destination. The shift-count operand can be an immediate byte, a second register, or a memory location. The shift count is treated as an unsigned integer. When the shift count is provided by a register or memory location, only bits [63:0] of the value are considered. High-order bits emptied by shifting are cleared. When the shift value is greater than 63, the destination is cleared. There are legacy and extended forms of the instruction: PSRLQ There are two forms of the instruction, based on the type of count operand. The first source operand is an XMM register. The shift count is specified by either a second XMM register or a 128-bit memory location, or by an immediate 8-bit operand. The first source XMM register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPSRLQ
+    The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding There are two 128-bit encodings. These differ based on the type of count operand. The first source operand is an XMM register or (for EVEX encodings) a broadcast 64-bit memory location. The shift count is specified by either a second XMM register or a 128-bit memory location, or by an immediate 8-bit operand. The destination is an XMM register. For the immediate operand encoding, the destination is specified by VEX.vvvv or by EVEX.V'' and EVEX.vvvv. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding There are two 256-bit encodings. These differ based on the type of count operand. The first source operand is a YMM register or (for EVEX encodings) a broadcast 64-bit memory location. The shift count is specified by either a second XMM register or a 128-bit memory location, or by an immediate 8-bit operand. The destination is a YMM register.
+    For the immediate operand encoding, the destination is specified by VEX.vvvv or by EVEX.V'' and EVEX.vvvv. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding There are two 512-bit encodings. These differ based on the type of count operand. The first source operand is a ZMM register or (for EVEX encodings) a broadcast 64-bit memory location. The shift count is specified by either a second XMM register or a 128-bit memory location, a broadcast 32-bit memory location (for EVEX encodings), or by an immediate 8-bit operand. The destination is a ZMM register. For the immediate operand encoding, the destination is specified by VEX.vvvv or by EVEX.V'' and EVEX.vvvv. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSRLQ xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 D3 /r
+    volume: 4
+    page: 720
+  - mnemonic: VPSRLQ xmm1, xmm2, imm8
+    opcode: C4 RXB.01 X.dest.0.01 73 /2 ib
+    volume: 4
+    page: 720
+  - mnemonic: VPSRLQ ymm1, ymm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.1.01 D3 /r
+    volume: 4
+    page: 720
+  - mnemonic: VPSRLQ ymm1, ymm2, imm8
+    opcode: C4 RXB.01 X.dest.1.01 73 /2 ib
+    volume: 4
+    page: 720
+  - mnemonic: VPSRLQ xmm1 {k}{z}, xmm2/mem128/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.00.b.V'.aaa 73 /2 ib
+    volume: 4
+    page: 720
+  - mnemonic: VPSRLQ ymm1 {k}{z}, ymm2/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.01.b.V'.aaa 73 /2 ib
+    volume: 4
+    page: 720
+  - mnemonic: VPSRLQ zmm1 {k}{z}, zmm2/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.1 1.vvvv.01 z.10.b.V'.aaa 73 /2 ib
+    volume: 4
+    page: 720
+  - mnemonic: VPSRLQ xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 1.vvvv.01 z.00.0.V'.aaa D3 /r
+    volume: 4
+    page: 720
+  - mnemonic: VPSRLQ ymm1 {k}{z}, ymm2, xmm3/mem128
+    opcode: 62 RXBR'.1 1.vvvv.01 z.01.0.V'.aaa D3 /r
+    volume: 4
+    page: 720
+  - mnemonic: VPSRLQ zmm1 {k}{z}, zmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 1.vvvv.01 z.10.0.V'.aaa D3 /r
+    volume: 4
+    page: 720
+  support:
+  - form: VEX VPSRLQ 128-bit
+    subset: AVX
+  - form: VEX VPSRLQ 256-bit
+    subset: AVX2
+  - form: EVEX VPSRLQ 128-bit EVEX VPSRLQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPSRLQ 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PSRLQ
+  sources:
+  - volume: 4
+    pages:
+    - 720
+    - 721
+    - 722
+    title: PSRLQ VPSRLQ
+  reference: Vol4[pp. 720-722]
+  related: (V)PSLLD, (V)PSLLDQ, (V)PSLLQ, (V)PSLLW, (V)PSRAD, (V)PSRAW, (V)PSRLD, (V)PSRLDQ, (V)PSRLW, VPSLLVD, VPSLLVQ, VPSRAVD, VPSRLVD, VPSRLVQ

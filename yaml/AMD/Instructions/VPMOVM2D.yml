@@ -1,0 +1,30 @@
+- name: VPMOVM2D
+  type: instruction
+  short_description: Set Doublewords to All 1's or 0's from Each Mask Bit
+  description: 'Set each doubleword in the destination register to all 1''s when the corresponding bit of the mask register is 1 and to all 0''s when the corresponding bit of the mask register is 0. There are only extended forms of this instruction: VPMOVM2D The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is a K register. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a K register. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a K register. The destination is a ZMM register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPMOVM2D xmm1, k2
+    opcode: 62 RXBR'.2 0.1111.10 0.00.0.1.000 38 /r
+    volume: 4
+    page: 1543
+  - mnemonic: VPMOVM2D ymm1, k2
+    opcode: 62 RXBR'.2 0.1111.10 0.01.0.1.000 38 /r
+    volume: 4
+    page: 1543
+  - mnemonic: VPMOVM2D zmm1, k2
+    opcode: 62 RXBR'.2 0.1111.10 0.10.0.1.000 38 /r
+    volume: 4
+    page: 1543
+  support:
+  - form: EVEX VPMOVM2D 128-bit EVEX VPMOVM2D 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VPMOVM2D 512-bit
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1543
+    - 1544
+    title: VPMOVM2D
+  reference: Vol4[pp. 1543-1544]
+  related: VPMOVM2B, VPMOVM2Q, VPMOVM2W, VPMOVD2M

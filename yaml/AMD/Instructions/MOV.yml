@@ -1,0 +1,187 @@
+- name: MOV
+  type: instruction
+  short_description: Move
+  description: 'Copies an immediate value or the value in a general-purpose register, segment register, or memory location (second operand) to a general-purpose register, segment register, or memory location. The source and destination must be the same size (byte, word, doubleword, or quadword) and cannot both be memory locations. In opcodes A0 through A3, the memory offsets (called moffsets) are address sized. In 64-bit mode, memory offsets default to 64 bits. Opcodes A0-A3, in 64-bit mode, are the only cases that support a 64-bit offset value. (In all other cases, offsets and displacements are a maximum of 32 bits.) The B8 through BF (B8 +rq) opcodes, in 64-bit mode, are the only cases that support a 64-bit immediate value (in all other cases, immediate values are a maximum of 32 bits). When reading segment-registers with a 32-bit operand size, the processor zero-extends the 16-bit selector results to 32 bits. When reading segment-registers with a 64-bit operand size, the processor zero-extends
+    the 16-bit selector to 64 bits. If the destination operand specifies a segment register (DS, ES, FS, GS, or SS), the source operand must be a valid segment selector. It is possible to move a null segment selector value (0000-0003h) into the DS, ES, FS, or GS register. This action does not cause a general protection fault, but a subsequent reference to such a segment does cause a #GP exception. For more information about segment selectors, see "Segment Selectors and Registers" in APM Volume 2. When the MOV instruction is used to load the SS register, the processor blocks external interrupts until after the execution of the following instruction. This action allows the following instruction to be a MOV instruction to load a stack pointer into the ESP register (MOV ESP,val) before an interrupt occurs. However, the LSS instruction provides a more efficient method of loading SS and ESP. Attempting to use the MOV instruction to load the CS register generates an invalid opcode exception (#UD).
+    Use the far JMP, CALL, or RET instructions to load the CS register. To initialize a register to 0, rather than using a MOV instruction, it may be more efficient to use the XOR instruction with identical destination and source operands.'
+  forms:
+  - mnemonic: MOV reg/mem8, reg8
+    opcode: 88 /r
+    description: Move the contents of an 8-bit register to an 8-bit destination register or memory operand.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg/mem16, reg16
+    opcode: 89 /r
+    description: Move the contents of a 16-bit register to a 16-bit destination register or memory operand.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg/mem32, reg32
+    opcode: 89 /r
+    description: Move the contents of a 32-bit register to a 32-bit destination register or memory operand.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg/mem64, reg64
+    opcode: 89 /r
+    description: Move the contents of a 64-bit register to a 64-bit destination register or memory operand.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg8, reg/mem8
+    opcode: 8A /r
+    description: Move the contents of an 8-bit register or memory operand to an 8-bit destination register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg16, reg/mem16
+    opcode: 8B /r
+    description: Move the contents of a 16-bit register or memory operand to a 16-bit destination register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg32, reg/mem32
+    opcode: 8B /r
+    description: Move the contents of a 32-bit register or memory operand to a 32-bit destination register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg64, reg/mem64
+    opcode: 8B /r
+    description: Move the contents of a 64-bit register or memory operand to a 64-bit destination register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg16/32/64/mem16, segReg
+    opcode: 8C /r
+    description: Move the contents of a segment register to a 16-bit, 32- bit, or 64-bit destination register or to a 16-bit memory operand.
+    volume: 3
+    page: 278
+  - mnemonic: MOV segReg, reg/mem16
+    opcode: 8E /r
+    description: Move the contents of a 16-bit register or memory operand to a segment register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV AL, moffset8
+    opcode: A0
+    description: Move 8-bit data at a specified memory offset to the AL register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV AX, moffset16
+    opcode: A1
+    description: Move 16-bit data at a specified memory offset to the AX register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV EAX, moffset32
+    opcode: A1
+    description: Move 32-bit data at a specified memory offset to the EAX register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV RAX, moffset64
+    opcode: A1
+    description: Move 64-bit data at a specified memory offset to the RAX register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV moffset8, AL
+    opcode: A2
+    description: Move the contents of the AL register to an 8-bit memory offset.
+    volume: 3
+    page: 278
+  - mnemonic: MOV moffset16, AX
+    opcode: A3
+    description: Move the contents of the AX register to a 16-bit memory offset.
+    volume: 3
+    page: 278
+  - mnemonic: MOV moffset32, EAX
+    opcode: A3
+    description: Move the contents of the EAX register to a 32-bit memory offset.
+    volume: 3
+    page: 278
+  - mnemonic: MOV moffset64, RAX
+    opcode: A3
+    description: Move the contents of the RAX register to a 64-bit memory offset.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg8, imm8
+    opcode: B0 +rb ib
+    description: Move an 8-bit immediate value into an 8-bit register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg16, imm16
+    opcode: B8 +rw iw
+    description: Move a 16-bit immediate value into a 16-bit register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg32, imm32
+    opcode: B8 +rd id
+    description: Move an 32-bit immediate value into a 32-bit register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg64, imm64
+    opcode: B8 +rq iq
+    description: Move an 64-bit immediate value into a 64-bit register.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg/mem8, imm8
+    opcode: C6 /0 ib
+    description: Move an 8-bit immediate value to an 8-bit register or memory operand.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg/mem16, imm16
+    opcode: C7 /0 iw
+    description: Move a 16-bit immediate value to a 16-bit register or memory operand.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg/mem32, imm32
+    opcode: C7 /0 id
+    description: Move a 32-bit immediate value to a 32-bit register or memory operand.
+    volume: 3
+    page: 278
+  - mnemonic: MOV reg/mem64, imm32
+    opcode: C7 /0 id
+    description: Move a 32-bit signed immediate value to a 64-bit register or memory operand.
+    volume: 3
+    page: 278
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An attempt was made to load the CS register.
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      protected: X
+    cause: The DS, ES, FS, or GS register was loaded with a non-null segment selector and the segment was marked not present.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Stack, #SS (selector)'
+    modes:
+      protected: X
+    cause: The SS register was loaded with a non-null segment selector, and the segment was marked not present.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      protected: X
+    cause: A segment register was loaded, but the segment descriptor exceeded the descriptor table limit.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 278
+    - 279
+    - 280
+    title: MOV
+  reference: Vol3[pp. 278-280]
+  related: MOV CRn, MOV DRn, MOVD, MOVSX, MOVZX, MOVSXD, MOVSx

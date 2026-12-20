@@ -1,0 +1,95 @@
+- name: VMOVAPS
+  type: instruction
+  short_description: Move Aligned Packed Single-Precision Floating-Point
+  description: 'Moves packed single-precision floating-point values. Values can be moved from a register or memory location to a register; or from a register to a register or memory location. A memory operand that is not aligned causes a general-protection exception. There are legacy and extended forms of the instruction: MOVAPS Moves four single-precision floating-point values. There are encodings for each type of move. • The source operand is an XMM register or a 128-bit memory location. The destination operand is an XMM register. • The source operand is an XMM register. The destination operand is an XMM register or a 128-bit memory location. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VMOVAPS The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Moves four single-precision floating-point values. There are encodings for each type of move. The source operand is an XMM register or a 128-bit memory
+    location. The destination operand is an XMM register. The source operand is an XMM register. The destination operand is an XMM register or a 128-bit memory location. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding Moves eight single-precision floating-point values. There are encodings for each type of move. The source operand is a YMM register or a 256-bit memory location. The destination operand is a YMM register. The source operand is a YMM register. The destination operand is a YMM register or a 256-bit memory location. ZMM Encoding Moves sixteen single-precision floating-point values. There are encodings for each type of move. The source operand is a ZMM register or a 512-bit memory location. The destination operand is a ZMM register. The source operand is a ZMM register. The destination operand is a ZMM register or a 512-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the
+    supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VMOVAPS xmm1, xmm2/mem128
+    opcode: C4 RXB.00001 X.1111.0.00 28 /r
+    volume: 4
+    page: 338
+  - mnemonic: VMOVAPS xmm1/mem128, xmm2
+    opcode: C4 RXB.00001 X.1111.0.00 29 /r
+    volume: 4
+    page: 338
+  - mnemonic: VMOVAPS ymm1, ymm2/mem256
+    opcode: C4 RXB.00001 X.1111.1.00 28 /r
+    volume: 4
+    page: 338
+  - mnemonic: VMOVAPS ymm1/mem256, ymm2
+    opcode: C4 RXB.00001 X.1111.1.00 29 /r
+    volume: 4
+    page: 338
+  - mnemonic: VMOVAPS xmm1 {k}{z}, xmm2/mem128
+    opcode: 62 RXBR'.1 0.1111.00 z.00.0.1.aaa 28 /r
+    volume: 4
+    page: 338
+  - mnemonic: VMOVAPS ymm1 {k}{z}, ymm2/mem256
+    opcode: 62 RXBR'.1 0.1111.00 z.01.0.1.aaa 28 /r
+    volume: 4
+    page: 338
+  - mnemonic: VMOVAPS zmm1 {k}{z}, zmm2/mem512
+    opcode: 62 RXBR'.1 0.1111.00 z.10.0.1.aaa 28 /r
+    volume: 4
+    page: 338
+  - mnemonic: VMOVAPS xmm1 {k}{z}/mem128 {k}, xmm2
+    opcode: 62 RXBR'.1 0.1111.00 0.00.0.1.aaa 29 /r
+    volume: 4
+    page: 338
+  - mnemonic: VMOVAPS ymm1 {k}{z}/mem256 {k}, ymm2
+    opcode: 62 RXBR'.1 0.1111.00 0.01.0.1.aaa 29 /r
+    volume: 4
+    page: 338
+  - mnemonic: VMOVAPS zmm1 {k}{z}/mem512 {k}, zmm2
+    opcode: 62 RXBR'.1 0.1111.00 0.10.0.1.aaa 29 /r
+    volume: 4
+    page: 338
+  support:
+  - form: VEX VMOVAPS
+    subset: AVX
+  - form: EVEX VMOVAPS 128-bit EVEX VMOVAPS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VMOVAPS 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - MOVAPS
+  sources:
+  - volume: 4
+    pages:
+    - 338
+    - 339
+    - 340
+    title: MOVAPS VMOVAPS
+  reference: Vol4[pp. 338-340]
+  related: (V)MOVHLPS, (V)MOVHPS, (V)MOVLHPS, (V)MOVLPS, (V)MOVMSKPS, (V)MOVSS, (V)MOVUPS

@@ -1,0 +1,61 @@
+- name: PABSW
+  type: instruction
+  short_description: Packed Absolute Value Signed Word
+  description: 'Computes the absolute value of eight, sixteen, or thirty-two packed 16-bit signed integers in the source operand. Each word of the destination receives an unsigned 16-bit integer that is the absolute value of the signed 16-bit integer in the corresponding word of the source operand. There are legacy and extended forms of the instruction: PABSW The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPABSW The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register or a 256-bit memory location. The destination is a YMM register. All sixteen words of the destination
+    are written. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register or a 512-bit memory location. The destination is a ZMM register. All thirty-two words of the destination are written. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: PABSW xmm1, xmm2/mem128
+    opcode: 0F 38 1D /r
+    description: Computes the absolute value of each packed 16-bit signed integer value in xmm2/mem128 and writes the 16-bit unsigned results to xmm1
+    volume: 4
+    page: 434
+  support:
+  - form: PABSW
+    subset: SSSE3
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPABSW
+  sources:
+  - volume: 4
+    pages:
+    - 434
+    - 435
+    - 436
+    title: PABSW VPABSW
+  reference: Vol4[pp. 434-436]
+  related: (V)PABSB, (V)PABSD, VPABSQ

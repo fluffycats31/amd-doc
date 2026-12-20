@@ -1,0 +1,45 @@
+- name: VCVTSH2USI
+  type: instruction
+  short_description: Convert Scalar Half-Precision Floating-Point to Unsigned Doubleword or Quadword Integer
+  description: 'Converts a half-precision floating-point value to an unsigned integer value and writes the converted value to a general-purpose register. When the result of the conversion is an inexact value, it is rounded as indicated by {er} (if specified) or by MXCSR.RC. When the floating-point value is a NaN, infinity, or the result of the conversion {er} (if specified) or byis larger than the maximum unsigned doubleword (0 to +232 - 1) or quadword value (0 to +264 - 1), the unsigned indefinite integer value (ffff_ffffh for 32-bit integers, ffff_ffff_ffff_ffffh for 64-bit integers) is returned when the invalid-operation exception (IE) is masked. There are only extended forms of the instruction: VCVTSH2USI The extended form of the instruction has two 128-bit encodings: • In non-64-bit modes, or in 64-bit mode when EVEX.W = 0, converts a half-precision floating-point value in the low-order 32 bits of an XMM register or a 32-bit memory location to a 32-bit unsigned integer value and writes
+    the converted value to a 32-bit general-purpose register. • In 64-bit mode when EVEX.W = 1, converts a half-precision floating-point value in the low-order 32 bits of an XMM register or a 32-bit memory location to a 64-bit unsigned integer value and writes the converted value to a 64-bit general-purpose register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTSH2USI reg32, xmm2 {er}
+    opcode: 62 RXBR'.5 0.1111.10 0.rc.1.1.000 79 /r
+    volume: 4
+    page: 981
+  - mnemonic: VCVTSH2USI reg64, xmm2 {er}
+    opcode: 62 RXBR'.5 1.1111.10 0.rc.1.1.000 79 /r
+    volume: 4
+    page: 981
+  - mnemonic: VCVTSH2USI reg32, xmm2/mem16
+    opcode: 62 RXBR'.5 0.1111.10 0.xx.0.1.000 79 /r
+    volume: 4
+    page: 981
+  - mnemonic: VCVTSH2USI reg64, xmm2/mem16
+    opcode: 62 RXBR'.5 1.1111.10 0.xx.0.1.000 79 /r
+    volume: 4
+    page: 981
+  - mnemonic: VCVTSH2USI reg32, xmm2 {er}
+    opcode: 62 RXBR'.5 x.1111.10 0.rc.1.1.000 79 /r
+    volume: 4
+    page: 981
+  - mnemonic: VCVTSH2USI reg32, xmm2/mem16
+    opcode: 62 RXBR'.5 x.1111.10 0.xx.0.1.000 79 /r
+    volume: 4
+    page: 981
+  support:
+  - form: VCVTSH2USI
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 981
+    - 982
+    title: VCVTSH2USI
+  reference: Vol4[pp. 981-982]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: VCVTSS2SI, VCVTSD2USI, VCVTTSS2USI, VCVTUSI2SS, VCVTSS2USI

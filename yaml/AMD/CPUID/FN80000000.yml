@@ -1,0 +1,36 @@
+- name: FN80000000
+  type: definition
+  children_name_with_prefix: FN80000000
+  short_description: Maximum Extended Function Number and Vendor String
+  description: Maximum Extended Function Number and Vendor String
+  reference: Vol3[p. 684]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: LFuncExt
+      bit: 0-31
+      description: Largest extended function. The largest CPUID extended function input value supported by the processor implementation.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: Vendor
+      bit: 0-31
+      description: Four characters of the 12-byte character string (encoded in ASCII) “AuthenticAMD”. See Table E-2 below.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: Vendor
+      bit: 0-31
+      description: Four characters of the 12-byte character string (encoded in ASCII) “AuthenticAMD”. See Table E-2 below.
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: Vendor
+      bit: 0-31
+      description: Four characters of the 12-byte character string (encoded in ASCII) “AuthenticAMD”. See Table E-2 below.
+  value: 2147483648

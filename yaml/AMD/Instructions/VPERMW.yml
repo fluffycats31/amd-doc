@@ -1,0 +1,31 @@
+- name: VPERMW
+  type: instruction
+  short_description: Packed Permute Words
+  description: 'Copies selected words from a 128/256/512-bit value located either in memory or a XMM/YMM/ZMM register to specific words of the destination XMM/YMM/ZMM register. The first source operand provides selectors that are 3-bits for 128-bit values, 4-bits for 256-bit values, or 5-bits for 512-bit values. Each selector occupies the least-significant bits of a word and specifies the index of the word of the second source operand to be copied to the destination. The position of the word containing the selector in the first source operand corresponds to the word it controls in the destination. The index value may be the same in multiple selectors. This results in multiple copies of the same source word being copied to the destination. This instruction has 128-bit, 256-bit, and 512-bit forms: XMM Encoding The destination is a XMM register. The first source operand is a XMM register and the second source operand is either a XMM register or a 128-bit memory location. Bits above bit 127
+    of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The destination is a YMM register. The first source operand is a YMM register and the second source operand is either a YMM register or a 256-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The destination is a ZMM register. The first source operand is a ZMM register and the second source operand is either a ZMM register or a 512-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPERMW xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.0.V'.aaa 8D /r
+    volume: 4
+    page: 1441
+  - mnemonic: VPERMW ymm1 {k}{z}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.0.V'.aaa 8D /r
+    volume: 4
+    page: 1441
+  - mnemonic: VPERMW zmm1 {k}{z}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.0.V'.aaa 8D /r
+    volume: 4
+    page: 1441
+  support:
+  - form: EVEX VPERMW 128-bit EVEX VPERMW 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPERMW 512-bit
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 1441
+    - 1442
+    title: VPERMW
+  reference: Vol4[pp. 1441-1442]
+  related: VPERMB, VPERMD, VPERMQ, VPERMPD, VPERMPS

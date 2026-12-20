@@ -1,0 +1,234 @@
+#
+# Guidelines for writing YAML documents.
+# ======================================
+#
+#   - Keep the field ordering consistent with the examples below.
+#   - Do not include this file from yaml/AMD/index.yml.
+#   - Each YAML file contains a list of documents.
+#
+# Common fields
+# -------------
+#
+#   name: NAME                               # Identifier used by the generator
+#   type: group|definition|enum|struct|bitfield|instruction
+#   size: 64                                 # Bitfield/struct size in bits
+#   short_description: Short text            # No trailing period
+#   description: |                           # Long text, ends with a period
+#     Description text.
+#   reference: Vol2[p. 368]                  # Manual citation (string or list)
+#   access: R/W                              # Optional access annotation
+#   note: ...                                # Optional note
+#   remarks: ...                             # Optional remarks
+#   see: ...                                 # Optional @see entry (string or list)
+#   todo: ...                                # Optional TODO annotation
+#   fields:                                  # Nested definitions
+#     - ...
+#   include:                                 # Include another YAML file or
+#     - OtherGroup                           # OtherGroup/index.yml, relative
+#                                            # to the directory of this file
+#
+# Naming and affixes
+# ------------------
+#
+#   name is the default standalone name. short_name/long_name override the
+#   standalone base name; alternative_name is preferred over both when
+#   prefer_alternative_names is enabled.
+#
+#   name_with_suffix: SUFFIX                 # Name becomes parent name + '_' +
+#                                            # SUFFIX; not allowed at root.
+#                                            # Uses parent's short/long name.
+#   children_name_with_prefix: PREFIX        # Prepended to descendant names
+#   children_name_with_suffix: SUFFIX        # Appended to descendant names
+#                                            # ('$' means this doc's short_name)
+#
+#   Parent affixes apply to definition, group, struct, bitfield, enum, and
+#   enum_field descendants (unless the child uses name_with_suffix).
+#
+# Original letter case
+# --------------------
+#
+#   By default names are normalized by *_name_letter_case options. Setting
+#   original_names: true (or a category to 'original') preserves the authored
+#   case, e.g. BIOS, x2APIC, ToPA, IbsFetchMaxCnt, while still applying parent
+#   affixes, name cleanup, and C keyword escaping. Container names drop '(...)'
+#   and collapse repeated '_'; scalar names expand '(x)' to 'x' keeping case.
+#   camel_case/snake_case still normalize names; camel_case preserves existing
+#   camel humps (IbsFetchMaxCnt, x2APIC) while Title-casing all-upper/all-lower
+#   words (IBRS -> Ibrs, PROTECTION -> Protection).
+#
+# Bitfields, structs, and validation
+# ----------------------------------
+#
+#   Bitfield sizes must be 8, 16, 32, or 64 bits. A bitfield field uses
+#   bit: N for a single bit or bit: N-M for an inclusive range; fields must not
+#   overlap. type is inferred as bitfield_field for children of a bitfield with
+#   a bit key, but may be written explicitly.
+#
+#   Struct fields use type: struct_field and size: BITS. Sizes 8/16/32/64 use
+#   the configured integer types; other sizes that are multiples of 8 bits are
+#   emitted as byte arrays. The last field may use size: '?' to fill the
+#   remaining size of the parent struct.
+#
+#   tag: Packed wraps a struct in #pragma pack(push, 1) / #pragma pack(pop).
+#
+#   split_32bit: true can be set on a bitfield or an ancestor (nearest explicit
+#   boolean wins; non-boolean values are rejected). For 64-bit bitfields it
+#   generates Low/High UINT32 unions in addition to the full UINT64 view, with
+#   macros using absolute bit positions on the full 64-bit value. Fields
+#   crossing the 31/32 boundary stay in the full 64-bit view but are omitted
+#   from the Low/High bitfield structs (their bits appear as reserved gaps).
+#   Low/High member names come from bitfield_field_32bit_low_name/
+#   bitfield_field_32bit_high_name. The MSRs group enables split_32bit: true
+#   for its 64-bit registers.
+#
+# Instruction documents
+# ---------------------
+#
+#   Instruction files live in yaml/AMD/Instructions/*.yml and are listed by a
+#   group's instructions: [{name, file}] catalog. They are YAML-only.
+#
+#   type: instruction
+#   short_description/description/reference: as for other documents
+#   forms:            # Encoding forms; description optional
+#     - mnemonic: ... # e.g. 'ADD reg, imm8'
+#       opcode: ...   # e.g. '0F 0A /r ib'
+#       description: ...
+#       volume: 3
+#       page: 123
+#   exceptions:
+#     - exception: 'Invalid opcode, #UD'
+#       modes:        # X marks an applicable execution mode
+#         real: X
+#         virtual_8086: X
+#         protected: X
+#       cause: ...
+#   sources:
+#     - volume: 3
+#       pages: [123, 124]
+#       title: ...
+#   aliases: [OTHER_MNEMONIC]
+#   support:
+#     - form: EXAMPLE_INSN
+#       subset: SSE2
+#   flags:
+#     rflags: { CF: M, OF: M }   # M modified, U undefined, 0 cleared
+#     mxcsr:  { IE: M }
+#   related: ADD, SUB
+#
+
+# Group: contains child definitions.
+- name: EXAMPLE_GROUP
+  type: group
+  description: Example architectural group.
+  reference: Vol2[p. 100]
+  children_name_with_prefix: EXAMPLE
+  fields:
+    - name: REGISTER
+      type: bitfield
+      size: 64
+      split_32bit: true
+      description: Example register layout.
+      reference: Vol2[p. 101]
+      fields:
+        - name: ENABLE
+          type: bitfield_field
+          bit: 0
+          description: Enable bit.
+          access: R/W
+        - name: MODE
+          type: bitfield_field
+          bit: 3-4
+          description: Mode selection.
+          access: R/W
+        - name: RESERVED_63_5
+          type: bitfield_field
+          bit: 5-63
+          description: Reserved; must be zero.
+
+    - name: EXAMPLE_STRUCT
+      type: struct
+      size: 64
+      tag: Packed
+      description: Example memory structure.
+      fields:
+        - name: FIELD_A
+          type: struct_field
+          size: 32
+          description: First 32-bit field.
+        - name: FIELD_B
+          type: struct_field
+          size: '?'
+          description: Remaining 32 bits of the structure.
+
+    - name: EXAMPLE_ENUM
+      type: enum
+      description: Example numeric encoding.
+      fields:
+        - name: EXAMPLE_DISABLED
+          value: 0
+          description: Disabled.
+        - name: EXAMPLE_ENABLED
+          value: 1
+          description: Enabled.
+
+    - name: EXAMPLE_DEFINITION
+      type: definition
+      description: Example architectural constant.
+      value: 0x10
+
+# Definition with nested bitfields (e.g. a CPUID leaf).
+- name: EXAMPLE_LEAF
+  type: definition
+  value: 0
+  short_description: Example leaf
+  description: Example definition containing register bitfields.
+  fields:
+    - name: EAX
+      type: bitfield
+      size: 32
+      fields:
+        - name: SUPPORTED
+          bit: 0
+          description: Feature supported.
+
+# Instruction: one document per mnemonic.
+- name: EXAMPLE_INSN
+  type: instruction
+  short_description: Example Instruction
+  description: Example instruction description.
+  forms:
+    - mnemonic: EXAMPLE_INSN reg, imm8
+      opcode: 0F 0A /r ib
+      description: Example form.
+      volume: 3
+      page: 123
+  exceptions:
+    - exception: 'Invalid opcode, #UD'
+      modes:
+        protected: X
+      cause: Example cause.
+  sources:
+    - volume: 3
+      pages:
+        - 123
+      title: EXAMPLE_INSN
+  reference: Vol3[p. 123]
+  aliases:
+    - EXAMPLE_ALIAS
+  support:
+    - form: EXAMPLE_INSN
+      subset: SSE2
+  flags:
+    rflags:
+      CF: M
+      OF: M
+  related: ADD, SUB
+
+# Include/catalog example (not loaded by this template file):
+# - name: EXAMPLE_CATALOG
+#   type: group
+#   include:
+#     - OtherGroup            # loads OtherGroup.yml or OtherGroup/index.yml
+#   instructions:             # loads each instruction file relative to this file
+#     - name: EXAMPLE_INSN
+#       file: Instructions/EXAMPLE_INSN.yml

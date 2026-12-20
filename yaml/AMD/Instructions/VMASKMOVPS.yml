@@ -1,0 +1,55 @@
+- name: VMASKMOVPS
+  type: instruction
+  short_description: Masked Move Packed Single-Precision
+  description: Moves packed single-precision data elements from a source element to a destination element, as specified by mask bits in a source operand. There are load and store versions of the instruction. For loads, the data elements are in a source memory location; for stores the data elements are in a source register. The mask bits are the most-significant bits of the corresponding data element of a source register. • For loads, when a mask bit = 1, the corresponding data element is copied from the source to the same element of the destination; when a mask bit = 0, the corresponding element of the destination is cleared. • For stores, when a mask bit = 1, the corresponding data element is copied from the source to the same element of the destination; when a mask bit = 0, the corresponding element of the destination is not affected. Exception and trap behavior for elements not selected for loading or storing from/to memory is implementation dependent. For instance, a given implementation
+    may signal a data breakpoint or a page fault for doublewords that are zero-masked and not actually written. XMM Encoding There are load and store encodings. • For loads, there are four 32-bit source data elements in a 128-bit memory location, the mask operand is an XMM register, and the destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. • For stores, there are four 32-bit source data elements in an XMM register, the mask operand is an XMM register, and the destination is a 128-bit memory location. YMM Encoding There are load and store encodings. • For loads, there are eight 32-bit source data elements in a 256-bit memory location, the mask operand is a YMM register, and the destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. • For stores, there are eight 32-bit source data elements in a YMM register, the mask operand is a YMM register, and the destination
+    is a 128-bit memory location.
+  forms:
+  - mnemonic: VMASKMOVPS xmm1, xmm2, mem128
+    opcode: C4 RXB.02 0.src1.0.01 2C /r
+    volume: 4
+    page: 1268
+  - mnemonic: VMASKMOVPS ymm1, ymm2, mem256
+    opcode: C4 RXB.02 0.src1.1.01 2C /r
+    volume: 4
+    page: 1268
+  - mnemonic: VMASKMOVPS mem128, xmm1, xmm2
+    opcode: C4 RXB.02 0.src1.0.01 2E /r
+    volume: 4
+    page: 1268
+  - mnemonic: VMASKMOVPS mem256, ymm1, ymm2
+    opcode: C4 RXB.02 0.src1.1.01 2E /r
+    volume: 4
+    page: 1268
+  support:
+  - form: VEX VMASKMOVPS
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1268
+    - 1269
+    title: VMASKMOVPS
+  reference: Vol4[pp. 1268-1269]
+  related: VMASKMOVPD

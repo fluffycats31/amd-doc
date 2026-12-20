@@ -1,0 +1,105 @@
+- name: HADDPS
+  type: instruction
+  short_description: Horizontal Add Packed Single-Precision
+  description: 'Adds adjacent pairs of single-precision floating-point values in two source operands and writes the sums to a destination. There are legacy and extended forms of the instruction: HADDPS Adds the packed single-precision values in bits [63:32] and bits [31:0] of the first source XMM register and writes the sum to bits [31:0] of the destination; adds the packed single-precision values in bits [127:96] and bits [95:64] of the first source register and writes the sum to bits [63:32] of the destination. Adds the corresponding values in the second source XMM register or a 128-bit memory location and writes the sum to bits [95:64] and [127:96] of the destination. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VHADDPS The extended form of the instruction has 128-bit and 256-bit encodings. XMM Encoding Adds the packed single-precision values in bits [63:32] and bits [31:0] of the first
+    source XMM register and writes the sum to bits [31:0] of the destination XMM register; adds the packed single-precision values in bits [127:96] and bits [95:64] of the first source register and writes the sum to bits [63:32] of the destination. Adds the corresponding values in the second source XMM register or a 128-bit memory location and writes the sum to bits [95:64] and [127:96] of the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Adds the packed single-precision values in bits [63:32] and bits [31:0] of the first source YMM register and writes the sum to bits [31:0] of the destination YMM register; adds the packed single-precision values in bits [127:96] and bits [95:64] of the first source register and writes the sum to bits [63:32] of the destination. Adds the corresponding values in the second source YMM register or a 256-bit memory location and writes the sums to bits [95:64] and [127:96] of the destination.
+    Performs the same process for the upper 128 bits of the sources and destination.'
+  forms:
+  - mnemonic: HADDPS xmm1, xmm2/mem128
+    opcode: F2 0F 7C /r
+    description: Adds adjacent pairs of single-precision values in xmm1 and xmm2 or mem128. Writes the sums to xmm1.
+    volume: 4
+    page: 237
+  support:
+  - form: HADDPS
+    subset: SSE3
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Overflow, OE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too large to fit into the format of the destination operand.
+  - exception: Underflow, UE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too small to fit into the format of the destination operand.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - VHADDPS
+  sources:
+  - volume: 4
+    pages:
+    - 237
+    - 238
+    - 239
+    title: HADDPS VHADDPS
+  reference: Vol4[pp. 237-239]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: (V)HADDPD, (V)HSUBPD, (V)HSUBPS

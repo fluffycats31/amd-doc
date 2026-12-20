@@ -1,0 +1,994 @@
+- name: SMM
+  type: group
+  description: System Management Mode (SMM) state-save layouts, SMM revision identifier, SMBASE, protected SMRAM range MSRs, and SMM control MSRs defined in AMD64 APM Volume 2, Chapter 10 and Section 15.30.3/15.32.
+  reference: Vol2[pp. 392, 393, 394, 395, 396, 397, 398, 399, 673, 676, 826]
+  fields:
+  - name: SMM_SAVE_STATE
+    type: struct
+    size: 4096
+    tag: Packed
+    description: AMD64 Architecture SMM state-save area (Table 10-1, 512 bytes). Generic name for the current AMD64 layout, identical to SMM_SAVE_STATE_64.
+    reference: Vol2[pp. 393-396]
+    fields:
+    - name: ES_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE00h from SMBASE: ES selector (Read-only)'
+    - name: ES_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE02h from SMBASE: ES descriptor attributes (Read-only)'
+    - name: ES_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE04h from SMBASE: ES limit (Read-only)'
+    - name: ES_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE08h from SMBASE: ES base (Read-only)'
+    - name: CS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE10h from SMBASE: CS selector (Read-only)'
+    - name: CS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE12h from SMBASE: CS descriptor attributes (Read-only)'
+    - name: CS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE14h from SMBASE: CS limit (Read-only)'
+    - name: CS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE18h from SMBASE: CS base (Read-only)'
+    - name: SS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE20h from SMBASE: SS selector (Read-only)'
+    - name: SS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE22h from SMBASE: SS descriptor attributes (Read-only)'
+    - name: SS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE24h from SMBASE: SS limit (Read-only)'
+    - name: SS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE28h from SMBASE: SS base (Read-only)'
+    - name: DS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE30h from SMBASE: DS selector (Read-only)'
+    - name: DS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE32h from SMBASE: DS descriptor attributes (Read-only)'
+    - name: DS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE34h from SMBASE: DS limit (Read-only)'
+    - name: DS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE38h from SMBASE: DS base (Read-only)'
+    - name: FS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE40h from SMBASE: FS selector (Read-only)'
+    - name: FS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE42h from SMBASE: FS descriptor attributes (Read-only)'
+    - name: FS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE44h from SMBASE: FS limit (Read-only)'
+    - name: FS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE48h from SMBASE: FS base (Read-only)'
+    - name: GS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE50h from SMBASE: GS selector (Read-only)'
+    - name: GS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE52h from SMBASE: GS descriptor attributes (Read-only)'
+    - name: GS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE54h from SMBASE: GS limit (Read-only)'
+    - name: GS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE58h from SMBASE: GS base (Read-only)'
+    - name: GDTR_RESERVED
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE60h from SMBASE: GDTR reserved (Read-only)'
+    - name: GDTR_LIMIT
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE64h from SMBASE: GDTR limit (Read-only)'
+    - name: GDTR_RESERVED2
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE66h from SMBASE: GDTR reserved (Read-only)'
+    - name: GDTR_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE68h from SMBASE: GDTR base (Read-only)'
+    - name: LDTR_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE70h from SMBASE: LDTR selector (Read-only)'
+    - name: LDTR_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE72h from SMBASE: LDTR descriptor attributes (Read-only)'
+    - name: LDTR_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE74h from SMBASE: LDTR limit (Read-only)'
+    - name: LDTR_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE78h from SMBASE: LDTR base (Read-only)'
+    - name: IDTR_RESERVED
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE80h from SMBASE: IDTR reserved (Read-only)'
+    - name: IDTR_LIMIT
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE84h from SMBASE: IDTR limit (Read-only)'
+    - name: IDTR_RESERVED2
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE86h from SMBASE: IDTR reserved (Read-only)'
+    - name: IDTR_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE88h from SMBASE: IDTR base (Read-only)'
+    - name: TR_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE90h from SMBASE: TR selector (Read-only)'
+    - name: TR_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE92h from SMBASE: TR descriptor attributes (Read-only)'
+    - name: TR_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE94h from SMBASE: TR limit (Read-only)'
+    - name: TR_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE98h from SMBASE: TR base (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_RIP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEA0h from SMBASE: I/O instruction restart RIP (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_RCX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEA8h from SMBASE: I/O instruction restart RCX (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_RSI
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEB0h from SMBASE: I/O instruction restart RSI (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_RDI
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEB8h from SMBASE: I/O instruction restart RDI (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_DWORD
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFEC0h from SMBASE: I/O instruction restart dword (Read-only)'
+    - name: RESERVED_4
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFEC4h from SMBASE: Reserved'
+    - name: IO_INSTRUCTION_RESTART
+      type: struct_field
+      size: 8
+      description: 'Offset 0xFEC8h from SMBASE: I/O instruction restart (Read/write)'
+    - name: AUTO_HALT_RESTART
+      type: struct_field
+      size: 8
+      description: 'Offset 0xFEC9h from SMBASE: Auto-halt restart (Read/write)'
+    - name: RESERVED_6
+      type: struct_field
+      size: 48
+      description: 'Offset 0xFECAh from SMBASE: Reserved'
+    - name: EFER
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFED0h from SMBASE: EFER (Read-only)'
+    - name: SVM_GUEST
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFED8h from SMBASE: SVM guest (Read-only)'
+    - name: SVM_GUEST_VMCB_PHYSICAL_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEE0h from SMBASE: SVM guest VMCB physical address (Read-only)'
+    - name: SVM_GUEST_VIRTUAL_INTERRUPT
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEE8h from SMBASE: SVM guest virtual interrupt (Read-only)'
+    - name: RESERVED_12
+      type: struct_field
+      size: 96
+      description: 'Offset 0xFEF0h from SMBASE: Reserved'
+    - name: SMM_REVISION_IDENTIFIER
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFEFCh from SMBASE: SMM-revision identifier (Read-only)'
+    - name: SMBASE
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFF00h from SMBASE: SMBASE (Read/write)'
+    - name: RESERVED_20
+      type: struct_field
+      size: 160
+      description: 'Offset 0xFF04h from SMBASE: Reserved'
+    - name: SSP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF18h from SMBASE: Shadow stack pointer (SSP) (Read/write)'
+    - name: SVM_GUEST_PAT
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF20h from SMBASE: SVM guest PAT (Read-only)'
+    - name: SVM_HOST_EFER
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF28h from SMBASE: SVM host EFER (Read-only)'
+    - name: SVM_HOST_CR4
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF30h from SMBASE: SVM host CR4 (Read-only)'
+    - name: SVM_HOST_CR3
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF38h from SMBASE: SVM host CR3 (Read-only)'
+    - name: SVM_HOST_CR0
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF40h from SMBASE: SVM host CR0 (Read-only)'
+    - name: CR4
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF48h from SMBASE: CR4 (Read-only)'
+    - name: CR3
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF50h from SMBASE: CR3 (Read-only)'
+    - name: CR0
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF58h from SMBASE: CR0 (Read-only)'
+    - name: DR7
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF60h from SMBASE: DR7 (Read-only)'
+    - name: DR6
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF68h from SMBASE: DR6 (Read-only)'
+    - name: RFLAGS
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF70h from SMBASE: RFLAGS (Read/write)'
+    - name: RIP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF78h from SMBASE: RIP (Read/write)'
+    - name: R15
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF80h from SMBASE: R15 (Read/write)'
+    - name: R14
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF88h from SMBASE: R14 (Read/write)'
+    - name: R13
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF90h from SMBASE: R13 (Read/write)'
+    - name: R12
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF98h from SMBASE: R12 (Read/write)'
+    - name: R11
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFA0h from SMBASE: R11 (Read/write)'
+    - name: R10
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFA8h from SMBASE: R10 (Read/write)'
+    - name: R9
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFB0h from SMBASE: R9 (Read/write)'
+    - name: R8
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFB8h from SMBASE: R8 (Read/write)'
+    - name: RDI
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFC0h from SMBASE: RDI (Read/write)'
+    - name: RSI
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFC8h from SMBASE: RSI (Read/write)'
+    - name: RBP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFD0h from SMBASE: RBP (Read/write)'
+    - name: RSP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFD8h from SMBASE: RSP (Read/write)'
+    - name: RBX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFE0h from SMBASE: RBX (Read/write)'
+    - name: RDX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFE8h from SMBASE: RDX (Read/write)'
+    - name: RCX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFF0h from SMBASE: RCX (Read/write)'
+    - name: RAX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFF8h from SMBASE: RAX (Read/write)'
+  - name: SMM_SAVE_STATE_32
+    type: struct
+    size: 4096
+    tag: Packed
+    description: Legacy 32-bit SMM state-save area (Table 10-2, 512 bytes). Not used by the AMD64 architecture; provided for legacy compatibility.
+    reference: Vol2[pp. 396-397]
+    fields:
+    - name: RESERVED_248
+      type: struct_field
+      size: 1984
+      description: 'Offset 0xFE00h from SMBASE: Reserved'
+    - name: SMBASE
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFEF8h from SMBASE: SMBASE (Read/write)'
+    - name: SMM_REVISION_IDENTIFIER
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFEFCh from SMBASE: SMM-revision identifier (Read-only)'
+    - name: IO_INSTRUCTION_RESTART
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFF00h from SMBASE: I/O instruction restart (Read/write)'
+    - name: AUTO_HALT_RESTART
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFF02h from SMBASE: Auto-halt restart (Read/write)'
+    - name: RESERVED_132
+      type: struct_field
+      size: 1056
+      description: 'Offset 0xFF04h from SMBASE: Reserved'
+    - name: GDT_BASE
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFF88h from SMBASE: GDT base (Read-only)'
+    - name: RESERVED_8
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF8Ch from SMBASE: Reserved'
+    - name: IDT_BASE
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFF94h from SMBASE: IDT base (Read-only)'
+    - name: RESERVED_16
+      type: struct_field
+      size: 128
+      description: 'Offset 0xFF98h from SMBASE: Reserved'
+    - name: ES
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFA8h from SMBASE: ES (Read-only)'
+    - name: CS
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFACh from SMBASE: CS (Read-only)'
+    - name: SS
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFB0h from SMBASE: SS (Read-only)'
+    - name: DS
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFB4h from SMBASE: DS (Read-only)'
+    - name: FS
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFB8h from SMBASE: FS (Read-only)'
+    - name: GS
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFBCh from SMBASE: GS (Read-only)'
+    - name: LDT_BASE
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFC0h from SMBASE: LDT base (Read-only)'
+    - name: TR
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFC4h from SMBASE: TR (Read-only)'
+    - name: DR7
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFC8h from SMBASE: DR7 (Read-only)'
+    - name: DR6
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFCCh from SMBASE: DR6 (Read-only)'
+    - name: EAX
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFD0h from SMBASE: EAX (Read/write)'
+    - name: ECX
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFD4h from SMBASE: ECX (Read/write)'
+    - name: EDX
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFD8h from SMBASE: EDX (Read/write)'
+    - name: EBX
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFDCh from SMBASE: EBX (Read/write)'
+    - name: ESP
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFE0h from SMBASE: ESP (Read/write)'
+    - name: EBP
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFE4h from SMBASE: EBP (Read/write)'
+    - name: ESI
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFE8h from SMBASE: ESI (Read/write)'
+    - name: EDI
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFECh from SMBASE: EDI (Read/write)'
+    - name: EIP
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFF0h from SMBASE: EIP (Read/write)'
+    - name: EFLAGS
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFF4h from SMBASE: EFLAGS (Read/write)'
+    - name: CR3
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFF8h from SMBASE: CR3 (Read-only)'
+    - name: CR0
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFFFCh from SMBASE: CR0 (Read-only)'
+  - name: SMM_SAVE_STATE_64
+    type: struct
+    size: 4096
+    tag: Packed
+    description: AMD64 Architecture SMM state-save area (Table 10-1, 512 bytes). Holds the complete 64-bit processor state saved on SMI entry.
+    reference: Vol2[pp. 393-396]
+    fields:
+    - name: ES_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE00h from SMBASE: ES selector (Read-only)'
+    - name: ES_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE02h from SMBASE: ES descriptor attributes (Read-only)'
+    - name: ES_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE04h from SMBASE: ES limit (Read-only)'
+    - name: ES_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE08h from SMBASE: ES base (Read-only)'
+    - name: CS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE10h from SMBASE: CS selector (Read-only)'
+    - name: CS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE12h from SMBASE: CS descriptor attributes (Read-only)'
+    - name: CS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE14h from SMBASE: CS limit (Read-only)'
+    - name: CS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE18h from SMBASE: CS base (Read-only)'
+    - name: SS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE20h from SMBASE: SS selector (Read-only)'
+    - name: SS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE22h from SMBASE: SS descriptor attributes (Read-only)'
+    - name: SS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE24h from SMBASE: SS limit (Read-only)'
+    - name: SS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE28h from SMBASE: SS base (Read-only)'
+    - name: DS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE30h from SMBASE: DS selector (Read-only)'
+    - name: DS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE32h from SMBASE: DS descriptor attributes (Read-only)'
+    - name: DS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE34h from SMBASE: DS limit (Read-only)'
+    - name: DS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE38h from SMBASE: DS base (Read-only)'
+    - name: FS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE40h from SMBASE: FS selector (Read-only)'
+    - name: FS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE42h from SMBASE: FS descriptor attributes (Read-only)'
+    - name: FS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE44h from SMBASE: FS limit (Read-only)'
+    - name: FS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE48h from SMBASE: FS base (Read-only)'
+    - name: GS_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE50h from SMBASE: GS selector (Read-only)'
+    - name: GS_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE52h from SMBASE: GS descriptor attributes (Read-only)'
+    - name: GS_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE54h from SMBASE: GS limit (Read-only)'
+    - name: GS_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE58h from SMBASE: GS base (Read-only)'
+    - name: GDTR_RESERVED
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE60h from SMBASE: GDTR reserved (Read-only)'
+    - name: GDTR_LIMIT
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE64h from SMBASE: GDTR limit (Read-only)'
+    - name: GDTR_RESERVED2
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE66h from SMBASE: GDTR reserved (Read-only)'
+    - name: GDTR_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE68h from SMBASE: GDTR base (Read-only)'
+    - name: LDTR_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE70h from SMBASE: LDTR selector (Read-only)'
+    - name: LDTR_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE72h from SMBASE: LDTR descriptor attributes (Read-only)'
+    - name: LDTR_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE74h from SMBASE: LDTR limit (Read-only)'
+    - name: LDTR_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE78h from SMBASE: LDTR base (Read-only)'
+    - name: IDTR_RESERVED
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE80h from SMBASE: IDTR reserved (Read-only)'
+    - name: IDTR_LIMIT
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE84h from SMBASE: IDTR limit (Read-only)'
+    - name: IDTR_RESERVED2
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE86h from SMBASE: IDTR reserved (Read-only)'
+    - name: IDTR_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE88h from SMBASE: IDTR base (Read-only)'
+    - name: TR_SELECTOR
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE90h from SMBASE: TR selector (Read-only)'
+    - name: TR_ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: 'Offset 0xFE92h from SMBASE: TR descriptor attributes (Read-only)'
+    - name: TR_LIMIT
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFE94h from SMBASE: TR limit (Read-only)'
+    - name: TR_BASE
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFE98h from SMBASE: TR base (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_RIP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEA0h from SMBASE: I/O instruction restart RIP (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_RCX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEA8h from SMBASE: I/O instruction restart RCX (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_RSI
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEB0h from SMBASE: I/O instruction restart RSI (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_RDI
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEB8h from SMBASE: I/O instruction restart RDI (Read-only)'
+    - name: IO_INSTRUCTION_RESTART_DWORD
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFEC0h from SMBASE: I/O instruction restart dword (Read-only)'
+    - name: RESERVED_4
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFEC4h from SMBASE: Reserved'
+    - name: IO_INSTRUCTION_RESTART
+      type: struct_field
+      size: 8
+      description: 'Offset 0xFEC8h from SMBASE: I/O instruction restart (Read/write)'
+    - name: AUTO_HALT_RESTART
+      type: struct_field
+      size: 8
+      description: 'Offset 0xFEC9h from SMBASE: Auto-halt restart (Read/write)'
+    - name: RESERVED_6
+      type: struct_field
+      size: 48
+      description: 'Offset 0xFECAh from SMBASE: Reserved'
+    - name: EFER
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFED0h from SMBASE: EFER (Read-only)'
+    - name: SVM_GUEST
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFED8h from SMBASE: SVM guest (Read-only)'
+    - name: SVM_GUEST_VMCB_PHYSICAL_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEE0h from SMBASE: SVM guest VMCB physical address (Read-only)'
+    - name: SVM_GUEST_VIRTUAL_INTERRUPT
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFEE8h from SMBASE: SVM guest virtual interrupt (Read-only)'
+    - name: RESERVED_12
+      type: struct_field
+      size: 96
+      description: 'Offset 0xFEF0h from SMBASE: Reserved'
+    - name: SMM_REVISION_IDENTIFIER
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFEFCh from SMBASE: SMM-revision identifier (Read-only)'
+    - name: SMBASE
+      type: struct_field
+      size: 32
+      description: 'Offset 0xFF00h from SMBASE: SMBASE (Read/write)'
+    - name: RESERVED_20
+      type: struct_field
+      size: 160
+      description: 'Offset 0xFF04h from SMBASE: Reserved'
+    - name: SSP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF18h from SMBASE: Shadow stack pointer (SSP) (Read/write)'
+    - name: SVM_GUEST_PAT
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF20h from SMBASE: SVM guest PAT (Read-only)'
+    - name: SVM_HOST_EFER
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF28h from SMBASE: SVM host EFER (Read-only)'
+    - name: SVM_HOST_CR4
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF30h from SMBASE: SVM host CR4 (Read-only)'
+    - name: SVM_HOST_CR3
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF38h from SMBASE: SVM host CR3 (Read-only)'
+    - name: SVM_HOST_CR0
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF40h from SMBASE: SVM host CR0 (Read-only)'
+    - name: CR4
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF48h from SMBASE: CR4 (Read-only)'
+    - name: CR3
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF50h from SMBASE: CR3 (Read-only)'
+    - name: CR0
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF58h from SMBASE: CR0 (Read-only)'
+    - name: DR7
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF60h from SMBASE: DR7 (Read-only)'
+    - name: DR6
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF68h from SMBASE: DR6 (Read-only)'
+    - name: RFLAGS
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF70h from SMBASE: RFLAGS (Read/write)'
+    - name: RIP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF78h from SMBASE: RIP (Read/write)'
+    - name: R15
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF80h from SMBASE: R15 (Read/write)'
+    - name: R14
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF88h from SMBASE: R14 (Read/write)'
+    - name: R13
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF90h from SMBASE: R13 (Read/write)'
+    - name: R12
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFF98h from SMBASE: R12 (Read/write)'
+    - name: R11
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFA0h from SMBASE: R11 (Read/write)'
+    - name: R10
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFA8h from SMBASE: R10 (Read/write)'
+    - name: R9
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFB0h from SMBASE: R9 (Read/write)'
+    - name: R8
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFB8h from SMBASE: R8 (Read/write)'
+    - name: RDI
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFC0h from SMBASE: RDI (Read/write)'
+    - name: RSI
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFC8h from SMBASE: RSI (Read/write)'
+    - name: RBP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFD0h from SMBASE: RBP (Read/write)'
+    - name: RSP
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFD8h from SMBASE: RSP (Read/write)'
+    - name: RBX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFE0h from SMBASE: RBX (Read/write)'
+    - name: RDX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFE8h from SMBASE: RDX (Read/write)'
+    - name: RCX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFF0h from SMBASE: RCX (Read/write)'
+    - name: RAX
+      type: struct_field
+      size: 64
+      description: 'Offset 0xFFF8h from SMBASE: RAX (Read/write)'
+  - name: SMM_REVISION_IDENTIFIER
+    type: bitfield
+    size: 32
+    description: SMM-Revision Identifier read from offset FEFCh in the SMM state-save area (Figure 10-3).
+    reference: Vol2[p. 398]
+    fields:
+    - name: SMM_REVISION_LEVEL
+      bit: 0-15
+      description: SMM-revision level (form 0_xx64h).
+      access: RO
+    - name: IO_INSTRUCTION_RESTART
+      bit: 16
+      description: Processor supports restarting I/O instructions interrupted by an SMI.
+      access: RO
+    - name: SMM_BASE_RELOCATION
+      bit: 17
+      description: Processor supports relocation of SMRAM.
+      access: RO
+    - name: RESERVED
+      bit: 18-31
+      description: Reserved.
+  - name: SMBASE
+    type: definition
+    value: 3221291281
+    short_description: SMBASE
+    description: SMBASE internal processor register / MSR (C001_0111h) holding the 32-bit SMRAM base address. Reset value is 0000_0000_0003_0000h. Software relocates SMBASE only by modifying the SMBASE image in the SMM state-save area.
+    reference: Vol2[p. 392]
+    fields:
+    - type: bitfield
+      size: 64
+      description: SMBASE register value
+      name_with_suffix: REGISTER
+      fields:
+      - name: SMRAM_BASE
+        bit: 0-31
+        description: SMRAM base address.
+      - name: RESERVED
+        bit: 32-63
+        description: Reserved.
+  - name: SMM_ADDR
+    type: definition
+    value: 3221291282
+    short_description: SMM_ADDR
+    description: SMM_ADDR MSR (C001_0112h) specifies the base address of the TSeg range of protected SMM addresses.
+    reference: Vol2[p. 399]
+    fields:
+    - type: bitfield
+      size: 64
+      description: SMM_ADDR register value
+      name_with_suffix: REGISTER
+      fields:
+      - name: RESERVED_LOW
+        bit: 0-16
+        description: Reserved (RAZ).
+        access: RAZ
+      - name: BASE
+        bit: 17-51
+        description: SMM TSeg base address.
+        access: R/W
+      - name: RESERVED_HIGH
+        bit: 52-63
+        description: Reserved (RAZ).
+        access: RAZ
+  - name: SMM_MASK
+    type: definition
+    value: 3221291283
+    short_description: SMM_MASK
+    description: SMM_MASK MSR (C001_0113h) specifies the mask that determines the size of the protected TSeg area for the SMM handler.
+    reference: Vol2[p. 399]
+    fields:
+    - type: bitfield
+      size: 64
+      description: SMM_MASK register value
+      name_with_suffix: REGISTER
+      fields:
+      - name: AE
+        bit: 0
+        description: ASeg address range enable.
+        access: R/W
+      - name: TE
+        bit: 1
+        description: TSeg address range enable.
+        access: R/W
+      - name: RESERVED_LOW
+        bit: 2-16
+        description: Reserved (RAZ).
+        access: RAZ
+      - name: MASK
+        bit: 17-51
+        description: TSeg mask.
+        access: R/W
+      - name: RESERVED_HIGH
+        bit: 52-63
+        description: Reserved (RAZ).
+        access: RAZ
+  - name: SMM_CTL
+    type: definition
+    value: 3221291286
+    short_description: SMM_CTL
+    description: 'Write-only SMM_CTL MSR (C001_0116h) provides software control over SMM signals. Not supported when CPUID Fn8000_0021[NoSmmCtlMSR] is set. Writes cause #GP when platform firmware has locked the SMM control registers via HWCR[SMMLOCK].'
+    reference: Vol2[p. 673]
+    fields:
+    - type: bitfield
+      size: 64
+      description: SMM_CTL register value
+      name_with_suffix: REGISTER
+      fields:
+      - name: DISMISS
+        bit: 0
+        description: Clear the processor-internal SMI pending flag.
+        access: W
+      - name: ENTER
+        bit: 1
+        description: 'Enter SMM: map SMRAM, record NMI blocking, block further NMI and SMI interrupts.'
+        access: W
+      - name: SMI_CYCLE
+        bit: 2
+        description: Send SMI special cycle.
+        access: W
+      - name: EXIT
+        bit: 3
+        description: 'Exit SMM: unmap SMRAM, restore NMI masking, unconditionally reenable SMI.'
+        access: W
+      - name: RSM_CYCLE
+        bit: 4
+        description: Send RSM special cycle.
+        access: W
+      - name: RESERVED
+        bit: 5-63
+        description: Reserved (MBZ).
+  - name: SMM_KEY
+    type: definition
+    value: 3221291289
+    short_description: SMM_KEY
+    description: Write-only SMM_KEY MSR (C001_0119h) holds the 64-bit key used to clear HWCR[SmmLock]. Reads return zero.
+    reference: Vol2[p. 676]
+    fields:
+    - type: bitfield
+      size: 64
+      description: SMM_KEY register value
+      name_with_suffix: REGISTER
+      fields:
+      - name: KEY
+        bit: 0-63
+        description: SMM key value.
+        access: W
+  - name: LOCAL_SMI_STATUS
+    type: definition
+    value: 3221291290
+    short_description: LOCAL_SMI_STATUS
+    description: Local_SMI_Status MSR (C001_011Ah) contains status associated with SMI sources local to the CPU core. The bit layout is model-specific; see the appropriate BKDG/PPR.
+    reference: Vol2[p. 826]

@@ -1,0 +1,25 @@
+- name: VPDPBSUDS
+  type: instruction
+  short_description: Dot Product of Signed and Unsigned Bytes Summed into Doubleword with Saturation
+  description: 'For each 32-bit lane, multiply each signed byte in that lane in source 2 with the corresponding unsigned byte in source 3, sum the products into the signed doubleword in source 1, which is also the destination. If the result overflows a signed 32-bit doubleword, it is saturated to 7fffffffh for positive numbers or 80000000 for negative numbers. There are only extended forms of this instruction: VPDPBSUDS The extended form of the instruction has 128-bit, 256-bit and 512-bit encodings: XMM Encoding The first source operand, which is also the destination, is an XMM register. The second source operand, is an XMM register. The third source operand, is an XMM register or a 128-bit memory location. Bits above bit 127 of the YMM/ZMM register corresponding to the destination are cleared. YMM Encoding The first source operand, which is also the destination, is a YMM register. The second source operand, is a YMM register. The third source operand, is a YMM register or a 256-bit memory
+    location. Bits above bit 255 of the ZMM register corresponding to the destination are cleared. ZMM Encoding The first source operand, which is also the destination, is a ZMM register. The second source operand, is a ZMM register. The third source operand, is a ZMM register or a 512-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPDPBSUDS xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.2 0.vvvv.0.10 51 /r
+    volume: 4
+    page: 1374
+  - mnemonic: VPDPBSUDS xmm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.2 0.vvvv.1.10 51 /r
+    volume: 4
+    page: 1374
+  support:
+  - form: VPDPBSUDS
+    subset: AVX VNNI INT8
+  sources:
+  - volume: 4
+    pages:
+    - 1374
+    - 1375
+    title: VPDPBSUDS
+  reference: Vol4[pp. 1374-1375]
+  related: VPDPBSUD, VPDPBUUDS, VPDPBSSDS

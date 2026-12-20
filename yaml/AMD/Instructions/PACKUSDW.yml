@@ -1,0 +1,61 @@
+- name: PACKUSDW
+  type: instruction
+  short_description: Pack with Unsigned Saturation Doubleword to Word
+  description: 'Converts four, eight, or sixteen 32-bit signed integers from the first source operand and the second source operand into eight or sixteen 16-bit unsigned integers and packs the results into the destination. Source values greater than FFFFh are saturated to FFFFh; source values less than 0000h are saturated to 0000h. Packs converted values from the first source operand into the low-order words of the destination; packs converted values from the second source operand into the high-order words of the destination. There are legacy and extended forms of the instruction: PACKUSDW The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPACKUSDW The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM
+    register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: PACKUSDW xmm1, xmm2/mem128
+    opcode: 66 0F 38 2B /r
+    description: Converts 32-bit signed integers in xmm1 and xmm2 or mem128 into 16-bit unsigned integers with saturation. Writes packed results to xmm1.
+    volume: 4
+    page: 443
+  support:
+  - form: PACKUSDW
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPACKUSDW
+  sources:
+  - volume: 4
+    pages:
+    - 443
+    - 444
+    - 445
+    title: PACKUSDW VPACKUSDW
+  reference: Vol4[pp. 443-445]
+  related: (V)PACKSSDW, (V)PACKSSWB, (V)PACKUSWB

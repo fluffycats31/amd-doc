@@ -1,0 +1,35 @@
+- name: VUCOMISH
+  type: instruction
+  short_description: Unordered Compare Scalar Half-Precision Floating-Point
+  description: Performs an unordered comparison of a half-precision floating-point value in the low-order 32 bits of an XMM register with a half-precision floating-point value in the low-order 32 bits of an XMM register or a 32-bit memory location. The ZF, PF, and CF bits in the rFLAGS register reflect the result of the compare as follows. Result of Compare ZF PF CF Unordered Greater Than Less Than Equal The OF, AF, and SF bits in rFLAGS are cleared. If the instruction causes an unmasked SIMD floating-point exception (#XF), the rFLAGS bits are not updated. The result is unordered when one or both of the operand values is a NaN. UCOMISD signals a SIMD floating-point invalid operation exception (#I) only when a source operand is an SNaN. The legacy and extended forms of the instruction operate in the same way. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression
+  forms:
+  - mnemonic: VUCOMISH xmm1, xmm2 {sae}
+    opcode: 62 RXBR'.5 0.1111.00 0.rc.1.1.000 2e /r
+    volume: 4
+    page: 1813
+  - mnemonic: VUCOMISH xmm1, xmm2/mem16
+    opcode: 62 RXBR'.5 0.1111.00 0.xx.0.1.000 2e /r
+    volume: 4
+    page: 1813
+  support:
+  - form: VUCOMISH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1813
+    - 1814
+    title: VUCOMISH
+  reference: Vol4[pp. 1813-1814]
+  flags:
+    rflags:
+      OF: '0'
+      SF: '0'
+      ZF: M
+      AF: '0'
+      PF: M
+      CF: M
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)CMPPD, (V)CMPPS, (V)CMPSD, (V)CMPSS, (V)COMISD, (V)COMISS, (V)UCOMISD, VUCOMISS

@@ -1,0 +1,27 @@
+- name: VEXTRACTF32X4
+  type: instruction
+  short_description: Extract 4 Single Precision Floating Point Values
+  description: 'Copies 128 bits (4 single precision floating point values) from the source operand as specified by the immediate byte. Immediate Byte bit [0] is used to determine which half of a 256-bit source to copy. Immediate Byte bits [1:0] are used to determine which quarter of a 512-bit source to copy. Higher bits in the immediate byte are ignored. There are only extended forms of the instruction: VEXTRACTF32X4 The extended form of the instruction has 256-bit and 512-bit encodings: YMM Encoding The source operand is a YMM register. The destination is an XMM register or a 128-bit memory location. When the destination is an XMM register, bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register. The destination is an XMM register or a 128-bit memory location. When the destination is an XMM register, bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. The EVEX encoded
+    versions of this instruction write to the destination based on the supplied k mask per 32-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VEXTRACTF32X4 xmm1 {k}{z}/mem128 {k}, ymm2, imm8
+    opcode: 62 RXBR'.3 0.1111.01 0.01.0.1.aaa 19 /r ib
+    volume: 4
+    page: 1056
+  - mnemonic: VEXTRACTF32X4 xmm1 {k}{z}/mem128 {k}, zmm2, imm8
+    opcode: 62 RXBR'.3 0.1111.01 0.10.0.1.aaa 19 /r ib
+    volume: 4
+    page: 1056
+  support:
+  - form: EVEX VEXTRACTF32X4 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VEXTRACTF32X4 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1056
+    - 1057
+    title: VEXTRACTF32X4
+  reference: Vol4[pp. 1056-1057]
+  related: VEXTRACTI32X4, VEXTRACTF32X8, VEXTRACTF64X2

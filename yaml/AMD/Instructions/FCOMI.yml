@@ -1,0 +1,58 @@
+- name: FCOMI
+  type: instruction
+  short_description: Floating-Point Compare and Set Flags
+  description: Compares the value in ST(0) with the value in another floating-point register and sets the zero flag (ZF), parity flag (PF), and carry flag (CF) in the rFLAGS register based on the result as shown in the table in the x87 Condition Code section. The comparison operation ignores the sign of zero (-0.0 = +0.0). After performing the comparison operation, FCOMIP pops the x87 register stack. If either or both of the compared values is a NaN or is in an unsupported format, the FCOMIx instruction sets the invalid-operation exception (IE) bit in the x87 status word to 1 and sets the flags to "unordered." The FUCOMIx instructions perform the same operations as the FCOMIx instructions, but do not set the IE bit for QNaNs. Support for the FCOMIx instruction can be determined by executing either CPUID Fn0000_0001 or CPUID Fn8000_0001. Support is indicated when both EDX[FPU] (bit 0) and EDX[CMOV] (bit 15) are set.
+  forms:
+  - mnemonic: FCOMI ST(0),ST(i)
+    opcode: DB F0+i
+    description: Compare the contents of ST(0) with the contents of ST(i) and set status flags to reflect the results of the comparison.
+    volume: 5
+    page: 267
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The conditional move instructions are not supported, as indicated by EDX[FPU] and EDX[CMOV] returned by CPUID Fn0000 0001 or Fn8000 0001.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value, a QNaN value, or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  aliases:
+  - FCOMIP
+  sources:
+  - volume: 5
+    pages:
+    - 267
+    - 268
+    title: FCOMI FCOMIP
+  reference: Vol5[pp. 267-268]
+  related: FCOM, FCOMPP, FICOM, FICOMP, FTST, FUCOMI, FUCOMIP, FXAM

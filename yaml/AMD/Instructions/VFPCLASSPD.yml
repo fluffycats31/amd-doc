@@ -1,0 +1,31 @@
+- name: VFPCLASSPD
+  type: instruction
+  short_description: Classify Packed Double Precision Floating Point Values
+  description: 'Classify packed double precision floating point elements for various special values of the element, writing the results to a K mask register. Eight different classifications of data are each enabled with one of the 8 bits of the immediate operand as follows: Immediate Bit Class QNaN +0.0 -0.0 +Inf -Inf Denormal Negative Finite Number SNaN All enabled checks are performed for each input element in the source operand. The results of all enabled checks for each element are OR-ed together into a single bit which is written to the destination K mask register. There are only extended forms of this instruction: VFPCLASSPD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a K mask register. Bits above bit 1 in the destination are cleared. YMM Encoding The source operand is a YMM register, a 256-bit
+    memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a K mask register. Bits above bit 3 in the destination are cleared. ZMM Encoding The source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a K mask register. Bits above bit 7 in the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression..'
+  forms:
+  - mnemonic: VFPCLASSPD k1 {k}, xmm2/mem128/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.1111.01 0.00.b.1.aaa 66 /r ib
+    volume: 4
+    page: 1195
+  - mnemonic: VFPCLASSPD k1 {k}, ymm2/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.1111.01 0.01.b.1.aaa 66 /r ib
+    volume: 4
+    page: 1195
+  - mnemonic: VFPCLASSPD k1 {k}, zmm2/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.1111.01 0.10.b.1.aaa 66 /r ib
+    volume: 4
+    page: 1195
+  support:
+  - form: EVEX VFPCLASSPD 128-bit EVEX VFPCLASSPD 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VFPCLASSPD 512-bit
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1195
+    - 1196
+    title: VFPCLASSPD
+  reference: Vol4[pp. 1195-1196]
+  related: VFPCLASSPS, VFPCLASSSD, VFIXUPIMMPD

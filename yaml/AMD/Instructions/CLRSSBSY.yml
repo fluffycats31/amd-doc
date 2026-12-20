@@ -1,0 +1,36 @@
+- name: CLRSSBSY
+  type: instruction
+  short_description: Clear Shadow Stack Busy
+  description: 'Validates the busy (in use) shadow stack token pointed to by the memory operand and clears the token''s busy bit. If the token validation checks pass, CF is cleared to 0 and SSP is cleared to 0. If the token validation checks fail, CF is set to 1 and the token and SSP are not modified. CLRSSBY is a privileged instruction and must be executed with CPL=0, otherwise a #GP exception is generated. If shadow stacks are not enabled at the supervisor level, a #UD exception is generated.'
+  forms:
+  - mnemonic: CLRSSBSY mem64
+    opcode: F3 0F AE /6
+    description: Validate shadow stack token and clear busy bit.
+    volume: 3
+    page: 423
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: Instruction is only recognized in protected mode.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: CPL ! = 0
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: The linear address is not a supervisor shadow stack page in the OS page tables.
+  sources:
+  - volume: 3
+    pages:
+    - 423
+    - 424
+    title: CLRSSBSY
+  reference: Vol3[pp. 423-424]
+  related: SETSSBSY

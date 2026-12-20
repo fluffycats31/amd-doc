@@ -1,0 +1,75 @@
+- name: BTC
+  type: instruction
+  short_description: Bit Test and Complement
+  description: Copies a bit, specified by a bit index in a register or 8-bit immediate value (second operand), from a bit string (first operand), also called the bit base, to the carry flag (CF) of the rFLAGS register, and then complements (toggles) the bit in the bit string. If the bit base operand is a register, the instruction uses the modulo 16, 32, or 64 (depending on the operand size) of the bit index to select a bit in the register. If the bit base operand is a memory location, bit 0 of the byte at the specified address is the bit base of the bit string. If the bit index is in a register, the instruction selects a bit position relative to the bit base in the range -263 to +263 - 1 if the operand size is 64, -231 to +231 - 1, if the operand size is 32, and -215 to +215 - 1 if the operand size is 16. If the bit index is in an immediate value, the bit selected is that value modulo 16, 32, or 64, depending the operand size. This instruction is useful for implementing semaphores in concurrent
+    operating systems. Such an application should precede this instruction with the LOCK prefix. For details about the LOCK prefix, see "Lock Prefix" on page 11.
+  forms:
+  - mnemonic: BTC reg/mem16, reg16
+    opcode: 0F BB /r
+    description: Copy the value of the selected bit to the carry flag, then complement the selected bit.
+    volume: 3
+    page: 166
+  - mnemonic: BTC reg/mem32, reg32
+    opcode: 0F BB /r
+    description: Copy the value of the selected bit to the carry flag, then complement the selected bit.
+    volume: 3
+    page: 166
+  - mnemonic: BTC reg/mem64, reg64
+    opcode: 0F BB /r
+    description: Copy the value of the selected bit to the carry flag, then complement the selected bit.
+    volume: 3
+    page: 166
+  - mnemonic: BTC reg/mem16, imm8
+    opcode: 0F BA /7 ib
+    description: Copy the value of the selected bit to the carry flag, then complement the selected bit.
+    volume: 3
+    page: 166
+  - mnemonic: BTC reg/mem32, imm8
+    opcode: 0F BA /7 ib
+    description: Copy the value of the selected bit to the carry flag, then complement the selected bit.
+    volume: 3
+    page: 166
+  - mnemonic: BTC reg/mem64, imm8
+    opcode: 0F BA /7 ib
+    description: Copy the value of the selected bit to the carry flag, then complement the selected bit.
+    volume: 3
+    page: 166
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 166
+    - 167
+    title: BTC
+  reference: Vol3[pp. 166-167]
+  flags:
+    rflags:
+      OF: U
+      SF: U
+      ZF: U
+      AF: U
+      PF: U
+      CF: M
+  related: BT, BTR, BTS

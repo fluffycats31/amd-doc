@@ -1,0 +1,66 @@
+- name: VPMADD52HUQ
+  type: instruction
+  short_description: Packed Multiply of Unsigned 52-bit Integers and Add Products to Accumulator
+  description: 'Multiplies 2, 4 or 8 unsigned 52-bit integers from each quadword value in the second source operand with the corresponding values in the third source operand to form unsigned 104-bit intermediate results. The high 52 bits of the intermediate results are then added to the corresponding unsigned 64-bit values of the first source operand, which is also the destination, using writemask k1. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Multiplies and accumulates two pairs of values. The first source operand, which is also the destination, is an XMM register. The second source operand is an XMM register. The third source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding Multiplies and accumulates four pairs of values. The first source operand, which is also the destination, is a YMM
+    register. The second source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. Bits above 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Multiplies and accumulates eight pairs of values. The first source operand, which is also the destination, is a ZMM register. The second source operand is a ZMM register. The third source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPMADD52HUQ xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.2 1.vvvv.0.01 b5 /r
+    volume: 4
+    page: 1521
+  - mnemonic: VPMADD52HUQ ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.2 1.vvvv.1.01 b5 /r
+    volume: 4
+    page: 1521
+  - mnemonic: VPMADD52HUQ xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.b.V'.aaa B5 /r
+    volume: 4
+    page: 1521
+  - mnemonic: VPMADD52HUQ ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.b.V'.aaa B5 /r
+    volume: 4
+    page: 1521
+  - mnemonic: VPMADD52HUQ zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.b.V'.aaa B5 /r
+    volume: 4
+    page: 1521
+  support:
+  - form: VEX VPMADD52HUQ
+    subset: AVX IFMA
+  - form: EVEX VPMADD52HUQ 128-bit EVEX VPMADD52HUQ 256-bit
+    subset: AVX512IFMA, AVX512VL
+  - form: EVEX VPMADD52HUQ 512-bit
+    subset: AVX512IFMA
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1521
+    - 1522
+    title: VPMADD52HUQ
+  reference: Vol4[pp. 1521-1522]
+  related: VPMADD52LUQ

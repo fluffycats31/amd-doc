@@ -1,0 +1,40 @@
+- name: EXTRQ
+  type: instruction
+  short_description: Extract Field From Register
+  description: Extracts specified bits from the lower 64 bits of the first operand (the destination XMM register). The extracted bits are saved in the least-significant bit positions of the lower quadword of the destination; the remaining bits in the lower quadword of the destination register are cleared to 0. The upper quadword of the destination register is undefined. The portion of the source data being extracted is defined by the bit index and the field length. The bit index defines the least-significant bit of the source operand being extracted. Bits [bit index + length field - 1]:[bit index] are extracted. If the sum of the bit index + length field is greater than 64, the results are undefined. For example, if the bit index is 32 (20h) and the field length is 16 (10h), then the result in the destination register will be source [47:32] in bits 15:0, with zeros in bits 63:16. A value of zero in the field length is defined as a length of 64. If the length field is 0 and the bit index
+    is 0, bits 63:0 of the source are extracted. For any other value of the bit index, the results are undefined. The bit index and field length can be specified as immediate values (second and first immediate operands, respectively, in the case of the three argument version of the instruction), or they can both be specified by fields in an XMM source operand. In the latter case, bits [5:0] of the XMM register specify the number of bits to extract (the field length) and bits [13:8] of the XMM register specify the index of the first bit in the field to extract. The bit index and field length are each six bits in length; other bits of the field are ignored. The diagram below illustrates the operation of this instruction. XMM1 second imm8 first imm8 shift right mask to field length XMM1 XMM2 13 8 5 0 shift right mask to field length
+  forms:
+  - mnemonic: EXTRQ xmm1, imm8, imm8
+    opcode: 66 0F 78 /0 ib ib
+    description: Extract field from xmm1, with the least significant bit of the extracted data starting at the bit index specified by [5:0] of the second immediate byte, with the length specified by [5:0] of the first immediate byte.
+    volume: 4
+    page: 226
+  - mnemonic: EXTRQ xmm1, xmm2
+    opcode: 66 0F 79 /r
+    description: Extract field from xmm1, with the least significant bit of the extracted data starting at the bit index specified by xmm2[13:8], with the length specified by xmm2[5:0].
+    volume: 4
+    page: 226
+  support:
+  - form: EXTRQ
+    subset: SSE4A
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: SSE4A instructions are not supported, as indicated by CPUID Fn8000 0001 ECX[SSE4A] = 0.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  sources:
+  - volume: 4
+    pages:
+    - 226
+    - 227
+    title: EXTRQ
+  reference: Vol4[pp. 226-227]
+  related: INSERTQ, PINSRW, PEXTRW

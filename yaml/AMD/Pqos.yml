@@ -1,0 +1,295 @@
+- name: PQOS
+  type: group
+  description: 'Platform Quality of Service (PQOS) Extension: PQOS Monitoring (PQM) and PQOS Enforcement (PQE) register layouts and encodings for L3 cache occupancy, bandwidth monitoring (BMEC/ABMC), L3 cache allocation (CAT/CDP), and L3 external/slow/global bandwidth enforcement. MSR addresses themselves are documented by the MSRS group.'
+  reference: Vol2[pp. 788-819]
+  fields:
+  - name: PQR_ASSOC
+    type: bitfield
+    size: 64
+    description: PQR_ASSOC (MSR C8Fh), Figure 19-1. Used by system software to assign an RMID or a COS to a logical processor. Bits 63:36 and 31:12 are reserved MBZ.
+    reference: Vol2[p. 793]
+    fields:
+    - name: RMID
+      bit: 0-11
+      description: 'Resource Monitoring Identifier. Identifier used by PQOS hardware to tag usage of monitored events. The field width is implementation dependent; the maximum supported value is reported by CPUID Fn0000_000F_EBX_x0[MAX_RMID] (bits 31:0). At reset, RMID is cleared to 0. (Access: R/W)'
+      access: R/W
+    - name: COS
+      bit: 32-35
+      description: 'Class of Service. Assigns a Class of Service value to the logical processor. The manual names the field COS[4:0] and lists bits 35:32; the field width is implementation dependent. The maximum supported value is reported by CPUID Fn0000_0010_EDX_x1[MAX_COS] (bits 15:0). At reset, COS is cleared to 0. (Access: R/W)'
+      access: R/W
+  - name: PQR_PLZA_ASSOC
+    type: bitfield
+    size: 64
+    description: 'PQR_PLZA_ASSOC (MSR C000_03FCh), Figure 19-4. Overrides the RMID and/or COS association specified in PQR_ASSOC when the logical processor executes at privilege level zero (CPL=0). Reserved ranges: 62:48, 46:COS_WIDTH+32, and 30:RMID_WIDTH are MBZ.'
+    reference: Vol2[p. 796]
+    fields:
+    - name: RMID
+      bit: 0-11
+      description: 'PLZA Resource-Monitoring-Identifier. RMID for this logical processor when executing at CPL=0 and PLZA_EN and RMID_EN are set. Occupies bits RMID_WIDTH-1:0; RMID_WIDTH is implementation dependent (bits 11:0 shown, matching PQR_ASSOC.RMID). (Access: R/W)'
+      access: R/W
+    - name: RMID_EN
+      bit: 31
+      description: 'Resource-Monitoring-Identifier Association Enable. When set and PLZA_EN is set, the RMID for this logical processor executing at CPL=0 is specified in the RMID field instead of PQR_ASSOC[RMID]. (Access: R/W)'
+      access: R/W
+    - name: COS
+      bit: 32-35
+      description: 'PLZA Class-of-Service. COS for this logical processor when executing at CPL=0 and PLZA_EN and COS_EN are set. Occupies bits COS_WIDTH+31:32; COS_WIDTH is implementation dependent (bits 35:32 shown, matching PQR_ASSOC.COS). (Access: R/W)'
+      access: R/W
+    - name: COS_EN
+      bit: 47
+      description: 'PLZA Class-of-Service Association Enable. When set and PLZA_EN is set, the COS for this logical processor executing at CPL=0 is specified in the COS field instead of PQR_ASSOC[COS]. (Access: R/W)'
+      access: R/W
+    - name: PLZA_EN
+      bit: 63
+      description: 'PLZA Enable. When set, Privilege Level Zero Association (PLZA) is enabled for this logical processor. (Access: R/W)'
+      access: R/W
+  - name: QM_EVTSEL
+    type: bitfield
+    size: 64
+    description: QM_EVTSEL (MSR C8Dh), Figure 19-2. Requests a selected usage metric for a given RMID be returned to the QM_CTR MSR. Bits 63:44 and 30:8 are reserved MBZ.
+    reference: Vol2[p. 794]
+    fields:
+    - name: EvtID
+      bit: 0-7
+      description: 'Event Identifier. Specifies the PQM resource or event for which usage will be returned in the QM_CTR register. Encodings are defined in Table 19-6. (Access: R/W)'
+      access: R/W
+    - name: ExtEvtID
+      bit: 31
+      description: 'Extended Event Identifier. When set, the EvtID field refers to Extended Event Identifiers as shown in Table 19-6. This bit is MBZ unless L3_QOS_EXT_CFG.ABMC_En is set. (Access: R/W)'
+      access: R/W
+    - name: RMID
+      bit: 32-43
+      description: 'Resource Monitoring Identifier. Selects the RMID whose usage is requested. The width of the RMID field matches the width of the PQR_ASSOC.RMID field. (Access: R/W)'
+      access: R/W
+  - name: QM_CTR
+    type: bitfield
+    size: 64
+    description: QM_CTR (MSR C8Eh), Figure 19-3. Reports the usage metric selected by the QM_EVTSEL register. Layout shows the maximum CNT width of 62 bits (PQOS V1.0); bits 61:CNT_LEN are reserved, read as zero.
+    reference: Vol2[p. 795]
+    fields:
+    - name: CNT
+      bit: 0-61
+      description: 'Count of monitored resource or event. The CNT field size (CNT_LEN) is implementation-dependent: if CPUID Fn0000_000F_EAX_x1[CounterSize] is non-zero, CNT_LEN = CounterSize + 24 bits; if CounterSize is 0, CNT_LEN is 44 bits for PQOS V2.0 and 62 bits for PQOS V1.0 (Table 19-7). Bits 61:CNT_LEN are reserved and read as zero. The value must be multiplied by the scaling factor in CPUID Fn0000_000F_EBX_x1[ScalingFactor].'
+      access: RO
+    - name: U
+      bit: 62
+      description: 'Undefined. Set if the count for this EvtID is not currently available. This is generally a temporary condition and subsequent reads may succeed. (Access: RO)'
+      access: RO
+    - name: E
+      bit: 63
+      description: Error. Set if an error occurs upon access to the counter, such as an illegal EvtID or RMID.
+      access: RO
+  - name: QOS_EVT_CFG_N
+    type: bitfield
+    size: 64
+    description: 'QOS_EVT_CFG_n (MSR C000_0400h + n), Figure 19-5. BMEC configuration register: the BwType field is bits 6:0 and selects the L3 bandwidth transaction types counted for the corresponding L3BWMonEVT<n> encoding of QM_EVTSEL.EvtID. Bit locations that are 0 in CPUID Fn8000_0020_ECX_x3 are reserved and MBZ. Bits 63:7 are reserved MBZ. QOS_EVT_CFG_0 (MSR C000_0400h) configures EvtID 2 and QOS_EVT_CFG_1 (MSR C000_0401h) configures EvtID 3.'
+    reference: Vol2[pp. 801-802]
+    fields:
+    - name: LCLFILL
+      bit: 0
+      description: 'Reads issued to local DRAM memory. (Access: R/W)'
+      access: R/W
+    - name: RMTFILL
+      bit: 1
+      description: 'Reads issued to remote DRAM memory. (Access: R/W)'
+      access: R/W
+    - name: LCLNTWR
+      bit: 2
+      description: 'Non-temporal writes issued to local memory. (Access: R/W)'
+      access: R/W
+    - name: RMTNTWR
+      bit: 3
+      description: 'Non-temporal writes issued to remote memory. (Access: R/W)'
+      access: R/W
+    - name: LCLSLOWFILL
+      bit: 4
+      description: 'Reads issued to local memory the system identifies as Slow Memory. (Access: R/W)'
+      access: R/W
+    - name: RMTSLOWFILL
+      bit: 5
+      description: 'Reads issued to remote memory the system identifies as Slow Memory. (Access: R/W)'
+      access: R/W
+    - name: VICTIMBW
+      bit: 6
+      description: 'Dirty victim writes to all types of memory. (Access: R/W)'
+      access: R/W
+  - name: L3_QOS_ABMC_CFG
+    type: bitfield
+    size: 64
+    description: L3_QOS_ABMC_CFG (MSR C000_03FDh), Figure 19-6. Configures individual assignable bandwidth counters (ABMC). Bits 61:60 are reserved MBZ. Reset value is 0; reset value of BwType is the supported Bandwidth Types enumerated by CPUID Fn8000_0020_ECX_x3.
+    reference: Vol2[p. 803]
+    fields:
+    - name: BWTYPE
+      bit: 0-31
+      description: 'Bandwidth types to track for this counter. Uses the Bandwidth Type encodings of CPUID Fn8000_0020_ECX_x3. (Access: R/W)'
+      access: R/W
+    - name: BWSRC
+      bit: 32-46
+      description: 'Bandwidth Source (RMID or COS). Specifies the RMID (or COS if IsCOS=1) to monitor with this counter. (Access: R/W)'
+      access: R/W
+    - name: ISCOS
+      bit: 47
+      description: 'BwSrc field is a COS (not an RMID). (Access: R/W)'
+      access: R/W
+    - name: CTRID
+      bit: 48-59
+      description: 'Counter Identifier. Identifies the assignable counter to configure. (Access: R/W)'
+      access: R/W
+    - name: CTREN
+      bit: 62
+      description: 'Counter Enable. When set, the selected counter begins tracking the bandwidth types specified in the BwType field. (Access: R/W)'
+      access: R/W
+    - name: CFGEN
+      bit: 63
+      description: 'Configuration Enable. When set, a WRMSR to this register configures the assignable counter selected by the CtrID field; if clear, no configuration is performed. (Access: R/W)'
+      access: R/W
+  - name: L3_QOS_ABMC_DSC
+    type: bitfield
+    size: 64
+    description: L3_QOS_ABMC_DSC (MSR C000_03FEh), Figure 19-7. Reading L3_QOS_ABMC_DSC returns the configuration of the counter specified by L3_QOS_ABMC_CFG[CtrID]. Bits 61:60 are reserved.
+    reference: Vol2[p. 804]
+    fields:
+    - name: BWTYPE
+      bit: 0-31
+      description: Bandwidth types to track for this counter, using the encodings of CPUID Fn8000_0020_ECX_x3.
+      access: R
+    - name: BWSRC
+      bit: 32-46
+      description: Bandwidth Source (RMID or COS). Returns the RMID (or COS if IsCOS=1) being monitored with this counter.
+      access: R
+    - name: ISCOS
+      bit: 47
+      description: BwSrc field is a COS (not an RMID).
+      access: R
+    - name: CTRID
+      bit: 48-59
+      description: Counter Identifier. Identifies the assignable counter for which configuration is reported.
+      access: R
+    - name: CTREN
+      bit: 62
+      description: Counter Enable. When set, indicates the selected counter is actively tracking the bandwidth types specified in the BwType field. When clear, the selected counter is also zero.
+      access: R
+    - name: CFGERR
+      bit: 63
+      description: Configuration Error. When set, indicates that the last configuration specified in L3_QOS_ABMC_CFG was invalid and consequently the specified counter was not enabled.
+      access: R
+  - name: L3_QOS_EXT_CFG
+    type: bitfield
+    size: 64
+    description: L3_QOS_EXT_CFG (MSR C000_03FFh), Figure 19-8. Bits 63:2 are reserved, read as zero (RAZ).
+    reference: Vol2[p. 805]
+    fields:
+    - name: ABMC_EN
+      bit: 0
+      description: 'ABMC Enable. Enables Assignable Bandwidth Monitoring Counters (ABMC). (Access: R/W)'
+      access: R/W
+    - name: SDCIAE_EN
+      bit: 1
+      description: 'SDCI Allocation Enforcement Enable. Enables SDCI Allocation Enforcement (SDCIAE). (Access: R/W)'
+      access: R/W
+  - name: L3_MASK_N
+    type: bitfield
+    size: 64
+    description: L3_MASK_n (MSR C90h + n), Figure 19-9. L3 Cache Allocation Enforcement (CAT) mask for COS <n>; with CDP enabled, registers operate in data/instruction pairs (data at C90h + (2*COS), code at C90h + (2*COS+1), Table 19-11). At reset, all mask bits are set.
+    reference: Vol2[p. 808]
+    fields:
+    - name: MASK
+      bit: 0-31
+      description: 'L3 Cache Allocation Mask. The manual defines MASK as bits CBM_LEN:0, where CBM_LEN is reported by CPUID Fn0000_0010_EAX_x1[CBM_LEN] (bits 4:0, zero-based). Each bit represents a fixed portion of the L3 cache into which the associated COS is allowed to allocate. Bits above CBM_LEN are reserved, read as zero. Layout shown spans the maximum 32-bit mask (CBM_LEN=31). (Access: R/W)'
+      access: R/W
+  - name: L3_QOS_CFG1
+    type: bitfield
+    size: 64
+    description: L3_QOS_CFG1 (MSR C81h), Figure 19-10. Bits 63:1 are reserved, read as zero (RAZ).
+    reference: Vol2[p. 809]
+    fields:
+    - name: CDP_EN
+      bit: 0
+      description: 'CDP Enable. Enables Code and Data Prioritization (CDP). (Access: R/W)'
+      access: R/W
+  - name: L3QOS_BW_CONTROL_N
+    type: bitfield
+    size: 64
+    description: L3QOS_BW_CONTROL_n (MSR C000_0200h + n), Figure 19-11. L3 External Bandwidth Enforcement (L3BE) limit for COS <n>. Bits 63:BW_LEN+1 are reserved, read as zero; with the maximum BW_LEN=63 that reserved range is empty. When CDP is enabled, the COS <n> limit is in MSR C000_0200h + (2*COS).
+    reference: Vol2[p. 812]
+    fields:
+    - name: BW
+      bit: 0-62
+      description: 'L3 cache external bandwidth limit for all threads running under COS <n>, expressed in 1/8 GB/s increments. The manual defines BW as bits BW_LEN-1:0, where BW_LEN is reported by CPUID Fn8000_0020_EAX_x1[BW_LEN]. Layout shown spans the maximum BW_LEN=63. (Access: R/W)'
+      access: R/W
+    - name: U
+      bit: 63
+      description: 'Unlimited bandwidth. When set, threads belonging to this COS are unlimited in bandwidth and the contents of the BW field are ignored. At reset, U is set. (Access: R/W)'
+      access: R/W
+  - name: L3QOS_SMBW_CONTROL_N
+    type: bitfield
+    size: 64
+    description: L3QOS_SMBW_CONTROL_n (MSR C000_0280h + n), Figure 19-12. L3 Slow Memory Bandwidth Enforcement (L3SMBE) limit for COS <n>. Bits 63:SMBW_LEN+1 are reserved, read as zero; with the maximum SMBW_LEN=63 that reserved range is empty. When CDP is enabled, the COS <n> limit is in MSR C000_0280h + (2*COS).
+    reference: Vol2[pp. 813-814]
+    fields:
+    - name: SMBW
+      bit: 0-62
+      description: 'L3 cache slow memory bandwidth limit for all threads running under COS <n>, expressed in 1/8 GB/s increments. The manual defines SMBW as bits SMBW_LEN-1:0, where SMBW_LEN is reported by CPUID Fn8000_0020_EAX_x2[BW_LEN] (named SMBW_LEN in the figure). Layout shown spans the maximum SMBW_LEN=63. (Access: R/W)'
+      access: R/W
+    - name: U
+      bit: 63
+      description: 'Unlimited bandwidth. When set, threads belonging to this COS are unlimited in bandwidth and the contents of the SMBW field are ignored. At reset, U is set. (Access: R/W)'
+      access: R/W
+  - name: L3QOS_GL_BW_CONTROL_N
+    type: bitfield
+    size: 64
+    description: L3QOS_GL_BW_CONTROL_n (MSR C000_0600h + n), Figure 19-14. Global Bandwidth Enforcement (GLBE) limit per COS. Bits 63:BW_LEN+1 are reserved MBZ; with the maximum BW_LEN=63 that reserved range is empty. When CDP is enabled, the data limit for COS <n> is in MSR C000_0600h + (2*COS) and C000_0601h + (2*COS) has no effect.
+    reference: Vol2[p. 816]
+    fields:
+    - name: CEILING
+      bit: 0-62
+      description: 'Bandwidth Ceiling. Combined L3 External Bandwidth limit for logical processors associated with this COS across all QOS Domains in the GLBE Control Domain, in units of 1/8 GB/s * (CPUID Fn8000_0020_EBX_x7[BW_MULT] + 1). The manual defines CEILING as bits BW_LEN-1:0, where BW_LEN is reported by CPUID Fn8000_0020_EAX_x7[BW_LEN]. Layout shown spans the maximum BW_LEN=63. (Access: R/W)'
+      access: R/W
+    - name: U
+      bit: 63
+      description: 'Unlimited Bandwidth. When clear, L3 External Bandwidth of logical processors belonging to this COS counts towards the GLBE ceiling. When set, it does not count and is not limited by GLBE. At reset, U is set. (Access: R/W)'
+      access: R/W
+  - name: L3QOS_GL_SLOWBW_CONTROL_N
+    type: bitfield
+    size: 64
+    description: L3QOS_GL_SLOWBW_CONTROL_n (MSR C000_0680h + n), Figure 19-15. Global Slow Bandwidth Enforcement (GLSBE) limit per COS. Bits 63:BW_LEN+1 are reserved MBZ; with the maximum BW_LEN=63 that reserved range is empty. When CDP is enabled, the data limit for COS <n> is in MSR C000_0680h + (2*COS) and C000_0681h + (2*COS) has no effect.
+    reference: Vol2[p. 818]
+    fields:
+    - name: CEILING
+      bit: 0-62
+      description: 'Bandwidth Ceiling for L3 External Slow Memory Bandwidth of logical processors associated with this COS across all QOS Domains in the GLBE Control Domain, in units of 1/8 GB/s * (CPUID Fn8000_0020_EBX_x8[BW_MULT] + 1). The manual defines CEILING as bits BW_LEN-1:0, where BW_LEN is reported by CPUID Fn8000_0020_EAX_x8[BW_LEN]. Layout shown spans the maximum BW_LEN=63. (Access: R/W)'
+      access: R/W
+    - name: U
+      bit: 63
+      description: 'Unlimited Bandwidth. When clear, L3 External Slow Memory Bandwidth of logical processors belonging to this COS counts towards the GLSBE ceiling. When set, it does not count and is not limited by GLSBE. At reset, U is set. (Access: R/W)'
+      access: R/W
+  - name: QOS_EVENT_ID
+    type: enum
+    description: QM_EVTSEL.EvtID encodings for QM_EVTSEL.ExtEvtID = 0 (Table 19-6). EvtID is one more than the event identifier bit reported in CPUID Fn0000_000F_EDX_x1.
+    reference: Vol2[p. 795]
+    fields:
+    - value: 1
+      name: L3OCCMON
+      description: L3 cache monitoring event (L3 occupancy).
+    - value: 2
+      name: L3BWMONEVT0
+      description: L3 cache bandwidth monitoring event 0. At reset, tracks TOTAL L3 memory bandwidth; configurable if BMEC is supported.
+    - value: 3
+      name: L3BWMONEVT1
+      description: L3 cache bandwidth monitoring event 1. At reset, tracks LOCAL L3 memory bandwidth; configurable if BMEC is supported.
+  - name: QOS_EXT_EVENT_ID
+    type: enum
+    description: QM_EVTSEL.EvtID encodings for QM_EVTSEL.ExtEvtID = 1 (Table 19-6).
+    reference: Vol2[p. 795]
+    fields:
+    - value: 1
+      name: L3CACHEABMC
+      description: Assignable Bandwidth Monitoring Counter (ABMC) access.
+  - name: QOS_RESOURCE_TYPE
+    type: enum
+    description: PQOS resource type bit positions reported by CPUID Fn0000_000F_EDX_x0 (Table 19-3, PQM) and CPUID Fn0000_0010_EDX_x0 (Table 19-10, PQE).
+    reference: Vol2[pp. 790, 807]
+    fields:
+    - value: 1
+      name: L3_CACHE
+      description: 'L3 cache resource: bit 1 (L3CacheMon) in CPUID Fn0000_000F_EDX_x0 for PQM, and bit 1 (L3Alloc) in CPUID Fn0000_0010_EDX_x0 for PQE.'

@@ -1,0 +1,64 @@
+- name: VPINSRW
+  type: instruction
+  short_description: Packed Insert Word
+  description: 'Inserts a word from a 16-bit memory location or the low-order word of a 32-bit general-purpose register into a destination register. Bits [2:0] of an immediate byte operand select the location where the byte is to be inserted: Value of imm8 [2:0] Insertion Location [15:0] [31:16] [47:32 [63:48] [79:64] [95:80] [111:96] [127:112] There are legacy and extended forms of the instruction: PINSRW The source operand is a 16-bit memory location or the low-order word of a 32-bit general-purpose register and the destination an XMM register. The other words of the destination are not affected. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPINSRW The extended form of the instruction has a 128-bit encoding only. There are two source operands. The first source operand is a 16-bit memory location or the low-order word of a 32-bit general-purpose register and the second source operand is an XMM register. The destination is an XMM register.
+    All the words of the second source other than the word that corresponds to the location of the inserted word are copied to the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPINSRW xmm, reg32/mem16, xmm, imm8
+    opcode: C4 RXB.01 X.1111.0.01 C4 /r ib
+    volume: 4
+    page: 567
+  - mnemonic: VPINSRW xmm1, xmm2, reg32/mem16, imm8
+    opcode: 62 RXBR'.1 x.vvvv.01 0.00.0.V'.000 C4 /r ib
+    volume: 4
+    page: 567
+  support:
+  - form: VEX VPINSRW
+    subset: AVX
+  - form: EVEX VPINSRW
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  aliases:
+  - PINSRW
+  sources:
+  - volume: 4
+    pages:
+    - 567
+    - 568
+    title: PINSRW VPINSRW
+  reference: Vol4[pp. 567-568]
+  related: (V)PEXTRB, (V)PEXTRD, (V)PEXTRQ, (V)PEXTRW, (V)PINSRB, (V)PINSRD, (V)PINSRQ

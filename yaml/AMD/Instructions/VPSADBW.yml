@@ -1,0 +1,83 @@
+- name: VPSADBW
+  type: instruction
+  short_description: Packed Sum of Absolute Differences Bytes to Words
+  description: 'Subtracts the sixteen packed 8-bit unsigned integers in the second source operand from the corresponding values in the first source operand and computes the absolute difference for each subtraction, then computes two unsigned 16-bit integer sums, one for the eight differences that correspond to the upper eight source bytes, and one for the differences that correspond to the lower eight source bytes. Writes the sums to the destination. The unsigned 16-bit integer sum of the differences of the eight bytes in bits [127:64] of the source operands is written to bits [15:0] of the destination; bits [63:16] are cleared. The unsigned 16-bit integer sum of the differences of the eight bytes in bits [63:0] of the source operands is written to bits [79:64] of the destination; bits [127:80] are cleared. This operation is performed per 128-bit block of data available in the source and destination operands. There are legacy and extended forms of the instruction: PSADBW The first source
+    operand is an XMM register, and the second source operand is an XMM register or a 128-bit memory location. The first source XMM register is also the destination. Bits [512:128] of the YMM/ZMM register that corresponds to the destination are not affected. VPSADBW The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register, and the second source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits [512:128] of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register, and the second source operand is a YMM register or a 256-bit memory location. The destination is a YMM register. Bits [512:256] of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register, and the second source operand is a ZMM register or a 512-bit memory location. The
+    destination is a ZMM register. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPSADBW xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 F6 /r
+    volume: 4
+    page: 676
+  - mnemonic: VPSADBW ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.01 X.src1.1.01 F6 /r
+    volume: 4
+    page: 676
+  - mnemonic: VPSADBW xmm1, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 x.vvvv.01 0.00.0.V'.000 F6 /r
+    volume: 4
+    page: 676
+  - mnemonic: VPSADBW ymm1, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.1 x.vvvv.01 0.01.0.V'.000 F6 /r
+    volume: 4
+    page: 676
+  - mnemonic: VPSADBW zmm1, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.1 x.vvvv.01 0.10.0.V'.000 F6 /r
+    volume: 4
+    page: 676
+  support:
+  - form: VEX VPSADBW 128-bit
+    subset: AVX
+  - form: VEX VPSADBW 256-bit
+    subset: AVX2
+  - form: EVEX VPSADBW 128-bit EVEX VPSADBW 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPSADBW 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PSADBW
+  sources:
+  - volume: 4
+    pages:
+    - 676
+    - 677
+    - 678
+    title: PSADBW VPSADBW
+  reference: Vol4[pp. 676-678]
+  related: (V)MPSADBW, VDBPSADBW

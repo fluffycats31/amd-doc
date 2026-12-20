@@ -1,0 +1,39 @@
+- name: VCVTTPH2QQ
+  type: instruction
+  short_description: Convert Packed Half-Precision Floating Point to Packed Quadword Integers, Truncated
+  description: 'Converts four, eight, or sixteen packed half-precision floating point values to packed signed quadword integer values and writes the converted values to the destination. Individual elements are written or not based on the value in the K mask register. When the result is an inexact value, it is truncated (rounded toward zero). When the floating point value is a NaN, infinity, or the result of the conversion is outside the range of a signed quadword (-263 to +263 - 1), an invalid-operation exception (IE) is indicated and, if MXCSR.IM masks the IE, the instruction returns the 64-bit indefinite signed integer value (8000_0000_0000_0000h). There are only extended forms of this instruction: VCVTTPH2QQ The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts half-precision floating point values in a(n) XMM register, a 64-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location to signed quadword integer values
+    and writes the converted values to an XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding Converts half-precision floating point values in an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location to signed quadword integer values and writes the converted values to a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Converts half-precision floating point values in a MM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location to signed quadword integer values and writes the converted values to a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTTPH2QQ zmm1 {k}{z}, xmm2 {sae}
+    opcode: 62 RXBR'.5 0.1111.01 z.rc.1.1.aaa 7a /r
+    volume: 4
+    page: 997
+  - mnemonic: VCVTTPH2QQ xmm1 {k}{z}, xmm2/mem32/mem16bcst
+    opcode: 62 RXBR'.5 0.1111.01 z.00.b.1.aaa 7a /r
+    volume: 4
+    page: 997
+  - mnemonic: VCVTTPH2QQ ymm1 {k}{z}, xmm2/mem64/mem16bcst
+    opcode: 62 RXBR'.5 0.1111.01 z.01.b.1.aaa 7a /r
+    volume: 4
+    page: 997
+  - mnemonic: VCVTTPH2QQ zmm1 {k}{z}, xmm2/mem128/mem16bcst
+    opcode: 62 RXBR'.5 0.1111.01 z.10.b.1.aaa 7a /r
+    volume: 4
+    page: 997
+  support:
+  - form: VCVTTPH2QQ 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VCVTTPH2QQ 512
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 997
+    - 998
+    title: VCVTTPH2QQ
+  reference: Vol4[pp. 997-998]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: VCVTPS2QQ, VCVTTPD2QQ, VCVTTPS2UQQ, VCVTTPS2DQ, VCVTTPS2QQ

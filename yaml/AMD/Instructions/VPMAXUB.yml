@@ -1,0 +1,82 @@
+- name: VPMAXUB
+  type: instruction
+  short_description: Packed Maximum Unsigned Bytes
+  description: 'Compares each packed 8-bit unsigned integer value of the first source operand to the corresponding value of the second source operand and writes the numerically greater value into the corresponding byte of the destination. The 128-bit form of the instruction compares 16 pairs of 8-bit unsigned integer values; the 256-bit form compares 32 pairs, and the 512-bit form compares 64 pairs. There are legacy and extended forms of the instruction: PMAXUB The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source operand is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VPMAXUB The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits
+    above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, or a 512-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPMAXUB xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 DE /r
+    volume: 4
+    page: 584
+  - mnemonic: VPMAXUB ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.01 X.src1.1.01 DE /r
+    volume: 4
+    page: 584
+  - mnemonic: VPMAXUB xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 x.vvvv.01 z.00.0.V'.aaa DE /r
+    volume: 4
+    page: 584
+  - mnemonic: VPMAXUB ymm1 {k}{z}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.1 x.vvvv.01 z.01.0.V'.aaa DE /r
+    volume: 4
+    page: 584
+  - mnemonic: VPMAXUB zmm1 {k}{z}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.1 x.vvvv.01 z.10.0.V'.aaa DE /r
+    volume: 4
+    page: 584
+  support:
+  - form: VEX VPMAXUB 128-bit
+    subset: AVX
+  - form: VEX VPMAXUB 256-bit
+    subset: AVX2
+  - form: EVEX VPMAXUB 128-bit EVEX VPMAXUB 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPMAXUB 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PMAXUB
+  sources:
+  - volume: 4
+    pages:
+    - 584
+    - 585
+    - 586
+    title: PMAXUB VPMAXUB
+  reference: Vol4[pp. 584-586]
+  related: (V)PMAXSD, (V)PMAXSW, VPMAXSQ, (V)PMAXUB, (V)PMAXUD, (V)PMAXUW, VPMAXUQ

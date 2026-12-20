@@ -1,0 +1,43 @@
+- name: PEXT
+  type: instruction
+  short_description: Parallel Extract Bits
+  description: 'Copies bits from the source operand, based on a mask, and packs them into the low-order bits of the destination. Clears all bits in the destination to the left of the most-significant bit copied. This instruction has three operands: PEXT dest, src, mask The following diagram illustrates the operation of this instruction. m mask n-1 b src b15 b14 b13 b12 b11 b10 b9 b8 b7 b6 b5 b4 b3 b2 b1 b0 n-1 dest b14 b13 b12 b9 b8 b6 b2 n-1 v3_PEXT_instruct.eps If the mask is all ones, the execution of this instruction effectively copies the source to the destination. In 64-bit mode, the operand size is determined by the value of VEX.W. If VEX.W is 1, the operand size is 64 bits; if VEX.W is 0, the operand size is 32 bits. In 32-bit mode, VEX.W is ignored. 16-bit operands are not supported. The destination (dest) and the source (src) are general-purpose registers. The second source operand (mask) is either a general-purpose register or a memory operand. This instruction is a BMI2 instruction.
+    Support for this instruction is indicated by CPUID Fn0000_0007_EBX_x0[BMI2] = 1. For more information on using the CPUID instruction, see the instruction reference page for the CPUID instruction on page 171. For a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.'
+  forms:
+  - mnemonic: PEXT reg32, reg32, reg/mem32
+    opcode: C4 RXB.02 0.src.0.10 F5 /r
+    volume: 3
+    page: 321
+  - mnemonic: PEXT reg64, reg64, reg/mem64
+    opcode: C4 RXB.02 1.src.0.10 F5 /r
+    volume: 3
+    page: 321
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: BMI2 instructions are only recognized in protected mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 321
+    - 322
+    title: PEXT
+  reference: Vol3[pp. 321-322]

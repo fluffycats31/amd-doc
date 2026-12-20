@@ -1,0 +1,31 @@
+- name: NOP
+  type: instruction
+  short_description: No Operation
+  description: Does nothing. This instruction increments the rIP to point to next instruction, but does not affect the machine state in any other way. The single-byte variant is an alias for XCHG rAX,rAX.
+  forms:
+  - mnemonic: NOP
+    opcode: '90'
+    description: Performs no operation.
+    volume: 3
+    page: 310
+  - mnemonic: NOP reg/mem16
+    opcode: 0F 1F /0
+    description: Performs no operation on a 16-bit register or memory operand.
+    volume: 3
+    page: 310
+  - mnemonic: NOP reg/mem32
+    opcode: 0F 1F /0
+    description: Performs no operation on a 32-bit register or memory operand.
+    volume: 3
+    page: 310
+  - mnemonic: NOP reg/mem64
+    opcode: 0F 1F /0
+    description: Performs no operation on a 64-bit register or memory operand.
+    volume: 3
+    page: 310
+  sources:
+  - volume: 3
+    pages:
+    - 310
+    title: NOP
+  reference: Vol3[p. 310]

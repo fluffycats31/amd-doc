@@ -1,0 +1,17 @@
+- name: CLC
+  type: instruction
+  short_description: Clear Carry Flag
+  description: Clears the carry flag (CF) in the rFLAGS register to zero.
+  forms:
+  - mnemonic: CLC
+    opcode: F8
+    description: Clear the carry flag (CF) to zero.
+    volume: 3
+    page: 186
+  sources:
+  - volume: 3
+    pages:
+    - 186
+    title: CLC
+  reference: Vol3[p. 186]
+  related: STC, CMC

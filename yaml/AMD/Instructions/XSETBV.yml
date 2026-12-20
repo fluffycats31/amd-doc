@@ -1,0 +1,33 @@
+- name: XSETBV
+  type: instruction
+  short_description: Set Extended Control Register Value
+  description: Writes the content of the EDX:EAX register pair into the extended control register (XCR) specified by the ECX register. The high-order 32 bits of the XCR are loaded from EDX and the low-order 32 bits are loaded from EAX. The corresponding high-order 32 bits of RAX and RDX are ignored. This instruction and associated data structures extend the FXSAVE/FXRSTOR memory image used to manage processor states and provide additional functionality. See the XSAVE instruction description for more information. Currently, only the XFEATURE_ENABLED_MASK register (XCR0) is supported. Specifying a reserved or unimplemented XCR in ECX causes a general protection exception (#GP). Executing XSETBV at a privilege level other than 0 causes a general-protection exception. A general protection exception also occurs when software attempts to write to reserved bits of an XCR.
+  forms:
+  - mnemonic: XSETBV
+    opcode: 0F 01 D1
+    description: Writes the content of the EDX:EAX register pair to the XCR specified by the ECX register.
+    volume: 4
+    page: 1836
+  support:
+  - form: XSETBV
+    subset: XSAVE/XRSTOR
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'General protection, #GP'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: CPL != 0.
+  sources:
+  - volume: 4
+    pages:
+    - 1836
+    - 1837
+    - 1838
+    title: XSETBV
+  reference: Vol4[pp. 1836-1838]
+  related: XGETBV, XRSTOR, XRSTORS, XSAVE, XSAVEC, XSAVEOPT, XSAVES

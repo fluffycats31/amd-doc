@@ -1,0 +1,31 @@
+- name: VPCONFLICTQ
+  type: instruction
+  short_description: Detect Duplicate 64-bit Elements
+  description: 'Compare each 64-bit element in the source operand with every lower element in the same operand. The destination element is written with the results of these comparisons, one bit for each comparison. A ''1'' bit indicates that the elements match. A ''0'' bit indicates that the elements do not match, or that no compare was done. Bit 0 indicates if the element matches element 0, bit 1 indicates if the element matches element 1, and so on. Note that output element 0 will always be all 0''s since there are no lower elements to compare input element 0 against (if the mask bit is ''1'' or masking is turned off). There are only extended forms of the instruction: VPCONFLICTQ The instruction has extended form 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is an XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to
+    the destination are cleared. YMM Encoding The source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VPCONFLICTQ xmm1 {k}{z}, xmm2/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.00.b.1.aaa C4 /r
+    volume: 4
+    page: 1366
+  - mnemonic: VPCONFLICTQ ymm1 {k}{z}, ymm2/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.01.b.1.aaa C4 /r
+    volume: 4
+    page: 1366
+  - mnemonic: VPCONFLICTQ zmm1 {k}{z}, zmm2/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.1111.01 z.10.b.1.aaa C4 /r
+    volume: 4
+    page: 1366
+  support:
+  - form: EVEX VPCONFLICTQ 128-bit EVEX VPCONFLICTQ 256-bit
+    subset: AVX512VL, AVX512CD
+  - form: EVEX VPCONFLICTQ 512-bit
+    subset: AVX512CD
+  sources:
+  - volume: 4
+    pages:
+    - 1366
+    - 1367
+    title: VPCONFLICTQ
+  reference: Vol4[pp. 1366-1367]
+  related: VPCONFLICTD, VP2INTERSECTD, VP2INTERSECTQ

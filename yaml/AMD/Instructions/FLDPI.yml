@@ -1,0 +1,37 @@
+- name: FLDPI
+  type: instruction
+  short_description: Floating-Point Load Pi
+  description: Pushes π onto the x87 register stack. The value in ST(0) is the result, in double-extended-precision format, of rounding an internal 66-bit constant according to the setting of the RC field in the x87 control word register.
+  forms:
+  - mnemonic: FLDPI
+    opcode: D9 EB
+    description: Push π onto the x87 register stack.
+    volume: 5
+    page: 304
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack overflow occurred.
+  sources:
+  - volume: 5
+    pages:
+    - 304
+    title: FLDPI
+  reference: Vol5[p. 304]
+  related: FLD, FLD1, FLDZ, FLDL2T, FLDL2E, FLDLG2, FLDLN2

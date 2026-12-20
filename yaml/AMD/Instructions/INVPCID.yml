@@ -1,0 +1,42 @@
+- name: INVPCID
+  type: instruction
+  short_description: Invalidate TLB Entry(s) in a Specified PCID
+  description: 'Invalidates the TLB entry or entries on the logical processor for a given PCID in the local TLB based on the operation type specified in the register operand and the PCID and virtual (linear) address specified by the descriptor in the memory operand. (See "Process Context Identifier" in Chapter 5 of APM Volume 2 for more information on PCIDs.) The register operand is always 64 bits in 64-bit mode and 32 bits outside 64-bit mode regardless of value of CS.D. The operation type is specified in the register operand bits [1:0]. The operation type determines which components of the address (VA, PCID) are valid for comparison in the TLB and whether to include global valid bits in the invalidation process. The operation types are: reg32/64 [1:0] Action Invalidate TLB entries that match {PCID, VA} excluding Global Invalidate all TLB entries that match {PCID} excluding Global Invalidate all TLB entries including Global Invalidate all TLB entries excluding Global The descriptor in the
+    memory operand is formatted as follows: 127:64 63:12 11:0 VA Reserved, MBZ PCID This instruction invalidates the TLB entry or entries, regardless of the page size (4 Kbytes, 2 Mbytes, 4 Mbytes, or 1 Gbyte). It may invalidate any number of additional TLB entries, in addition to the targeted entry or entries to accomplish the specified function. INVPCID follows the same rules for cached upper TLB entries as INVLPG which is controlled by EFER.TCE. (See Section 3, "Translation Cache Extension" in APM Volume 2 for more information on EFER.TCE.) If PCID is disabled (CR4.PCID = 0), all TLB entries are being cached with PCID = 0. When CR4.PCID = 0, executing INVPCID with type 0 and 1 is only allowed if the PCID specified in the descriptor is zero. Furthermore, when CR4.PCID = 0, executing INVPCID with type 2 or 3 invalidate mappings only for PCID = 0. INVPCID is a serializing instruction and a privileged instruction. The current privilege level must be 0 to execute this instruction.'
+  forms:
+  - mnemonic: INVPCID reg32, mem128
+    opcode: 66 0F 38 82 /r
+    description: Invalidates the TLB entry(s) by PCID in r32 and descriptor in mem28.
+    volume: 3
+    page: 438
+  - mnemonic: INVPCID reg64, mem128
+    opcode: 66 0F 38 82 /r
+    description: Invalidates the TLB entry(s) by PCID in r64 and descriptor in mem28.
+    volume: 3
+    page: 438
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: This instruction is only recognized in protected mode.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: CPL was not 0.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  sources:
+  - volume: 3
+    pages:
+    - 438
+    - 439
+    title: INVPCID
+  reference: Vol3[pp. 438-439]
+  related: INVLPG, INVLPGA, INVLPGB, TLBSYNC

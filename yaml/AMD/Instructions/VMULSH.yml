@@ -1,0 +1,30 @@
+- name: VMULSH
+  type: instruction
+  short_description: Multiply Scalar Half-Precision Floating-Point
+  description: 'Multiplies the half-precision floating-point value in the low-order word of the first source operand by the corresponding value in the low-order word of the second source operand and writes the result into the low-order word of the destination. There are only extended forms of the instruction: VMULSH The extended forms of the instruction have 128-bit encodings only. XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 16-bit memory location. The destination is a third XMM register. Bits [127:16] of the first source operand are copied to bits [127:32] of the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VMULSH xmm1 {k}{z}, xmm2, xmm3 {er}
+    opcode: 62 RXBR'.5 0.vvvv.10 z.rc.1.V'.aaa 59 /r
+    volume: 4
+    page: 1282
+  - mnemonic: VMULSH xmm1 {k}{z}, xmm2, xmm3/mem16
+    opcode: 62 RXBR'.5 0.vvvv.10 z.xx.0.V'.aaa 59 /r
+    volume: 4
+    page: 1282
+  support:
+  - form: VMULSH
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1282
+    title: VMULSH
+  reference: Vol4[p. 1282]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: (V)MULPD, (V)MULPS, (V)MULSD, VMULSS

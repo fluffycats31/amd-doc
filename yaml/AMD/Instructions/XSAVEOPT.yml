@@ -1,0 +1,53 @@
+- name: XSAVEOPT
+  type: instruction
+  short_description: Save Extended States, Performance Optimized
+  description: Saves a selected set of enabled processor state data to a save area at a specified memory address. This instruction and associated data structures extend the FXSAVE/FXRSTOR memory image used to manage processor states and provide additional functionality. See the XSAVE and XRSTOR instruction descriptions for basic operational details. The XSAVE/XRSTOR save area consists of a header section, and individual save areas for each processor state component. A component is saved when both the corresponding bits in the mask operand (EDX:EAX) and the XFEATURE_ENABLED_MASK (XCR0) register are set. A component is not saved when either of the corresponding bits in EDX:EAX or XCR0 is cleared. Software can set any bit in EDX:EAX, regardless of whether the bit position in XCR0 is valid for the processor. When the mask operand contains all 1's, all processor state components enabled in XCR0 are saved. For each component saved, XSAVEOPT sets the corresponding bit in the XSTATE_BV field of
+    the save area header. XSAVEOPT does not clear XSTATE_BV bits or modify individual save areas for components that are not saved. If a saved component is in the hardware-specified initialized state, XSAVEOPT may clear the corresponding XSTATE_BV bit instead of setting it. This optimization is implementation-dependent. XSAVEOPT may provide other implementation-specific optimizations, such as the modified optimization described for XSAVES.
+  forms:
+  - mnemonic: XSAVEOPT mem
+    opcode: 0F AE /6
+    description: Saves selected processor state to memory.
+    volume: 4
+    page: 1832
+  support:
+  - form: XSAVEOPT
+    subset: XSAVEOPT
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1832
+    - 1833
+    title: XSAVEOPT
+  reference: Vol4[pp. 1832-1833]
+  related: XGETBV, XRSTOR, XRSTORS, XSAVE, XSAVEC, XSAVES, XSETBV

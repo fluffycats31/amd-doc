@@ -1,0 +1,55 @@
+- name: SMSW
+  type: instruction
+  short_description: Store Machine Status Word
+  description: Stores the lower bits of the machine status word (CR0). The target can be a 16-, 32-, or 64-bit register or a 16-bit memory operand. This instruction is provided for compatibility with early processors. This instruction can be used at any privilege level (CPL).
+  forms:
+  - mnemonic: SMSW reg16
+    opcode: 0F 01 /4
+    description: Store the low 16 bits of CR0 to a 16-bit register.
+    volume: 3
+    page: 516
+  - mnemonic: SMSW reg32
+    opcode: 0F 01 /4
+    description: Store the low 32 bits of CR0 to a 32-bit register.
+    volume: 3
+    page: 516
+  - mnemonic: SMSW reg64
+    opcode: 0F 01 /4
+    description: Store the entire 64-bit CR0 to a 64-bit register.
+    volume: 3
+    page: 516
+  - mnemonic: SMSW mem16
+    opcode: 0F 01 /4
+    description: Store the low 16 bits of CR0 to memory.
+    volume: 3
+    page: 516
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 516
+    title: SMSW
+  reference: Vol3[p. 516]
+  related: LMSW, MOV CRn

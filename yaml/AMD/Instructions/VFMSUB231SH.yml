@@ -1,0 +1,35 @@
+- name: VFMSUB231SH
+  type: instruction
+  short_description: Multiply and Subtract Scalar Half-Precision Floating-Point
+  description: 'Multiplies together two half-precision floating-point values and subtracts a third half-precision floating-point value from the unrounded product to produce a precise intermediate result. The intermediate result is then rounded to half-precision based on the mode specified by {er} (if specified) or by MXCSR.RC, [and remove extra period here] and written to the destination register. The role of each of the source operands specified by the assembly language prototypes given below is reflected in the vector equation in the comment on the right. There are three three-operand forms: VFMSUB132SH src1, src2, src3/mem // src1 = (src1* src3/mem) - src2 VFMSUB213SH src1, src2, src3/mem // src1 = (src2* src1) - src3/mem VFMSUB231SH src1, src2, src3/mem // src1 = (src2* src3/mem) - src1 The first and second operands are registers and the third operand is a register, a memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The destination is an XMM register. When
+    the result is written to the destination XMM register, bits [127:16] of the destination and bits [512:128] of the corresponding YMM/ZMM register are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VFMSUB231SH xmm1 {k}{z}, xmm2, xmm3 {er}
+    opcode: 62 RXBR'.6 0.vvvv.01 z.rc.1.V'.aaa bb /r
+    volume: 4
+    page: 1146
+  - mnemonic: VFMSUB231SH xmm1 {k}{z}, xmm2, xmm3/mem16
+    opcode: 62 RXBR'.6 0.vvvv.01 z.xx.0.V'.aaa bb /r
+    volume: 4
+    page: 1146
+  support:
+  - form: VFMSUBnnnSH
+    subset: AVX512 FP16
+  aliases:
+  - VFMSUB132SH
+  - VFMSUB213SH
+  sources:
+  - volume: 4
+    pages:
+    - 1146
+    - 1147
+    title: VFMSUB132SH VFMSUB213SH VFMSUB231SH
+  reference: Vol4[pp. 1146-1147]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: VFMSUBPD, VFMSUB132PD, VFMSUB213PD, VFMSUB231PD, VFMSUBPS, VFMSUB132PS, VFMSUB213PS, VFMSUB231PS, VFMSUBSD, VFMSUB132SD,

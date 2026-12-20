@@ -1,0 +1,81 @@
+- name: ROUNDSS
+  type: instruction
+  short_description: Round Scalar Single-Precision
+  description: Rounds a scalar single-precision floating-point value as specified by an immediate byte operand. Source values are rounded to integral values and written to the destination as single-precision floating-point values. SNaN source values are converted to QNaN. When DAZ =1, denormals are converted to zero before rounding. The immediate byte operand is defined as follows. Reserved P O RC Bits
+  forms:
+  - mnemonic: ROUNDSS xmm1, xmm2/mem64, imm8
+    opcode: 66 0F 3A 0A /r ib
+    description: Rounds a single-precision floating-point value in xmm2[63:0] or mem64. Writes a rounded single-precision value to xmm1.
+    volume: 4
+    page: 793
+  support:
+  - form: ROUNDSS
+    subset: SSE4.1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - VROUNDSS
+  sources:
+  - volume: 4
+    pages:
+    - 793
+    - 794
+    - 795
+    title: ROUNDSS VROUNDSS
+  reference: Vol4[pp. 793-795]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: (V)ROUNDPD, (V)ROUNDPS, (V)ROUNDSD

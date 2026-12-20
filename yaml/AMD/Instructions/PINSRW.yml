@@ -1,0 +1,109 @@
+- name: PINSRW
+  type: instruction
+  short_description: Packed Insert Word
+  description: 'Inserts a word from a 16-bit memory location or the low-order word of a 32-bit general-purpose register into a destination register. Bits [2:0] of an immediate byte operand select the location where the byte is to be inserted: Value of imm8 [2:0] Insertion Location [15:0] [31:16] [47:32 [63:48] [79:64] [95:80] [111:96] [127:112] There are legacy and extended forms of the instruction: PINSRW The source operand is a 16-bit memory location or the low-order word of a 32-bit general-purpose register and the destination an XMM register. The other words of the destination are not affected. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPINSRW The extended form of the instruction has a 128-bit encoding only. There are two source operands. The first source operand is a 16-bit memory location or the low-order word of a 32-bit general-purpose register and the second source operand is an XMM register. The destination is an XMM register.
+    All the words of the second source other than the word that corresponds to the location of the inserted word are copied to the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: PINSRW xmm, reg32/mem16, imm8
+    opcode: 66 0F C4 /r ib
+    description: Inserts a 16-bit value selected by imm8 from the low-order word of reg32 or from mem16 into xmm.
+    volume: 4
+    page: 567
+  - mnemonic: PINSRW mmx, reg32/mem16, imm8
+    opcode: 0F C4 /r ib
+    description: Inserts a 16-bit value from a general-purpose register or memory location into an MMX register.
+    volume: 5
+    page: 168
+  support:
+  - form: PINSRW
+    subset: SSE
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - VPINSRW
+  sources:
+  - volume: 4
+    pages:
+    - 567
+    - 568
+    title: PINSRW VPINSRW
+  - volume: 5
+    pages:
+    - 168
+    - 169
+    title: PINSRW
+  reference: Vol4[pp. 567-568]; Vol5[pp. 168-169]
+  related: (V)PEXTRB, (V)PEXTRD, (V)PEXTRQ, (V)PEXTRW, (V)PINSRB, (V)PINSRD, (V)PINSRQ

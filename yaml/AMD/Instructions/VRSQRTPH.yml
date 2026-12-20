@@ -1,0 +1,31 @@
+- name: VRSQRTPH
+  type: instruction
+  short_description: Reciprocal Square Root Packed Half-Precision Floating-Point
+  description: 'Computes the approximate reciprocal of the square root of each packed half-precision floating-point value in the source operand and writes the results to the corresponding words of the destination. MXCSR.RC has no effect on the result. The maximum error is less than or equal to 1.5 * 2-12 times the true reciprocal square root. A source value that is ±zero or denormal returns an infinity of the source value sign. Negative source values other than -zero and -denormal return a QNaN floating-point indefinite value. For both SNaN and QNaN source operands, a QNaN is returned. There are only extended forms of the instruction: VRSQRTPH The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings. XMM Encoding Computes eight values. The destination is an XMM register. The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination
+    are cleared. YMM Encoding Computes sixteen values. The destination is a YMM register. The source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Computes thirty-two values. The destination is a ZMM register. The source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 16-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VRSQRTPH xmm1 {k}{z}, xmm2/mem128/mem16bcst
+    opcode: 62 RXBR'.6 0.1111.01 z.00.b.1.aaa 4e /r
+    volume: 4
+    page: 1769
+  - mnemonic: VRSQRTPH ymm1 {k}{z}, ymm2/mem256/mem16bcst
+    opcode: 62 RXBR'.6 0.1111.01 z.01.b.1.aaa 4e /r
+    volume: 4
+    page: 1769
+  - mnemonic: VRSQRTPH zmm1 {k}{z}, zmm2/mem512/mem16bcst
+    opcode: 62 RXBR'.6 0.1111.01 z.10.b.1.aaa 4e /r
+    volume: 4
+    page: 1769
+  support:
+  - form: VRSQRTPH 128,256
+    subset: AVX512VL AVX512 FP16
+  - form: VRSQRTPH 512
+    subset: AVX512 FP16
+  sources:
+  - volume: 4
+    pages:
+    - 1769
+    - 1770
+    title: VRSQRTPH
+  reference: Vol4[pp. 1769-1770]
+  related: (V)RSQRTSS, (V)SQRTPD, (V)SQRTPS, (V)SQRTSD, (V)SQRTSS, VRSQRTPS

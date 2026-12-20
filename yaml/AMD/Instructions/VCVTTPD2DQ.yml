@@ -1,0 +1,107 @@
+- name: VCVTTPD2DQ
+  type: instruction
+  short_description: Convert Packed Double-Precision Floating-Point to Packed Doubleword Integer, Truncated
+  description: 'Converts packed double-precision floating-point values to packed signed doubleword integer values and writes the converted values to the destination. When the result is an inexact value, it is truncated (rounded toward zero). When the floating-point value is a NaN, infinity, or the result of the conversion is larger than the maximum signed doubleword (-231 to +231 - 1), the instruction returns the 32-bit indefinite integer value (8000_0000h) when the invalid-operation exception (IE) is masked. There are legacy and extended forms of the instruction: CVTTPD2DQ Converts two packed double-precision floating-point values in an XMM register or a 128-bit memory location to two packed signed doubleword integers and writes the converted values to the two low-order doublewords of the destination XMM register. Bits [127:64] of the destination are cleared. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VCVTTPD2DQ The extended form of
+    the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts two packed double-precision floating-point values in an XMM register, a 128-bit memory location to two signed doubleword values, or (for EVEX encodings) a broadcast 64-bit memory location and writes the converted values to the lower two doubleword elements of the destination XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Converts four packed double-precision floating-point values in a YMM register, a 256-bit memory location to four signed doubleword integer values, or (for EVEX encodings) a broadcast 64-bit memory location and writes the converted values to an XMM register. Bits [511:128] of the XMM register that corresponds to the destination are cleared. ZMM Encoding Converts eight packed double-precision floating-point values in a ZMM register or a 512-bit memory location to eight signed doubleword integer values and writes the
+    converted values to a ZMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTTPD2DQ xmm1, xmm2/mem128
+    opcode: C4 RXB.00001 X.1111.0.01 E6 /r
+    volume: 4
+    page: 194
+  - mnemonic: VCVTTPD2DQ xmm1, ymm2/mem256
+    opcode: C4 RXB.00001 X.1111.1.01 E6 /r
+    volume: 4
+    page: 194
+  - mnemonic: VCVTTPD2DQ ymm1 {k}{z}, zmm2 {sae}
+    opcode: 62 RXBR'.1 1.1111.01 z.rc.1.1.aaa E6 /r
+    volume: 4
+    page: 194
+  - mnemonic: VCVTTPD2DQ xmm1 {k}{z}, xmm2/mem128/mem64bcst
+    opcode: 62 RXBR'.1 1.1111.01 z.00.b.1.aaa E6 /r
+    volume: 4
+    page: 194
+  - mnemonic: VCVTTPD2DQ xmm1 {k}{z}, ymm2/mem256/mem64bcst
+    opcode: 62 RXBR'.1 1.1111.01 z.01.b.1.aaa E6 /r
+    volume: 4
+    page: 194
+  - mnemonic: VCVTTPD2DQ ymm1 {k}{z}, zmm2/mem512/mem64bcst
+    opcode: 62 RXBR'.1 1.1111.01 z.10.b.1.aaa E6 /r
+    volume: 4
+    page: 194
+  support:
+  - form: VEX VCVTTPD2DQ
+    subset: AVX
+  - form: EVEX VCVTTPD2DQ 128-bit EVEX VCVTTPD2DQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VCVTTPD2DQ 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - CVTTPD2DQ
+  sources:
+  - volume: 4
+    pages:
+    - 194
+    - 195
+    - 196
+    title: CVTTPD2DQ VCVTTPD2DQ
+  reference: Vol4[pp. 194-196]
+  flags:
+    mxcsr:
+      PE: M
+      IE: M
+  related: (V)CVTDQ2PD, (V)CVTPD2DQ, CVTPI2PD, (V)CVTSD2SI, (V)CVTSI2SD, (V)CVTTSD2SI

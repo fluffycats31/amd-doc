@@ -1,0 +1,32 @@
+- name: VPEXPANDB
+  type: instruction
+  short_description: Expand Compressed Bytes
+  description: 'Select compressed (contiguous) byte elements from the least significant elements of the source operand. The number of elements selected is determined by the number of "1" bits in the K mask register. Expand the selected elements starting at the least significant bit and element, one source element assigned to an element in the destination if the associated mask register bit is "1". Note that the K mask register specified by EVEX.aaa does not operate exactly as it normally does for most instructions. Instead it is used to select and expand elements of the source as mentioned above, and then the original mask value is used to write the destination. When the source operand is memory, the number of "1" bits in the K mask is used to read only the selected elements as one block and memory fault suppression is supported. The effective mask for the memory read is a compressed version of the K mask, with all of the "1" bits shifted down to the lowest bits. Normal merge masking and
+    zero masking are supported when writing the destination register. For example, when expanding up to 64 byte elements from a ZMM register or memory, if the K mask register is hex 80000000_0b000002, the mask bits are "1" for elements 63, 27, 25, 24, and 1. Since there are 5 "1" bits in the mask value, 5 elements are read from the source operand (register or memory). These elements are then expanded, or distributed, into elements 1, 24, 25, 27, and 63 of the destination using the K mask (of course, none of these elements are masked off since their mask bits are all "1"). The other elements of the destination all have a "0" mask bit and are merge-masked or zero masked according to the EVEX.z bit as usual. The VPCOMPRESSB instruction is effectively the opposite of the VPEXPANDB instruction. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination
+    is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register or a 256-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPEXPANDB xmm1 {k}{z}, xmm2/mem128
+    opcode: 62 RXBR'.2 0.1111.01 z.00.0.1.aaa 62 /r
+    volume: 4
+    page: 1443
+  - mnemonic: VPEXPANDB ymm1 {k}{z}, ymm2/mem256
+    opcode: 62 RXBR'.2 0.1111.01 z.01.0.1.aaa 62 /r
+    volume: 4
+    page: 1443
+  - mnemonic: VPEXPANDB zmm1 {k}{z}, zmm2/mem512
+    opcode: 62 RXBR'.2 0.1111.01 z.10.0.1.aaa 62 /r
+    volume: 4
+    page: 1443
+  support:
+  - form: EVEX VPEXPANDB 128-bit EVEX VPEXPANDB 256-bit
+    subset: AVX512 VBMI2, AVX512VL
+  - form: EVEX VPEXPANDB 512-bit
+    subset: AVX512 VBMI2
+  sources:
+  - volume: 4
+    pages:
+    - 1443
+    - 1444
+    title: VPEXPANDB
+  reference: Vol4[pp. 1443-1444]
+  related: VEXPANDPS, VEXPANDPD, VPEXPANDD, VPEXPANDQ, VPEXPANDW, VPCOMPRESSW, VPCOMPRESSQ, VPCOMPRESS

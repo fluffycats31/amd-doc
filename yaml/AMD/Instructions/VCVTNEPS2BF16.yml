@@ -1,0 +1,64 @@
+- name: VCVTNEPS2BF16
+  type: instruction
+  short_description: Convert Packed Single Precision Floating Point to Packed BFloat16 Floating Point
+  description: 'Converts four, eight, or sixteen packed single precision floating point values to packed BFloat16 floating point values and writes the converted values to the destination. Individual elements are written or not based on the value in the K mask register. Instruction executes as if MXCSR is 9fc0h, and MXCSR is not updated (that is, rounding uses round-to-nearest rounding mode, input denormals are treated as zero, output denormals are flushed to zero, exceptions are all masked, and no exception bits are generated). There are only extended forms of this instruction: VCVTNEPS2BF16 The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts single precision floating point values in an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location to BFloat16 floating point values and writes the converted values to an XMM register. Bits [127:64] of the destination and bits above bit 127 of the corresponding
+    ZMM/YMM register are cleared. YMM Encoding Converts single precision floating point values in a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location to BFloat16 floating point values and writes the converted values to an XMM register. Bits above bit 127 of the ZMM/YMM register corresponding to the destination are cleared. ZMM Encoding Converts single precision floating point values in a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location to BFloat16 floating point values and writes the converted values to a YMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTNEPS2BF16 xmm1, xmm2/mem128
+    opcode: C4 RXB.2 0.1111.0.10 72 /r
+    volume: 4
+    page: 928
+  - mnemonic: VCVTNEPS2BF16 xmm1, ymm2/mem256
+    opcode: C4 RXB.2 0.1111.1.10 72 /r
+    volume: 4
+    page: 928
+  - mnemonic: VCVTNEPS2BF16 xmm1 {k}{z}, xmm2/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.1111.10 z.00.b.1.aaa 72 /r
+    volume: 4
+    page: 928
+  - mnemonic: VCVTNEPS2BF16 xmm1 {k}{z}, ymm2/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.1111.10 z.01.b.1.aaa 72 /r
+    volume: 4
+    page: 928
+  - mnemonic: VCVTNEPS2BF16 ymm1 {k}{z}, zmm2/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.1111.10 z.10.b.1.aaa 72 /r
+    volume: 4
+    page: 928
+  support:
+  - form: VEX VCVTNEPS2BF16
+    subset: AVX NE CONVERT
+  - form: EVEX VCVTNEPS2BF16
+    subset: AVX512VL, AVX512 BF16
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 928
+    - 929
+    title: VCVTNEPS2BF16
+  reference: Vol4[pp. 928-929]
+  related: VCVTNE2PS2BF16, VDPBF16PS

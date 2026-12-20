@@ -1,0 +1,19 @@
+- name: KNOTW
+  type: instruction
+  short_description: NOT Mask Register Word
+  description: Performs a bitwise NOT of the low word value in the source mask register and write the results to the low word of the destination register. Bits above the low word are set to zero.
+  forms:
+  - mnemonic: KNOTW k1, k2
+    opcode: C4 RXB.1 0.1111.0.00 44 /r
+    volume: 4
+    page: 270
+  support:
+  - form: VEX KNOTW
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 270
+    title: KNOTW
+  reference: Vol4[p. 270]
+  related: KNOTB, KNOTD, KNOTQ

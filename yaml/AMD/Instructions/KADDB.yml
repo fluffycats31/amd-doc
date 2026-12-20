@@ -1,0 +1,19 @@
+- name: KADDB
+  type: instruction
+  short_description: ADD Mask Register Byte
+  description: Adds the low byte value in the first source mask register to the corresponding value in the second source mask register and write the results to the low byte of the destination register. Bits above the low byte are set to zero.
+  forms:
+  - mnemonic: KADDB k1, k2, k3
+    opcode: C4 RXB.1 0.vvvv.1.01 4A /r
+    volume: 4
+    page: 251
+  support:
+  - form: VEX KADDB
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 251
+    title: KADDB
+  reference: Vol4[p. 251]
+  related: KADDW, KADDD, KADDQ

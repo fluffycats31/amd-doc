@@ -1,0 +1,44 @@
+- name: LLDT
+  type: instruction
+  short_description: Load Local Descriptor Table Register
+  description: Loads the specified segment selector into the visible portion of the local descriptor table (LDT). The processor uses the selector to locate the descriptor for the LDT in the global descriptor table. It then loads this descriptor into the hidden portion of the LDTR. If the source operand is a null selector, the LDTR is marked invalid and all references to descriptors in the LDT will generate a general protection exception (#GP), except for the LAR, VERR, VERW or LSL instructions. In legacy and compatibility modes, the LDT descriptor is 8 bytes long and contains a 32-bit base address. In 64-bit mode, the LDT descriptor is 16-bytes long and contains a 64-bit base address. The LDT descriptor type (02h) is redefined in 64-bit mode for use as the 16-byte LDT descriptor. This instruction must be executed in protected mode. It is only provided for use by operating system software at CPL 0. LLDT is a serializing instruction.
+  forms:
+  - mnemonic: LLDT reg/mem16
+    opcode: 0F 00 /2
+    description: Load the 16-bit segment selector into the local descriptor table register and load the LDT descriptor from the GDT.
+    volume: 3
+    page: 454
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: This instruction is only recognized in protected mode.
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      protected: X
+    cause: The LDT descriptor was marked not present.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      protected: X
+    cause: The source selector did not point into the GDT.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  sources:
+  - volume: 3
+    pages:
+    - 454
+    - 455
+    title: LLDT
+  reference: Vol3[pp. 454-455]
+  related: LGDT, LIDT, LTR, SGDT, SIDT, SLDT, STR

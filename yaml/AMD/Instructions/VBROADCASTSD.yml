@@ -1,0 +1,59 @@
+- name: VBROADCASTSD
+  type: instruction
+  short_description: Load With Broadcast Scalar Double
+  description: 'Loads a double-precision floating-point value from a register or memory and writes it to the 4 or 8 64-bit elements of a YMM or ZMM register This extended-form instruction has 256-bit and 512-bit encodings: YMM Encoding The source operand is a 64-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a 64-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VBROADCASTSD ymm1, xmm2/mem64
+    opcode: C4 RXB.02 0.1111.1.01 19 /r
+    volume: 4
+    page: 898
+  - mnemonic: VBROADCASTSD ymm1 {k}{z}, xmm2/mem64
+    opcode: 62 RXBR'.2 1.1111.01 z.01.0.1.aaa 19 /r
+    volume: 4
+    page: 898
+  - mnemonic: VBROADCASTSD zmm1 {k}{z}, xmm2/mem64
+    opcode: 62 RXBR'.2 1.1111.01 z.10.0.1.aaa 19 /r
+    volume: 4
+    page: 898
+  support:
+  - form: VEX VBROADCASTSD 128-bit
+    subset: AVX
+  - form: VEX VBROADCASTSD 256-bit
+    subset: AVX2
+  - form: EVEX BROADCASTSD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VBROADCASTSD 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 898
+    - 899
+    title: VBROADCASTSD
+  reference: Vol4[pp. 898-899]
+  related: VBROADCASTF32X2, VBROADCASTF32X4, VBROADCASTF32X8, VBROADCASTF64X2, VBROADCASTF64X4, VBROADCASTI32X2, VBROADCASTI32X4, VBROADCASTI32X8,

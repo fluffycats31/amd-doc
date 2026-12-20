@@ -1,0 +1,43 @@
+- name: VERR
+  type: instruction
+  short_description: Verify Segment for Reads
+  description: 'Verifies whether a code or data segment specified by the segment selector in the 16-bit register or memory operand is readable from the current privilege level. The zero flag (ZF) is set to 1 if the specified segment is readable. Otherwise, ZF is cleared. A segment is readable if all of the following apply: • the selector is not a null selector. • the descriptor is within the GDT or LDT limit. • the segment is a data segment or readable code segment. • the descriptor DPL is greater than or equal to both the CPL and RPL, or the segment is a conforming code segment. The processor does not recognize the VERR instruction in real or virtual-8086 mode.'
+  forms:
+  - mnemonic: VERR reg/mem16
+    opcode: 0F 00 /4
+    description: Set the zero flag (ZF) to 1 if the segment selected can be read.
+    volume: 3
+    page: 537
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: This instruction is only recognized in protected mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or is non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 537
+    - 538
+    title: VERR
+  reference: Vol3[pp. 537-538]
+  flags:
+    rflags:
+      ZF: M
+  related: ARPL, LAR, LSL, VERW

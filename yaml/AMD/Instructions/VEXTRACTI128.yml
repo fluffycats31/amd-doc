@@ -1,0 +1,45 @@
+- name: VEXTRACTI128
+  type: instruction
+  short_description: Extract 128-bit Integer
+  description: 'Writes a selected 128-bit half of a YMM register to an XMM register or a 128-bit memory location based on the value of bit 0 of an immediate byte. There is a single form of this instruction: VEXTRACTI128 dest, src, imm8 If imm8[0] = 0, the lower half of the source YMM register is selected; if imm8[0] = 1, the upper half of the source register is selected. There is a single VEX.L = 1 encoding of this instruction. The source operand is a YMM register. The destination is an XMM register or a 128-bit memory location. When the destination is a register, Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VEXTRACTI128 xmm1/mem128, ymm2, imm8 C4 RXB.03 0.1111.1.01
+    opcode: 39 /r ib
+    volume: 4
+    page: 1062
+  support:
+  - form: VEX VEXTRACTI128
+    subset: AVX2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1062
+    - 1063
+    title: VEXTRACTI128
+  reference: Vol4[pp. 1062-1063]
+  related: VBROADCASTF128, VBROADCASTI128, VEXTRACTF128, VINSERTF128, VINSERTI128

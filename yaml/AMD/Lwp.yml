@@ -1,0 +1,718 @@
+- name: LWP
+  type: group
+  description: AMD Lightweight Profiling (LWP) control structures, event records, flags, and enumerations defined in AMD64 APM Volume 2, Section 13.4.
+  reference: Vol2[pp. 528, 541, 549, 558]
+  fields:
+  - name: LWP_CFG_LAYOUT
+    type: bitfield
+    size: 64
+    description: Layout of LWP_CFG (MSR C000_0105h), which reports and controls which LWP features are available to applications.
+    reference: Vol2[pp. 541-542]
+    fields:
+    - name: VAL
+      bit: 1
+      description: LWPVAL instruction is supported.
+      access: R/W
+    - name: IRE
+      bit: 2
+      description: Instructions-retired event is supported.
+      access: R/W
+    - name: BRE
+      bit: 3
+      description: Branch-retired event is supported.
+      access: R/W
+    - name: DME
+      bit: 4
+      description: Data-cache-miss event is supported.
+      access: R/W
+    - name: CNH
+      bit: 5
+      description: Core clocks not halted event is supported.
+      access: R/W
+    - name: RNH
+      bit: 6
+      description: Core reference clocks not halted event is supported.
+      access: R/W
+    - name: CONT
+      bit: 29
+      description: Sampling in continuous mode is supported.
+      access: R/W
+    - name: PTSC
+      bit: 30
+      description: Performance time-stamp counter is supported.
+      access: R/W
+    - name: INT
+      bit: 31
+      description: Threshold interrupt is supported.
+      access: R/W
+    - name: COREID
+      bit: 32-39
+      description: Core ID value returned in event records.
+      access: R/W
+    - name: VECTOR
+      bit: 40-47
+      description: Interrupt vector for LWP threshold interrupts.
+      access: R/W
+  - name: LWP_CBADDR_LAYOUT
+    type: bitfield
+    size: 64
+    description: Layout of LWP_CBADDR (MSR C001_1021h), the address of the Lightweight Profiling Control Block.
+    reference: Vol2[pp. 542-543]
+    fields:
+    - name: ADDR
+      bit: 0-63
+      description: 'Linear address of the internal LWPCB copy. RDMSR returns the current address; a nonzero WRMSR generates #GP (use LLWPCB or XRSTOR).'
+      access: R
+  - name: LWPCB_FLAGS
+    type: bitfield
+    size: 32
+    description: LWPCB Flags word at LWPCB byte offset 0. Software initializes the word to select the events and options to profile; LLWPCB writes back the supported subset.
+    reference: Vol2[p. 553]
+    fields:
+    - name: VAL
+      bit: 1
+      description: Enable programmed value samples (EventId 1).
+      access: Init
+    - name: IRE
+      bit: 2
+      description: Enable instructions-retired event (EventId 2).
+      access: Init
+    - name: BRE
+      bit: 3
+      description: Enable branches-retired event (EventId 3).
+      access: Init
+    - name: DME
+      bit: 4
+      description: Enable data-cache-misses event (EventId 4).
+      access: Init
+    - name: CNH
+      bit: 5
+      description: Enable core-clocks-not-halted event (EventId 5).
+      access: Init
+    - name: RNH
+      bit: 6
+      description: Enable core-reference-clocks-not-halted event (EventId 6).
+      access: Init
+    - name: CONT
+      bit: 29
+      description: 'Continuous mode: hardware continues sampling after the ring buffer is full.'
+      access: Init
+    - name: PTSC
+      bit: 30
+      description: Include performance time-stamp counter value in event records.
+      access: Init
+    - name: INT
+      bit: 31
+      description: Enable threshold interrupts.
+      access: Init
+  - name: LWPCB_FILTERS
+    type: bitfield
+    size: 32
+    description: LWPCB Filters word at LWPCB byte offset 32. Controls filtering of event records written to the ring buffer.
+    reference: Vol2[pp. 554-557]
+    fields:
+    - name: MinLatency
+      bit: 0-7
+      description: Minimum latency for a cache-related event to be eligible, multiplied by 16 cycles; 0 disables latency filtering.
+    - name: CLF
+      bit: 8
+      description: Cache level filtering enable; when set, enables bits 9-12 so only selected cache/memory levels are eligible.
+    - name: NBC
+      bit: 9
+      description: 'Northbridge cache events: count events satisfied from a cache on the Northbridge (ignored if CLF=0).'
+    - name: RDC
+      bit: 10
+      description: 'Remote data cache events: count events satisfied from a remote data cache (ignored if CLF=0).'
+    - name: RAM
+      bit: 11
+      description: 'DRAM cache events: count events satisfied from DRAM (ignored if CLF=0).'
+    - name: OTH
+      bit: 12
+      description: 'Other cache events: count events satisfied from other sources such as MMIO, Config/PCI space, or APIC (ignored if CLF=0).'
+    - name: NMB
+      bit: 25
+      description: 'No mispredicted branches: mispredicted branches are not counted.'
+    - name: NPB
+      bit: 26
+      description: 'No predicted branches: correctly predicted branches are not counted.'
+    - name: NAB
+      bit: 27
+      description: 'No absolute branches: JMP/CALL through register or memory are not counted.'
+    - name: NCB
+      bit: 28
+      description: 'No conditional branches: Jcc and LOOPcc are not counted.'
+    - name: NRB
+      bit: 29
+      description: 'No unconditional relative branches: relative JMP/CALL/RET are not counted.'
+    - name: IPI
+      bit: 30
+      description: 'IP filtering invert: when set, only instructions outside BaseIP..LimitIP are eligible.'
+    - name: IPF
+      bit: 31
+      description: 'IP filtering enable: only instructions in the BaseIP..LimitIP range are eligible.'
+  - name: LWPCB_EVENT_SPEC
+    type: bitfield
+    size: 64
+    description: 'Layout of each 8-byte event specifier in the LWPCB event area: 32-bit EventIntervaln followed by 32-bit EventCountern.'
+    reference: Vol2[pp. 549, 552]
+    fields:
+    - name: EventInterval
+      bit: 0-25
+      description: Signed event interval for EventId 2-6; LLWPCB clamps negative or below-minimum values to the implementation minimum.
+    - name: EventCounter
+      bit: 32-57
+      description: Signed starting (LLWPCB) or current (SLWPCB) counter value; negative values are treated as zero by LLWPCB.
+  - name: LWP_BRANCH_FLAGS
+    type: bitfield
+    size: 16
+    description: Flags field of the Branch Retired event record (EventId 3).
+    reference: Vol2[pp. 531-532]
+    fields:
+    - name: FUS
+      bit: 12
+      description: 'Fused operation: InstructionAddress points to the compare/flag-setting op fused with the branch.'
+    - name: PRV
+      bit: 13
+      description: 'PRD bit is valid: prediction information is available for this branch.'
+    - name: PRD
+      bit: 14
+      description: Branch was predicted correctly (1) or mispredicted (0); valid when PRV=1.
+    - name: TKN
+      bit: 15
+      description: Branch was taken (0 = not taken); always 1 for unconditional branches.
+  - name: LWP_DCACHE_FLAGS
+    type: bitfield
+    size: 16
+    description: Flags field of the Data Cache Miss event record (EventId 4).
+    reference: Vol2[pp. 533-534]
+    fields:
+    - name: DAV
+      bit: 12
+      description: Data address valid; DataAddress field in the event record is valid.
+    - name: SRC
+      bit: 13-15
+      description: Data source encoding; see LWP_DCACHE_SRC.
+  - name: LWP_XSAVE_CNTR_FLAGS
+    type: bitfield
+    size: 16
+    description: CntrFlags field at bytes 9-8 of the LWP XSAVE area.
+    reference: Vol2[p. 559]
+    fields:
+    - name: Counter1
+      bit: 1
+      description: Event with EventId 1 is active; XRSTOR restores EventCounter1.
+    - name: Countern
+      bit: 2-6
+      description: Bit flags for EventCounter2-6, defined as for Counter1.
+  - name: LWPCB_BUFFER_SIZE_RANDOM
+    type: bitfield
+    size: 32
+    description: Layout of the 32-bit buffer size/randomization word at LWPCB bytes 4-7.
+    reference: Vol2[pp. 549-550]
+    fields:
+    - name: BUFFER_SIZE
+      bit: 0-27
+      description: Event ring buffer size in bytes.
+    - name: RANDOM
+      bit: 28-31
+      description: Randomize sample intervals when nonzero.
+  - name: LWPCB
+    type: struct
+    size: 1408
+    tag: Packed
+    description: 'Lightweight Profiling Control Block (LWPCB), Version 1 layout for the typical LwpEventOffset=128 (E=128), LwpMaxEvents=6 configuration: 176 bytes (22 quadwords, LwpCbSize=22). The manual does not fix a single size; LwpEventOffset and LwpMaxEvents come from CPUID Fn8000_001Ch and the total size is LwpCbSize quadwords, at least (LwpEventOffset/8)+LwpMaxEvents.'
+    reference: Vol2[pp. 549-552]
+    fields:
+    - name: FLAGS
+      type: struct_field
+      size: 32
+      description: 'Bytes 0-3: LWPCB Flags (see LWPCB_FLAGS).'
+    - name: BUFFER_SIZE_RANDOM
+      type: struct_field
+      size: 32
+      description: 'Bytes 4-7: buffer size (bits 27:0) and randomization (bits 31:28); see LWPCB_BUFFER_SIZE_RANDOM.'
+    - name: BUFFER_BASE
+      type: struct_field
+      size: 64
+      description: 'Bytes 8-15: linear address of the event ring buffer.'
+    - name: BUFFER_HEAD_OFFSET
+      type: struct_field
+      size: 32
+      description: 'Bytes 16-19: byte offset of the next event record to be written by hardware.'
+    - name: RESERVED_20
+      type: struct_field
+      size: 32
+      description: 'Bytes 20-23: reserved.'
+    - name: MISSED_EVENTS
+      type: struct_field
+      size: 64
+      description: 'Bytes 24-31: number of event records missed because the buffer was full.'
+    - name: THRESHOLD
+      type: struct_field
+      size: 32
+      description: 'Bytes 32-35: threshold count for threshold interrupts.'
+    - name: FILTERS
+      type: struct_field
+      size: 32
+      description: 'Bytes 36-39: profiling filters (see LWPCB_FILTERS).'
+    - name: BASE_IP
+      type: struct_field
+      size: 64
+      description: 'Bytes 40-47: lower inclusive instruction-pointer bound for profiling.'
+    - name: LIMIT_IP
+      type: struct_field
+      size: 64
+      description: 'Bytes 48-55: upper exclusive instruction-pointer bound for profiling.'
+    - name: RESERVED_56
+      type: struct_field
+      size: 64
+      description: 'Bytes 56-63: reserved.'
+    - name: BUFFER_TAIL_OFFSET
+      type: struct_field
+      size: 32
+      description: 'Bytes 64-67: byte offset of the oldest event record (written by software).'
+    - name: RESERVED_68
+      type: struct_field
+      size: 32
+      description: 'Bytes 68-71: reserved.'
+    - name: RESERVED_SW_72
+      type: struct_field
+      size: 64
+      description: 'Bytes 72-79: reserved for software.'
+    - name: RESERVED_SW_80
+      type: struct_field
+      size: 64
+      description: 'Bytes 80-87: reserved for software.'
+    - name: RESERVED_GAP
+      type: struct_field
+      size: 320
+      description: 'Bytes 88-(LwpEventOffset-1): reserved area before the event specifiers.'
+    - name: EVENT_SPEC1
+      type: struct_field
+      size: 64
+      description: Event specifier 1 (EventInterval1/EventCounter1); see LWPCB_EVENT_SPEC.
+    - name: EVENT_SPEC2
+      type: struct_field
+      size: 64
+      description: Event specifier 2; see LWPCB_EVENT_SPEC.
+    - name: EVENT_SPEC3
+      type: struct_field
+      size: 64
+      description: Event specifier 3; see LWPCB_EVENT_SPEC.
+    - name: EVENT_SPEC4
+      type: struct_field
+      size: 64
+      description: Event specifier 4; see LWPCB_EVENT_SPEC.
+    - name: EVENT_SPEC5
+      type: struct_field
+      size: 64
+      description: Event specifier 5; see LWPCB_EVENT_SPEC.
+    - name: EVENT_SPEC6
+      type: struct_field
+      size: 64
+      description: Event specifier 6; see LWPCB_EVENT_SPEC.
+  - name: LWP_XSAVE_BUFFER_SIZE_RESERVED
+    type: bitfield
+    size: 32
+    description: Layout of the 32-bit buffer size word at LWP XSAVE area bytes 24-27.
+    reference: Vol2[p. 559]
+    fields:
+    - name: BUFFER_SIZE
+      bit: 0-27
+      description: Event ring buffer size in bytes.
+    - name: RESERVED_27_31
+      bit: 28-31
+      description: Reserved.
+  - name: LWP_XSAVE_AREA
+    type: struct
+    size: 1024
+    tag: Packed
+    description: LWP XSAVE/XRSTOR save area, 128 bytes (080h) in Version 1, at offset 832 (340h) of the XSAVE area (CPUID Fn0000_000D, XCR0 bit 62).
+    reference: Vol2[pp. 558-559]
+    fields:
+    - name: LWPCB_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 0-7: linear address of LWPCB, or 0 if LWP is disabled.'
+    - name: CNTR_FLAGS
+      type: struct_field
+      size: 16
+      description: 'Bytes 8-9: counter flags (see LWP_XSAVE_CNTR_FLAGS).'
+    - name: RESERVED_10
+      type: struct_field
+      size: 16
+      description: 'Bytes 10-11: reserved.'
+    - name: BUFFER_HEAD_OFFSET
+      type: struct_field
+      size: 32
+      description: 'Bytes 12-15: BufferHeadOffset value.'
+    - name: BUFFER_BASE
+      type: struct_field
+      size: 64
+      description: 'Bytes 16-23: linear address of the event ring buffer.'
+    - name: BUFFER_SIZE_RESERVED
+      type: struct_field
+      size: 32
+      description: 'Bytes 24-27: buffer size (bits 27:0) and reserved bits 31:28; see LWP_XSAVE_BUFFER_SIZE_RESERVED.'
+    - name: FILTERS
+      type: struct_field
+      size: 32
+      description: 'Bytes 28-31: profiling filters (same as LWPCB.Filters).'
+    - name: SAVED_EVENT_RECORD
+      type: struct_field
+      size: 256
+      description: 'Bytes 32-63: pending event record data; zero EventId means no record pending.'
+    - name: EVENT_COUNTER1
+      type: struct_field
+      size: 32
+      description: 'Bytes 64-67: counter for EventId 1.'
+    - name: EVENT_COUNTER2
+      type: struct_field
+      size: 32
+      description: 'Bytes 68-71: counter for EventId 2.'
+    - name: EVENT_COUNTER3
+      type: struct_field
+      size: 32
+      description: 'Bytes 72-75: counter for EventId 3.'
+    - name: EVENT_COUNTER4
+      type: struct_field
+      size: 32
+      description: 'Bytes 76-79: counter for EventId 4.'
+    - name: EVENT_COUNTER5
+      type: struct_field
+      size: 32
+      description: 'Bytes 80-83: counter for EventId 5.'
+    - name: EVENT_COUNTER6
+      type: struct_field
+      size: 32
+      description: 'Bytes 84-87: counter for EventId 6.'
+    - name: RESERVED_COUNTERS
+      type: struct_field
+      size: 320
+      description: 'Bytes 88-127: reserved for EventCounter7-16.'
+  - name: LWP_GENERIC_EVENT_RECORD
+    type: struct
+    size: 256
+    tag: Packed
+    description: Generic LWP event record, 32 bytes (256 bits).
+    reference: Vol2[pp. 528-529]
+    fields:
+    - name: EVENT_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 0: event identifier.'
+    - name: CORE_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 1: CPU core identifier from LWP_CFG.'
+    - name: FLAGS
+      type: struct_field
+      size: 16
+      description: 'Bytes 2-3: event-specific flags.'
+    - name: DATA
+      type: struct_field
+      size: 32
+      description: 'Bytes 4-7: event-specific data.'
+    - name: INSTRUCTION_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 8-15: linear address of the instruction that triggered the record.'
+    - name: EVENT_DATA
+      type: struct_field
+      size: 64
+      description: 'Bytes 16-23: event-specific address or other data.'
+    - name: TIME_STAMP
+      type: struct_field
+      size: 64
+      description: 'Bytes 24-31: performance time-stamp counter if LWPCB.Flags.PTSC=1, else zero.'
+  - name: LWP_PROGRAMMED_VALUE_SAMPLE_RECORD
+    type: struct
+    size: 256
+    tag: Packed
+    description: Programmed Value Sample event record (EventId 1), 32 bytes.
+    reference: Vol2[p. 530]
+    fields:
+    - name: EVENT_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 0: event identifier = 1.'
+    - name: CORE_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 1: CPU core identifier from LWP_CFG.'
+    - name: FLAGS
+      type: struct_field
+      size: 16
+      description: 'Bytes 2-3: event-specific flags.'
+    - name: DATA1
+      type: struct_field
+      size: 32
+      description: 'Bytes 4-7: sampled value or event-specific data.'
+    - name: INSTRUCTION_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 8-15: instruction address.'
+    - name: DATA2
+      type: struct_field
+      size: 64
+      description: 'Bytes 16-23: event-specific address or data.'
+    - name: TIME_STAMP
+      type: struct_field
+      size: 64
+      description: 'Bytes 24-31: performance time-stamp counter if LWPCB.Flags.PTSC=1, else zero.'
+  - name: LWP_INSTRUCTIONS_RETIRED_RECORD
+    type: struct
+    size: 256
+    tag: Packed
+    description: Instructions Retired event record (EventId 2), 32 bytes.
+    reference: Vol2[pp. 530-531]
+    fields:
+    - name: EVENT_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 0: event identifier = 2.'
+    - name: CORE_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 1: CPU core identifier from LWP_CFG.'
+    - name: RESERVED_2_7
+      type: struct_field
+      size: 48
+      description: 'Bytes 2-7: reserved.'
+    - name: INSTRUCTION_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 8-15: address of the last instruction retired.'
+    - name: RESERVED_16_23
+      type: struct_field
+      size: 64
+      description: 'Bytes 16-23: reserved.'
+    - name: TIME_STAMP
+      type: struct_field
+      size: 64
+      description: 'Bytes 24-31: performance time-stamp counter if LWPCB.Flags.PTSC=1, else zero.'
+  - name: LWP_BRANCH_RETIRED_RECORD
+    type: struct
+    size: 256
+    tag: Packed
+    description: Branch Retired event record (EventId 3), 32 bytes.
+    reference: Vol2[pp. 531-532]
+    fields:
+    - name: EVENT_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 0: event identifier = 3.'
+    - name: CORE_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 1: CPU core identifier from LWP_CFG.'
+    - name: FLAGS
+      type: struct_field
+      size: 16
+      description: 'Bytes 2-3: branch flags (see LWP_BRANCH_FLAGS).'
+    - name: RESERVED_4_7
+      type: struct_field
+      size: 32
+      description: 'Bytes 4-7: reserved.'
+    - name: INSTRUCTION_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 8-15: address of the branch instruction.'
+    - name: TARGET_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 16-23: branch target address.'
+    - name: TIME_STAMP
+      type: struct_field
+      size: 64
+      description: 'Bytes 24-31: performance time-stamp counter if LWPCB.Flags.PTSC=1, else zero.'
+  - name: LWP_DCACHE_MISS_RECORD
+    type: struct
+    size: 256
+    tag: Packed
+    description: Data Cache Miss event record (EventId 4), 32 bytes.
+    reference: Vol2[pp. 533-534]
+    fields:
+    - name: EVENT_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 0: event identifier = 4.'
+    - name: CORE_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 1: CPU core identifier from LWP_CFG.'
+    - name: FLAGS
+      type: struct_field
+      size: 16
+      description: 'Bytes 2-3: data-cache flags (see LWP_DCACHE_FLAGS).'
+    - name: LATENCY
+      type: struct_field
+      size: 32
+      description: 'Bytes 4-7: total latency of the cache miss in cycles.'
+    - name: INSTRUCTION_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 8-15: address of the instruction that caused the miss.'
+    - name: DATA_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 16-23: effective data address; valid if FLAGS.DAV=1.'
+    - name: TIME_STAMP
+      type: struct_field
+      size: 64
+      description: 'Bytes 24-31: performance time-stamp counter if LWPCB.Flags.PTSC=1, else zero.'
+  - name: LWP_CPU_CLOCKS_NOT_HALTED_RECORD
+    type: struct
+    size: 256
+    tag: Packed
+    description: Core Clocks Not Halted event record (EventId 5), 32 bytes.
+    reference: Vol2[pp. 534-535]
+    fields:
+    - name: EVENT_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 0: event identifier = 5.'
+    - name: CORE_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 1: CPU core identifier from LWP_CFG.'
+    - name: RESERVED_2_7
+      type: struct_field
+      size: 48
+      description: 'Bytes 2-7: reserved.'
+    - name: INSTRUCTION_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 8-15: address of the last instruction retired.'
+    - name: RESERVED_16_23
+      type: struct_field
+      size: 64
+      description: 'Bytes 16-23: reserved.'
+    - name: TIME_STAMP
+      type: struct_field
+      size: 64
+      description: 'Bytes 24-31: performance time-stamp counter if LWPCB.Flags.PTSC=1, else zero.'
+  - name: LWP_CPU_REFERENCE_CLOCKS_NOT_HALTED_RECORD
+    type: struct
+    size: 256
+    tag: Packed
+    description: Core Reference Clocks Not Halted event record (EventId 6), 32 bytes.
+    reference: Vol2[pp. 535-536]
+    fields:
+    - name: EVENT_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 0: event identifier = 6.'
+    - name: CORE_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 1: CPU core identifier from LWP_CFG.'
+    - name: RESERVED_2_7
+      type: struct_field
+      size: 48
+      description: 'Bytes 2-7: reserved.'
+    - name: INSTRUCTION_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 8-15: address of the last instruction retired.'
+    - name: RESERVED_16_23
+      type: struct_field
+      size: 64
+      description: 'Bytes 16-23: reserved.'
+    - name: TIME_STAMP
+      type: struct_field
+      size: 64
+      description: 'Bytes 24-31: performance time-stamp counter if LWPCB.Flags.PTSC=1, else zero.'
+  - name: LWP_PROGRAMMED_EVENT_RECORD
+    type: struct
+    size: 256
+    tag: Packed
+    description: Programmed Event record (EventId 255) written by LWPINS or LWPVAL, 32 bytes.
+    reference: Vol2[pp. 536-537]
+    fields:
+    - name: EVENT_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 0: event identifier = 255.'
+    - name: CORE_ID
+      type: struct_field
+      size: 8
+      description: 'Byte 1: CPU core identifier from LWP_CFG.'
+    - name: FLAGS
+      type: struct_field
+      size: 16
+      description: 'Bytes 2-3: immediate operand truncated to 16 bits (LWPINS third operand).'
+    - name: DATA1
+      type: struct_field
+      size: 32
+      description: 'Bytes 4-7: LWPINS second operand (register or memory).'
+    - name: INSTRUCTION_ADDRESS
+      type: struct_field
+      size: 64
+      description: 'Bytes 8-15: LWPINS instruction address.'
+    - name: DATA2
+      type: struct_field
+      size: 64
+      description: 'Bytes 16-23: LWPINS first operand (register, zero-extended if 32-bit).'
+    - name: TIME_STAMP
+      type: struct_field
+      size: 64
+      description: 'Bytes 24-31: performance time-stamp counter if LWPCB.Flags.PTSC=1, else zero.'
+  - name: LWP_EVENT_ID
+    type: enum
+    description: LWP event identifiers used in event records and LWPCB event specifiers.
+    reference: Vol2[pp. 530-531]
+    fields:
+    - value: 0
+      name: RESERVED_0
+      description: Reserved - invalid event.
+    - value: 1
+      name: PROGRAMMED_VALUE_SAMPLE
+      description: Programmed value sample.
+    - value: 2
+      name: INSTRUCTIONS_RETIRED
+      description: Instructions retired.
+    - value: 3
+      name: BRANCHES_RETIRED
+      description: Branches retired.
+    - value: 4
+      name: DCACHE_MISSES
+      description: Data cache misses.
+    - value: 5
+      name: CPU_CLOCKS_NOT_HALTED
+      description: Core clocks not halted.
+    - value: 6
+      name: CPU_REFERENCE_CLOCKS_NOT_HALTED
+      description: Core reference clocks not halted.
+    - value: 255
+      name: PROGRAMMED_EVENT
+      description: Programmed event inserted by LWPINS or LWPVAL.
+  - name: LWP_DCACHE_SRC
+    type: enum
+    description: Data source encoding in LWP_DCACHE_FLAGS.SRC of a Data Cache Miss event record.
+    reference: Vol2[pp. 533-534]
+    fields:
+    - value: 0
+      name: NO_VALID_STATUS
+      description: No valid status.
+    - value: 1
+      name: LOCAL_L3_CACHE
+      description: Data came from the local L3 cache.
+    - value: 2
+      name: REMOTE_CPU_OR_L3_CACHE
+      description: Data came from a remote CPU or remote L3 cache.
+    - value: 3
+      name: DRAM
+      description: Data came from DRAM.
+    - value: 4
+      name: RESERVED_REMOTE_CACHE
+      description: Reserved (remote cache).
+    - value: 5
+      name: RESERVED_5
+      description: Reserved.
+    - value: 6
+      name: RESERVED_6
+      description: Reserved.
+    - value: 7
+      name: OTHER
+      description: Other source.

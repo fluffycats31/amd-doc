@@ -1,0 +1,19 @@
+- name: VFPCLASSSD
+  type: instruction
+  short_description: Classify Scalar Double Precision Floating Point Values
+  description: 'Classify the packed double precision floating point lowest element for various special values of the element, writing the results to a K mask register. • See the VFPCLASSPD instruction for how the output of this instruction is generated. All enabled checks are performed for the input element in the source operand. The results of all enabled checks for the element are OR-ed together into a single bit which is written to the destination K mask register. There are only extended forms of this instruction: VFPCLASSSD The extended form of the instruction has a 128-bit encoding: XMM Encoding The source operand is an XMM register or a 64-bit memory location. The destination is a K mask register. Bits above bit 0 in the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VFPCLASSSD k1 {k}, xmm2/mem64, imm8
+    opcode: 62 RXBR'.3 1.1111.01 0.xx.0.1.aaa 67 /r ib
+    volume: 4
+    page: 1202
+  support:
+  - form: EVEX VFPCLASSSD
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1202
+    title: VFPCLASSSD
+  reference: Vol4[p. 1202]
+  related: VFPCLASSPD, VFPCLASSSS, VFIXUPIMMSD

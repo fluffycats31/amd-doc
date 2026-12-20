@@ -1,0 +1,42 @@
+- name: RSM
+  type: instruction
+  short_description: Resume from System Management Mode
+  description: Resumes an operating system or application procedure previously interrupted by a system management interrupt (SMI). The processor state is restored from the information saved when the SMI was taken. The processor goes into a shutdown state if it detects invalid state information in the system management mode (SMM) save area during RSM. See Section 10.4, "Leaving SMM," in APM Volume 2 for a detailed list of shutdown conditions. RSM cannot modify EFER.SVME. Attempts to do so are ignored. When EFER.SVME is 1, RSM reloads the four PDPEs (through the incoming CR3) when returning to a mode that has legacy PAE mode paging enabled. When EFER.SVME is 1, the RSM instruction is permitted to return to paged real mode (i.e., CR0.PE=0 and CR0.PG=1). The AMD64 architecture uses a new 64-bit SMM state-save memory image. This 64-bit save-state map is used in all modes, regardless of mode. See "System-Management Mode" in APM Volume 2 for details.
+  forms:
+  - mnemonic: RSM
+    opcode: 0F AA
+    description: Resume operation of an interrupted program.
+    volume: 3
+    page: 502
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The processor was not in System Management Mode (SMM).
+  sources:
+  - volume: 3
+    pages:
+    - 502
+    title: RSM
+  reference: Vol3[p. 502]
+  flags:
+    rflags:
+      ID: M
+      VIP: M
+      VIF: M
+      AC: M
+      VM: M
+      RF: M
+      NT: M
+      IOPL: M
+      OF: M
+      DF: M
+      IF: M
+      TF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M

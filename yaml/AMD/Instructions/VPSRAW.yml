@@ -1,0 +1,98 @@
+- name: VPSRAW
+  type: instruction
+  short_description: Packed Shift Right Arithmetic Words
+  description: 'Right-shifts each packed 16-bit value in the source operand as specified by a shift-count operand and writes the shifted values to the destination. The shift-count operand can be an immediate byte, a second register, or a memory location. The shift count is treated as an unsigned integer. When the shift count is provided by a register or memory location, only bits [63:0] of the value are considered. High-order bits emptied by shifting are filled with the sign bit of the initial value. When the shift value is greater than 16, each doubleword of the destination is filled with the sign bit of its initial value. There are legacy and extended forms of the instruction: PSRAW There are two forms of the instruction, based on the type of count operand. The first source operand is an XMM register. The shift count is specified by either a second XMM register or a 128-bit memory location, or by an immediate 8-bit operand. The first source XMM register is also the destination. Bits above
+    bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPSRAW The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding There are two 128-bit encodings. These differ based on the type of count operand. The first source operand is an XMM register. The shift count is specified by either a second XMM register or a 128-bit memory location, or by an immediate 8-bit operand. The destination is an XMM register. For the immediate operand encoding, the destination is specified by VEX.vvvv or by EVEX.V'' and EVEX.vvvv. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding There are two 256-bit encodings. These differ based on the type of count operand. The first source operand is a YMM register. The shift count is specified by either a second XMM register or a 128-bit memory location, or by an immediate 8-bit operand. The destination is a YMM register. For the immediate operand
+    encoding, the destination is specified by VEX.vvvv or by EVEX.V'' and EVEX.vvvv. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding There are two 512-bit encodings. These differ based on the type of count operand. The first source operand is a ZMM register. The shift count is specified by either a second ZMM register or a 512-bit memory location, or by an immediate 8-bit operand. The destination is a ZMM register. For the immediate operand encoding, the destination is specified by VEX.vvvv or by EVEX.V'' and EVEX.vvvv. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 16-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSRAW xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 E1 /r
+    volume: 4
+    page: 712
+  - mnemonic: VPSRAW xmm1, xmm2, imm8
+    opcode: C4 RXB.01 X.dest.0.01 71 /4 ib
+    volume: 4
+    page: 712
+  - mnemonic: VPSRAW ymm1, ymm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.1.01 E1 /r
+    volume: 4
+    page: 712
+  - mnemonic: VPSRAW ymm1, ymm2, imm8
+    opcode: C4 RXB.01 X.dest.1.01 71 /4 ib
+    volume: 4
+    page: 712
+  - mnemonic: VPSRAW xmm1 {k}{z}, xmm2/mem128, imm8
+    opcode: 62 RXBR'.1 x.vvvv.01 z.00.0.V'.aaa 71 /4 ib
+    volume: 4
+    page: 712
+  - mnemonic: VPSRAW ymm1 {k}{z}, ymm2/mem256, imm8
+    opcode: 62 RXBR'.1 x.vvvv.01 z.01.0.V'.aaa 71 /4 ib
+    volume: 4
+    page: 712
+  - mnemonic: VPSRAW zmm1 {k}{z}, zmm2/mem512, imm8
+    opcode: 62 RXBR'.1 x.vvvv.01 z.10.0.V'.aaa 71 /4 ib
+    volume: 4
+    page: 712
+  - mnemonic: VPSRAW xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 x.vvvv.01 z.00.0.V'.aaa E1 /r
+    volume: 4
+    page: 712
+  - mnemonic: VPSRAW ymm1 {k}{z}, ymm2, xmm3/mem128
+    opcode: 62 RXBR'.1 x.vvvv.01 z.01.0.V'.aaa E1 /r
+    volume: 4
+    page: 712
+  - mnemonic: VPSRAW zmm1 {k}{z}, zmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 x.vvvv.01 z.10.0.V'.aaa E1 /r
+    volume: 4
+    page: 712
+  support:
+  - form: VEX VPSRAW 128-bit
+    subset: AVX
+  - form: VEX VPSRAW 256-bit
+    subset: AVX2
+  - form: EVEX VPSRAW 128-bit EVEX VPSRAW 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPSRAW 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PSRAW
+  sources:
+  - volume: 4
+    pages:
+    - 712
+    - 713
+    - 714
+    title: PSRAW VPSRAW
+  reference: Vol4[pp. 712-714]
+  related: (V)PSLLD, (V)PSLLDQ, (V)PSLLQ, (V)PSLLW, (V)PSRAD, (V)PSRLD, (V)PSRLDQ, (V)PSRLQ, (V)PSRLW, VPSLLVD, VPSLLVQ, VPSRAVD, VPSRLVD, VPSRLVQ

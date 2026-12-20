@@ -1,0 +1,48 @@
+- name: MOV_DRn
+  type: instruction
+  short_description: Move to/from Debug Registers
+  description: Moves the contents of a debug register into a 32-bit or 64-bit general-purpose register or vice versa. In 64-bit mode, the operand size is fixed at 64 bits without the need for a REX prefix. In non-64-bit mode, the operand size is fixed at 32-bits and the upper 32 bits of the destination are forced to 0. DR0 through DR3 are linear breakpoint address registers. DR6 is the debug status register and DR7 is the debug control register. DR4 and DR5 are aliased to DR6 and DR7 if CR4.DE = 0, and are reserved if CR4.DE = 1. DR8 through DR15 are reserved and generate an undefined opcode exception if referenced. These instructions are privileged and must be executed at CPL 0. The MOV DRn,reg32 and MOV DRn,reg64 instructions are serializing instructions. The MOV(DR) instruction is always treated as a register-to-register (MOD = 11) instruction, regardless of the encoding of the MOD field in the MODR/M byte. See "Debug and Performance Resources" in APM Volume 2 for details.
+  forms:
+  - mnemonic: MOV reg32, DRn
+    opcode: 0F 21 /r
+    description: Move the contents of DRn to a 32-bit register.
+    volume: 3
+    page: 465
+  - mnemonic: MOV reg64, DRn
+    opcode: 0F 21 /r
+    description: Move the contents of DRn to a 64-bit register.
+    volume: 3
+    page: 465
+  - mnemonic: MOV DRn, reg32
+    opcode: 0F 23 /r
+    description: Move the contents of a 32-bit register to DRn.
+    volume: 3
+    page: 465
+  - mnemonic: MOV DRn, reg64
+    opcode: 0F 23 /r
+    description: Move the contents of a 64-bit register to DRn.
+    volume: 3
+    page: 465
+  exceptions:
+  - exception: 'Debug, #DB'
+    modes:
+      real: X
+      protected: X
+    cause: A debug register was referenced while the general detect (GD) bit in DR7 was set.
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      protected: X
+    cause: DR4 or DR5 was referenced while the debug extensions (DE) bit in CR4 was set.
+  - exception: 'General protection, #GP'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: CPL was not 0.
+  sources:
+  - volume: 3
+    pages:
+    - 465
+    - 466
+    title: MOV DRn
+  reference: Vol3[pp. 465-466]

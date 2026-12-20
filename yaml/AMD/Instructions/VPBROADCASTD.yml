@@ -1,0 +1,90 @@
+- name: VPBROADCASTD
+  type: instruction
+  short_description: Broadcast Packed Doubleword
+  description: Loads a doubleword from a register or memory and writes it to all 4 or 8 doublewords of an XMM or YMM register. This instruction has 128-bit and 256-bit encodings. XMM Encoding Copies the source operand to all 4 doublewords of the destination. The source operand is the least-significant 32 bits of an XMM register or a 32-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Copies the source operand to all 8 doublewords of the destination. The source operand is the least-significant 32 bits of an XMM register or a 32-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are not affected. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.
+  forms:
+  - mnemonic: VPBROADCASTD xmm1, xmm2/mem32
+    opcode: C4 RXB.02 0.1111.0.01 58 /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD ymm1, xmm2/mem32
+    opcode: C4 RXB.02 0.1111.1.01 58 /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD xmm1 {k}{z}, xmm2/mem32
+    opcode: 62 RXBR'.2 0.1111.01 z.00.0.1.aaa 58 /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD ymm1 {k}{z}, xmm2/mem32
+    opcode: 62 RXBR'.2 0.1111.01 z.01.0.1.aaa 58 /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD zmm1 {k}{z}, xmm2/mem32
+    opcode: 62 RXBR'.2 0.1111.01 z.10.0.1.aaa 58 /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD xmm1 {k}{z}, reg32
+    opcode: 62 RXBR'.2 0.1111.01 z.00.0.1.aaa 7C /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD ymm1 {k}{z}, reg32
+    opcode: 62 RXBR'.2 0.1111.01 z.01.0.1.aaa 7C /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD zmm1 {k}{z}, reg32
+    opcode: 62 RXBR'.2 0.1111.01 z.10.0.1.aaa 7C /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD xmm1 {k}{z}, reg32
+    opcode: 62 RXBR'.2 x.1111.01 z.00.0.1.aaa 7C /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD ymm1 {k}{z}, reg32
+    opcode: 62 RXBR'.2 x.1111.01 z.01.0.1.aaa 7C /r
+    volume: 4
+    page: 1310
+  - mnemonic: VPBROADCASTD zmm1 {k}{z}, reg32
+    opcode: 62 RXBR'.2 x.1111.01 z.10.0.1.aaa 7C /r
+    volume: 4
+    page: 1310
+  support:
+  - form: VEX VPBROADCASTD
+    subset: AVX2
+  - form: EVEX VPBROADCASTD 128-bit EVEX VPBROADCASTD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPBROADCASTD 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1310
+    - 1311
+    - 1312
+    title: VPBROADCASTD
+  reference: Vol4[pp. 1310-1312]
+  related: VPBROADCASTB, VPBROADCASTQ, VPBROADCASTW

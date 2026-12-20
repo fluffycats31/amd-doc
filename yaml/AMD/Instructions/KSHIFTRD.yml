@@ -1,0 +1,19 @@
+- name: KSHIFTRD
+  type: instruction
+  short_description: Shift Right Mask Register Doubleword
+  description: Shifts bits 31:0 of the source mask register to the right by the count specified in the immediate operand and writes the result to bits 31:0 of the destination mask register. Zeroes are shifted into the high-order bits. Bits 63:32 of the destination mask register are cleared.
+  forms:
+  - mnemonic: KSHIFTRD k1, k2, imm8
+    opcode: C4 RXB.3 0.1111.0.01 31 /r ib
+    volume: 4
+    page: 284
+  support:
+  - form: VEX KSHIFTRD
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 284
+    title: KSHIFTRD
+  reference: Vol4[p. 284]
+  related: KSHIFTRB, KSHIFTRQ, KSHIFTRW

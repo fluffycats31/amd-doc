@@ -1,0 +1,78 @@
+- name: FCMOVcc
+  type: instruction
+  short_description: Floating-Point Conditional Move
+  description: Tests the flags in the rFLAGS register and, depending upon the values encountered, moves the value in another stack register to ST(0). This set of instructions includes the mnemonics FCMOVB, FCMOVBE, FCMOVE, FCMOVNB, FCMOVNBE, FCMOVNE, FCMOVNU, and FCMOVU. Support for the FCMOVcc instruction is indicated when both EDX[FPU] (bit 0) and EDX[CMOV] (bit 15) are set, as returned by either CPUID function 0000_0001h or function 8000_0001h.
+  forms:
+  - mnemonic: FCMOVB ST(0),ST(i)
+    opcode: DA C0+i
+    description: Move the contents of ST(i) into ST(0) if below (CF = 1).
+    volume: 5
+    page: 262
+  - mnemonic: FCMOVBE ST(0),ST(i)
+    opcode: DA D0+i
+    description: Move the contents of ST(i) into ST(0) if below or equal (CF = 1 or ZF = 1).
+    volume: 5
+    page: 262
+  - mnemonic: FCMOVE ST(0),ST(i)
+    opcode: DA C8+i
+    description: Move the contents of ST(i) into ST(0) if equal (ZF = 1).
+    volume: 5
+    page: 262
+  - mnemonic: FCMOVNB ST(0),ST(i)
+    opcode: DB C0+i
+    description: Move the contents of ST(i) into ST(0) if not below (CF = 0).
+    volume: 5
+    page: 262
+  - mnemonic: FCMOVNBE ST(0),ST(i)
+    opcode: DB D0+i
+    description: Move the contents of ST(i) into ST(0) if not below or equal (CF = 0 and ZF = 0).
+    volume: 5
+    page: 262
+  - mnemonic: FCMOVNE ST(0),ST(i)
+    opcode: DB C8+i
+    description: Move the contents of ST(i) into ST(0) if not equal (ZF = 0).
+    volume: 5
+    page: 262
+  - mnemonic: FCMOVNU ST(0),ST(i)
+    opcode: DB D8+i
+    description: Move the contents of ST(i) into ST(0) if not unordered (PF = 0).
+    volume: 5
+    page: 262
+  - mnemonic: FCMOVU ST(0),ST(i)
+    opcode: DA D8+i
+    description: Move the contents of ST(i) into ST(0) if unordered (PF = 1).
+    volume: 5
+    page: 262
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The Conditional Move instructions are not supported, as indicated by EDX[FPU] and EDX[CMOV] returned by CPUID Fn0000 0001 or Fn8000 0001.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  sources:
+  - volume: 5
+    pages:
+    - 262
+    - 263
+    title: FCMOVcc
+  reference: Vol5[pp. 262-263]

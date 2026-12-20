@@ -1,0 +1,31 @@
+- name: VPSRAVQ
+  type: instruction
+  short_description: Variable Shift Right Arithmetic Quadwords
+  description: 'Right-shifts each packed quadword in the first source operand as specified by a shift-count in the corresponding quadword of the second source operand and writes the shifted values to the destination. High-order bits emptied by shifting are filled with the sign bit of the initial value. When the shift value is greater than 63, each doubleword of the destination is filled with the sign bit of its initial value. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location.
+    The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPSRAVQ xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.00.b.V'.aaa 46 /r
+    volume: 4
+    page: 1687
+  - mnemonic: VPSRAVQ ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.01.b.V'.aaa 46 /r
+    volume: 4
+    page: 1687
+  - mnemonic: VPSRAVQ zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.2 1.vvvv.01 z.10.b.V'.aaa 46 /r
+    volume: 4
+    page: 1687
+  support:
+  - form: EVEX VPSRAVQ 128-bit EVEX VPSRAVQ 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPSRAVQ 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1687
+    - 1688
+    title: VPSRAVQ
+  reference: Vol4[pp. 1687-1688]
+  related: VPSRAVD, VPSRAVW, VPSRAQ, VPSRLVQ

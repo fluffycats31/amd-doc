@@ -1,0 +1,51 @@
+- name: VPPERM
+  type: instruction
+  short_description: Packed Permute Bytes
+  description: 'Selects 16 of 32 packed bytes from two concatenated sources, applies a logical transformation to each selected byte, then writes the byte to a specified position in the destination. There are four operands: VPPERM dest, src1, src2, src3 The second (src2) and first (src1) sources are concatenated to form the 32-byte source. The src1 operand is an XMM register specified by XOP.vvvv. The third source (src3) contains 16 control bytes. Each control byte specifies the source byte and the logical operation to perform on that byte. The order of the bytes in the destination is the same as that of the control bytes in the src3. For each byte of the 16-byte result, the corresponding src3 byte is used as follows: • Bits [7:5] select a logical operation to perform on the selected byte. Bit Value Selected Operation Source byte (no logical operation) Invert source byte Bit reverse of source byte Bit reverse of inverted source byte 00h (zero-fill) FFh (ones-fill) Most significant bit of
+    source byte replicated in all bit positions. Invert most significant bit of source byte and replicate in all bit positions. • Bits [4:0] select a source byte to move from src2:src1. Bit Source Bit Source Bit Source Bit Source Value Byte Value Byte Value Byte Value Byte 00000 src1[7:0] 01000 src1[71:64] 10000 src2[7:0] 11000 src2[71:64] 00001 src1[15:8] 01001 src1[79:72] 10001 src2[15:8] 11001 src2[79:72] 00010 src1[23:16] 01010 src1[87:80] 10010 src2[23:16] 11010 src2[87:80] 00011 src1[31:24] 01011 src1[95:88] 10011 src2[31:24] 11011 src2[95:88] 00100 src1[39:32] 01100 src1[103:96] 10100 src2[39:32] 11100 src2[103:96] 00101 src1[47:40] 01101 src1[111:104] 10101 src2[47:40] 11101 src2[111:104] 00110 src1[55:48] 01110 src1[119:112] 10110 src2[55:48] 11110 src2[119:112] 00111 src1[63:56] 01111 src1[127:120] 10111 src2[63:56] 11111 src2[127:120] XOP.W and an immediate byte (imm8) determine register configuration. • When XOP.W = 0, src2 is an XMM register or a 128-bit memory location specified
+    by ModRM.r/m and src3 is an XMM register specified by imm8[7:4].'
+  forms:
+  - mnemonic: VPPERM xmm1, xmm2, xmm3/mem128, xmm4
+    opcode: 8F RXB.08 0.src1.0.00 A3 /r ib
+    volume: 4
+    page: 1601
+  - mnemonic: VPPERM xmm1, xmm2, xmm3, xmm4/mem128
+    opcode: 8F RXB.08 1.src1.0.00 A3 /r ib
+    volume: 4
+    page: 1601
+  support:
+  - form: VPPERM
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1601
+    - 1602
+    title: VPPERM
+  reference: Vol4[pp. 1601-1602]
+  related: VPSHUFHW, VPSHUFD, VPSHUFLW, PSHUFW, VPERMIL2PS, VPERMIL2PD

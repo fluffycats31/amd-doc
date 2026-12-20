@@ -1,0 +1,192 @@
+- name: FN80000001
+  type: definition
+  children_name_with_prefix: FN80000001
+  short_description: Extended Processor and Processor Feature Identifiers
+  description: Extended Processor and Processor Feature Identifiers
+  reference: Vol3[p. 684]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: Family_Model_Stepping
+      bit: 0-31
+      description: 'See: CPUID Fn0000 0001 EAX.'
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: BrandId
+      bit: 0-15
+      description: Brand ID. This field, in conjunction with CPUID Fn0000 0001 EBX[8BitBrandId], is used by system firmware to generate the _ _ processor name string. See your processor revision guide for how to program the processor name string.
+    - name: PkgType
+      bit: 28-31
+      description: Package type. If (Family[7:0] >= 10h), this field is valid. If (Family[7:0]<10h), this field is reserved.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: LahfSahf
+      bit: 0
+      description: LAHF and SAHF instruction support in 64-bit mode. See “LAHF” and “SAHF” in APM Volume 3.
+    - name: CmpLegacy
+      bit: 1
+      description: Core multi-processing legacy mode. See “Legacy Method” on page 683.
+    - name: SVM
+      bit: 2
+      description: Secure virtual machine. See “Secure Virtual Machine” in APM Volume 2.
+    - name: ExtApicSpace
+      bit: 3
+      description: Extended APIC space. This bit indicates the presence of extended APIC register space starting at offset 400h from the “APIC Base Address Register,” as specified in the BKDG.
+    - name: AltMovCr8
+      bit: 4
+      description: LOCK MOV CR0 means MOV CR8. See “MOV(CRn)” in APM Volume 3.
+    - name: ABM
+      bit: 5
+      description: Advanced bit manipulation. LZCNT instruction support. See “LZCNT” in APM Volume 3.
+    - name: SSE4A
+      bit: 6
+      description: EXTRQ, INSERTQ, MOVNTSS, and MOVNTSD instruction support. See “EXTRQ”, “INSERTQ”, “MOVNTSS”, and “MOVNTSD” in APM Volume 4.
+    - name: MisAlignSse
+      bit: 7
+      description: Misaligned SSE mode. See “Misaligned Access Support Added for SSE Instructions” in APM Volume 1.
+    - name: Field_3DNowPrefetch
+      bit: 8
+      description: PREFETCH and PREFETCHW instruction support. See “PREFETCH” and “PREFETCHW” in APM Volume 3.
+    - name: OSVW
+      bit: 9
+      description: OS visible workaround. Indicates OS-visible workaround support. See “OS Visible Work-around (OSVW) Information” in APM Volume 2.
+    - name: IBS
+      bit: 10
+      description: Instruction based sampling. See “Instruction Based Sampling” in APM Volume 2.
+    - name: XOP
+      bit: 11
+      description: Extended operation support.
+    - name: SKINIT
+      bit: 12
+      description: SKINIT and STGI are supported. Indicates support for SKINIT and STGI, independent of the value of MSRC000 0080[SVME]. See APM Volume 2 and APM _ Volume 3.
+    - name: WDT
+      bit: 13
+      description: Watchdog timer support. See APM Volume 2 and APM Volume 3. Indicates support for MSRC001 0074.
+    - name: LWP
+      bit: 15
+      description: Lightweight profiling support. See “Lightweight Profiling” in APM Volume 2 and reference pages for individual LWP instructions in APM Volume 3.
+    - name: FMA4
+      bit: 16
+      description: Four-operand FMA instruction support.
+    - name: TCE
+      bit: 17
+      description: Translation Cache Extension support.
+    - name: TBM
+      bit: 21
+      description: Trailing bit manipulation instruction support.
+    - name: TopologyExtensions
+      bit: 22
+      description: Topology extensions support. Indicates support for CPUID Fn8000 001D EAX x[N:0]-CPUID Fn8000 001E EDX.
+    - name: PerfCtrExtCore
+      bit: 23
+      description: Processor performance counter extensions support. Indicates support for MSRC001 020[A,8,6,4,2,0] and MSRC001 020[B,9,7,5,3,1].
+    - name: PerfCtrExtNB
+      bit: 24
+      description: NB performance counter extensions support. Indicates support for MSRC001 024[6,4,2,0] and MSRC001 024[7,5,3,1].
+    - name: DataBkptExt
+      bit: 26
+      description: Data access breakpoint extension. Indicates support for MSRC001 1027 and _ MSRC001 101[B:9].
+    - name: PerfTsc
+      bit: 27
+      description: Performance time-stamp counter. Indicates support for MSRC001 0280 _ [Performance Time Stamp Counter].
+    - name: PerfCtrExtLLC
+      bit: 28
+      description: Support for L3 performance counter extension.
+    - name: MONITORX
+      bit: 29
+      description: Support for MWAITX and MONITORX instructions.
+    - name: AddrMaskExt
+      bit: 30
+      description: Breakpoint Addressing masking extended to bit 31.
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: FPU
+      bit: 0
+      description: x87 floating-point unit on-chip. Same as CPUID Fn0000 0001 EDX[FPU].
+    - name: VME
+      bit: 1
+      description: Virtual-mode enhancements. Same as CPUID Fn0000 0001 EDX[VME].
+    - name: DE
+      bit: 2
+      description: Debugging extensions. Same as CPUID Fn0000 0001 EDX[DE].
+    - name: PSE
+      bit: 3
+      description: Page-size extensions. Same as CPUID Fn0000 0001 EDX[PSE].
+    - name: TSC
+      bit: 4
+      description: Time stamp counter. Same as CPUID Fn0000 0001 EDX[TSC].
+    - name: MSR
+      bit: 5
+      description: AMD model-specific registers. Same as CPUID Fn0000 0001 EDX[MSR].
+    - name: PAE
+      bit: 6
+      description: Physical-address extensions. Same as CPUID Fn0000 0001 EDX[PAE].
+    - name: MCE
+      bit: 7
+      description: Machine check exception. Same as CPUID Fn0000 0001 EDX[MCE].
+    - name: CMPXCHG8B
+      bit: 8
+      description: CMPXCHG8B instruction. Same as CPUID Fn0000 0001 EDX[CMPXCHG8B].
+    - name: APIC
+      bit: 9
+      description: Advanced programmable interrupt controller. Same as CPUID Fn0000 0001 EDX[APIC].
+    - name: SysCallSysRet
+      bit: 11
+      description: SYSCALL and SYSRET instructions. See “SYSCALL” and “SYSRET” in APM Volume 3.
+    - name: MTRR
+      bit: 12
+      description: Memory-type range registers. Same as CPUID Fn0000 0001 EDX[MTRR].
+    - name: PGE
+      bit: 13
+      description: Page global extension. Same as CPUID Fn0000 0001 EDX[PGE].
+    - name: MCA
+      bit: 14
+      description: Machine check architecture. Same as CPUID Fn0000 0001 EDX[MCA].
+    - name: CMOV
+      bit: 15
+      description: Conditional move instructions. Same as CPUID Fn0000 0001 EDX[CMOV].
+    - name: PAT
+      bit: 16
+      description: Page attribute table. Same as CPUID Fn0000 0001 EDX[PAT].
+    - name: PSE36
+      bit: 17
+      description: Page-size extensions. Same as CPUID Fn0000 0001 EDX[PSE36].
+    - name: NX
+      bit: 20
+      description: No-execute page protection. See “Page Translation and Protection” in APM Volume 2.
+    - name: MmxExt
+      bit: 22
+      description: AMD extensions to MMX instructions. See Appendix D “Instruction Subsets and CPUID Feature Flags” on page 619 and “128-Bit Media and Scientific Programming” in APM Volume 1.
+    - name: MMX
+      bit: 23
+      description: MMX™ instructions. Same as CPUID Fn0000 0001 EDX[MMX].
+    - name: FXSR
+      bit: 24
+      description: FXSAVE and FXRSTOR instructions. Same as CPUID Fn0000 0001 EDX[FXSR].
+    - name: FFXSR
+      bit: 25
+      description: FXSAVE and FXRSTOR instruction optimizations. See “FXSAVE” and “FXRSTOR” in APM Volume 5.
+    - name: Page1GB
+      bit: 26
+      description: 1-GB large page support. See “1-GB Paging Support” in APM Volume 2.
+    - name: RDTSCP
+      bit: 27
+      description: RDTSCP instruction. See “RDTSCP” in APM Volume 3.
+    - name: LM
+      bit: 29
+      description: Long mode. See “Processor Initialization and Long-Mode Activation” in APM Volume 2.
+    - name: Field_3DNowExt
+      bit: 30
+      description: AMD extensions to 3DNow! instructions. See Appendix D “Instruction Subsets and CPUID Feature Flags” on page 619.
+    - name: Field_3DNow
+      bit: 31
+      description: 3DNow!™ instructions. See Appendix D “Instruction Subsets and CPUID Feature Flags” on page 619.
+  value: 2147483649

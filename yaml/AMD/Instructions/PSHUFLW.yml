@@ -1,0 +1,61 @@
+- name: PSHUFLW
+  type: instruction
+  short_description: Packed Shuffle Low Words
+  description: 'For each 128-bit block being processed, copies packed word values from the high quadword of the source operand block to a word in the high quadword of the destination block as specified by bit fields of an immediate byte operand. The same immediate byte controls the data copying for each 128-bit block. A source word can be copied more than once. Source words are selected by two-bit fields in the immediate-byte operand. Each bit field corresponds to a destination word, as shown: Destination Immediate-Byte Value of Source Word Bit Field Bit Field Word [15:0] [1:0] [15:0] [31:16] [47:32] [63:48] [31:16] [3:2] [15:0] [31:16] [47:32] [63:48] [47:32] [5:4] [15:0] [31:16] [47:32] [63:48] [63:48] [7:6] [15:0] [31:16] [47:32] [63:48] The word locations in the above table reference the relative location within each 128-bit block being processed. The most-significant quadword of the source is copied to the corresponding quadword of the destination. There are legacy and extended forms
+    of the instruction: PSHUFLW The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VPSHUFLW The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The destination is an XMM register. The first source operand is an XMM register or a 128-bit memory location. The second source operand is an immediate byte. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: PSHUFLW xmm1, xmm2/mem128, imm8
+    opcode: F2 0F 70 /r ib
+    description: Copies packed 16-bit values from the low- order quadword of xmm2 or mem128 to the low-order quadword of xmm1.
+    volume: 4
+    page: 689
+  support:
+  - form: PSHUFLW
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VPSHUFLW
+  sources:
+  - volume: 4
+    pages:
+    - 689
+    - 690
+    - 691
+    title: PSHUFLW VPSHUFLW
+  reference: Vol4[pp. 689-691]
+  related: (V)PSHUFB, (V)PSHUFD, (V)PSHUFHW, PSHUFW

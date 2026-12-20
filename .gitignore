@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+
+out/html/
+
+# Compiler, linker, and build scratch files
+*.log
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.out

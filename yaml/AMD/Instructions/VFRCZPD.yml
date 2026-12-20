@@ -1,0 +1,78 @@
+- name: VFRCZPD
+  type: instruction
+  short_description: Extract Fraction Packed Double-Precision Floating-Point
+  description: 'Extracts the fractional portion of each double-precision floating-point value of either a source register or a memory location and writes the resulting values to the corresponding elements of the destination. The fractional results are precise. • When XOP.L = 0, the source is an XMM register or a 128-bit memory location. • When XOP.L = 1, the source is a YMM register or 256-bit memory location. When the destination is an XMM register, above bit 127 of the corresponding ZMM/YMM register are cleared. Exception conditions are the same as for other arithmetic instructions, except with respect to the sign of a zero result. A zero is returned in the following cases: • When the operand is a zero. • When the operand is a normal integer. • When the operand is a denormal value and is coerced to zero by MXCSR.DAZ. • When the operand is a denormal value that is not coerced to zero by MXCSR.DAZ. In the first three cases, when MXCSR.RC = 01b (round toward ) the sign of the zero result
+    is negative, and is otherwise positive. In the fourth case, the operand is its own fractional part, which results in underflow, and the result is forced to zero by MXCSR.FZ; the result has the same sign as the operand.'
+  forms:
+  - mnemonic: VFRCZPD xmm1, xmm2/mem128
+    opcode: 8F RXB.09 0.1111.0.00 81 /r
+    volume: 4
+    page: 1204
+  - mnemonic: VFRCZPD ymm1, ymm2/mem256
+    opcode: 8F RXB.09 0.1111.1.00 81 /r
+    volume: 4
+    page: 1204
+  support:
+  - form: VFRCZPD
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Underflow, UE
+    modes:
+      protected: X
+    cause: Rounded result too small to fit into the format of the destination operand.
+  - exception: Precision, PE
+    modes:
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  sources:
+  - volume: 4
+    pages:
+    - 1204
+    - 1205
+    title: VFRCZPD
+  reference: Vol4[pp. 1204-1205]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      DE: M
+      IE: M
+  related: (V)ROUNDPD, (V)ROUNDPS, (V)ROUNDSD, (V)ROUNDSS, VFRCZPS, VFRCZSS, VFRCZSD

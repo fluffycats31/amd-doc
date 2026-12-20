@@ -1,0 +1,45 @@
+- name: VBROADCASTF128
+  type: instruction
+  short_description: Load With Broadcast From 128-bit Memory Location
+  description: Loads double-precision floating-point data from a 128-bit memory location and writes it to the two 128-bit elements of a YMM register. This extended-form instruction has a single 256-bit encoding. The source operand is a 128-bit memory location. The destination is a YMM register.
+  forms:
+  - mnemonic: VBROADCASTF128 ymm1, mem128
+    opcode: C4 RXB.02 0.1111.1.01 1A /r
+    volume: 4
+    page: 883
+  support:
+  - form: VEX VBROADCASTF128
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 883
+    - 884
+    title: VBROADCASTF128
+  reference: Vol4[pp. 883-884]
+  related: VBROADCASTSD, VBROADCASTSS

@@ -1,0 +1,55 @@
+- name: FSAVE
+  type: instruction
+  short_description: Floating-Point Save x87 and MMX™ State
+  description: 'Stores the complete x87 state to memory starting at the specified address and reinitializes the x87 state. The x87 state requires 94 or 108 bytes of memory, depending upon whether the processor is operating in real or protected mode and whether the operand-size attribute is 16-bit or 32-bit. Because the MMX registers are mapped onto the low 64 bits of the x87 floating-point registers, this operation also saves the MMX state. For details about the memory image saved by FNSAVE, see "Media and x87 Processor State" in Volume 2. The FNSAVE instruction does not wait for pending unmasked x87 floating-point exceptions to be processed. Processor interrupts should be disabled before using this instruction. Assemblers usually provide an FSAVE macro that expands into the instruction sequence: WAIT ; Opcode 9B FNSAVE destination ; Opcode DD /6 The WAIT (9Bh) instruction checks for pending x87 exceptions and calls an exception handler, if necessary. The FNSAVE instruction then stores the
+    x87 state to the specified destination.'
+  forms:
+  - mnemonic: FSAVE mem94/108env
+    opcode: 9B DD /6
+    description: Copy the x87 state to mem94/108env after checking for pending floating-point exceptions, then reinitialize the x87 state.
+    volume: 5
+    page: 52
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - FNSAVE
+  sources:
+  - volume: 5
+    pages:
+    - 52
+    - 53
+    title: FSAVE (FNSAVE)
+  - volume: 5
+    pages:
+    - 322
+    - 323
+    title: FSAVE FNSAVE
+  reference: Vol5[pp. 52-53]; Vol5[pp. 322-323]
+  related: FRSTOR, FXSAVE, FXRSTOR

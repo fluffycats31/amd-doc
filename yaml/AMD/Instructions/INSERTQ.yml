@@ -1,0 +1,40 @@
+- name: INSERTQ
+  type: instruction
+  short_description: Insert Field
+  description: Inserts bits from the lower 64 bits of the source operand into the lower 64 bits of the destination operand. No other bits in the lower 64 bits of the destination are modified. The upper 64 bits of the destination are undefined. The least-significant l bits of the source operand are inserted into the destination, with the least-significant bit of the source operand inserted at bit position n, where l and n are defined as the field length and bit index, respectively. Bits (field length - 1):0 of the source operand are inserted into bits (bit index + field length - 1):(bit index) of the destination. If the sum of the bit index + length field is greater than 64, the results are undefined. For example, if the bit index is 32 (20h) and the field length is 16 (10h), then the result in the destination register will be source operand[15:0] in bits 47:32. Bits 63:48 and bits 31:0 are not modified. A value of zero in the field length is defined as a length of 64. If the length field
+    is 0 and the bit index is 0, bits 63:0 of the source operand are inserted. For any other value of the bit index, the results are undefined. The bits to insert are located in the XMM2 source operand. The bit index and field length can be specified as immediate values or can be specified in the XMM source operand. In the immediate form, the bit index and the field length are specified by the fourth (second immediate byte) and third operands (first immediate byte), respectively. In the register form, the bit index and field length are specified in bits [77:72] and bits [69:64] of the source XMM register, respectively. The bit index and field length are each six bits in length; other bits in the field are ignored. The diagram below illustrates the operation of this instruction. first second imm8 imm8 XMM2 XMM1 select number of bits to insert select bit position for insert XMM1 XMM2 64 63 select number of bits to insert select bit position for insert
+  forms:
+  - mnemonic: INSERTQ xmm1, xmm2, imm8, imm8
+    opcode: F2 0F 78 /r ib ib
+    description: Insert field starting at bit 0 of xmm2 with the length specified by [5:0] of the first immediate byte. This field is inserted into xmm1 starting at the bit position specified by [5:0] of the second immediate byte.
+    volume: 4
+    page: 249
+  - mnemonic: INSERTQ xmm1, xmm2
+    opcode: F2 0F 79 /r
+    description: Insert field starting at bit 0 of xmm2 with the length specified by xmm2[69:64]. This field is inserted into xmm1 starting at the bit position specified by xmm2[77:72].
+    volume: 4
+    page: 249
+  support:
+  - form: INSERTQ
+    subset: SSE4A
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: SSE4A instructions are not supported, as indicated by CPUID Fn8000 0001 ECX[SSE4A] = 0.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  sources:
+  - volume: 4
+    pages:
+    - 249
+    - 250
+    title: INSERTQ
+  reference: Vol4[pp. 249-250]
+  related: EXTRQ, PINSRW, PEXTRW

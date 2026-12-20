@@ -1,0 +1,31 @@
+- name: VCOMPRESSPS
+  type: instruction
+  short_description: Compressed Packed Single-Precision Floating Point Data
+  description: 'Select double-precision/single precision floating point elements of the source register whose associated bit of the mask register are ''1'', and write these selected elements as a single block to the destination. Note that the K mask register specified by EVEX.aaa does not operate exactly as it normally does for most instructions. Instead it is used to select elements of the source, and then the mask value is compressed (by moving all of the ''1'' bits in the mask down to the lowest bits of the mask) to create a compressed mask to write the destination. When the destination is a register, this compressed mask is used and normal merging masking or zeroing masking occurs. When the destination is memory, this compressed mask is used to write only the selected elements as one block and memory fault suppression is supported, and EVEX.z must be 0. See the VCOMPRESSPD instruction for an example of how the VCOMPRESSxx instructions work. The VEXPANDPS instruction is effectively the
+    opposite of the VCOMPRESSPD/PS instruction. This instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register. The destination is an XMM register or a 128-bit memory location. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The source operand is a YMM register. The destination is a YMM register or a 256-bit memory location. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a ZMM register. The destination is a ZMM register or a 512-bit memory location. The EVEX encoded versions of this instruction write to the destination based on the compressed k mask per 32-bit element as described above and support memory fault suppression based on the compressed k mask.'
+  forms:
+  - mnemonic: VCOMPRESSPS xmm1 {k}{z}/mem128 {k}, xmm2
+    opcode: 62 RXBR'.2 0.1111.01 0.00.0.1.aaa 8A /r
+    volume: 4
+    page: 912
+  - mnemonic: VCOMPRESSPS ymm1 {k}{z}/mem256 {k}, ymm2
+    opcode: 62 RXBR'.2 0.1111.01 0.01.0.1.aaa 8A /r
+    volume: 4
+    page: 912
+  - mnemonic: VCOMPRESSPS zmm1 {k}{z}/mem512 {k}, zmm2
+    opcode: 62 RXBR'.2 0.1111.01 0.10.0.1.aaa 8A /r
+    volume: 4
+    page: 912
+  support:
+  - form: EVEX VCOMPRESSPS 128-bit EVEX VCOMPRESSPS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VCOMPRESSPS 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 912
+    - 913
+    title: VCOMPRESSPS
+  reference: Vol4[pp. 912-913]
+  related: VCOMPRESSPD, VPCOMPRESSB, VPCOMPRESSW, VPCOMPRESSD, VPCOMPRESSQ, VEXPANDPD, VEXPANDPS

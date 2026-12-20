@@ -1,0 +1,19 @@
+- name: VRCP14SD
+  type: instruction
+  short_description: Approximate Reciprocal Scalar Double Precision Floating Point
+  description: 'Calculate a double precision approximation of the reciprocal of the low double precision floating point source value. The maximum relative error of the result is < 2-14. MXCSR.RC is not consulted. The MXCSR exception bits (ie: *E bits) are not set and no exceptions are generated. This instruction has a 128-bit encoding only: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register or a 64-bit memory location. The destination is an XMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VRCP14SD xmm1 {k}{z}, xmm2, xmm3/mem64
+    opcode: 62 RXBR'.2 1.vvvv.01 z.xx.0.V'.aaa 4D /r
+    volume: 4
+    page: 1733
+  support:
+  - form: EVEX VRCP14SD
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1733
+    title: VRCP14SD
+  reference: Vol4[p. 1733]
+  related: VRCP14PD, VRCP14PS, VRCP14SS, VRSQRT14SD

@@ -1,0 +1,30 @@
+- name: FNOP
+  type: instruction
+  short_description: Floating-Point No Operation
+  description: Performs no operation. This instruction affects only the rIP register. It does not otherwise affect the processor context.
+  forms:
+  - mnemonic: FNOP
+    opcode: D9 D0
+    description: Perform no operation.
+    volume: 5
+    page: 309
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  sources:
+  - volume: 5
+    pages:
+    - 309
+    title: FNOP
+  reference: Vol5[p. 309]
+  related: FWAIT, NOP

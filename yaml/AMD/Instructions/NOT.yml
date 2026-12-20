@@ -1,0 +1,55 @@
+- name: NOT
+  type: instruction
+  short_description: One's Complement Negation
+  description: Performs the one's complement negation of the value in the specified register or memory location by inverting each bit of the value. The memory-operand forms of the NOT instruction support the LOCK prefix. For details about the LOCK prefix, see "Lock Prefix" on page 11.
+  forms:
+  - mnemonic: NOT reg/mem8
+    opcode: F6 /2
+    description: Complements the bits in an 8-bit register or memory operand.
+    volume: 3
+    page: 311
+  - mnemonic: NOT reg/mem16
+    opcode: F7 /2
+    description: Complements the bits in a 16-bit register or memory operand.
+    volume: 3
+    page: 311
+  - mnemonic: NOT reg/mem32
+    opcode: F7 /2
+    description: Complements the bits in a 32-bit register or memory operand.
+    volume: 3
+    page: 311
+  - mnemonic: NOT reg/mem64
+    opcode: F7 /2
+    description: Compliments the bits in a 64-bit register or memory operand.
+    volume: 3
+    page: 311
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference is performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 311
+    title: NOT
+  reference: Vol3[p. 311]
+  related: AND, NEG, OR, XOR

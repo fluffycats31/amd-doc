@@ -1,0 +1,88 @@
+- name: FISTTP
+  type: instruction
+  short_description: Floating Point Integer Truncate and Store
+  description: Converts a floating-point value in ST(0) to an integer by truncating the fractional part of the number and storing the integer result to the memory address specified by the destination operand. FISTTP then pops the floating point register stack. The FISTTP instruction ignores the rounding mode specified by the x87 control word. The FISTTP instruction applies to 16-bit, 32-bit, and 64-bit operands. The FISTTP instruction is an SSE3 instruction. Support for this instruction subset is indicated by CPUID Fn0000_0001_ECX[SSE3] = 1. See "CPUID" in Volume 3 for more information about the CPUID instruction.
+  forms:
+  - mnemonic: FISTTP mem16int
+    opcode: DF /1
+    description: Store the truncated floating-point value in ST(0) in memory location mem16int and pop the floating-point register stack.
+    volume: 5
+    page: 291
+  - mnemonic: FISTTP mem32int
+    opcode: DB /1
+    description: Store the truncated floating-point value in ST(0) in memory location mem32int and pop the floating-point register stack.
+    volume: 5
+    page: 291
+  - mnemonic: FISTTP mem64int
+    opcode: DD /1
+    description: Store the truncated floating-point value in ST(0) in memory location mem64int and pop the floating-point register stack.
+    volume: 5
+    page: 291
+  exceptions:
+  - exception: '#UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The SSE3 instructions are not supported, as indicated by CPUID Fn0000 0001 ECX[SSE3] = 0.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The source operand was too large for the destination format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  sources:
+  - volume: 5
+    pages:
+    - 291
+    - 292
+    title: FISTTP
+  reference: Vol5[pp. 291-292]
+  related: FLD, FST, FSTP, FILD, FBLD, FBSTP, FISTP

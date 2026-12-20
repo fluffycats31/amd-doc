@@ -1,0 +1,84 @@
+- name: VCVTDQ2PD
+  type: instruction
+  short_description: Convert Packed Doubleword Integers to Packed Double-Precision Floating-Point
+  description: 'Converts packed 32-bit signed integer values to packed double-precision floating-point values and writes the converted values to the destination. There are legacy and extended forms of the instruction: CVTDQ2PD Converts two packed 32-bit signed integer values in the low-order 64 bits of an XMM register or in a 64-bit memory location to two packed double-precision floating-point values and writes the converted values to an XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VCVTDQ2PD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts two packed 32-bit signed integer values in the low-order 64 bits of an XMM register, in a 64-bit memory location to two packed double-precision floating-point values, or (for EVEX encodings) a broadcast 32-bit memory location and writes the converted values to an XMM register. Bits above bit 127 of the YMM/ZMM register that corresponds
+    to the destination are cleared. YMM Encoding Converts four packed 32-bit signed integer values in the low-order 128 bits of a YMM register, a 256-bit memory location to four packed double-precision floating-point values, or (for EVEX encodings) a broadcast 32-bit memory location and writes the converted values to a YMM register. Bits above bit 255 of the YMM register that corresponds to the destination are cleared. ZMM Encoding Converts eight packed 32-bit signed integer values in a ZMM register or a 512-bit memory location to sixteen packed double-precision floating-point values and writes the converted values to a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression. Note that these EVEX instructions encodings allow for {er} to be specified, even when no rounding is done. It is recommended that {er} not be specified under these circumstances since different assemblers
+    may or may not allow {er} when it is unused.'
+  forms:
+  - mnemonic: VCVTDQ2PD xmm1, xmm2/mem64
+    opcode: C4 RXB.00001 X.1111.0.10 E6 /r
+    volume: 4
+    page: 157
+  - mnemonic: VCVTDQ2PD ymm1, ymm2/mem256
+    opcode: C4 RXB.00001 X.1111.1.10 E6 /r
+    volume: 4
+    page: 157
+  - mnemonic: VCVTDQ2PD zmm1 {k}{z}, ymm2 {er}
+    opcode: 62 RXBR'.1 0.1111.10 z.rc.1.1.aaa E6 /r
+    volume: 4
+    page: 157
+  - mnemonic: VCVTDQ2PD xmm1 {k}{z}, xmm2/mem64/mem32bcst
+    opcode: 62 RXBR'.1 0.1111.10 z.00.b.1.aaa E6 /r
+    volume: 4
+    page: 157
+  - mnemonic: VCVTDQ2PD ymm1 {k}{z}, xmm2/mem128/mem32bcst
+    opcode: 62 RXBR'.1 0.1111.10 z.01.b.1.aaa E6 /r
+    volume: 4
+    page: 157
+  - mnemonic: VCVTDQ2PD zmm1 {k}{z}, ymm2/mem256/mem32bcst
+    opcode: 62 RXBR'.1 0.1111.10 z.10.b.1.aaa E6 /r
+    volume: 4
+    page: 157
+  support:
+  - form: VEX VCVTDQ2PD
+    subset: AVX
+  - form: EVEX VCVTDQ2PD 128-bit EVEX VCVTDQ2PD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VCVTDQ2PD 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference with alignment checking enabled.
+  aliases:
+  - CVTDQ2PD
+  sources:
+  - volume: 4
+    pages:
+    - 157
+    - 158
+    - 159
+    title: CVTDQ2PD VCVTDQ2PD
+  reference: Vol4[pp. 157-159]
+  related: (V)CVTPD2DQ, CVTPI2PD, (V)CVTSD2SI, (V)CVTSI2SD, (V)CVTTPD2DQ, (V)CVTTSD2SI

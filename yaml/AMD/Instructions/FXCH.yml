@@ -1,0 +1,42 @@
+- name: FXCH
+  type: instruction
+  short_description: Floating-Point Exchange
+  description: Exchanges the value in ST(0) with the value in any other x87 register. If no operand is specified, the instruction exchanges the values in ST(0) and ST(1). Use this instruction to move a value from an x87 register to ST(0) for subsequent processing by a floating-point instruction that can only operate on ST(0).
+  forms:
+  - mnemonic: FXCH
+    opcode: D9 C9
+    description: Exchange the contents of ST(0) and ST(1).
+    volume: 5
+    page: 354
+  - mnemonic: FXCH ST(i)
+    opcode: D9 C8+i
+    description: Exchange the contents of ST(0) and ST(i).
+    volume: 5
+    page: 354
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  sources:
+  - volume: 5
+    pages:
+    - 354
+    title: FXCH
+  reference: Vol5[p. 354]
+  related: FLD, FST, FSTP

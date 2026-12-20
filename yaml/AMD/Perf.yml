@@ -1,0 +1,1017 @@
+- name: PERF
+  type: group
+  description: AMD64 core, Northbridge, and L2I performance event-select and counter registers (APM Vol2 Chapter 13, Section 13.2).
+  reference: Vol2[pp. 478, 480, 481, 482, 483, 484, 485, 486, 487]
+  fields:
+  - name: PERF_CTR0
+    type: bitfield
+    size: 64
+    description: Core Performance Counter 0 (PerfCtr0). Counts events selected by PerfEvtSel0.
+    reference: Vol2[p. 478]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: PERF_CTR1
+    type: bitfield
+    size: 64
+    description: Core Performance Counter 1 (PerfCtr1). Counts events selected by PerfEvtSel1.
+    reference: Vol2[p. 478]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: PERF_CTR2
+    type: bitfield
+    size: 64
+    description: Core Performance Counter 2 (PerfCtr2). Counts events selected by PerfEvtSel2.
+    reference: Vol2[p. 478]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: PERF_CTR3
+    type: bitfield
+    size: 64
+    description: Core Performance Counter 3 (PerfCtr3). Counts events selected by PerfEvtSel3.
+    reference: Vol2[p. 478]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: PERF_CTR4
+    type: bitfield
+    size: 64
+    description: Core Performance Counter 4 (PerfCtr4). Counts events selected by PerfEvtSel4.
+    reference: Vol2[p. 478]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: PERF_CTR5
+    type: bitfield
+    size: 64
+    description: Core Performance Counter 5 (PerfCtr5). Counts events selected by PerfEvtSel5.
+    reference: Vol2[p. 478]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: PERF_EVT_SEL0
+    type: bitfield
+    size: 64
+    description: Core Performance Event-Select Register 0 (PerfEvtSel0). Specifies the events counted by PerfCtr0 and controls counter operation.
+    reference: Vol2[pp. 480-482]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask. Further specifies or qualifies the event selected by EVENT_SELECT.
+      access: R/W
+    - name: USR
+      bit: 16
+      description: User Mode. Count events at CPL > 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: OS
+      bit: 17
+      description: Operating-System Mode. Count events at CPL = 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: EDGE
+      bit: 18
+      description: Edge Detect. Count negated-to-asserted edge transitions.
+      access: R/W
+    - name: RESERVED_19
+      bit: 19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: INV
+      bit: 23
+      description: Invert Comparison. Used with CNT_MASK to control counting of multiple events per clock.
+      access: R/W
+    - name: CNT_MASK
+      bit: 24-31
+      description: Counter Mask. Used with INV to control counting of multiple events per clock.
+      access: R/W
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0] to form a 12-bit event select.
+      access: R/W
+    - name: RESERVED_36_39
+      bit: 36-39
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: HG_ONLY
+      bit: 40-41
+      description: Host/Guest Only. Qualifies counted events by virtualization operating mode (host/guest).
+      access: R/W
+    - name: RESERVED_42
+      bit: 42
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_43
+      bit: 43
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_44_63
+      bit: 44-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: PERF_EVT_SEL1
+    type: bitfield
+    size: 64
+    description: Core Performance Event-Select Register 1 (PerfEvtSel1). Specifies the events counted by PerfCtr1 and controls counter operation.
+    reference: Vol2[pp. 480-482]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask. Further specifies or qualifies the event selected by EVENT_SELECT.
+      access: R/W
+    - name: USR
+      bit: 16
+      description: User Mode. Count events at CPL > 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: OS
+      bit: 17
+      description: Operating-System Mode. Count events at CPL = 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: EDGE
+      bit: 18
+      description: Edge Detect. Count negated-to-asserted edge transitions.
+      access: R/W
+    - name: RESERVED_19
+      bit: 19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: INV
+      bit: 23
+      description: Invert Comparison. Used with CNT_MASK to control counting of multiple events per clock.
+      access: R/W
+    - name: CNT_MASK
+      bit: 24-31
+      description: Counter Mask. Used with INV to control counting of multiple events per clock.
+      access: R/W
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0] to form a 12-bit event select.
+      access: R/W
+    - name: RESERVED_36_39
+      bit: 36-39
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: HG_ONLY
+      bit: 40-41
+      description: Host/Guest Only. Qualifies counted events by virtualization operating mode (host/guest).
+      access: R/W
+    - name: RESERVED_42
+      bit: 42
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_43
+      bit: 43
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_44_63
+      bit: 44-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: PERF_EVT_SEL2
+    type: bitfield
+    size: 64
+    description: Core Performance Event-Select Register 2 (PerfEvtSel2). Specifies the events counted by PerfCtr2 and controls counter operation. PerfEvtSel2 additionally supports PREC_RET (bit 43) when precise retire counting is supported.
+    reference: Vol2[pp. 480-482]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask. Further specifies or qualifies the event selected by EVENT_SELECT.
+      access: R/W
+    - name: USR
+      bit: 16
+      description: User Mode. Count events at CPL > 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: OS
+      bit: 17
+      description: Operating-System Mode. Count events at CPL = 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: EDGE
+      bit: 18
+      description: Edge Detect. Count negated-to-asserted edge transitions.
+      access: R/W
+    - name: RESERVED_19
+      bit: 19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: INV
+      bit: 23
+      description: Invert Comparison. Used with CNT_MASK to control counting of multiple events per clock.
+      access: R/W
+    - name: CNT_MASK
+      bit: 24-31
+      description: Counter Mask. Used with INV to control counting of multiple events per clock.
+      access: R/W
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0] to form a 12-bit event select.
+      access: R/W
+    - name: RESERVED_36_39
+      bit: 36-39
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: HG_ONLY
+      bit: 40-41
+      description: Host/Guest Only. Qualifies counted events by virtualization operating mode (host/guest).
+      access: R/W
+    - name: RESERVED_42
+      bit: 42
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: PREC_RET
+      bit: 43
+      description: Enable precise counting of retire events when CPUID Fn8000_0021h_EAX[PreciseRetirePmc2Manual] is set.
+      access: R/W
+    - name: RESERVED_44_63
+      bit: 44-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: PERF_EVT_SEL3
+    type: bitfield
+    size: 64
+    description: Core Performance Event-Select Register 3 (PerfEvtSel3). Specifies the events counted by PerfCtr3 and controls counter operation.
+    reference: Vol2[pp. 480-482]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask. Further specifies or qualifies the event selected by EVENT_SELECT.
+      access: R/W
+    - name: USR
+      bit: 16
+      description: User Mode. Count events at CPL > 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: OS
+      bit: 17
+      description: Operating-System Mode. Count events at CPL = 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: EDGE
+      bit: 18
+      description: Edge Detect. Count negated-to-asserted edge transitions.
+      access: R/W
+    - name: RESERVED_19
+      bit: 19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: INV
+      bit: 23
+      description: Invert Comparison. Used with CNT_MASK to control counting of multiple events per clock.
+      access: R/W
+    - name: CNT_MASK
+      bit: 24-31
+      description: Counter Mask. Used with INV to control counting of multiple events per clock.
+      access: R/W
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0] to form a 12-bit event select.
+      access: R/W
+    - name: RESERVED_36_39
+      bit: 36-39
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: HG_ONLY
+      bit: 40-41
+      description: Host/Guest Only. Qualifies counted events by virtualization operating mode (host/guest).
+      access: R/W
+    - name: RESERVED_42
+      bit: 42
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_43
+      bit: 43
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_44_63
+      bit: 44-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: PERF_EVT_SEL4
+    type: bitfield
+    size: 64
+    description: Core Performance Event-Select Register 4 (PerfEvtSel4). Specifies the events counted by PerfCtr4 and controls counter operation.
+    reference: Vol2[pp. 480-482]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask. Further specifies or qualifies the event selected by EVENT_SELECT.
+      access: R/W
+    - name: USR
+      bit: 16
+      description: User Mode. Count events at CPL > 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: OS
+      bit: 17
+      description: Operating-System Mode. Count events at CPL = 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: EDGE
+      bit: 18
+      description: Edge Detect. Count negated-to-asserted edge transitions.
+      access: R/W
+    - name: RESERVED_19
+      bit: 19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: INV
+      bit: 23
+      description: Invert Comparison. Used with CNT_MASK to control counting of multiple events per clock.
+      access: R/W
+    - name: CNT_MASK
+      bit: 24-31
+      description: Counter Mask. Used with INV to control counting of multiple events per clock.
+      access: R/W
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0] to form a 12-bit event select.
+      access: R/W
+    - name: RESERVED_36_39
+      bit: 36-39
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: HG_ONLY
+      bit: 40-41
+      description: Host/Guest Only. Qualifies counted events by virtualization operating mode (host/guest).
+      access: R/W
+    - name: RESERVED_42
+      bit: 42
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_43
+      bit: 43
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_44_63
+      bit: 44-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: PERF_EVT_SEL5
+    type: bitfield
+    size: 64
+    description: Core Performance Event-Select Register 5 (PerfEvtSel5). Specifies the events counted by PerfCtr5 and controls counter operation.
+    reference: Vol2[pp. 480-482]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask. Further specifies or qualifies the event selected by EVENT_SELECT.
+      access: R/W
+    - name: USR
+      bit: 16
+      description: User Mode. Count events at CPL > 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: OS
+      bit: 17
+      description: Operating-System Mode. Count events at CPL = 0 when set (see OS/USR encodings).
+      access: R/W
+    - name: EDGE
+      bit: 18
+      description: Edge Detect. Count negated-to-asserted edge transitions.
+      access: R/W
+    - name: RESERVED_19
+      bit: 19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: INV
+      bit: 23
+      description: Invert Comparison. Used with CNT_MASK to control counting of multiple events per clock.
+      access: R/W
+    - name: CNT_MASK
+      bit: 24-31
+      description: Counter Mask. Used with INV to control counting of multiple events per clock.
+      access: R/W
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0] to form a 12-bit event select.
+      access: R/W
+    - name: RESERVED_36_39
+      bit: 36-39
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: HG_ONLY
+      bit: 40-41
+      description: Host/Guest Only. Qualifies counted events by virtualization operating mode (host/guest).
+      access: R/W
+    - name: RESERVED_42
+      bit: 42
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_43
+      bit: 43
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: RESERVED_44_63
+      bit: 44-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: PERF_CNTR_GLOBAL_CTL
+    type: bitfield
+    size: 64
+    description: Core Performance Counter Global Control Register (PerfCntrGlobalCtl).
+    reference: Vol2[p. 483]
+    fields:
+    - name: EN
+      bit: 0-5
+      description: Global enable for PerfCnt[5:0]. Both bit n here and the EN field of PerfEvtSeln must be 1 to enable PerfCntn.
+      access: R/W
+    - name: RESERVED_6_63
+      bit: 6-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: PERF_CNTR_GLOBAL_STATUS
+    type: bitfield
+    size: 64
+    description: Performance Counter Global Status Register (PerfCntrGlobalStatus).
+    reference: Vol2[pp. 483-484]
+    fields:
+    - name: CNT_OF
+      bit: 0-5
+      description: Counter overflow for PerfCnt[5:0]; bit n set indicates PerfCntn overflowed.
+      access: RO
+    - name: RESERVED_6_57
+      bit: 6-57
+      description: Reserved; RO.
+      access: RO
+    - name: LBRSF
+      bit: 58
+      description: Last Branch Record Stack Freeze. Set when the LBR stack is frozen due to an overflow interrupt.
+      access: RO
+    - name: PMCF
+      bit: 59
+      description: Performance Counter Freeze. Set when core performance counters are frozen due to an overflow interrupt.
+      access: RO
+    - name: RESERVED_60_63
+      bit: 60-63
+      description: Reserved; RO.
+      access: RO
+  - name: PERF_CNTR_GLOBAL_STATUS_SET
+    type: bitfield
+    size: 64
+    description: Performance Counter Global Status Set Register (PerfCntrGlobalStatusSet).
+    reference: Vol2[p. 484]
+    fields:
+    - name: S_CNT_OF
+      bit: 0-5
+      description: Set selected bits of PerfCntrGlobalStatus[CNT_OF].
+      access: WO
+    - name: RESERVED_6_57
+      bit: 6-57
+      description: Reserved; WO.
+      access: WO
+    - name: S_LBRSF
+      bit: 58
+      description: Set Last Branch Record Stack Freeze (PerfCntrGlobalStatus[LBRSF]).
+      access: WO
+    - name: S_PMCF
+      bit: 59
+      description: Set Performance Counter Freeze (PerfCntrGlobalStatus[PMCF]).
+      access: WO
+    - name: RESERVED_60_63
+      bit: 60-63
+      description: Reserved; WO.
+      access: WO
+  - name: PERF_CNTR_GLOBAL_STATUS_CLR
+    type: bitfield
+    size: 64
+    description: Performance Counter Global Status Clear Register (PerfCntrGlobalStatusClr).
+    reference: Vol2[p. 485]
+    fields:
+    - name: C_CNT_OF
+      bit: 0-5
+      description: Clear selected bits of PerfCntrGlobalStatus[CNT_OF].
+      access: WO
+    - name: RESERVED_6_57
+      bit: 6-57
+      description: Reserved; WO.
+      access: WO
+    - name: C_LBRSF
+      bit: 58
+      description: Clear Last Branch Record Stack Freeze (PerfCntrGlobalStatus[LBRSF]).
+      access: WO
+    - name: C_PMCF
+      bit: 59
+      description: Clear Performance Counter Freeze (PerfCntrGlobalStatus[PMCF]).
+      access: WO
+    - name: RESERVED_60_63
+      bit: 60-63
+      description: Reserved; WO.
+      access: WO
+  - name: NB_PERF_EVT_SEL0
+    type: bitfield
+    size: 64
+    description: Northbridge Performance Event-Select Register 0 (NB_PerfEvtSel0).
+    reference: Vol2[p. 486]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask.
+      access: R/W
+    - name: RESERVED_16_19
+      bit: 16-19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: RESERVED_23_31
+      bit: 23-31
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0].
+      access: R/W
+    - name: RESERVED_36_63
+      bit: 36-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: NB_PERF_CTR0
+    type: bitfield
+    size: 64
+    description: Northbridge Performance Counter 0 (NB_PerfCtr0). Counts events selected by NB_PerfEvtSel0.
+    reference: Vol2[pp. 478, 486]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: NB_PERF_EVT_SEL1
+    type: bitfield
+    size: 64
+    description: Northbridge Performance Event-Select Register 1 (NB_PerfEvtSel1).
+    reference: Vol2[p. 486]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask.
+      access: R/W
+    - name: RESERVED_16_19
+      bit: 16-19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: RESERVED_23_31
+      bit: 23-31
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0].
+      access: R/W
+    - name: RESERVED_36_63
+      bit: 36-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: NB_PERF_CTR1
+    type: bitfield
+    size: 64
+    description: Northbridge Performance Counter 1 (NB_PerfCtr1). Counts events selected by NB_PerfEvtSel1.
+    reference: Vol2[pp. 478, 486]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: NB_PERF_EVT_SEL2
+    type: bitfield
+    size: 64
+    description: Northbridge Performance Event-Select Register 2 (NB_PerfEvtSel2).
+    reference: Vol2[p. 486]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask.
+      access: R/W
+    - name: RESERVED_16_19
+      bit: 16-19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: RESERVED_23_31
+      bit: 23-31
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0].
+      access: R/W
+    - name: RESERVED_36_63
+      bit: 36-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: NB_PERF_CTR2
+    type: bitfield
+    size: 64
+    description: Northbridge Performance Counter 2 (NB_PerfCtr2). Counts events selected by NB_PerfEvtSel2.
+    reference: Vol2[pp. 478, 486]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: NB_PERF_EVT_SEL3
+    type: bitfield
+    size: 64
+    description: Northbridge Performance Event-Select Register 3 (NB_PerfEvtSel3).
+    reference: Vol2[p. 486]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask.
+      access: R/W
+    - name: RESERVED_16_19
+      bit: 16-19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: RESERVED_23_31
+      bit: 23-31
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0].
+      access: R/W
+    - name: RESERVED_36_63
+      bit: 36-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: NB_PERF_CTR3
+    type: bitfield
+    size: 64
+    description: Northbridge Performance Counter 3 (NB_PerfCtr3). Counts events selected by NB_PerfEvtSel3.
+    reference: Vol2[pp. 478, 486]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: L2I_PERF_EVT_SEL0
+    type: bitfield
+    size: 64
+    description: L2 Cache (L2I) Performance Event-Select Register 0 (L2I_PerfEvtSel0).
+    reference: Vol2[p. 487]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask.
+      access: R/W
+    - name: RESERVED_16_19
+      bit: 16-19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: RESERVED_23_31
+      bit: 23-31
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0].
+      access: R/W
+    - name: RESERVED_36_63
+      bit: 36-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: L2I_PERF_CTR0
+    type: bitfield
+    size: 64
+    description: L2 Cache (L2I) Performance Counter 0 (L2I_PerfCtr0). Counts events selected by L2I_PerfEvtSel0.
+    reference: Vol2[pp. 478, 487]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: L2I_PERF_EVT_SEL1
+    type: bitfield
+    size: 64
+    description: L2 Cache (L2I) Performance Event-Select Register 1 (L2I_PerfEvtSel1).
+    reference: Vol2[p. 487]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask.
+      access: R/W
+    - name: RESERVED_16_19
+      bit: 16-19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: RESERVED_23_31
+      bit: 23-31
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0].
+      access: R/W
+    - name: RESERVED_36_63
+      bit: 36-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: L2I_PERF_CTR1
+    type: bitfield
+    size: 64
+    description: L2 Cache (L2I) Performance Counter 1 (L2I_PerfCtr1). Counts events selected by L2I_PerfEvtSel1.
+    reference: Vol2[pp. 478, 487]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: L2I_PERF_EVT_SEL2
+    type: bitfield
+    size: 64
+    description: L2 Cache (L2I) Performance Event-Select Register 2 (L2I_PerfEvtSel2).
+    reference: Vol2[p. 487]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask.
+      access: R/W
+    - name: RESERVED_16_19
+      bit: 16-19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: RESERVED_23_31
+      bit: 23-31
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0].
+      access: R/W
+    - name: RESERVED_36_63
+      bit: 36-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: L2I_PERF_CTR2
+    type: bitfield
+    size: 64
+    description: L2 Cache (L2I) Performance Counter 2 (L2I_PerfCtr2). Counts events selected by L2I_PerfEvtSel2.
+    reference: Vol2[pp. 478, 487]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W
+  - name: L2I_PERF_EVT_SEL3
+    type: bitfield
+    size: 64
+    description: L2 Cache (L2I) Performance Event-Select Register 3 (L2I_PerfEvtSel3).
+    reference: Vol2[p. 487]
+    fields:
+    - name: EVENT_SELECT_7_0
+      bit: 0-7
+      description: Event select bits 7:0.
+      access: R/W
+    - name: UNIT_MASK
+      bit: 8-15
+      description: Unit Mask.
+      access: R/W
+    - name: RESERVED_16_19
+      bit: 16-19
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: INT
+      bit: 20
+      description: Interrupt Enable. Enable an interrupt when the corresponding counter overflows.
+      access: R/W
+    - name: RESERVED_21
+      bit: 21
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EN
+      bit: 22
+      description: Counter Enable. Enables this event-select register and counting in the corresponding counter.
+      access: R/W
+    - name: RESERVED_23_31
+      bit: 23-31
+      description: Reserved; RAZ.
+      access: RAZ
+    - name: EVENT_SELECT_11_8
+      bit: 32-35
+      description: Event select bits 11:8; concatenated with EVENT_SELECT[7:0].
+      access: R/W
+    - name: RESERVED_36_63
+      bit: 36-63
+      description: Reserved; RAZ.
+      access: RAZ
+  - name: L2I_PERF_CTR3
+    type: bitfield
+    size: 64
+    description: L2 Cache (L2I) Performance Counter 3 (L2I_PerfCtr3). Counts events selected by L2I_PerfEvtSel3.
+    reference: Vol2[pp. 478, 487]
+    fields:
+    - name: COUNT
+      bit: 0-63
+      description: Event or duration count. Maximum supported counter width is 64 bits; implemented width is model-specific.
+      access: R/W

@@ -1,0 +1,38 @@
+- name: VCVTQQ2PS
+  type: instruction
+  short_description: Convert Packed Signed Quadword Integer to Packed Single Precision Floating Point
+  description: 'Converts 2, 4, or 8 packed signed quadword integer values to packed single precision floating point values and writes the converted values to the destination. Individual elements are written or not based on the value in the K mask register. When the result is an inexact value, it is rounded as indicated by {er} (if specified) or by MXCSR.RC. There are only extended forms of this instruction: VCVTQQ2PS The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Converts signed quadword integer values in a(n) XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location to single precision floating point values and writes the converted values to an XMM register. Bits [127:64] of the destination and bits above bit 127 of the corresponding ZMM/YMM register are cleared. YMM Encoding Converts signed quadword integer values in a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit
+    memory location to single precision floating point values and writes the converted values to an XMM register. Bits above bit 127 of the ZMM/YMM register corresponding to the destination are cleared. ZMM Encoding Converts signed quadword integer values in a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location to single precision floating point values and writes the converted values to a YMM register. Bits above bit 256 of the ZMM register corresponding to the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VCVTQQ2PS ymm1 {k}{z}, zmm2 {er}
+    opcode: 62 RXBR'.1 1.1111.00 z.rc.1.1.aaa 5B /r
+    volume: 4
+    page: 971
+  - mnemonic: VCVTQQ2PS xmm1 {k}{z}, xmm2/mem128/mem64bcst
+    opcode: 62 RXBR'.1 1.1111.00 z.00.b.1.aaa 5B /r
+    volume: 4
+    page: 971
+  - mnemonic: VCVTQQ2PS xmm1 {k}{z}, ymm2/mem256/mem64bcst
+    opcode: 62 RXBR'.1 1.1111.00 z.01.b.1.aaa 5B /r
+    volume: 4
+    page: 971
+  - mnemonic: VCVTQQ2PS ymm1 {k}{z}, zmm2/mem512/mem64bcst
+    opcode: 62 RXBR'.1 1.1111.00 z.10.b.1.aaa 5B /r
+    volume: 4
+    page: 971
+  support:
+  - form: EVEX VCVTQQ2PS 128-bit EVEX VCVTQQ2PS 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VCVTQQ2PS 512-bit
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 971
+    - 972
+    title: VCVTQQ2PS
+  reference: Vol4[pp. 971-972]
+  flags:
+    mxcsr:
+      PE: M
+  related: VCVTDQ2PS, VCVTUQQ2PS, VCVTQQ2PD

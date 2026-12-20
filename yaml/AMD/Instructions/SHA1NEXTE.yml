@@ -1,0 +1,57 @@
+- name: SHA1NEXTE
+  type: instruction
+  short_description: Calculate Next E SHA1
+  description: Calculate what the next E register values should be after 4 rounds of a SHA1 operation using the 4 double words from the second source operand, and value A from the first operand. The resulting E is placed in the destination register which is the same as the first source register. DEST[127:96] ← SRC2[127:96] + (SRC1[127:96] rotated left 30) DEST[95:0] ← SRC2[95:0];
+  forms:
+  - mnemonic: SHA1NEXTE xmm1,xmm2/m128
+    opcode: 0F 38 C8 /r
+    description: Calculate Next E of SHA1
+    volume: 4
+    page: 800
+  support:
+  - form: SHA1NEXTE
+    subset: SHA
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported by CPUID
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page Fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: A page fault resulted from the execution of the instruction
+  sources:
+  - volume: 4
+    pages:
+    - 800
+    - 801
+    title: SHA1NEXTE
+  reference: Vol4[pp. 800-801]
+  related: SHA1RNDS4, SHA1MSG1, SHA1MSG2

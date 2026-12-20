@@ -1,0 +1,49 @@
+- name: FSTCW
+  type: instruction
+  short_description: Floating-Point Store Control Word
+  description: 'Stores the x87 control word in the specified 2-byte memory location. The FNSTCW instruction does not check for possible floating-point exceptions before copying the image of the x87 status register. Assemblers usually provide an FSTCW macro that expands into the instruction sequence: WAIT ; Opcode 9B FNSTCW destination ; Opcode D9 /7 The WAIT (9Bh) instruction checks for pending x87 exception and calls an exception handler, if necessary. The FNSTCW instruction then stores the state of the x87 control register to the desired destination.'
+  forms:
+  - mnemonic: FSTCW mem2env
+    opcode: 9B D9 /7
+    description: Perform a WAIT (9B) to check for pending floating-point exceptions, then copy the x87 control word to mem2env.
+    volume: 5
+    page: 334
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - FNSTCW
+  sources:
+  - volume: 5
+    pages:
+    - 334
+    - 335
+    title: FSTCW (FNSTCW)
+  reference: Vol5[pp. 334-335]
+  related: FSTSW, FNSTSW, FSTENV, FNSTENV

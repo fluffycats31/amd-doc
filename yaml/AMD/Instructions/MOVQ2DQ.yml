@@ -1,0 +1,37 @@
+- name: MOVQ2DQ
+  type: instruction
+  short_description: Move Quadword to Quadword
+  description: Moves a 64-bit value from an MMX register to the low-order 64 bits of an XMM register, with zero-extension to 128 bits. The MOVQ2DQ instruction is an SSE2 instruction. Support for this instruction subset is indicated by CPUID Fn0000_0001_EDX[SSE2] = 1. See "CPUID" in Volume 3 for more information about the CPUID instruction.
+  forms:
+  - mnemonic: MOVQ2DQ xmm, mmx
+    opcode: F3 0F D6 /r
+    description: Moves 64-bit value from an MMX register to an XMM register.
+    volume: 5
+    page: 70
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) of CR0 was set to 1.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The task-switch bit (TS) of CR0 was set to 1.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  sources:
+  - volume: 5
+    pages:
+    - 70
+    - 71
+    title: MOVQ2DQ
+  reference: Vol5[pp. 70-71]
+  related: MOVD, MOVDQA, MOVDQU, MOVDQ2Q, MOVQ

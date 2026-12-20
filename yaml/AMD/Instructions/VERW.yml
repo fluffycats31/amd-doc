@@ -1,0 +1,42 @@
+- name: VERW
+  type: instruction
+  short_description: Verify Segment for Write
+  description: 'Verifies whether a data segment specified by the segment selector in the 16-bit register or memory operand is writable from the current privilege level. The zero flag (ZF) is set to 1 if the specified segment is writable. Otherwise, ZF is cleared. A segment is writable if all of the following apply: • the selector is not a null selector. • the descriptor is within the GDT or LDT limit. • the segment is a writable data segment. • the descriptor DPL is greater than or equal to both the CPL and RPL. The processor does not recognize the VERW instruction in real or virtual-8086 mode.'
+  forms:
+  - mnemonic: VERW reg/mem16
+    opcode: 0F 00 /5
+    description: Set the zero flag (ZF) to 1 if the segment selected can be written.
+    volume: 3
+    page: 539
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: This instruction is only recognized in protected mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 539
+    title: VERW
+  reference: Vol3[p. 539]
+  flags:
+    rflags:
+      ZF: M
+  related: ARPL, LAR, LSL, VERR

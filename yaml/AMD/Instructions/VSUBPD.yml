@@ -1,0 +1,127 @@
+- name: VSUBPD
+  type: instruction
+  short_description: Subtract Packed Double-Precision Floating-Point
+  description: 'Subtracts four, eight, or sixteen packed double-precision floating-point values of the first source operand from the corresponding value of the first source operand and writes the difference to the corresponding quadword of the destination. There are legacy and extended forms of the instruction: SUBPD Subtracts two pairs of values. The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the YMM/ZMM register that corresponds to the destination are not affected. VSUBPD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Subtracts two pairs of values. The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third XMM register. Bits above bit 127 of the YMM/ZMM
+    register that corresponds to the destination are cleared. YMM Encoding Subtracts four pairs of values. The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Subtracts eight pairs of values. The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VSUBPD xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 5C /r
+    volume: 4
+    page: 835
+  - mnemonic: VSUBPD ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.01 X.src1.1.01 5C /r
+    volume: 4
+    page: 835
+  - mnemonic: VSUBPD zmm1 {k}{z}, zmm2, zmm3 {er}
+    opcode: 62 RXBR'.1 1.vvvv.01 z.rc.1.V'.aaa 5C /r
+    volume: 4
+    page: 835
+  - mnemonic: VSUBPD xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.1 1.vvvv.01 z.00.b.V'.aaa 5C /r
+    volume: 4
+    page: 835
+  - mnemonic: VSUBPD ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.1 1.vvvv.01 z.01.b.V'.aaa 5C /r
+    volume: 4
+    page: 835
+  - mnemonic: VSUBPD zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.1 1.vvvv.01 z.10.b.V'.aaa 5C /r
+    volume: 4
+    page: 835
+  support:
+  - form: VEX VSUBPD
+    subset: AVX
+  - form: EVEX VSUBPD 128-bit EVEX VSUBPD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VSUBPD 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Overflow, OE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too large to fit into the format of the destination operand.
+  - exception: Underflow, UE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Rounded result too small to fit into the format of the destination operand.
+  - exception: Precision, PE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - SUBPD
+  sources:
+  - volume: 4
+    pages:
+    - 835
+    - 836
+    - 837
+    title: SUBPD VSUBPD
+  reference: Vol4[pp. 835-837]
+  flags:
+    mxcsr:
+      PE: M
+      UE: M
+      OE: M
+      DE: M
+      IE: M
+  related: (V)SUBPS, (V)SUBSD, (V)SUBSS

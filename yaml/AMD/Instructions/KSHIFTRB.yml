@@ -1,0 +1,19 @@
+- name: KSHIFTRB
+  type: instruction
+  short_description: Shift Right Mask Register Byte
+  description: Shifts bits 7:0 of the source mask register to the right by the count specified in the immediate operand and writes the result to bits 7:0 of the destination mask register. Zeroes are shifted into the low-order bits. Bits 63:8 of the destination mask register are cleared.
+  forms:
+  - mnemonic: KSHIFTRB k1, k2, imm8
+    opcode: C4 RXB.3 0.1111.0.01 30 /r ib
+    volume: 4
+    page: 283
+  support:
+  - form: VEX KSHIFTRB
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 283
+    title: KSHIFTRB
+  reference: Vol4[p. 283]
+  related: KSHIFTRW, KSHIFTRD, KSHIFTRQ

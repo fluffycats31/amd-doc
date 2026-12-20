@@ -1,0 +1,37 @@
+- name: PSMASH
+  type: instruction
+  short_description: Page Smash
+  description: 'Expands a 2MB-page RMP entry into a corresponding set of contiguous 4KB-page RMP entries. The 2MB page''s system physical address is specified in the RAX register. The new entries inherit the attributes of the original entry. Upon completion, a return code is stored in EAX. rFLAGS bits OF, ZF, AF, PF and SF are set based on this return code. The PSMASH instruction invalidates all TLB entries in the system that translate to the 2MB page being expanded. This instruction is intended for hypervisor use. Attempted execution at an ASID other than 0 will result in a FAIL_PERMISSION return code. This is a privileged instruction. Attempted execution at a privilege level other than CPL0 will result in a #GP(0) exception. In addition, this instruction is only valid in 64-bit mode with SNP enabled; in all other modes a #UD exception will be generated. Support for this instruction is indicated by CPUID Fn8000_001F_EAX[SNP]=1.'
+  forms:
+  - mnemonic: PSMASH
+    opcode: F3 0F 01 FF
+    description: Creates 512 4KB RMP entries from a 2MB RMP entry
+    volume: 3
+    page: 469
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The SNP instructions are not supported as indicated by CPUID Fn8000 001F EAX[SNP] = 0
+  - exception: 'General Protection, #GP'
+    modes:
+      protected: X
+    cause: CPL was not 0
+  sources:
+  - volume: 3
+    pages:
+    - 469
+    - 470
+    - 471
+    title: PSMASH
+  reference: Vol3[pp. 469-471]
+  flags:
+    rflags:
+      OF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+  related: RMPUPDATE, PVALIDATE, RMPADJUST

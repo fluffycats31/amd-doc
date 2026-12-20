@@ -1,0 +1,50 @@
+- name: FSTENV
+  type: instruction
+  short_description: Floating-Point Store Environment
+  description: Stores the current x87 environment to memory starting at the specified address, and then masks all floating-point exceptions. The x87 environment consists of the x87 control, status, and tag word registers, the last non-control x87 instruction pointer, the last x87 data pointer, and the opcode of the last completed non-control x87 instruction. The FSTENV instruction takes a memory operand that specifies the start of either a 14-byte or 28-byte area in memory. The 14-byte operand is required for a 16-bit operand-size; the 28-byte memory area is required for both 32-bit and 64-bit operand sizes. The layout of the saved x87 environment within the specified memory area depends on whether the processor is operating in protected or real mode. See "Media and x87 Processor State" in Volume 2 for details on how this instruction stores the x87 environment in memory. (Because FLDENV/FSTENV do not save the full 64-bit data and instruction pointers, 64-bit applications should use FXSAVE/FXRSTOR,
+    rather than FLDENV/FSTENV.) The FNSTENV instruction does not check for possible floating-point exceptions before storing the environment. Assemblers usually provide an FSTENV macro that expands into the instruction sequence WAIT ; Opcode 9B FNSTENV destination ; Opcode D9 /6 The WAIT (9Bh) instruction checks for pending x87 exceptions and calls an exception handler if necessary. The FNSTENV instruction then stores the state of the x87 environment to the specified destination. Exception handlers often use these instructions because they provide access to the x87 instruction and data pointers. An exception handler typically saves the environment on the stack. The instructions mask all floating-point exceptions after saving the environment to prevent those exceptions from interrupting the exception handler.
+  forms:
+  - mnemonic: FSTENV mem14/28env
+    opcode: 9B D9 /6
+    description: Perform a WAIT (9B) to check for pending floating-point exceptions, then copy the x87 environment to mem14/28env and mask the floating-point exceptions.
+    volume: 5
+    page: 336
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - FNSTENV
+  sources:
+  - volume: 5
+    pages:
+    - 336
+    - 337
+    title: FSTENV (FNSTENV)
+  reference: Vol5[pp. 336-337]
+  related: FLDENV, FSTSW, FNSTSW, FSTCW, FNSTCW

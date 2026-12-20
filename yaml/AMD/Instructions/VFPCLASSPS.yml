@@ -1,0 +1,31 @@
+- name: VFPCLASSPS
+  type: instruction
+  short_description: Classify Packed Single Precision Floating Point Values
+  description: 'Classify packed single precision floating point elements for various special values of the element, writing the results to a K mask register. See the VFPCLASSPD instruction for how the output of this instruction is generated. There are only extended forms of this instruction: VFPCLASSPS The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a K mask register. Bits above bit 3 in the destination are cleared. YMM Encoding The source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a K mask register. Bits above bit 7 in the destination are cleared. ZMM Encoding The source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a K mask
+    register. Bits above bit 15 in the destination are cleared. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VFPCLASSPS k1 {k}, xmm2/mem128/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 0.00.b.1.aaa 66 /r ib
+    volume: 4
+    page: 1200
+  - mnemonic: VFPCLASSPS k1 {k}, ymm2/mem256/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 0.01.b.1.aaa 66 /r ib
+    volume: 4
+    page: 1200
+  - mnemonic: VFPCLASSPS k1 {k}, zmm2/mem512/mem32bcst, imm8
+    opcode: 62 RXBR'.3 0.1111.01 0.10.b.1.aaa 66 /r ib
+    volume: 4
+    page: 1200
+  support:
+  - form: EVEX VFPCLASSPS 128-bit EVEX VFPCLASSPS 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VFPCLASSPS 512-bit
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1200
+    - 1201
+    title: VFPCLASSPS
+  reference: Vol4[pp. 1200-1201]
+  related: VFPCLASSPD, VFPCLASSSS, VFIXUPIMMPS

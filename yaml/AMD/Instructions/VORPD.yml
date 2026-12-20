@@ -1,0 +1,80 @@
+- name: VORPD
+  type: instruction
+  short_description: OR Packed Double-Precision Floating-Point
+  description: 'Performs bitwise OR of the of 2, 4, or 8 packed double-precision floating-point values in the second source operand with the corresponding packed double-precision floating-point values in the first source operand, and writes the result into the corresponding elements of the destination. There are legacy and extended forms of the instruction: ORPD The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VORPD The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds
+    to the destination are cleared. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VORPD xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 56 /r
+    volume: 4
+    page: 422
+  - mnemonic: VORPD ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.01 X.src1.1.01 56 /r
+    volume: 4
+    page: 422
+  - mnemonic: VORPD xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.1 1.vvvv.01 z.00.b.V'.aaa 56 /r
+    volume: 4
+    page: 422
+  - mnemonic: VORPD ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.1 1.vvvv.01 z.01.b.V'.aaa 56 /r
+    volume: 4
+    page: 422
+  - mnemonic: VORPD zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.1 1.vvvv.01 z.10.b.V'.aaa 56 /r
+    volume: 4
+    page: 422
+  support:
+  - form: VEX VORPD
+    subset: AVX
+  - form: EVEX VORPD 128-bit EVEX VORPD 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VORPD 512-bit
+    subset: AVX512DQ
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - ORPD
+  sources:
+  - volume: 4
+    pages:
+    - 422
+    - 423
+    - 424
+    title: ORPD VORPD
+  reference: Vol4[pp. 422-424]
+  related: (V)ANDNPS, (V)ANDPD, (V)ANDPS, (V)ORPS, (V)XORPD, (V)XORPS

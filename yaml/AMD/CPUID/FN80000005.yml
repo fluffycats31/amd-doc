@@ -1,0 +1,72 @@
+- name: FN80000005
+  type: definition
+  children_name_with_prefix: FN80000005
+  short_description: L1 Cache and TLB Information
+  description: L1 Cache and TLB Information
+  reference: Vol3[p. 688]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L1ITlb2and4MSize
+      bit: 0-7
+      description: Instruction TLB number of entries for 2-MB and 4-MB pages. The value returned is for the number of entries available for the 2-MB page size; 4-MB pages require two 2-MB entries, so the number of entries available for the 4-MB page size is one-half the returned value.
+    - name: L1ITlb2and4MAssoc
+      bit: 8-15
+      description: Instruction TLB associativity for 2-MB and 4-MB pages. Encoding is per Table E-3 below.
+    - name: L1DTlb2and4MSize
+      bit: 16-23
+      description: Data TLB number of entries for 2-MB and 4-MB pages. The value returned is for the number of entries available for the 2-MB page size; 4-MB pages require two 2-MB entries, so the number of entries available for the 4-MB page size is one-half the returned value.
+    - name: L1DTlb2and4MAssoc
+      bit: 24-31
+      description: Data TLB associativity for 2-MB and 4-MB pages. Encoding is per Table E-3 below.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L1ITlb4KSize
+      bit: 0-7
+      description: Instruction TLB number of entries for 4 KB pages.
+    - name: L1ITlb4KAssoc
+      bit: 8-15
+      description: Instruction TLB associativity for 4 KB pages. Encoding is per Table E-3 above.
+    - name: L1DTlb4KSize
+      bit: 16-23
+      description: Data TLB number of entries for 4 KB pages.
+    - name: L1DTlb4KAssoc
+      bit: 24-31
+      description: Data TLB associativity for 4 KB pages. Encoding is per Table E-3 above.
+  - name: ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L1DcLineSize
+      bit: 0-7
+      description: L1 data cache line size in bytes.
+    - name: L1DcLinesPerTag
+      bit: 8-15
+      description: L1 data cache lines per tag.
+    - name: L1DcAssoc
+      bit: 16-23
+      description: L1 data cache associativity. Encoding is per Table E-3.
+    - name: L1DcSize
+      bit: 24-31
+      description: L1 data cache size in KB.
+  - name: EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L1IcLineSize
+      bit: 0-7
+      description: L1 instruction cache line size in bytes.
+    - name: L1IcLinesPerTag
+      bit: 8-15
+      description: L1 instruction cache lines per tag.
+    - name: L1IcAssoc
+      bit: 16-23
+      description: L1 instruction cache associativity. Encoding is per Table E-3.
+    - name: L1IcSize
+      bit: 24-31
+      description: L1 instruction cache size KB.
+  value: 2147483653

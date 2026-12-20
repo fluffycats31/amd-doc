@@ -1,0 +1,60 @@
+- name: AESIMC
+  type: instruction
+  short_description: AES InvMixColumn Transformation
+  description: 'Applies the AES InvMixColumns transformation to expanded round keys in preparation for decryption. Transforms an expanded key specified by the second source operand and writes the result to a destination register. See Appendix A on page 1883 for more information about the operation of the AES instructions. The 128-bit round key vector is interpreted as 16-byte column-major entries in a 4-by-4 matrix of bytes.The transformed result is written to the destination in column-major order. AESIMC and VAESIMC are not used to transform the first and last round key in a decryption sequence. There are legacy and extended forms of the instruction: AESIMC The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VAESIMC The extended form of the instruction has a 128-bit encoding
+    only. The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a third XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: AESIMC xmm1, xmm2/mem128
+    opcode: 66 0F 38 DB /r
+    description: Performs AES InvMixColumn transformation on a round key in the xmm2 or mem128 and stores the result in xmm1.
+    volume: 4
+    page: 111
+  support:
+  - form: AESIMC
+    subset: AES
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - VAESIMC
+  sources:
+  - volume: 4
+    pages:
+    - 111
+    - 112
+    title: AESIMC VAESIMC
+  reference: Vol4[pp. 111-112]
+  related: (V)AESDEC, (V)AESDECLAST, (V)AESENC, (V)AESENCLAST, (V)AESKEYGENASSIST

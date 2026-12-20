@@ -1,0 +1,69 @@
+- name: MOVDDUP
+  type: instruction
+  short_description: Move and Duplicate
+  description: 'Moves and duplicates double-precision floating-point values. There are legacy and extended forms of the instruction: MOVDDUP Moves and duplicates one quadword value. The source operand is either the low 64 bits of an XMM register or the address of the least-significant byte of 64 bits of data in memory. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. VMOVDDUP The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding Moves and duplicates one quadword value. The source operand is either the low 64 bits of an XMM register or the address of the least-significant byte of 64 bits of data in memory. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Moves and duplicates two even-indexed quadword values. The source operand is a YMM register or the address of the least-significant
+    byte of 256 bits of data in memory. The destination is a YMM register. Bits [63:0] of the source are written to bits [127:64] and [63:0] of the destination; bits [191:128] of the source are written to bits [255:192] and [191:128] of the destination. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding Moves and duplicates four even-indexed quadword values. The source operand is a ZMM register or the address of the least-significant byte of 512 bits of data in memory. The destination is a ZMM register. Bits [63:0] of the source are written to bits [127:64] and [63:0] of the destination; bits [191:128] of the source are written to bits [255:192] and [191:128] of the destination; bits [319:256] of the source are written to bits [383:320] and [319:256] of the destination; bits [191:384] of the source are written to bits [511:448] and [447:384] of the destination. The EVEX encoded versions of this instruction write to the destination based on
+    the supplied k mask per 64-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: MOVDDUP xmm1, xmm2/mem64
+    opcode: F2 0F 12 /r
+    description: Moves two copies of the low 64 bits of xmm2 or mem64 to xmm1.
+    volume: 4
+    page: 344
+  - mnemonic: MOVDDUP xmm1, xmm2/mem64
+    opcode: C4 RXB.00001 X.1111.0.11 12 /r
+    volume: 4
+    page: 344
+  - mnemonic: MOVDDUP ymm1, ymm2/mem256
+    opcode: C4 RXB.00001 X.1111.1.11 12 /r
+    volume: 4
+    page: 344
+  support:
+  - form: MOVDDUP
+    subset: SSE3
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference with alignment checking enabled.
+  aliases:
+  - VMOVDDUP
+  sources:
+  - volume: 4
+    pages:
+    - 344
+    - 345
+    - 346
+    title: MOVDDUP VMOVDDUP
+  reference: Vol4[pp. 344-346]
+  related: (V)MOVSHDUP, (V)MOVSLDUP

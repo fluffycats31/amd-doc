@@ -1,0 +1,3067 @@
+- name: INSTRUCTIONS
+  type: group
+  short_description: AMD64 instruction definitions extracted from AMD64 APM Volumes 3, 4, and 5
+  description: Instruction catalog. Each entry documents mnemonic forms, opcode encodings, flags, exceptions, and manual references.
+  reference: Vol3, Vol4, Vol5
+  count: 1530
+  instructions:
+  - name: AAA
+    file: AAA.yml
+  - name: AAD
+    file: AAD.yml
+  - name: AAM
+    file: AAM.yml
+  - name: AAS
+    file: AAS.yml
+  - name: ADC
+    file: ADC.yml
+  - name: ADCX
+    file: ADCX.yml
+  - name: ADD
+    file: ADD.yml
+  - name: ADDPD
+    file: ADDPD.yml
+  - name: ADDPS
+    file: ADDPS.yml
+  - name: ADDSD
+    file: ADDSD.yml
+  - name: ADDSS
+    file: ADDSS.yml
+  - name: ADDSUBPD
+    file: ADDSUBPD.yml
+  - name: ADDSUBPS
+    file: ADDSUBPS.yml
+  - name: ADOX
+    file: ADOX.yml
+  - name: AESDEC
+    file: AESDEC.yml
+  - name: AESDECLAST
+    file: AESDECLAST.yml
+  - name: AESENC
+    file: AESENC.yml
+  - name: AESENCLAST
+    file: AESENCLAST.yml
+  - name: AESIMC
+    file: AESIMC.yml
+  - name: AESKEYGENASSIST
+    file: AESKEYGENASSIST.yml
+  - name: AND
+    file: AND.yml
+  - name: ANDN
+    file: ANDN.yml
+  - name: ANDNPD
+    file: ANDNPD.yml
+  - name: ANDNPS
+    file: ANDNPS.yml
+  - name: ANDPD
+    file: ANDPD.yml
+  - name: ANDPS
+    file: ANDPS.yml
+  - name: ARPL
+    file: ARPL.yml
+  - name: BEXTR
+    file: BEXTR.yml
+  - name: BLCFILL
+    file: BLCFILL.yml
+  - name: BLCI
+    file: BLCI.yml
+  - name: BLCIC
+    file: BLCIC.yml
+  - name: BLCMSK
+    file: BLCMSK.yml
+  - name: BLCS
+    file: BLCS.yml
+  - name: BLENDPD
+    file: BLENDPD.yml
+  - name: BLENDPS
+    file: BLENDPS.yml
+  - name: BLENDVPD
+    file: BLENDVPD.yml
+  - name: BLENDVPS
+    file: BLENDVPS.yml
+  - name: BLSFILL
+    file: BLSFILL.yml
+  - name: BLSI
+    file: BLSI.yml
+  - name: BLSIC
+    file: BLSIC.yml
+  - name: BLSMSK
+    file: BLSMSK.yml
+  - name: BLSR
+    file: BLSR.yml
+  - name: BOUND
+    file: BOUND.yml
+  - name: BSF
+    file: BSF.yml
+  - name: BSR
+    file: BSR.yml
+  - name: BSWAP
+    file: BSWAP.yml
+  - name: BT
+    file: BT.yml
+  - name: BTC
+    file: BTC.yml
+  - name: BTR
+    file: BTR.yml
+  - name: BTS
+    file: BTS.yml
+  - name: BZHI
+    file: BZHI.yml
+  - name: CALL
+    file: CALL.yml
+  - name: CBW
+    file: CBW.yml
+  - name: CDQ
+    file: CDQ.yml
+  - name: CDQE
+    file: CDQE.yml
+  - name: CLAC
+    file: CLAC.yml
+  - name: CLC
+    file: CLC.yml
+  - name: CLD
+    file: CLD.yml
+  - name: CLFLUSH
+    file: CLFLUSH.yml
+  - name: CLFLUSHOPT
+    file: CLFLUSHOPT.yml
+  - name: CLGI
+    file: CLGI.yml
+  - name: CLI
+    file: CLI.yml
+  - name: CLRSSBSY
+    file: CLRSSBSY.yml
+  - name: CLTS
+    file: CLTS.yml
+  - name: CLWB
+    file: CLWB.yml
+  - name: CLZERO
+    file: CLZERO.yml
+  - name: CMC
+    file: CMC.yml
+  - name: CMOVcc
+    file: CMOVcc.yml
+  - name: CMP
+    file: CMP.yml
+  - name: CMPPD
+    file: CMPPD.yml
+  - name: CMPPS
+    file: CMPPS.yml
+  - name: CMPS
+    file: CMPS.yml
+  - name: CMPSB
+    file: CMPSB.yml
+  - name: CMPSD
+    file: CMPSD.yml
+  - name: CMPSQ
+    file: CMPSQ.yml
+  - name: CMPSS
+    file: CMPSS.yml
+  - name: CMPSW
+    file: CMPSW.yml
+  - name: CMPXCHG
+    file: CMPXCHG.yml
+  - name: CMPXCHG16B
+    file: CMPXCHG16B.yml
+  - name: CMPXCHG8B
+    file: CMPXCHG8B.yml
+  - name: COMISD
+    file: COMISD.yml
+  - name: COMISS
+    file: COMISS.yml
+  - name: CPUID
+    file: CPUID.yml
+  - name: CQO
+    file: CQO.yml
+  - name: CRC32
+    file: CRC32.yml
+  - name: CVTDQ2PD
+    file: CVTDQ2PD.yml
+  - name: CVTDQ2PS
+    file: CVTDQ2PS.yml
+  - name: CVTPD2DQ
+    file: CVTPD2DQ.yml
+  - name: CVTPD2PI
+    file: CVTPD2PI.yml
+  - name: CVTPD2PS
+    file: CVTPD2PS.yml
+  - name: CVTPI2PD
+    file: CVTPI2PD.yml
+  - name: CVTPI2PS
+    file: CVTPI2PS.yml
+  - name: CVTPS2DQ
+    file: CVTPS2DQ.yml
+  - name: CVTPS2PD
+    file: CVTPS2PD.yml
+  - name: CVTPS2PI
+    file: CVTPS2PI.yml
+  - name: CVTSD2SI
+    file: CVTSD2SI.yml
+  - name: CVTSD2SS
+    file: CVTSD2SS.yml
+  - name: CVTSI2SD
+    file: CVTSI2SD.yml
+  - name: CVTSI2SS
+    file: CVTSI2SS.yml
+  - name: CVTSS2SD
+    file: CVTSS2SD.yml
+  - name: CVTSS2SI
+    file: CVTSS2SI.yml
+  - name: CVTTPD2DQ
+    file: CVTTPD2DQ.yml
+  - name: CVTTPD2PI
+    file: CVTTPD2PI.yml
+  - name: CVTTPS2DQ
+    file: CVTTPS2DQ.yml
+  - name: CVTTPS2PI
+    file: CVTTPS2PI.yml
+  - name: CVTTSD2SI
+    file: CVTTSD2SI.yml
+  - name: CVTTSS2SI
+    file: CVTTSS2SI.yml
+  - name: CWD
+    file: CWD.yml
+  - name: CWDE
+    file: CWDE.yml
+  - name: DAA
+    file: DAA.yml
+  - name: DAS
+    file: DAS.yml
+  - name: DEC
+    file: DEC.yml
+  - name: DIV
+    file: DIV.yml
+  - name: DIVPD
+    file: DIVPD.yml
+  - name: DIVPS
+    file: DIVPS.yml
+  - name: DIVSD
+    file: DIVSD.yml
+  - name: DIVSS
+    file: DIVSS.yml
+  - name: DPPD
+    file: DPPD.yml
+  - name: DPPS
+    file: DPPS.yml
+  - name: EMMS
+    file: EMMS.yml
+  - name: ENTER
+    file: ENTER.yml
+  - name: EXTRACTPS
+    file: EXTRACTPS.yml
+  - name: EXTRQ
+    file: EXTRQ.yml
+  - name: F2XM1
+    file: F2XM1.yml
+  - name: FABS
+    file: FABS.yml
+  - name: FADD
+    file: FADD.yml
+  - name: FADDP
+    file: FADDP.yml
+  - name: FBLD
+    file: FBLD.yml
+  - name: FBSTP
+    file: FBSTP.yml
+  - name: FCHS
+    file: FCHS.yml
+  - name: FCLEX
+    file: FCLEX.yml
+  - name: FCMOVcc
+    file: FCMOVcc.yml
+  - name: FCOM
+    file: FCOM.yml
+  - name: FCOMI
+    file: FCOMI.yml
+  - name: FCOMIP
+    file: FCOMIP.yml
+  - name: FCOMP
+    file: FCOMP.yml
+  - name: FCOMPP
+    file: FCOMPP.yml
+  - name: FCOS
+    file: FCOS.yml
+  - name: FDECSTP
+    file: FDECSTP.yml
+  - name: FDIV
+    file: FDIV.yml
+  - name: FDIVP
+    file: FDIVP.yml
+  - name: FDIVR
+    file: FDIVR.yml
+  - name: FDIVRP
+    file: FDIVRP.yml
+  - name: FEMMS
+    file: FEMMS.yml
+  - name: FFREE
+    file: FFREE.yml
+  - name: FIADD
+    file: FIADD.yml
+  - name: FICOM
+    file: FICOM.yml
+  - name: FICOMP
+    file: FICOMP.yml
+  - name: FIDIV
+    file: FIDIV.yml
+  - name: FIDIVR
+    file: FIDIVR.yml
+  - name: FILD
+    file: FILD.yml
+  - name: FIMUL
+    file: FIMUL.yml
+  - name: FINCSTP
+    file: FINCSTP.yml
+  - name: FINIT
+    file: FINIT.yml
+  - name: FIST
+    file: FIST.yml
+  - name: FISTP
+    file: FISTP.yml
+  - name: FISTTP
+    file: FISTTP.yml
+  - name: FISUB
+    file: FISUB.yml
+  - name: FISUBR
+    file: FISUBR.yml
+  - name: FLD
+    file: FLD.yml
+  - name: FLD1
+    file: FLD1.yml
+  - name: FLDCW
+    file: FLDCW.yml
+  - name: FLDENV
+    file: FLDENV.yml
+  - name: FLDL2E
+    file: FLDL2E.yml
+  - name: FLDL2T
+    file: FLDL2T.yml
+  - name: FLDLG2
+    file: FLDLG2.yml
+  - name: FLDLN2
+    file: FLDLN2.yml
+  - name: FLDPI
+    file: FLDPI.yml
+  - name: FLDZ
+    file: FLDZ.yml
+  - name: FMUL
+    file: FMUL.yml
+  - name: FMULP
+    file: FMULP.yml
+  - name: FNCLEX
+    file: FNCLEX.yml
+  - name: FNINIT
+    file: FNINIT.yml
+  - name: FNOP
+    file: FNOP.yml
+  - name: FNSAVE
+    file: FNSAVE.yml
+  - name: FNSTCW
+    file: FNSTCW.yml
+  - name: FNSTENV
+    file: FNSTENV.yml
+  - name: FNSTSW
+    file: FNSTSW.yml
+  - name: FPATAN
+    file: FPATAN.yml
+  - name: FPREM
+    file: FPREM.yml
+  - name: FPREM1
+    file: FPREM1.yml
+  - name: FPTAN
+    file: FPTAN.yml
+  - name: FRNDINT
+    file: FRNDINT.yml
+  - name: FRSTOR
+    file: FRSTOR.yml
+  - name: FSAVE
+    file: FSAVE.yml
+  - name: FSCALE
+    file: FSCALE.yml
+  - name: FSIN
+    file: FSIN.yml
+  - name: FSINCOS
+    file: FSINCOS.yml
+  - name: FSQRT
+    file: FSQRT.yml
+  - name: FST
+    file: FST.yml
+  - name: FSTCW
+    file: FSTCW.yml
+  - name: FSTENV
+    file: FSTENV.yml
+  - name: FSTP
+    file: FSTP.yml
+  - name: FSTSW
+    file: FSTSW.yml
+  - name: FSUB
+    file: FSUB.yml
+  - name: FSUBP
+    file: FSUBP.yml
+  - name: FSUBR
+    file: FSUBR.yml
+  - name: FSUBRP
+    file: FSUBRP.yml
+  - name: FTST
+    file: FTST.yml
+  - name: FUCOM
+    file: FUCOM.yml
+  - name: FUCOMI
+    file: FUCOMI.yml
+  - name: FUCOMIP
+    file: FUCOMIP.yml
+  - name: FUCOMP
+    file: FUCOMP.yml
+  - name: FUCOMPP
+    file: FUCOMPP.yml
+  - name: FWAIT
+    file: FWAIT.yml
+  - name: FXAM
+    file: FXAM.yml
+  - name: FXCH
+    file: FXCH.yml
+  - name: FXRSTOR
+    file: FXRSTOR.yml
+  - name: FXSAVE
+    file: FXSAVE.yml
+  - name: FXTRACT
+    file: FXTRACT.yml
+  - name: FYL2X
+    file: FYL2X.yml
+  - name: FYL2XP1
+    file: FYL2XP1.yml
+  - name: GF2P8AFFINEINVQB
+    file: GF2P8AFFINEINVQB.yml
+  - name: GF2P8AFFINEQB
+    file: GF2P8AFFINEQB.yml
+  - name: GF2P8MULB
+    file: GF2P8MULB.yml
+  - name: HADDPD
+    file: HADDPD.yml
+  - name: HADDPS
+    file: HADDPS.yml
+  - name: HLT
+    file: HLT.yml
+  - name: HSUBPD
+    file: HSUBPD.yml
+  - name: HSUBPS
+    file: HSUBPS.yml
+  - name: IDIV
+    file: IDIV.yml
+  - name: IMUL
+    file: IMUL.yml
+  - name: IN
+    file: IN.yml
+  - name: INC
+    file: INC.yml
+  - name: INCSSP
+    file: INCSSP.yml
+  - name: INCSSPD
+    file: INCSSPD.yml
+  - name: INCSSPQ
+    file: INCSSPQ.yml
+  - name: INS
+    file: INS.yml
+  - name: INSB
+    file: INSB.yml
+  - name: INSD
+    file: INSD.yml
+  - name: INSERTPS
+    file: INSERTPS.yml
+  - name: INSERTQ
+    file: INSERTQ.yml
+  - name: INSW
+    file: INSW.yml
+  - name: INT
+    file: INT.yml
+  - name: INT3
+    file: INT3.yml
+  - name: INTO
+    file: INTO.yml
+  - name: INVD
+    file: INVD.yml
+  - name: INVLPG
+    file: INVLPG.yml
+  - name: INVLPGA
+    file: INVLPGA.yml
+  - name: INVLPGB
+    file: INVLPGB.yml
+  - name: INVPCID
+    file: INVPCID.yml
+  - name: IRET
+    file: IRET.yml
+  - name: IRETD
+    file: IRETD.yml
+  - name: IRETQ
+    file: IRETQ.yml
+  - name: Jcc
+    file: Jcc.yml
+  - name: JCXZ
+    file: JCXZ.yml
+  - name: JECXZ
+    file: JECXZ.yml
+  - name: JMP
+    file: JMP.yml
+  - name: JRCXZ
+    file: JRCXZ.yml
+  - name: KADDB
+    file: KADDB.yml
+  - name: KADDD
+    file: KADDD.yml
+  - name: KADDQ
+    file: KADDQ.yml
+  - name: KADDW
+    file: KADDW.yml
+  - name: KANDB
+    file: KANDB.yml
+  - name: KANDD
+    file: KANDD.yml
+  - name: KANDNB
+    file: KANDNB.yml
+  - name: KANDND
+    file: KANDND.yml
+  - name: KANDNQ
+    file: KANDNQ.yml
+  - name: KANDNW
+    file: KANDNW.yml
+  - name: KANDQ
+    file: KANDQ.yml
+  - name: KANDW
+    file: KANDW.yml
+  - name: KMOVB
+    file: KMOVB.yml
+  - name: KMOVD
+    file: KMOVD.yml
+  - name: KMOVQ
+    file: KMOVQ.yml
+  - name: KMOVW
+    file: KMOVW.yml
+  - name: KNOTB
+    file: KNOTB.yml
+  - name: KNOTD
+    file: KNOTD.yml
+  - name: KNOTQ
+    file: KNOTQ.yml
+  - name: KNOTW
+    file: KNOTW.yml
+  - name: KORB
+    file: KORB.yml
+  - name: KORD
+    file: KORD.yml
+  - name: KORQ
+    file: KORQ.yml
+  - name: KORTESTB
+    file: KORTESTB.yml
+  - name: KORTESTD
+    file: KORTESTD.yml
+  - name: KORTESTQ
+    file: KORTESTQ.yml
+  - name: KORTESTW
+    file: KORTESTW.yml
+  - name: KORW
+    file: KORW.yml
+  - name: KSHIFTLB
+    file: KSHIFTLB.yml
+  - name: KSHIFTLD
+    file: KSHIFTLD.yml
+  - name: KSHIFTLQ
+    file: KSHIFTLQ.yml
+  - name: KSHIFTLW
+    file: KSHIFTLW.yml
+  - name: KSHIFTRB
+    file: KSHIFTRB.yml
+  - name: KSHIFTRD
+    file: KSHIFTRD.yml
+  - name: KSHIFTRQ
+    file: KSHIFTRQ.yml
+  - name: KSHIFTRW
+    file: KSHIFTRW.yml
+  - name: KTESTB
+    file: KTESTB.yml
+  - name: KTESTD
+    file: KTESTD.yml
+  - name: KTESTQ
+    file: KTESTQ.yml
+  - name: KTESTW
+    file: KTESTW.yml
+  - name: KUNPCKBW
+    file: KUNPCKBW.yml
+  - name: KUNPCKDQ
+    file: KUNPCKDQ.yml
+  - name: KUNPCKWD
+    file: KUNPCKWD.yml
+  - name: KXNORB
+    file: KXNORB.yml
+  - name: KXNORD
+    file: KXNORD.yml
+  - name: KXNORQ
+    file: KXNORQ.yml
+  - name: KXNORW
+    file: KXNORW.yml
+  - name: KXORB
+    file: KXORB.yml
+  - name: KXORD
+    file: KXORD.yml
+  - name: KXORQ
+    file: KXORQ.yml
+  - name: KXORW
+    file: KXORW.yml
+  - name: LAHF
+    file: LAHF.yml
+  - name: LAR
+    file: LAR.yml
+  - name: LDDQU
+    file: LDDQU.yml
+  - name: LDMXCSR
+    file: LDMXCSR.yml
+  - name: LDS
+    file: LDS.yml
+  - name: LEA
+    file: LEA.yml
+  - name: LEAVE
+    file: LEAVE.yml
+  - name: LES
+    file: LES.yml
+  - name: LFENCE
+    file: LFENCE.yml
+  - name: LFS
+    file: LFS.yml
+  - name: LGDT
+    file: LGDT.yml
+  - name: LGS
+    file: LGS.yml
+  - name: LIDT
+    file: LIDT.yml
+  - name: LLDT
+    file: LLDT.yml
+  - name: LLWPCB
+    file: LLWPCB.yml
+  - name: LMSW
+    file: LMSW.yml
+  - name: LODS
+    file: LODS.yml
+  - name: LODSB
+    file: LODSB.yml
+  - name: LODSD
+    file: LODSD.yml
+  - name: LODSQ
+    file: LODSQ.yml
+  - name: LODSW
+    file: LODSW.yml
+  - name: LOOP
+    file: LOOP.yml
+  - name: LOOPE
+    file: LOOPE.yml
+  - name: LOOPNE
+    file: LOOPNE.yml
+  - name: LOOPNZ
+    file: LOOPNZ.yml
+  - name: LOOPZ
+    file: LOOPZ.yml
+  - name: LSL
+    file: LSL.yml
+  - name: LSS
+    file: LSS.yml
+  - name: LTR
+    file: LTR.yml
+  - name: LWPINS
+    file: LWPINS.yml
+  - name: LWPVAL
+    file: LWPVAL.yml
+  - name: LZCNT
+    file: LZCNT.yml
+  - name: MASKMOVDQU
+    file: MASKMOVDQU.yml
+  - name: MASKMOVQ
+    file: MASKMOVQ.yml
+  - name: MAXPD
+    file: MAXPD.yml
+  - name: MAXPS
+    file: MAXPS.yml
+  - name: MAXSD
+    file: MAXSD.yml
+  - name: MAXSS
+    file: MAXSS.yml
+  - name: MCOMMIT
+    file: MCOMMIT.yml
+  - name: MFENCE
+    file: MFENCE.yml
+  - name: MINPD
+    file: MINPD.yml
+  - name: MINPS
+    file: MINPS.yml
+  - name: MINSD
+    file: MINSD.yml
+  - name: MINSS
+    file: MINSS.yml
+  - name: MONITOR
+    file: MONITOR.yml
+  - name: MONITORX
+    file: MONITORX.yml
+  - name: MOV
+    file: MOV.yml
+  - name: MOVAPD
+    file: MOVAPD.yml
+  - name: MOVAPS
+    file: MOVAPS.yml
+  - name: MOVBE
+    file: MOVBE.yml
+  - name: MOVD
+    file: MOVD.yml
+  - name: MOVDDUP
+    file: MOVDDUP.yml
+  - name: MOVDIR64B
+    file: MOVDIR64B.yml
+  - name: MOVDIRI
+    file: MOVDIRI.yml
+  - name: MOVDQ2Q
+    file: MOVDQ2Q.yml
+  - name: MOVDQA
+    file: MOVDQA.yml
+  - name: MOVDQU
+    file: MOVDQU.yml
+  - name: MOVHLPS
+    file: MOVHLPS.yml
+  - name: MOVHPD
+    file: MOVHPD.yml
+  - name: MOVHPS
+    file: MOVHPS.yml
+  - name: MOVLHPS
+    file: MOVLHPS.yml
+  - name: MOVLPD
+    file: MOVLPD.yml
+  - name: MOVLPS
+    file: MOVLPS.yml
+  - name: MOVMSKPD
+    file: MOVMSKPD.yml
+  - name: MOVMSKPS
+    file: MOVMSKPS.yml
+  - name: MOVNTDQ
+    file: MOVNTDQ.yml
+  - name: MOVNTDQA
+    file: MOVNTDQA.yml
+  - name: MOVNTI
+    file: MOVNTI.yml
+  - name: MOVNTPD
+    file: MOVNTPD.yml
+  - name: MOVNTPS
+    file: MOVNTPS.yml
+  - name: MOVNTQ
+    file: MOVNTQ.yml
+  - name: MOVNTSD
+    file: MOVNTSD.yml
+  - name: MOVNTSS
+    file: MOVNTSS.yml
+  - name: MOVQ
+    file: MOVQ.yml
+  - name: MOVQ2DQ
+    file: MOVQ2DQ.yml
+  - name: MOVS
+    file: MOVS.yml
+  - name: MOVSB
+    file: MOVSB.yml
+  - name: MOVSD
+    file: MOVSD.yml
+  - name: MOVSHDUP
+    file: MOVSHDUP.yml
+  - name: MOVSLDUP
+    file: MOVSLDUP.yml
+  - name: MOVSQ
+    file: MOVSQ.yml
+  - name: MOVSS
+    file: MOVSS.yml
+  - name: MOVSW
+    file: MOVSW.yml
+  - name: MOVSX
+    file: MOVSX.yml
+  - name: MOVSXD
+    file: MOVSXD.yml
+  - name: MOVUPD
+    file: MOVUPD.yml
+  - name: MOVUPS
+    file: MOVUPS.yml
+  - name: MOVZX
+    file: MOVZX.yml
+  - name: MOV_CRn
+    file: MOV_CRn.yml
+  - name: MOV_DRn
+    file: MOV_DRn.yml
+  - name: MPSADBW
+    file: MPSADBW.yml
+  - name: MUL
+    file: MUL.yml
+  - name: MULPD
+    file: MULPD.yml
+  - name: MULPS
+    file: MULPS.yml
+  - name: MULSD
+    file: MULSD.yml
+  - name: MULSS
+    file: MULSS.yml
+  - name: MULX
+    file: MULX.yml
+  - name: MWAIT
+    file: MWAIT.yml
+  - name: MWAITX
+    file: MWAITX.yml
+  - name: NEG
+    file: NEG.yml
+  - name: NOP
+    file: NOP.yml
+  - name: NOT
+    file: NOT.yml
+  - name: OR
+    file: OR.yml
+  - name: ORPD
+    file: ORPD.yml
+  - name: ORPS
+    file: ORPS.yml
+  - name: OUT
+    file: OUT.yml
+  - name: OUTS
+    file: OUTS.yml
+  - name: OUTSB
+    file: OUTSB.yml
+  - name: OUTSD
+    file: OUTSD.yml
+  - name: OUTSW
+    file: OUTSW.yml
+  - name: PABSB
+    file: PABSB.yml
+  - name: PABSD
+    file: PABSD.yml
+  - name: PABSW
+    file: PABSW.yml
+  - name: PACKSSDW
+    file: PACKSSDW.yml
+  - name: PACKSSWB
+    file: PACKSSWB.yml
+  - name: PACKUSDW
+    file: PACKUSDW.yml
+  - name: PACKUSWB
+    file: PACKUSWB.yml
+  - name: PADDB
+    file: PADDB.yml
+  - name: PADDD
+    file: PADDD.yml
+  - name: PADDQ
+    file: PADDQ.yml
+  - name: PADDSB
+    file: PADDSB.yml
+  - name: PADDSW
+    file: PADDSW.yml
+  - name: PADDUSB
+    file: PADDUSB.yml
+  - name: PADDUSW
+    file: PADDUSW.yml
+  - name: PADDW
+    file: PADDW.yml
+  - name: PALIGNR
+    file: PALIGNR.yml
+  - name: PAND
+    file: PAND.yml
+  - name: PANDN
+    file: PANDN.yml
+  - name: PAUSE
+    file: PAUSE.yml
+  - name: PAVGB
+    file: PAVGB.yml
+  - name: PAVGUSB
+    file: PAVGUSB.yml
+  - name: PAVGW
+    file: PAVGW.yml
+  - name: PBLENDVB
+    file: PBLENDVB.yml
+  - name: PBLENDW
+    file: PBLENDW.yml
+  - name: PCLMULQDQ
+    file: PCLMULQDQ.yml
+  - name: PCMPEQB
+    file: PCMPEQB.yml
+  - name: PCMPEQD
+    file: PCMPEQD.yml
+  - name: PCMPEQQ
+    file: PCMPEQQ.yml
+  - name: PCMPEQW
+    file: PCMPEQW.yml
+  - name: PCMPESTRI
+    file: PCMPESTRI.yml
+  - name: PCMPESTRM
+    file: PCMPESTRM.yml
+  - name: PCMPGTB
+    file: PCMPGTB.yml
+  - name: PCMPGTD
+    file: PCMPGTD.yml
+  - name: PCMPGTQ
+    file: PCMPGTQ.yml
+  - name: PCMPGTW
+    file: PCMPGTW.yml
+  - name: PCMPISTRI
+    file: PCMPISTRI.yml
+  - name: PCMPISTRM
+    file: PCMPISTRM.yml
+  - name: PDEP
+    file: PDEP.yml
+  - name: PEXT
+    file: PEXT.yml
+  - name: PEXTRB
+    file: PEXTRB.yml
+  - name: PEXTRD
+    file: PEXTRD.yml
+  - name: PEXTRQ
+    file: PEXTRQ.yml
+  - name: PEXTRW
+    file: PEXTRW.yml
+  - name: PF2ID
+    file: PF2ID.yml
+  - name: PF2IW
+    file: PF2IW.yml
+  - name: PFACC
+    file: PFACC.yml
+  - name: PFADD
+    file: PFADD.yml
+  - name: PFCMPEQ
+    file: PFCMPEQ.yml
+  - name: PFCMPGE
+    file: PFCMPGE.yml
+  - name: PFCMPGT
+    file: PFCMPGT.yml
+  - name: PFMAX
+    file: PFMAX.yml
+  - name: PFMIN
+    file: PFMIN.yml
+  - name: PFMUL
+    file: PFMUL.yml
+  - name: PFNACC
+    file: PFNACC.yml
+  - name: PFPNACC
+    file: PFPNACC.yml
+  - name: PFRCP
+    file: PFRCP.yml
+  - name: PFRCPIT1
+    file: PFRCPIT1.yml
+  - name: PFRCPIT2
+    file: PFRCPIT2.yml
+  - name: PFRSQIT1
+    file: PFRSQIT1.yml
+  - name: PFRSQRT
+    file: PFRSQRT.yml
+  - name: PFSUB
+    file: PFSUB.yml
+  - name: PFSUBR
+    file: PFSUBR.yml
+  - name: PHADDD
+    file: PHADDD.yml
+  - name: PHADDSW
+    file: PHADDSW.yml
+  - name: PHADDW
+    file: PHADDW.yml
+  - name: PHMINPOSUW
+    file: PHMINPOSUW.yml
+  - name: PHSUBD
+    file: PHSUBD.yml
+  - name: PHSUBSW
+    file: PHSUBSW.yml
+  - name: PHSUBW
+    file: PHSUBW.yml
+  - name: PI2FD
+    file: PI2FD.yml
+  - name: PI2FW
+    file: PI2FW.yml
+  - name: PINSRB
+    file: PINSRB.yml
+  - name: PINSRD
+    file: PINSRD.yml
+  - name: PINSRQ
+    file: PINSRQ.yml
+  - name: PINSRW
+    file: PINSRW.yml
+  - name: PMADDUBSW
+    file: PMADDUBSW.yml
+  - name: PMADDWD
+    file: PMADDWD.yml
+  - name: PMAXSB
+    file: PMAXSB.yml
+  - name: PMAXSD
+    file: PMAXSD.yml
+  - name: PMAXSW
+    file: PMAXSW.yml
+  - name: PMAXUB
+    file: PMAXUB.yml
+  - name: PMAXUD
+    file: PMAXUD.yml
+  - name: PMAXUQ
+    file: PMAXUQ.yml
+  - name: PMAXUW
+    file: PMAXUW.yml
+  - name: PMINSB
+    file: PMINSB.yml
+  - name: PMINSD
+    file: PMINSD.yml
+  - name: PMINSW
+    file: PMINSW.yml
+  - name: PMINUB
+    file: PMINUB.yml
+  - name: PMINUD
+    file: PMINUD.yml
+  - name: PMINUQ
+    file: PMINUQ.yml
+  - name: PMINUW
+    file: PMINUW.yml
+  - name: PMOVMSKB
+    file: PMOVMSKB.yml
+  - name: PMOVSXBD
+    file: PMOVSXBD.yml
+  - name: PMOVSXBQ
+    file: PMOVSXBQ.yml
+  - name: PMOVSXBW
+    file: PMOVSXBW.yml
+  - name: PMOVSXDQ
+    file: PMOVSXDQ.yml
+  - name: PMOVSXWD
+    file: PMOVSXWD.yml
+  - name: PMOVSXWQ
+    file: PMOVSXWQ.yml
+  - name: PMOVZXBD
+    file: PMOVZXBD.yml
+  - name: PMOVZXBQ
+    file: PMOVZXBQ.yml
+  - name: PMOVZXBW
+    file: PMOVZXBW.yml
+  - name: PMOVZXDQ
+    file: PMOVZXDQ.yml
+  - name: PMOVZXWD
+    file: PMOVZXWD.yml
+  - name: PMOVZXWQ
+    file: PMOVZXWQ.yml
+  - name: PMULDQ
+    file: PMULDQ.yml
+  - name: PMULHRSW
+    file: PMULHRSW.yml
+  - name: PMULHRW
+    file: PMULHRW.yml
+  - name: PMULHUW
+    file: PMULHUW.yml
+  - name: PMULHW
+    file: PMULHW.yml
+  - name: PMULLD
+    file: PMULLD.yml
+  - name: PMULLW
+    file: PMULLW.yml
+  - name: PMULUDQ
+    file: PMULUDQ.yml
+  - name: POP
+    file: POP.yml
+  - name: POPA
+    file: POPA.yml
+  - name: POPAD
+    file: POPAD.yml
+  - name: POPCNT
+    file: POPCNT.yml
+  - name: POPF
+    file: POPF.yml
+  - name: POPFD
+    file: POPFD.yml
+  - name: POPFQ
+    file: POPFQ.yml
+  - name: POR
+    file: POR.yml
+  - name: PREFETCH
+    file: PREFETCH.yml
+  - name: PREFETCHIT0
+    file: PREFETCHIT0.yml
+  - name: PREFETCHIT1
+    file: PREFETCHIT1.yml
+  - name: PREFETCHlevel
+    file: PREFETCHlevel.yml
+  - name: PREFETCHNTA
+    file: PREFETCHNTA.yml
+  - name: PREFETCHT0
+    file: PREFETCHT0.yml
+  - name: PREFETCHT1
+    file: PREFETCHT1.yml
+  - name: PREFETCHT2
+    file: PREFETCHT2.yml
+  - name: PREFETCHW
+    file: PREFETCHW.yml
+  - name: PSADBW
+    file: PSADBW.yml
+  - name: PSHUFB
+    file: PSHUFB.yml
+  - name: PSHUFD
+    file: PSHUFD.yml
+  - name: PSHUFHW
+    file: PSHUFHW.yml
+  - name: PSHUFLW
+    file: PSHUFLW.yml
+  - name: PSHUFW
+    file: PSHUFW.yml
+  - name: PSIGNB
+    file: PSIGNB.yml
+  - name: PSIGND
+    file: PSIGND.yml
+  - name: PSIGNW
+    file: PSIGNW.yml
+  - name: PSLLD
+    file: PSLLD.yml
+  - name: PSLLDQ
+    file: PSLLDQ.yml
+  - name: PSLLQ
+    file: PSLLQ.yml
+  - name: PSLLW
+    file: PSLLW.yml
+  - name: PSMASH
+    file: PSMASH.yml
+  - name: PSRAD
+    file: PSRAD.yml
+  - name: PSRAW
+    file: PSRAW.yml
+  - name: PSRLD
+    file: PSRLD.yml
+  - name: PSRLDQ
+    file: PSRLDQ.yml
+  - name: PSRLQ
+    file: PSRLQ.yml
+  - name: PSRLW
+    file: PSRLW.yml
+  - name: PSUBB
+    file: PSUBB.yml
+  - name: PSUBD
+    file: PSUBD.yml
+  - name: PSUBQ
+    file: PSUBQ.yml
+  - name: PSUBSB
+    file: PSUBSB.yml
+  - name: PSUBSW
+    file: PSUBSW.yml
+  - name: PSUBUSB
+    file: PSUBUSB.yml
+  - name: PSUBUSW
+    file: PSUBUSW.yml
+  - name: PSUBW
+    file: PSUBW.yml
+  - name: PSWAPD
+    file: PSWAPD.yml
+  - name: PTEST
+    file: PTEST.yml
+  - name: PUNPCKHBW
+    file: PUNPCKHBW.yml
+  - name: PUNPCKHDQ
+    file: PUNPCKHDQ.yml
+  - name: PUNPCKHQDQ
+    file: PUNPCKHQDQ.yml
+  - name: PUNPCKHWD
+    file: PUNPCKHWD.yml
+  - name: PUNPCKLBW
+    file: PUNPCKLBW.yml
+  - name: PUNPCKLDQ
+    file: PUNPCKLDQ.yml
+  - name: PUNPCKLQDQ
+    file: PUNPCKLQDQ.yml
+  - name: PUNPCKLWD
+    file: PUNPCKLWD.yml
+  - name: PUSH
+    file: PUSH.yml
+  - name: PUSHA
+    file: PUSHA.yml
+  - name: PUSHAD
+    file: PUSHAD.yml
+  - name: PUSHF
+    file: PUSHF.yml
+  - name: PUSHFD
+    file: PUSHFD.yml
+  - name: PUSHFQ
+    file: PUSHFQ.yml
+  - name: PVALIDATE
+    file: PVALIDATE.yml
+  - name: PXOR
+    file: PXOR.yml
+  - name: RCL
+    file: RCL.yml
+  - name: RCPPS
+    file: RCPPS.yml
+  - name: RCPSS
+    file: RCPSS.yml
+  - name: RCR
+    file: RCR.yml
+  - name: RDFSBASE
+    file: RDFSBASE.yml
+  - name: RDGSBASE
+    file: RDGSBASE.yml
+  - name: RDMSR
+    file: RDMSR.yml
+  - name: RDPID
+    file: RDPID.yml
+  - name: RDPKRU
+    file: RDPKRU.yml
+  - name: RDPMC
+    file: RDPMC.yml
+  - name: RDPRU
+    file: RDPRU.yml
+  - name: RDRAND
+    file: RDRAND.yml
+  - name: RDSEED
+    file: RDSEED.yml
+  - name: RDSSP
+    file: RDSSP.yml
+  - name: RDSSPD
+    file: RDSSPD.yml
+  - name: RDSSPQ
+    file: RDSSPQ.yml
+  - name: RDTSC
+    file: RDTSC.yml
+  - name: RDTSCP
+    file: RDTSCP.yml
+  - name: RET
+    file: RET.yml
+  - name: RETF
+    file: RETF.yml
+  - name: RMPADJUST
+    file: RMPADJUST.yml
+  - name: RMPCHKD
+    file: RMPCHKD.yml
+  - name: RMPOPT
+    file: RMPOPT.yml
+  - name: RMPQUERY
+    file: RMPQUERY.yml
+  - name: RMPREAD
+    file: RMPREAD.yml
+  - name: RMPUPDATE
+    file: RMPUPDATE.yml
+  - name: ROL
+    file: ROL.yml
+  - name: ROR
+    file: ROR.yml
+  - name: RORX
+    file: RORX.yml
+  - name: ROUNDPD
+    file: ROUNDPD.yml
+  - name: ROUNDPS
+    file: ROUNDPS.yml
+  - name: ROUNDSD
+    file: ROUNDSD.yml
+  - name: ROUNDSS
+    file: ROUNDSS.yml
+  - name: RSM
+    file: RSM.yml
+  - name: RSQRTPS
+    file: RSQRTPS.yml
+  - name: RSQRTSS
+    file: RSQRTSS.yml
+  - name: RSTORSSP
+    file: RSTORSSP.yml
+  - name: SAHF
+    file: SAHF.yml
+  - name: SAL
+    file: SAL.yml
+  - name: SAR
+    file: SAR.yml
+  - name: SARX
+    file: SARX.yml
+  - name: SAVEPREVSSP
+    file: SAVEPREVSSP.yml
+  - name: SBB
+    file: SBB.yml
+  - name: SCAS
+    file: SCAS.yml
+  - name: SCASB
+    file: SCASB.yml
+  - name: SCASD
+    file: SCASD.yml
+  - name: SCASQ
+    file: SCASQ.yml
+  - name: SCASW
+    file: SCASW.yml
+  - name: SETcc
+    file: SETcc.yml
+  - name: SETSSBSY
+    file: SETSSBSY.yml
+  - name: SFENCE
+    file: SFENCE.yml
+  - name: SGDT
+    file: SGDT.yml
+  - name: SHA1MSG1
+    file: SHA1MSG1.yml
+  - name: SHA1MSG2
+    file: SHA1MSG2.yml
+  - name: SHA1NEXTE
+    file: SHA1NEXTE.yml
+  - name: SHA1RNDS4
+    file: SHA1RNDS4.yml
+  - name: SHA256MSG1
+    file: SHA256MSG1.yml
+  - name: SHA256MSG2
+    file: SHA256MSG2.yml
+  - name: SHA256RNDS2
+    file: SHA256RNDS2.yml
+  - name: SHL
+    file: SHL.yml
+  - name: SHLD
+    file: SHLD.yml
+  - name: SHLX
+    file: SHLX.yml
+  - name: SHR
+    file: SHR.yml
+  - name: SHRD
+    file: SHRD.yml
+  - name: SHRX
+    file: SHRX.yml
+  - name: SHUFPD
+    file: SHUFPD.yml
+  - name: SHUFPS
+    file: SHUFPS.yml
+  - name: SIDT
+    file: SIDT.yml
+  - name: SKINIT
+    file: SKINIT.yml
+  - name: SLDT
+    file: SLDT.yml
+  - name: SLWPCB
+    file: SLWPCB.yml
+  - name: SMSW
+    file: SMSW.yml
+  - name: SQRTPD
+    file: SQRTPD.yml
+  - name: SQRTPS
+    file: SQRTPS.yml
+  - name: SQRTSD
+    file: SQRTSD.yml
+  - name: SQRTSS
+    file: SQRTSS.yml
+  - name: STAC
+    file: STAC.yml
+  - name: STC
+    file: STC.yml
+  - name: STD
+    file: STD.yml
+  - name: STGI
+    file: STGI.yml
+  - name: STI
+    file: STI.yml
+  - name: STMXCSR
+    file: STMXCSR.yml
+  - name: STOS
+    file: STOS.yml
+  - name: STOSB
+    file: STOSB.yml
+  - name: STOSD
+    file: STOSD.yml
+  - name: STOSQ
+    file: STOSQ.yml
+  - name: STOSW
+    file: STOSW.yml
+  - name: STR
+    file: STR.yml
+  - name: SUB
+    file: SUB.yml
+  - name: SUBPD
+    file: SUBPD.yml
+  - name: SUBPS
+    file: SUBPS.yml
+  - name: SUBSD
+    file: SUBSD.yml
+  - name: SUBSS
+    file: SUBSS.yml
+  - name: SWAPGS
+    file: SWAPGS.yml
+  - name: SYSCALL
+    file: SYSCALL.yml
+  - name: SYSENTER
+    file: SYSENTER.yml
+  - name: SYSEXIT
+    file: SYSEXIT.yml
+  - name: SYSRET
+    file: SYSRET.yml
+  - name: T1MSKC
+    file: T1MSKC.yml
+  - name: TEST
+    file: TEST.yml
+  - name: TLBSYNC
+    file: TLBSYNC.yml
+  - name: TZCNT
+    file: TZCNT.yml
+  - name: TZMSK
+    file: TZMSK.yml
+  - name: UCOMISD
+    file: UCOMISD.yml
+  - name: UCOMISS
+    file: UCOMISS.yml
+  - name: UD0
+    file: UD0.yml
+  - name: UD1
+    file: UD1.yml
+  - name: UD2
+    file: UD2.yml
+  - name: UNPCKHPD
+    file: UNPCKHPD.yml
+  - name: UNPCKHPS
+    file: UNPCKHPS.yml
+  - name: UNPCKLPD
+    file: UNPCKLPD.yml
+  - name: UNPCKLPS
+    file: UNPCKLPS.yml
+  - name: VADDPD
+    file: VADDPD.yml
+  - name: VADDPH
+    file: VADDPH.yml
+  - name: VADDPS
+    file: VADDPS.yml
+  - name: VADDSD
+    file: VADDSD.yml
+  - name: VADDSH
+    file: VADDSH.yml
+  - name: VADDSS
+    file: VADDSS.yml
+  - name: VADDSUBPD
+    file: VADDSUBPD.yml
+  - name: VADDSUBPS
+    file: VADDSUBPS.yml
+  - name: VAESDEC
+    file: VAESDEC.yml
+  - name: VAESDECLAST
+    file: VAESDECLAST.yml
+  - name: VAESENC
+    file: VAESENC.yml
+  - name: VAESENCLAST
+    file: VAESENCLAST.yml
+  - name: VAESIMC
+    file: VAESIMC.yml
+  - name: VAESKEYGENASSIST
+    file: VAESKEYGENASSIST.yml
+  - name: VALIGND
+    file: VALIGND.yml
+  - name: VALIGNQ
+    file: VALIGNQ.yml
+  - name: VANDNPD
+    file: VANDNPD.yml
+  - name: VANDNPS
+    file: VANDNPS.yml
+  - name: VANDPD
+    file: VANDPD.yml
+  - name: VANDPS
+    file: VANDPS.yml
+  - name: VBCSTNEBF162PS
+    file: VBCSTNEBF162PS.yml
+  - name: VBCSTNESH2PS
+    file: VBCSTNESH2PS.yml
+  - name: VBITREV
+    file: VBITREV.yml
+  - name: VBLENDMPD
+    file: VBLENDMPD.yml
+  - name: VBLENDMPS
+    file: VBLENDMPS.yml
+  - name: VBLENDPD
+    file: VBLENDPD.yml
+  - name: VBLENDPS
+    file: VBLENDPS.yml
+  - name: VBLENDVPD
+    file: VBLENDVPD.yml
+  - name: VBLENDVPS
+    file: VBLENDVPS.yml
+  - name: VBMACOR16X16X16
+    file: VBMACOR16X16X16.yml
+  - name: VBMACXOR16X16X16
+    file: VBMACXOR16X16X16.yml
+  - name: VBROADCASTF128
+    file: VBROADCASTF128.yml
+  - name: VBROADCASTF32X2
+    file: VBROADCASTF32X2.yml
+  - name: VBROADCASTF32X4
+    file: VBROADCASTF32X4.yml
+  - name: VBROADCASTF32X8
+    file: VBROADCASTF32X8.yml
+  - name: VBROADCASTF64X2
+    file: VBROADCASTF64X2.yml
+  - name: VBROADCASTF64X4
+    file: VBROADCASTF64X4.yml
+  - name: VBROADCASTI128
+    file: VBROADCASTI128.yml
+  - name: VBROADCASTI32X2
+    file: VBROADCASTI32X2.yml
+  - name: VBROADCASTI32X4
+    file: VBROADCASTI32X4.yml
+  - name: VBROADCASTI32X8
+    file: VBROADCASTI32X8.yml
+  - name: VBROADCASTI64X2
+    file: VBROADCASTI64X2.yml
+  - name: VBROADCASTI64X4
+    file: VBROADCASTI64X4.yml
+  - name: VBROADCASTSD
+    file: VBROADCASTSD.yml
+  - name: VBROADCASTSS
+    file: VBROADCASTSS.yml
+  - name: VCMPPD
+    file: VCMPPD.yml
+  - name: VCMPPH
+    file: VCMPPH.yml
+  - name: VCMPPS
+    file: VCMPPS.yml
+  - name: VCMPSD
+    file: VCMPSD.yml
+  - name: VCMPSH
+    file: VCMPSH.yml
+  - name: VCMPSS
+    file: VCMPSS.yml
+  - name: VCOMISD
+    file: VCOMISD.yml
+  - name: VCOMISH
+    file: VCOMISH.yml
+  - name: VCOMISS
+    file: VCOMISS.yml
+  - name: VCOMPRESSPD
+    file: VCOMPRESSPD.yml
+  - name: VCOMPRESSPS
+    file: VCOMPRESSPS.yml
+  - name: VCVTDQ2PD
+    file: VCVTDQ2PD.yml
+  - name: VCVTDQ2PH
+    file: VCVTDQ2PH.yml
+  - name: VCVTDQ2PS
+    file: VCVTDQ2PS.yml
+  - name: VCVTNE2PS2BF16
+    file: VCVTNE2PS2BF16.yml
+  - name: VCVTNEBF162PS
+    file: VCVTNEBF162PS.yml
+  - name: VCVTNEEBF162PS
+    file: VCVTNEEBF162PS.yml
+  - name: VCVTNEEPH2PS
+    file: VCVTNEEPH2PS.yml
+  - name: VCVTNEOBF162PS
+    file: VCVTNEOBF162PS.yml
+  - name: VCVTNEOPH2PS
+    file: VCVTNEOPH2PS.yml
+  - name: VCVTNEPS2BF16
+    file: VCVTNEPS2BF16.yml
+  - name: VCVTPD2DQ
+    file: VCVTPD2DQ.yml
+  - name: VCVTPD2PH
+    file: VCVTPD2PH.yml
+  - name: VCVTPD2PS
+    file: VCVTPD2PS.yml
+  - name: VCVTPD2QQ
+    file: VCVTPD2QQ.yml
+  - name: VCVTPD2UDQ
+    file: VCVTPD2UDQ.yml
+  - name: VCVTPD2UQQ
+    file: VCVTPD2UQQ.yml
+  - name: VCVTPH2DQ
+    file: VCVTPH2DQ.yml
+  - name: VCVTPH2PD
+    file: VCVTPH2PD.yml
+  - name: VCVTPH2PS
+    file: VCVTPH2PS.yml
+  - name: VCVTPH2PSX
+    file: VCVTPH2PSX.yml
+  - name: VCVTPH2QQ
+    file: VCVTPH2QQ.yml
+  - name: VCVTPH2UDQ
+    file: VCVTPH2UDQ.yml
+  - name: VCVTPH2UQQ
+    file: VCVTPH2UQQ.yml
+  - name: VCVTPH2UW
+    file: VCVTPH2UW.yml
+  - name: VCVTPH2W
+    file: VCVTPH2W.yml
+  - name: VCVTPS2DQ
+    file: VCVTPS2DQ.yml
+  - name: VCVTPS2PD
+    file: VCVTPS2PD.yml
+  - name: VCVTPS2PH
+    file: VCVTPS2PH.yml
+  - name: VCVTPS2PHX
+    file: VCVTPS2PHX.yml
+  - name: VCVTPS2QQ
+    file: VCVTPS2QQ.yml
+  - name: VCVTPS2UDQ
+    file: VCVTPS2UDQ.yml
+  - name: VCVTPS2UQQ
+    file: VCVTPS2UQQ.yml
+  - name: VCVTQQ2PD
+    file: VCVTQQ2PD.yml
+  - name: VCVTQQ2PH
+    file: VCVTQQ2PH.yml
+  - name: VCVTQQ2PS
+    file: VCVTQQ2PS.yml
+  - name: VCVTSD2SH
+    file: VCVTSD2SH.yml
+  - name: VCVTSD2SI
+    file: VCVTSD2SI.yml
+  - name: VCVTSD2SS
+    file: VCVTSD2SS.yml
+  - name: VCVTSD2USI
+    file: VCVTSD2USI.yml
+  - name: VCVTSH2SD
+    file: VCVTSH2SD.yml
+  - name: VCVTSH2SI
+    file: VCVTSH2SI.yml
+  - name: VCVTSH2SS
+    file: VCVTSH2SS.yml
+  - name: VCVTSH2USI
+    file: VCVTSH2USI.yml
+  - name: VCVTSI2SD
+    file: VCVTSI2SD.yml
+  - name: VCVTSI2SH
+    file: VCVTSI2SH.yml
+  - name: VCVTSI2SS
+    file: VCVTSI2SS.yml
+  - name: VCVTSS2SD
+    file: VCVTSS2SD.yml
+  - name: VCVTSS2SH
+    file: VCVTSS2SH.yml
+  - name: VCVTSS2SI
+    file: VCVTSS2SI.yml
+  - name: VCVTSS2USI
+    file: VCVTSS2USI.yml
+  - name: VCVTTPD2DQ
+    file: VCVTTPD2DQ.yml
+  - name: VCVTTPD2QQ
+    file: VCVTTPD2QQ.yml
+  - name: VCVTTPD2UDQ
+    file: VCVTTPD2UDQ.yml
+  - name: VCVTTPD2UQQ
+    file: VCVTTPD2UQQ.yml
+  - name: VCVTTPH2DQ
+    file: VCVTTPH2DQ.yml
+  - name: VCVTTPH2QQ
+    file: VCVTTPH2QQ.yml
+  - name: VCVTTPH2UDQ
+    file: VCVTTPH2UDQ.yml
+  - name: VCVTTPH2UQQ
+    file: VCVTTPH2UQQ.yml
+  - name: VCVTTPH2UW
+    file: VCVTTPH2UW.yml
+  - name: VCVTTPH2W
+    file: VCVTTPH2W.yml
+  - name: VCVTTPS2DQ
+    file: VCVTTPS2DQ.yml
+  - name: VCVTTPS2QQ
+    file: VCVTTPS2QQ.yml
+  - name: VCVTTPS2UDQ
+    file: VCVTTPS2UDQ.yml
+  - name: VCVTTPS2UQQ
+    file: VCVTTPS2UQQ.yml
+  - name: VCVTTSD2SI
+    file: VCVTTSD2SI.yml
+  - name: VCVTTSD2USI
+    file: VCVTTSD2USI.yml
+  - name: VCVTTSH2SI
+    file: VCVTTSH2SI.yml
+  - name: VCVTTSH2USI
+    file: VCVTTSH2USI.yml
+  - name: VCVTTSS2SI
+    file: VCVTTSS2SI.yml
+  - name: VCVTTSS2USI
+    file: VCVTTSS2USI.yml
+  - name: VCVTUDQ2PD
+    file: VCVTUDQ2PD.yml
+  - name: VCVTUDQ2PH
+    file: VCVTUDQ2PH.yml
+  - name: VCVTUDQ2PS
+    file: VCVTUDQ2PS.yml
+  - name: VCVTUQQ2PD
+    file: VCVTUQQ2PD.yml
+  - name: VCVTUQQ2PH
+    file: VCVTUQQ2PH.yml
+  - name: VCVTUQQ2PS
+    file: VCVTUQQ2PS.yml
+  - name: VCVTUSI2SD
+    file: VCVTUSI2SD.yml
+  - name: VCVTUSI2SH
+    file: VCVTUSI2SH.yml
+  - name: VCVTUSI2SS
+    file: VCVTUSI2SS.yml
+  - name: VCVTUW2PH
+    file: VCVTUW2PH.yml
+  - name: VCVTW2PH
+    file: VCVTW2PH.yml
+  - name: VDBPSADBW
+    file: VDBPSADBW.yml
+  - name: VDIVPD
+    file: VDIVPD.yml
+  - name: VDIVPH
+    file: VDIVPH.yml
+  - name: VDIVPS
+    file: VDIVPS.yml
+  - name: VDIVSD
+    file: VDIVSD.yml
+  - name: VDIVSH
+    file: VDIVSH.yml
+  - name: VDIVSS
+    file: VDIVSS.yml
+  - name: VDPBF16PS
+    file: VDPBF16PS.yml
+  - name: VDPPD
+    file: VDPPD.yml
+  - name: VDPPS
+    file: VDPPS.yml
+  - name: VERR
+    file: VERR.yml
+  - name: VERW
+    file: VERW.yml
+  - name: VEXPANDPD
+    file: VEXPANDPD.yml
+  - name: VEXPANDPS
+    file: VEXPANDPS.yml
+  - name: VEXTRACTF128
+    file: VEXTRACTF128.yml
+  - name: VEXTRACTF32X4
+    file: VEXTRACTF32X4.yml
+  - name: VEXTRACTF32X8
+    file: VEXTRACTF32X8.yml
+  - name: VEXTRACTF64X2
+    file: VEXTRACTF64X2.yml
+  - name: VEXTRACTF64X4
+    file: VEXTRACTF64X4.yml
+  - name: VEXTRACTI128
+    file: VEXTRACTI128.yml
+  - name: VEXTRACTI32X4
+    file: VEXTRACTI32X4.yml
+  - name: VEXTRACTI32X8
+    file: VEXTRACTI32X8.yml
+  - name: VEXTRACTI64X2
+    file: VEXTRACTI64X2.yml
+  - name: VEXTRACTI64X4
+    file: VEXTRACTI64X4.yml
+  - name: VEXTRACTPS
+    file: VEXTRACTPS.yml
+  - name: VFCMADDCPH
+    file: VFCMADDCPH.yml
+  - name: VFCMADDCSH
+    file: VFCMADDCSH.yml
+  - name: VFCMULCPH
+    file: VFCMULCPH.yml
+  - name: VFCMULCSH
+    file: VFCMULCSH.yml
+  - name: VFIXUPIMMPD
+    file: VFIXUPIMMPD.yml
+  - name: VFIXUPIMMPS
+    file: VFIXUPIMMPS.yml
+  - name: VFIXUPIMMSD
+    file: VFIXUPIMMSD.yml
+  - name: VFIXUPIMMSS
+    file: VFIXUPIMMSS.yml
+  - name: VFMADD132PD
+    file: VFMADD132PD.yml
+  - name: VFMADD132PH
+    file: VFMADD132PH.yml
+  - name: VFMADD132PS
+    file: VFMADD132PS.yml
+  - name: VFMADD132SD
+    file: VFMADD132SD.yml
+  - name: VFMADD132SH
+    file: VFMADD132SH.yml
+  - name: VFMADD132SS
+    file: VFMADD132SS.yml
+  - name: VFMADD213PD
+    file: VFMADD213PD.yml
+  - name: VFMADD213PH
+    file: VFMADD213PH.yml
+  - name: VFMADD213PS
+    file: VFMADD213PS.yml
+  - name: VFMADD213SD
+    file: VFMADD213SD.yml
+  - name: VFMADD213SH
+    file: VFMADD213SH.yml
+  - name: VFMADD213SS
+    file: VFMADD213SS.yml
+  - name: VFMADD231PD
+    file: VFMADD231PD.yml
+  - name: VFMADD231PH
+    file: VFMADD231PH.yml
+  - name: VFMADD231PS
+    file: VFMADD231PS.yml
+  - name: VFMADD231SD
+    file: VFMADD231SD.yml
+  - name: VFMADD231SH
+    file: VFMADD231SH.yml
+  - name: VFMADD231SS
+    file: VFMADD231SS.yml
+  - name: VFMADDCPH
+    file: VFMADDCPH.yml
+  - name: VFMADDCSH
+    file: VFMADDCSH.yml
+  - name: VFMADDPD
+    file: VFMADDPD.yml
+  - name: VFMADDPS
+    file: VFMADDPS.yml
+  - name: VFMADDSD
+    file: VFMADDSD.yml
+  - name: VFMADDSS
+    file: VFMADDSS.yml
+  - name: VFMADDSUB132PD
+    file: VFMADDSUB132PD.yml
+  - name: VFMADDSUB132PH
+    file: VFMADDSUB132PH.yml
+  - name: VFMADDSUB132PS
+    file: VFMADDSUB132PS.yml
+  - name: VFMADDSUB213PD
+    file: VFMADDSUB213PD.yml
+  - name: VFMADDSUB213PH
+    file: VFMADDSUB213PH.yml
+  - name: VFMADDSUB213PS
+    file: VFMADDSUB213PS.yml
+  - name: VFMADDSUB231PD
+    file: VFMADDSUB231PD.yml
+  - name: VFMADDSUB231PH
+    file: VFMADDSUB231PH.yml
+  - name: VFMADDSUB231PS
+    file: VFMADDSUB231PS.yml
+  - name: VFMADDSUBPD
+    file: VFMADDSUBPD.yml
+  - name: VFMADDSUBPS
+    file: VFMADDSUBPS.yml
+  - name: VFMSUB132PD
+    file: VFMSUB132PD.yml
+  - name: VFMSUB132PH
+    file: VFMSUB132PH.yml
+  - name: VFMSUB132PS
+    file: VFMSUB132PS.yml
+  - name: VFMSUB132SD
+    file: VFMSUB132SD.yml
+  - name: VFMSUB132SH
+    file: VFMSUB132SH.yml
+  - name: VFMSUB132SS
+    file: VFMSUB132SS.yml
+  - name: VFMSUB213PD
+    file: VFMSUB213PD.yml
+  - name: VFMSUB213PH
+    file: VFMSUB213PH.yml
+  - name: VFMSUB213PS
+    file: VFMSUB213PS.yml
+  - name: VFMSUB213SD
+    file: VFMSUB213SD.yml
+  - name: VFMSUB213SH
+    file: VFMSUB213SH.yml
+  - name: VFMSUB213SS
+    file: VFMSUB213SS.yml
+  - name: VFMSUB231PD
+    file: VFMSUB231PD.yml
+  - name: VFMSUB231PH
+    file: VFMSUB231PH.yml
+  - name: VFMSUB231PS
+    file: VFMSUB231PS.yml
+  - name: VFMSUB231SD
+    file: VFMSUB231SD.yml
+  - name: VFMSUB231SH
+    file: VFMSUB231SH.yml
+  - name: VFMSUB231SS
+    file: VFMSUB231SS.yml
+  - name: VFMSUBADD132PD
+    file: VFMSUBADD132PD.yml
+  - name: VFMSUBADD132PH
+    file: VFMSUBADD132PH.yml
+  - name: VFMSUBADD132PS
+    file: VFMSUBADD132PS.yml
+  - name: VFMSUBADD213PD
+    file: VFMSUBADD213PD.yml
+  - name: VFMSUBADD213PH
+    file: VFMSUBADD213PH.yml
+  - name: VFMSUBADD213PS
+    file: VFMSUBADD213PS.yml
+  - name: VFMSUBADD231PD
+    file: VFMSUBADD231PD.yml
+  - name: VFMSUBADD231PH
+    file: VFMSUBADD231PH.yml
+  - name: VFMSUBADD231PS
+    file: VFMSUBADD231PS.yml
+  - name: VFMSUBADDPD
+    file: VFMSUBADDPD.yml
+  - name: VFMSUBADDPS
+    file: VFMSUBADDPS.yml
+  - name: VFMSUBPD
+    file: VFMSUBPD.yml
+  - name: VFMSUBPS
+    file: VFMSUBPS.yml
+  - name: VFMSUBSD
+    file: VFMSUBSD.yml
+  - name: VFMSUBSS
+    file: VFMSUBSS.yml
+  - name: VFMULCPH
+    file: VFMULCPH.yml
+  - name: VFMULCSH
+    file: VFMULCSH.yml
+  - name: VFNMADD132PD
+    file: VFNMADD132PD.yml
+  - name: VFNMADD132PH
+    file: VFNMADD132PH.yml
+  - name: VFNMADD132PS
+    file: VFNMADD132PS.yml
+  - name: VFNMADD132SD
+    file: VFNMADD132SD.yml
+  - name: VFNMADD132SH
+    file: VFNMADD132SH.yml
+  - name: VFNMADD132SS
+    file: VFNMADD132SS.yml
+  - name: VFNMADD213PD
+    file: VFNMADD213PD.yml
+  - name: VFNMADD213PH
+    file: VFNMADD213PH.yml
+  - name: VFNMADD213PS
+    file: VFNMADD213PS.yml
+  - name: VFNMADD213SD
+    file: VFNMADD213SD.yml
+  - name: VFNMADD213SH
+    file: VFNMADD213SH.yml
+  - name: VFNMADD213SS
+    file: VFNMADD213SS.yml
+  - name: VFNMADD231PD
+    file: VFNMADD231PD.yml
+  - name: VFNMADD231PH
+    file: VFNMADD231PH.yml
+  - name: VFNMADD231PS
+    file: VFNMADD231PS.yml
+  - name: VFNMADD231SD
+    file: VFNMADD231SD.yml
+  - name: VFNMADD231SH
+    file: VFNMADD231SH.yml
+  - name: VFNMADD231SS
+    file: VFNMADD231SS.yml
+  - name: VFNMADDPD
+    file: VFNMADDPD.yml
+  - name: VFNMADDPS
+    file: VFNMADDPS.yml
+  - name: VFNMADDSD
+    file: VFNMADDSD.yml
+  - name: VFNMADDSS
+    file: VFNMADDSS.yml
+  - name: VFNMSUB132PD
+    file: VFNMSUB132PD.yml
+  - name: VFNMSUB132PH
+    file: VFNMSUB132PH.yml
+  - name: VFNMSUB132PS
+    file: VFNMSUB132PS.yml
+  - name: VFNMSUB132SD
+    file: VFNMSUB132SD.yml
+  - name: VFNMSUB132SH
+    file: VFNMSUB132SH.yml
+  - name: VFNMSUB132SS
+    file: VFNMSUB132SS.yml
+  - name: VFNMSUB213PD
+    file: VFNMSUB213PD.yml
+  - name: VFNMSUB213PH
+    file: VFNMSUB213PH.yml
+  - name: VFNMSUB213PS
+    file: VFNMSUB213PS.yml
+  - name: VFNMSUB213SD
+    file: VFNMSUB213SD.yml
+  - name: VFNMSUB213SH
+    file: VFNMSUB213SH.yml
+  - name: VFNMSUB213SS
+    file: VFNMSUB213SS.yml
+  - name: VFNMSUB231PD
+    file: VFNMSUB231PD.yml
+  - name: VFNMSUB231PH
+    file: VFNMSUB231PH.yml
+  - name: VFNMSUB231PS
+    file: VFNMSUB231PS.yml
+  - name: VFNMSUB231SD
+    file: VFNMSUB231SD.yml
+  - name: VFNMSUB231SH
+    file: VFNMSUB231SH.yml
+  - name: VFNMSUB231SS
+    file: VFNMSUB231SS.yml
+  - name: VFNMSUBPD
+    file: VFNMSUBPD.yml
+  - name: VFNMSUBPS
+    file: VFNMSUBPS.yml
+  - name: VFNMSUBSD
+    file: VFNMSUBSD.yml
+  - name: VFNMSUBSS
+    file: VFNMSUBSS.yml
+  - name: VFPCLASSPD
+    file: VFPCLASSPD.yml
+  - name: VFPCLASSPH
+    file: VFPCLASSPH.yml
+  - name: VFPCLASSPS
+    file: VFPCLASSPS.yml
+  - name: VFPCLASSSD
+    file: VFPCLASSSD.yml
+  - name: VFPCLASSSH
+    file: VFPCLASSSH.yml
+  - name: VFPCLASSSS
+    file: VFPCLASSSS.yml
+  - name: VFRCZPD
+    file: VFRCZPD.yml
+  - name: VFRCZPS
+    file: VFRCZPS.yml
+  - name: VFRCZSD
+    file: VFRCZSD.yml
+  - name: VFRCZSS
+    file: VFRCZSS.yml
+  - name: VGATHERDPD
+    file: VGATHERDPD.yml
+  - name: VGATHERDPS
+    file: VGATHERDPS.yml
+  - name: VGATHERQPD
+    file: VGATHERQPD.yml
+  - name: VGATHERQPS
+    file: VGATHERQPS.yml
+  - name: VGETEXPPD
+    file: VGETEXPPD.yml
+  - name: VGETEXPPH
+    file: VGETEXPPH.yml
+  - name: VGETEXPPS
+    file: VGETEXPPS.yml
+  - name: VGETEXPSD
+    file: VGETEXPSD.yml
+  - name: VGETEXPSH
+    file: VGETEXPSH.yml
+  - name: VGETEXPSS
+    file: VGETEXPSS.yml
+  - name: VGETMANTPD
+    file: VGETMANTPD.yml
+  - name: VGETMANTPH
+    file: VGETMANTPH.yml
+  - name: VGETMANTPS
+    file: VGETMANTPS.yml
+  - name: VGETMANTSD
+    file: VGETMANTSD.yml
+  - name: VGETMANTSH
+    file: VGETMANTSH.yml
+  - name: VGETMANTSS
+    file: VGETMANTSS.yml
+  - name: VGF2P8AFFINEINVQB
+    file: VGF2P8AFFINEINVQB.yml
+  - name: VGF2P8AFFINEQB
+    file: VGF2P8AFFINEQB.yml
+  - name: VGF2P8MULB
+    file: VGF2P8MULB.yml
+  - name: VHADDPD
+    file: VHADDPD.yml
+  - name: VHADDPS
+    file: VHADDPS.yml
+  - name: VHSUBPD
+    file: VHSUBPD.yml
+  - name: VHSUBPS
+    file: VHSUBPS.yml
+  - name: VINSERTF128
+    file: VINSERTF128.yml
+  - name: VINSERTF32X4
+    file: VINSERTF32X4.yml
+  - name: VINSERTF32X8
+    file: VINSERTF32X8.yml
+  - name: VINSERTF64X2
+    file: VINSERTF64X2.yml
+  - name: VINSERTF64X4
+    file: VINSERTF64X4.yml
+  - name: VINSERTI128
+    file: VINSERTI128.yml
+  - name: VINSERTI32X4
+    file: VINSERTI32X4.yml
+  - name: VINSERTI32X8
+    file: VINSERTI32X8.yml
+  - name: VINSERTI64X2
+    file: VINSERTI64X2.yml
+  - name: VINSERTI64X4
+    file: VINSERTI64X4.yml
+  - name: VINSERTPS
+    file: VINSERTPS.yml
+  - name: VLDDQU
+    file: VLDDQU.yml
+  - name: VLDMXCSR
+    file: VLDMXCSR.yml
+  - name: VMASKMOVDQU
+    file: VMASKMOVDQU.yml
+  - name: VMASKMOVPD
+    file: VMASKMOVPD.yml
+  - name: VMASKMOVPS
+    file: VMASKMOVPS.yml
+  - name: VMAXPD
+    file: VMAXPD.yml
+  - name: VMAXPH
+    file: VMAXPH.yml
+  - name: VMAXPS
+    file: VMAXPS.yml
+  - name: VMAXSD
+    file: VMAXSD.yml
+  - name: VMAXSH
+    file: VMAXSH.yml
+  - name: VMAXSS
+    file: VMAXSS.yml
+  - name: VMGEXIT
+    file: VMGEXIT.yml
+  - name: VMINPD
+    file: VMINPD.yml
+  - name: VMINPH
+    file: VMINPH.yml
+  - name: VMINPS
+    file: VMINPS.yml
+  - name: VMINSD
+    file: VMINSD.yml
+  - name: VMINSH
+    file: VMINSH.yml
+  - name: VMINSS
+    file: VMINSS.yml
+  - name: VMLOAD
+    file: VMLOAD.yml
+  - name: VMMCALL
+    file: VMMCALL.yml
+  - name: VMOVAPD
+    file: VMOVAPD.yml
+  - name: VMOVAPS
+    file: VMOVAPS.yml
+  - name: VMOVD
+    file: VMOVD.yml
+  - name: VMOVDDUP
+    file: VMOVDDUP.yml
+  - name: VMOVDQA
+    file: VMOVDQA.yml
+  - name: VMOVDQA32
+    file: VMOVDQA32.yml
+  - name: VMOVDQA64
+    file: VMOVDQA64.yml
+  - name: VMOVDQU
+    file: VMOVDQU.yml
+  - name: VMOVDQU16
+    file: VMOVDQU16.yml
+  - name: VMOVDQU32
+    file: VMOVDQU32.yml
+  - name: VMOVDQU64
+    file: VMOVDQU64.yml
+  - name: VMOVDQU8
+    file: VMOVDQU8.yml
+  - name: VMOVHLPS
+    file: VMOVHLPS.yml
+  - name: VMOVHPD
+    file: VMOVHPD.yml
+  - name: VMOVHPS
+    file: VMOVHPS.yml
+  - name: VMOVLHPS
+    file: VMOVLHPS.yml
+  - name: VMOVLPD
+    file: VMOVLPD.yml
+  - name: VMOVLPS
+    file: VMOVLPS.yml
+  - name: VMOVMSKPD
+    file: VMOVMSKPD.yml
+  - name: VMOVMSKPS
+    file: VMOVMSKPS.yml
+  - name: VMOVNTDQ
+    file: VMOVNTDQ.yml
+  - name: VMOVNTDQA
+    file: VMOVNTDQA.yml
+  - name: VMOVNTPD
+    file: VMOVNTPD.yml
+  - name: VMOVNTPS
+    file: VMOVNTPS.yml
+  - name: VMOVQ
+    file: VMOVQ.yml
+  - name: VMOVSD
+    file: VMOVSD.yml
+  - name: VMOVSH
+    file: VMOVSH.yml
+  - name: VMOVSHDUP
+    file: VMOVSHDUP.yml
+  - name: VMOVSLDUP
+    file: VMOVSLDUP.yml
+  - name: VMOVSS
+    file: VMOVSS.yml
+  - name: VMOVUPD
+    file: VMOVUPD.yml
+  - name: VMOVUPS
+    file: VMOVUPS.yml
+  - name: VMOVW
+    file: VMOVW.yml
+  - name: VMPSADBW
+    file: VMPSADBW.yml
+  - name: VMRUN
+    file: VMRUN.yml
+  - name: VMSAVE
+    file: VMSAVE.yml
+  - name: VMULPD
+    file: VMULPD.yml
+  - name: VMULPH
+    file: VMULPH.yml
+  - name: VMULPS
+    file: VMULPS.yml
+  - name: VMULSD
+    file: VMULSD.yml
+  - name: VMULSH
+    file: VMULSH.yml
+  - name: VMULSS
+    file: VMULSS.yml
+  - name: VORPD
+    file: VORPD.yml
+  - name: VORPS
+    file: VORPS.yml
+  - name: VP2INTERSECTD
+    file: VP2INTERSECTD.yml
+  - name: VP2INTERSECTQ
+    file: VP2INTERSECTQ.yml
+  - name: VPABSB
+    file: VPABSB.yml
+  - name: VPABSD
+    file: VPABSD.yml
+  - name: VPABSQ
+    file: VPABSQ.yml
+  - name: VPABSW
+    file: VPABSW.yml
+  - name: VPACKSSDW
+    file: VPACKSSDW.yml
+  - name: VPACKSSWB
+    file: VPACKSSWB.yml
+  - name: VPACKUSDW
+    file: VPACKUSDW.yml
+  - name: VPACKUSWB
+    file: VPACKUSWB.yml
+  - name: VPADDB
+    file: VPADDB.yml
+  - name: VPADDD
+    file: VPADDD.yml
+  - name: VPADDQ
+    file: VPADDQ.yml
+  - name: VPADDSB
+    file: VPADDSB.yml
+  - name: VPADDSW
+    file: VPADDSW.yml
+  - name: VPADDUSB
+    file: VPADDUSB.yml
+  - name: VPADDUSW
+    file: VPADDUSW.yml
+  - name: VPADDW
+    file: VPADDW.yml
+  - name: VPALIGNR
+    file: VPALIGNR.yml
+  - name: VPAND
+    file: VPAND.yml
+  - name: VPANDD
+    file: VPANDD.yml
+  - name: VPANDN
+    file: VPANDN.yml
+  - name: VPANDND
+    file: VPANDND.yml
+  - name: VPANDNQ
+    file: VPANDNQ.yml
+  - name: VPANDQ
+    file: VPANDQ.yml
+  - name: VPAVGB
+    file: VPAVGB.yml
+  - name: VPAVGW
+    file: VPAVGW.yml
+  - name: VPBLENDD
+    file: VPBLENDD.yml
+  - name: VPBLENDMB
+    file: VPBLENDMB.yml
+  - name: VPBLENDMD
+    file: VPBLENDMD.yml
+  - name: VPBLENDMQ
+    file: VPBLENDMQ.yml
+  - name: VPBLENDMW
+    file: VPBLENDMW.yml
+  - name: VPBLENDVB
+    file: VPBLENDVB.yml
+  - name: VPBLENDW
+    file: VPBLENDW.yml
+  - name: VPBROADCASTB
+    file: VPBROADCASTB.yml
+  - name: VPBROADCASTD
+    file: VPBROADCASTD.yml
+  - name: VPBROADCASTMB2Q
+    file: VPBROADCASTMB2Q.yml
+  - name: VPBROADCASTMW2D
+    file: VPBROADCASTMW2D.yml
+  - name: VPBROADCASTQ
+    file: VPBROADCASTQ.yml
+  - name: VPBROADCASTW
+    file: VPBROADCASTW.yml
+  - name: VPCLMULQDQ
+    file: VPCLMULQDQ.yml
+  - name: VPCMOV
+    file: VPCMOV.yml
+  - name: VPCMPB
+    file: VPCMPB.yml
+  - name: VPCMPD
+    file: VPCMPD.yml
+  - name: VPCMPEQB
+    file: VPCMPEQB.yml
+  - name: VPCMPEQD
+    file: VPCMPEQD.yml
+  - name: VPCMPEQQ
+    file: VPCMPEQQ.yml
+  - name: VPCMPEQW
+    file: VPCMPEQW.yml
+  - name: VPCMPESTRI
+    file: VPCMPESTRI.yml
+  - name: VPCMPESTRM
+    file: VPCMPESTRM.yml
+  - name: VPCMPGTB
+    file: VPCMPGTB.yml
+  - name: VPCMPGTD
+    file: VPCMPGTD.yml
+  - name: VPCMPGTQ
+    file: VPCMPGTQ.yml
+  - name: VPCMPGTW
+    file: VPCMPGTW.yml
+  - name: VPCMPISTRI
+    file: VPCMPISTRI.yml
+  - name: VPCMPISTRM
+    file: VPCMPISTRM.yml
+  - name: VPCMPQ
+    file: VPCMPQ.yml
+  - name: VPCMPUB
+    file: VPCMPUB.yml
+  - name: VPCMPUD
+    file: VPCMPUD.yml
+  - name: VPCMPUQ
+    file: VPCMPUQ.yml
+  - name: VPCMPUW
+    file: VPCMPUW.yml
+  - name: VPCMPW
+    file: VPCMPW.yml
+  - name: VPCOMB
+    file: VPCOMB.yml
+  - name: VPCOMD
+    file: VPCOMD.yml
+  - name: VPCOMPRESSB
+    file: VPCOMPRESSB.yml
+  - name: VPCOMPRESSD
+    file: VPCOMPRESSD.yml
+  - name: VPCOMPRESSQ
+    file: VPCOMPRESSQ.yml
+  - name: VPCOMPRESSW
+    file: VPCOMPRESSW.yml
+  - name: VPCOMQ
+    file: VPCOMQ.yml
+  - name: VPCOMUB
+    file: VPCOMUB.yml
+  - name: VPCOMUD
+    file: VPCOMUD.yml
+  - name: VPCOMUQ
+    file: VPCOMUQ.yml
+  - name: VPCOMUW
+    file: VPCOMUW.yml
+  - name: VPCOMW
+    file: VPCOMW.yml
+  - name: VPCONFLICTD
+    file: VPCONFLICTD.yml
+  - name: VPCONFLICTQ
+    file: VPCONFLICTQ.yml
+  - name: VPDPBSSD
+    file: VPDPBSSD.yml
+  - name: VPDPBSSDS
+    file: VPDPBSSDS.yml
+  - name: VPDPBSUD
+    file: VPDPBSUD.yml
+  - name: VPDPBSUDS
+    file: VPDPBSUDS.yml
+  - name: VPDPBUSD
+    file: VPDPBUSD.yml
+  - name: VPDPBUSDS
+    file: VPDPBUSDS.yml
+  - name: VPDPBUUD
+    file: VPDPBUUD.yml
+  - name: VPDPBUUDS
+    file: VPDPBUUDS.yml
+  - name: VPDPWSSD
+    file: VPDPWSSD.yml
+  - name: VPDPWSSDS
+    file: VPDPWSSDS.yml
+  - name: VPERM2F128
+    file: VPERM2F128.yml
+  - name: VPERM2I128
+    file: VPERM2I128.yml
+  - name: VPERMB
+    file: VPERMB.yml
+  - name: VPERMD
+    file: VPERMD.yml
+  - name: VPERMI2B
+    file: VPERMI2B.yml
+  - name: VPERMI2D
+    file: VPERMI2D.yml
+  - name: VPERMI2PD
+    file: VPERMI2PD.yml
+  - name: VPERMI2PS
+    file: VPERMI2PS.yml
+  - name: VPERMI2Q
+    file: VPERMI2Q.yml
+  - name: VPERMI2W
+    file: VPERMI2W.yml
+  - name: VPERMIL2PD
+    file: VPERMIL2PD.yml
+  - name: VPERMIL2PS
+    file: VPERMIL2PS.yml
+  - name: VPERMILPD
+    file: VPERMILPD.yml
+  - name: VPERMILPS
+    file: VPERMILPS.yml
+  - name: VPERMPD
+    file: VPERMPD.yml
+  - name: VPERMPS
+    file: VPERMPS.yml
+  - name: VPERMQ
+    file: VPERMQ.yml
+  - name: VPERMT2B
+    file: VPERMT2B.yml
+  - name: VPERMT2D
+    file: VPERMT2D.yml
+  - name: VPERMT2PD
+    file: VPERMT2PD.yml
+  - name: VPERMT2PS
+    file: VPERMT2PS.yml
+  - name: VPERMT2Q
+    file: VPERMT2Q.yml
+  - name: VPERMT2W
+    file: VPERMT2W.yml
+  - name: VPERMW
+    file: VPERMW.yml
+  - name: VPEXPANDB
+    file: VPEXPANDB.yml
+  - name: VPEXPANDD
+    file: VPEXPANDD.yml
+  - name: VPEXPANDQ
+    file: VPEXPANDQ.yml
+  - name: VPEXPANDW
+    file: VPEXPANDW.yml
+  - name: VPEXTRB
+    file: VPEXTRB.yml
+  - name: VPEXTRD
+    file: VPEXTRD.yml
+  - name: VPEXTRQ
+    file: VPEXTRQ.yml
+  - name: VPEXTRW
+    file: VPEXTRW.yml
+  - name: VPGATHERDD
+    file: VPGATHERDD.yml
+  - name: VPGATHERDQ
+    file: VPGATHERDQ.yml
+  - name: VPGATHERQD
+    file: VPGATHERQD.yml
+  - name: VPGATHERQQ
+    file: VPGATHERQQ.yml
+  - name: VPHADDBD
+    file: VPHADDBD.yml
+  - name: VPHADDBQ
+    file: VPHADDBQ.yml
+  - name: VPHADDBW
+    file: VPHADDBW.yml
+  - name: VPHADDD
+    file: VPHADDD.yml
+  - name: VPHADDDQ
+    file: VPHADDDQ.yml
+  - name: VPHADDSW
+    file: VPHADDSW.yml
+  - name: VPHADDUBD
+    file: VPHADDUBD.yml
+  - name: VPHADDUBQ
+    file: VPHADDUBQ.yml
+  - name: VPHADDUBW
+    file: VPHADDUBW.yml
+  - name: VPHADDUDQ
+    file: VPHADDUDQ.yml
+  - name: VPHADDUWD
+    file: VPHADDUWD.yml
+  - name: VPHADDUWQ
+    file: VPHADDUWQ.yml
+  - name: VPHADDW
+    file: VPHADDW.yml
+  - name: VPHADDWD
+    file: VPHADDWD.yml
+  - name: VPHADDWQ
+    file: VPHADDWQ.yml
+  - name: VPHMINPOSUW
+    file: VPHMINPOSUW.yml
+  - name: VPHSUBBW
+    file: VPHSUBBW.yml
+  - name: VPHSUBD
+    file: VPHSUBD.yml
+  - name: VPHSUBDQ
+    file: VPHSUBDQ.yml
+  - name: VPHSUBSW
+    file: VPHSUBSW.yml
+  - name: VPHSUBW
+    file: VPHSUBW.yml
+  - name: VPHSUBWD
+    file: VPHSUBWD.yml
+  - name: VPINSRB
+    file: VPINSRB.yml
+  - name: VPINSRD
+    file: VPINSRD.yml
+  - name: VPINSRQ
+    file: VPINSRQ.yml
+  - name: VPINSRW
+    file: VPINSRW.yml
+  - name: VPLZCNTD
+    file: VPLZCNTD.yml
+  - name: VPLZCNTQ
+    file: VPLZCNTQ.yml
+  - name: VPMACSDD
+    file: VPMACSDD.yml
+  - name: VPMACSDQH
+    file: VPMACSDQH.yml
+  - name: VPMACSDQL
+    file: VPMACSDQL.yml
+  - name: VPMACSSDD
+    file: VPMACSSDD.yml
+  - name: VPMACSSDQH
+    file: VPMACSSDQH.yml
+  - name: VPMACSSDQL
+    file: VPMACSSDQL.yml
+  - name: VPMACSSWD
+    file: VPMACSSWD.yml
+  - name: VPMACSSWW
+    file: VPMACSSWW.yml
+  - name: VPMACSWD
+    file: VPMACSWD.yml
+  - name: VPMACSWW
+    file: VPMACSWW.yml
+  - name: VPMACSWWD
+    file: VPMACSWWD.yml
+  - name: VPMADCSSWD
+    file: VPMADCSSWD.yml
+  - name: VPMADCSWD
+    file: VPMADCSWD.yml
+  - name: VPMADD52HUQ
+    file: VPMADD52HUQ.yml
+  - name: VPMADD52LUQ
+    file: VPMADD52LUQ.yml
+  - name: VPMADDUBSW
+    file: VPMADDUBSW.yml
+  - name: VPMADDWD
+    file: VPMADDWD.yml
+  - name: VPMASKMOVD
+    file: VPMASKMOVD.yml
+  - name: VPMASKMOVQ
+    file: VPMASKMOVQ.yml
+  - name: VPMAXSB
+    file: VPMAXSB.yml
+  - name: VPMAXSD
+    file: VPMAXSD.yml
+  - name: VPMAXSQ
+    file: VPMAXSQ.yml
+  - name: VPMAXSW
+    file: VPMAXSW.yml
+  - name: VPMAXUB
+    file: VPMAXUB.yml
+  - name: VPMAXUD
+    file: VPMAXUD.yml
+  - name: VPMAXUQ
+    file: VPMAXUQ.yml
+  - name: VPMAXUW
+    file: VPMAXUW.yml
+  - name: VPMINSB
+    file: VPMINSB.yml
+  - name: VPMINSD
+    file: VPMINSD.yml
+  - name: VPMINSQ
+    file: VPMINSQ.yml
+  - name: VPMINSW
+    file: VPMINSW.yml
+  - name: VPMINUB
+    file: VPMINUB.yml
+  - name: VPMINUD
+    file: VPMINUD.yml
+  - name: VPMINUQ
+    file: VPMINUQ.yml
+  - name: VPMINUW
+    file: VPMINUW.yml
+  - name: VPMOVB2M
+    file: VPMOVB2M.yml
+  - name: VPMOVD2M
+    file: VPMOVD2M.yml
+  - name: VPMOVDB
+    file: VPMOVDB.yml
+  - name: VPMOVDW
+    file: VPMOVDW.yml
+  - name: VPMOVM2B
+    file: VPMOVM2B.yml
+  - name: VPMOVM2D
+    file: VPMOVM2D.yml
+  - name: VPMOVM2Q
+    file: VPMOVM2Q.yml
+  - name: VPMOVM2W
+    file: VPMOVM2W.yml
+  - name: VPMOVMSKB
+    file: VPMOVMSKB.yml
+  - name: VPMOVQ2M
+    file: VPMOVQ2M.yml
+  - name: VPMOVQB
+    file: VPMOVQB.yml
+  - name: VPMOVQD
+    file: VPMOVQD.yml
+  - name: VPMOVQW
+    file: VPMOVQW.yml
+  - name: VPMOVSDB
+    file: VPMOVSDB.yml
+  - name: VPMOVSDW
+    file: VPMOVSDW.yml
+  - name: VPMOVSQB
+    file: VPMOVSQB.yml
+  - name: VPMOVSQD
+    file: VPMOVSQD.yml
+  - name: VPMOVSQW
+    file: VPMOVSQW.yml
+  - name: VPMOVSWB
+    file: VPMOVSWB.yml
+  - name: VPMOVSXBD
+    file: VPMOVSXBD.yml
+  - name: VPMOVSXBQ
+    file: VPMOVSXBQ.yml
+  - name: VPMOVSXBW
+    file: VPMOVSXBW.yml
+  - name: VPMOVSXDQ
+    file: VPMOVSXDQ.yml
+  - name: VPMOVSXWD
+    file: VPMOVSXWD.yml
+  - name: VPMOVSXWQ
+    file: VPMOVSXWQ.yml
+  - name: VPMOVUSDB
+    file: VPMOVUSDB.yml
+  - name: VPMOVUSDW
+    file: VPMOVUSDW.yml
+  - name: VPMOVUSQB
+    file: VPMOVUSQB.yml
+  - name: VPMOVUSQD
+    file: VPMOVUSQD.yml
+  - name: VPMOVUSQW
+    file: VPMOVUSQW.yml
+  - name: VPMOVUSWB
+    file: VPMOVUSWB.yml
+  - name: VPMOVW2M
+    file: VPMOVW2M.yml
+  - name: VPMOVWB
+    file: VPMOVWB.yml
+  - name: VPMOVZXBD
+    file: VPMOVZXBD.yml
+  - name: VPMOVZXBQ
+    file: VPMOVZXBQ.yml
+  - name: VPMOVZXBW
+    file: VPMOVZXBW.yml
+  - name: VPMOVZXDQ
+    file: VPMOVZXDQ.yml
+  - name: VPMOVZXWD
+    file: VPMOVZXWD.yml
+  - name: VPMOVZXWQ
+    file: VPMOVZXWQ.yml
+  - name: VPMULDQ
+    file: VPMULDQ.yml
+  - name: VPMULHRSW
+    file: VPMULHRSW.yml
+  - name: VPMULHUW
+    file: VPMULHUW.yml
+  - name: VPMULHW
+    file: VPMULHW.yml
+  - name: VPMULLD
+    file: VPMULLD.yml
+  - name: VPMULLQ
+    file: VPMULLQ.yml
+  - name: VPMULLW
+    file: VPMULLW.yml
+  - name: VPMULTISHIFTQB
+    file: VPMULTISHIFTQB.yml
+  - name: VPMULUDQ
+    file: VPMULUDQ.yml
+  - name: VPOPCNTB
+    file: VPOPCNTB.yml
+  - name: VPOPCNTD
+    file: VPOPCNTD.yml
+  - name: VPOPCNTQ
+    file: VPOPCNTQ.yml
+  - name: VPOPCNTW
+    file: VPOPCNTW.yml
+  - name: VPOR
+    file: VPOR.yml
+  - name: VPORD
+    file: VPORD.yml
+  - name: VPORQ
+    file: VPORQ.yml
+  - name: VPPERM
+    file: VPPERM.yml
+  - name: VPROLD
+    file: VPROLD.yml
+  - name: VPROLQ
+    file: VPROLQ.yml
+  - name: VPROLVD
+    file: VPROLVD.yml
+  - name: VPROLVQ
+    file: VPROLVQ.yml
+  - name: VPRORD
+    file: VPRORD.yml
+  - name: VPRORQ
+    file: VPRORQ.yml
+  - name: VPRORVD
+    file: VPRORVD.yml
+  - name: VPRORVQ
+    file: VPRORVQ.yml
+  - name: VPROTB
+    file: VPROTB.yml
+  - name: VPROTD
+    file: VPROTD.yml
+  - name: VPROTQ
+    file: VPROTQ.yml
+  - name: VPROTW
+    file: VPROTW.yml
+  - name: VPSADBW
+    file: VPSADBW.yml
+  - name: VPSCATTERDD
+    file: VPSCATTERDD.yml
+  - name: VPSCATTERDQ
+    file: VPSCATTERDQ.yml
+  - name: VPSCATTERQD
+    file: VPSCATTERQD.yml
+  - name: VPSCATTERQQ
+    file: VPSCATTERQQ.yml
+  - name: VPSHAB
+    file: VPSHAB.yml
+  - name: VPSHAD
+    file: VPSHAD.yml
+  - name: VPSHAQ
+    file: VPSHAQ.yml
+  - name: VPSHAW
+    file: VPSHAW.yml
+  - name: VPSHLB
+    file: VPSHLB.yml
+  - name: VPSHLD
+    file: VPSHLD.yml
+  - name: VPSHLDD
+    file: VPSHLDD.yml
+  - name: VPSHLDQ
+    file: VPSHLDQ.yml
+  - name: VPSHLDVD
+    file: VPSHLDVD.yml
+  - name: VPSHLDVQ
+    file: VPSHLDVQ.yml
+  - name: VPSHLDVW
+    file: VPSHLDVW.yml
+  - name: VPSHLDW
+    file: VPSHLDW.yml
+  - name: VPSHLQ
+    file: VPSHLQ.yml
+  - name: VPSHLW
+    file: VPSHLW.yml
+  - name: VPSHRDD
+    file: VPSHRDD.yml
+  - name: VPSHRDQ
+    file: VPSHRDQ.yml
+  - name: VPSHRDVD
+    file: VPSHRDVD.yml
+  - name: VPSHRDVQ
+    file: VPSHRDVQ.yml
+  - name: VPSHRDVW
+    file: VPSHRDVW.yml
+  - name: VPSHRDW
+    file: VPSHRDW.yml
+  - name: VPSHUFB
+    file: VPSHUFB.yml
+  - name: VPSHUFBITQMB
+    file: VPSHUFBITQMB.yml
+  - name: VPSHUFD
+    file: VPSHUFD.yml
+  - name: VPSHUFHW
+    file: VPSHUFHW.yml
+  - name: VPSHUFLW
+    file: VPSHUFLW.yml
+  - name: VPSIGNB
+    file: VPSIGNB.yml
+  - name: VPSIGND
+    file: VPSIGND.yml
+  - name: VPSIGNW
+    file: VPSIGNW.yml
+  - name: VPSLLD
+    file: VPSLLD.yml
+  - name: VPSLLDQ
+    file: VPSLLDQ.yml
+  - name: VPSLLQ
+    file: VPSLLQ.yml
+  - name: VPSLLVD
+    file: VPSLLVD.yml
+  - name: VPSLLVQ
+    file: VPSLLVQ.yml
+  - name: VPSLLVW
+    file: VPSLLVW.yml
+  - name: VPSLLW
+    file: VPSLLW.yml
+  - name: VPSRAD
+    file: VPSRAD.yml
+  - name: VPSRAQ
+    file: VPSRAQ.yml
+  - name: VPSRAVD
+    file: VPSRAVD.yml
+  - name: VPSRAVQ
+    file: VPSRAVQ.yml
+  - name: VPSRAVW
+    file: VPSRAVW.yml
+  - name: VPSRAW
+    file: VPSRAW.yml
+  - name: VPSRLD
+    file: VPSRLD.yml
+  - name: VPSRLDQ
+    file: VPSRLDQ.yml
+  - name: VPSRLQ
+    file: VPSRLQ.yml
+  - name: VPSRLVD
+    file: VPSRLVD.yml
+  - name: VPSRLVQ
+    file: VPSRLVQ.yml
+  - name: VPSRLVW
+    file: VPSRLVW.yml
+  - name: VPSRLW
+    file: VPSRLW.yml
+  - name: VPSUBB
+    file: VPSUBB.yml
+  - name: VPSUBD
+    file: VPSUBD.yml
+  - name: VPSUBQ
+    file: VPSUBQ.yml
+  - name: VPSUBSB
+    file: VPSUBSB.yml
+  - name: VPSUBSW
+    file: VPSUBSW.yml
+  - name: VPSUBUSB
+    file: VPSUBUSB.yml
+  - name: VPSUBUSW
+    file: VPSUBUSW.yml
+  - name: VPSUBW
+    file: VPSUBW.yml
+  - name: VPTERNLOGD
+    file: VPTERNLOGD.yml
+  - name: VPTERNLOGQ
+    file: VPTERNLOGQ.yml
+  - name: VPTEST
+    file: VPTEST.yml
+  - name: VPTESTMB
+    file: VPTESTMB.yml
+  - name: VPTESTMD
+    file: VPTESTMD.yml
+  - name: VPTESTMQ
+    file: VPTESTMQ.yml
+  - name: VPTESTMW
+    file: VPTESTMW.yml
+  - name: VPTESTNMB
+    file: VPTESTNMB.yml
+  - name: VPTESTNMD
+    file: VPTESTNMD.yml
+  - name: VPTESTNMQ
+    file: VPTESTNMQ.yml
+  - name: VPTESTNMW
+    file: VPTESTNMW.yml
+  - name: VPUNPCKHBW
+    file: VPUNPCKHBW.yml
+  - name: VPUNPCKHDQ
+    file: VPUNPCKHDQ.yml
+  - name: VPUNPCKHQDQ
+    file: VPUNPCKHQDQ.yml
+  - name: VPUNPCKHWD
+    file: VPUNPCKHWD.yml
+  - name: VPUNPCKLBW
+    file: VPUNPCKLBW.yml
+  - name: VPUNPCKLDQ
+    file: VPUNPCKLDQ.yml
+  - name: VPUNPCKLQDQ
+    file: VPUNPCKLQDQ.yml
+  - name: VPUNPCKLWD
+    file: VPUNPCKLWD.yml
+  - name: VPXOR
+    file: VPXOR.yml
+  - name: VPXORD
+    file: VPXORD.yml
+  - name: VPXORQ
+    file: VPXORQ.yml
+  - name: VRANGEPD
+    file: VRANGEPD.yml
+  - name: VRANGEPS
+    file: VRANGEPS.yml
+  - name: VRANGESD
+    file: VRANGESD.yml
+  - name: VRANGESS
+    file: VRANGESS.yml
+  - name: VRCP14PD
+    file: VRCP14PD.yml
+  - name: VRCP14PS
+    file: VRCP14PS.yml
+  - name: VRCP14SD
+    file: VRCP14SD.yml
+  - name: VRCP14SS
+    file: VRCP14SS.yml
+  - name: VRCPPH
+    file: VRCPPH.yml
+  - name: VRCPPS
+    file: VRCPPS.yml
+  - name: VRCPSH
+    file: VRCPSH.yml
+  - name: VRCPSS
+    file: VRCPSS.yml
+  - name: VREDUCEPD
+    file: VREDUCEPD.yml
+  - name: VREDUCEPH
+    file: VREDUCEPH.yml
+  - name: VREDUCEPS
+    file: VREDUCEPS.yml
+  - name: VREDUCESD
+    file: VREDUCESD.yml
+  - name: VREDUCESH
+    file: VREDUCESH.yml
+  - name: VREDUCESS
+    file: VREDUCESS.yml
+  - name: VRNDSCALEPD
+    file: VRNDSCALEPD.yml
+  - name: VRNDSCALEPH
+    file: VRNDSCALEPH.yml
+  - name: VRNDSCALEPS
+    file: VRNDSCALEPS.yml
+  - name: VRNDSCALESD
+    file: VRNDSCALESD.yml
+  - name: VRNDSCALESH
+    file: VRNDSCALESH.yml
+  - name: VRNDSCALESS
+    file: VRNDSCALESS.yml
+  - name: VROUNDPD
+    file: VROUNDPD.yml
+  - name: VROUNDPS
+    file: VROUNDPS.yml
+  - name: VROUNDSD
+    file: VROUNDSD.yml
+  - name: VROUNDSS
+    file: VROUNDSS.yml
+  - name: VRSQRT14PD
+    file: VRSQRT14PD.yml
+  - name: VRSQRT14PS
+    file: VRSQRT14PS.yml
+  - name: VRSQRT14SD
+    file: VRSQRT14SD.yml
+  - name: VRSQRT14SS
+    file: VRSQRT14SS.yml
+  - name: VRSQRTPH
+    file: VRSQRTPH.yml
+  - name: VRSQRTPS
+    file: VRSQRTPS.yml
+  - name: VRSQRTSH
+    file: VRSQRTSH.yml
+  - name: VRSQRTSS
+    file: VRSQRTSS.yml
+  - name: VSCALEFPD
+    file: VSCALEFPD.yml
+  - name: VSCALEFPH
+    file: VSCALEFPH.yml
+  - name: VSCALEFPS
+    file: VSCALEFPS.yml
+  - name: VSCALEFSD
+    file: VSCALEFSD.yml
+  - name: VSCALEFSH
+    file: VSCALEFSH.yml
+  - name: VSCALEFSS
+    file: VSCALEFSS.yml
+  - name: VSCATTERDPD
+    file: VSCATTERDPD.yml
+  - name: VSCATTERDPS
+    file: VSCATTERDPS.yml
+  - name: VSCATTERQPD
+    file: VSCATTERQPD.yml
+  - name: VSCATTERQPS
+    file: VSCATTERQPS.yml
+  - name: VSHUFF32X4
+    file: VSHUFF32X4.yml
+  - name: VSHUFF64X2
+    file: VSHUFF64X2.yml
+  - name: VSHUFI32X4
+    file: VSHUFI32X4.yml
+  - name: VSHUFI64X2
+    file: VSHUFI64X2.yml
+  - name: VSHUFPD
+    file: VSHUFPD.yml
+  - name: VSHUFPS
+    file: VSHUFPS.yml
+  - name: VSQRTPD
+    file: VSQRTPD.yml
+  - name: VSQRTPH
+    file: VSQRTPH.yml
+  - name: VSQRTPS
+    file: VSQRTPS.yml
+  - name: VSQRTSD
+    file: VSQRTSD.yml
+  - name: VSQRTSH
+    file: VSQRTSH.yml
+  - name: VSQRTSS
+    file: VSQRTSS.yml
+  - name: VSTMXCSR
+    file: VSTMXCSR.yml
+  - name: VSUBPD
+    file: VSUBPD.yml
+  - name: VSUBPH
+    file: VSUBPH.yml
+  - name: VSUBPS
+    file: VSUBPS.yml
+  - name: VSUBSD
+    file: VSUBSD.yml
+  - name: VSUBSH
+    file: VSUBSH.yml
+  - name: VSUBSS
+    file: VSUBSS.yml
+  - name: VTESTPD
+    file: VTESTPD.yml
+  - name: VTESTPS
+    file: VTESTPS.yml
+  - name: VUCOMISD
+    file: VUCOMISD.yml
+  - name: VUCOMISH
+    file: VUCOMISH.yml
+  - name: VUCOMISS
+    file: VUCOMISS.yml
+  - name: VUNPCKHPD
+    file: VUNPCKHPD.yml
+  - name: VUNPCKHPS
+    file: VUNPCKHPS.yml
+  - name: VUNPCKLPD
+    file: VUNPCKLPD.yml
+  - name: VUNPCKLPS
+    file: VUNPCKLPS.yml
+  - name: VXORPD
+    file: VXORPD.yml
+  - name: VXORPS
+    file: VXORPS.yml
+  - name: VZEROALL
+    file: VZEROALL.yml
+  - name: VZEROUPPER
+    file: VZEROUPPER.yml
+  - name: WAIT
+    file: WAIT.yml
+  - name: WBINVD
+    file: WBINVD.yml
+  - name: WBNOINVD
+    file: WBNOINVD.yml
+  - name: WRFSBASE
+    file: WRFSBASE.yml
+  - name: WRGSBASE
+    file: WRGSBASE.yml
+  - name: WRMSR
+    file: WRMSR.yml
+  - name: WRPKRU
+    file: WRPKRU.yml
+  - name: WRSS
+    file: WRSS.yml
+  - name: WRSSQ
+    file: WRSSQ.yml
+  - name: WRUSS
+    file: WRUSS.yml
+  - name: WRUSSD
+    file: WRUSSD.yml
+  - name: WRUSSQ
+    file: WRUSSQ.yml
+  - name: XADD
+    file: XADD.yml
+  - name: XCHG
+    file: XCHG.yml
+  - name: XGETBV
+    file: XGETBV.yml
+  - name: XLAT
+    file: XLAT.yml
+  - name: XLATB
+    file: XLATB.yml
+  - name: XOR
+    file: XOR.yml
+  - name: XORPD
+    file: XORPD.yml
+  - name: XORPS
+    file: XORPS.yml
+  - name: XRSTOR
+    file: XRSTOR.yml
+  - name: XRSTORS
+    file: XRSTORS.yml
+  - name: XSAVE
+    file: XSAVE.yml
+  - name: XSAVEC
+    file: XSAVEC.yml
+  - name: XSAVEOPT
+    file: XSAVEOPT.yml
+  - name: XSAVES
+    file: XSAVES.yml
+  - name: XSETBV
+    file: XSETBV.yml

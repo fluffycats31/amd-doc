@@ -1,0 +1,50 @@
+- name: VPSHAD
+  type: instruction
+  short_description: Packed Shift Arithmetic Doublewords
+  description: 'Shifts each signed doubleword of the source operand as specified by a count byte and writes the result to the corresponding doubleword of the destination. The count bytes are 8-bit signed two''s-complement values located in the low-order byte of the corresponding doubleword of the count operand. When the count value is positive, bits are shifted to the left (toward the more significant bit positions). Zeros are shifted in at the right end (least-significant bit) of the doubleword. When the count value is negative, bits are shifted to the right (toward the least significant bit positions). The most significant bit (sign bit) is replicated and shifted in at the left end (most-significant bit) of the doubleword. There are three operands: VPSHAD dest, src, count The destination (dest) is an XMM register specified by ModRM.reg. Both src and count are configured by XOP.W. • When XOP.W = 0, count is an XMM register specified by XOP.vvvv and src is an XMM register or a memory location
+    specified by ModRM.r/m. • When XOP.W = 1, count is an XMM register or a memory location specified by ModRM.r/m and src is an XMM register specified by XOP.vvvv. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared.'
+  forms:
+  - mnemonic: VPSHAD xmm1, xmm2/mem128, xmm3
+    opcode: 8F RXB.09 0.count.0.00 9A /r
+    volume: 4
+    page: 1637
+  - mnemonic: VPSHAD xmm1, xmm2, xmm3/mem128
+    opcode: 8F RXB.09 1.src.0.00 9A /r
+    volume: 4
+    page: 1637
+  support:
+  - form: VPSHAD
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1637
+    - 1638
+    title: VPSHAD
+  reference: Vol4[pp. 1637-1638]
+  related: VPROTB, VPROTW, VPROTD, VPROTQ, VPSHLB, VPSHLW, VPSHLD, VPSHLQ, VPSHAB, VPSHAW, VPSHAQ

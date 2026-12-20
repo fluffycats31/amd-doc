@@ -1,0 +1,52 @@
+- name: XRSTORS
+  type: instruction
+  short_description: Restore Extended States Supervisor
+  description: 'Restores a selected set of enabled processor state data from a save area at a specified address in memory, optionally including privileged state. XRSTORS is very similar to the XRSTOR instruction in compacted form with the following differences: • XRSTORS must be executed at CPL=0 • XRSTORS must read XCOMP_BV[63]=1, otherwise it will cause a #GP(0) exception • XRSTORS is able to restore state enabled from the IA32_XSS MSR. All other behavior is the same as XRSTOR with the compact form.'
+  forms:
+  - mnemonic: XRSTORS mem
+    opcode: 0F C7 /3
+    description: Restores selected processor state from memory
+    volume: 4
+    page: 1826
+  support:
+  - form: XRSTORS
+    subset: XRSTORS
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction execution caused a page fault.
+  sources:
+  - volume: 4
+    pages:
+    - 1826
+    - 1827
+    title: XRSTORS
+  reference: Vol4[pp. 1826-1827]
+  related: XGETBV, XRSTOR, XSAVE, XSAVEC, XSAVEOPT, XSAVES, XSETBV

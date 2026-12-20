@@ -1,0 +1,26 @@
+- name: UD1
+  type: instruction
+  short_description: Undefined Operation
+  description: These opcodes generate an invalid opcode exception. Unlike other undefined opcodes that may be defined as legal instructions in the future, these opcodes are intended to stay undefined. On some AMD64 processor implementations, UD1 may report an invalid opcode exception regardless of whether fetching the ModRM byte could trigger a paging or segmentation exception.
+  forms:
+  - mnemonic: UD1
+    opcode: 0F B9 /r
+    description: Raise an invalid opcode exception
+    volume: 3
+    page: 404
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: This instruction is not recognized.
+  aliases:
+  - UD0
+  - UD2
+  sources:
+  - volume: 3
+    pages:
+    - 404
+    title: UD0, UD1, UD2
+  reference: Vol3[p. 404]

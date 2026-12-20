@@ -1,0 +1,44 @@
+- name: ARPL
+  type: instruction
+  short_description: Adjust Requestor Privilege Level
+  description: Compares the requestor privilege level (RPL) fields of two segment selectors in the source and destination operands of the instruction. If the RPL field of the destination operand is less than the RPL field of the segment selector in the source register, then the zero flag is set and the RPL field of the destination operand is increased to match that of the source operand. Otherwise, the destination operand remains unchanged and the zero flag is cleared. The destination operand can be either a 16-bit register or memory location; the source operand must be a 16-bit register. The ARPL instruction is intended for use by operating-system procedures to adjust the RPL of a segment selector that has been passed to the operating system by an application program to match the privilege level of the application program. The segment selector passed to the operating system is placed in the destination operand and the segment selector for the code segment of the application program is placed
+    in the source operand. The RPL field in the source operand represents the privilege level of the application program. The ARPL instruction then insures that the RPL of the segment selector received by the operating system is no lower than the privilege level of the application program. See "Adjusting Access Rights" in APM Volume 2 for more information on access rights. In 64-bit mode, this opcode (63H) is used for the MOVSXD instruction.
+  forms:
+  - mnemonic: ARPL reg/mem16, reg16
+    opcode: 63 /r
+    description: Adjust the RPL of a destination segment selector to a level not less than the RPL of the segment selector specified in the 16-bit source register. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 416
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: This instruction is only recognized in protected legacy and compatibility mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 416
+    - 417
+    title: ARPL
+  reference: Vol3[pp. 416-417]
+  flags:
+    rflags:
+      ZF: M
+  related: LAR, LSL, VERR, VERW

@@ -1,0 +1,25 @@
+- name: VINSERTI64X2
+  type: instruction
+  short_description: Insert 2 Packed 64-bit Integers
+  description: Copies 128 bits from the second source operand into a 128-bit field of the destination operand as indicated by an immediate operand. Other bits of the destination register are copied from the first source operand. YMM Encoding The first source operand is a YMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a YMM register. Bit [0] of the immediate operand selects which half of the destination register is written with the data from the second source operand. ZMM Encoding The first source operand is a ZMM register. The second source operand is an XMM register or a 128-bit memory location. The destination is a ZMM register. Bits [1:0] of the immediate operand select which quarter of the destination register is written with the data from the second source operand. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and do not support memory fault suppression.
+  forms:
+  - mnemonic: VINSERTI64X2 ymm1 {k}{z}, ymm2, xmm3/mem128, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.01.0.V'.aaa 38 /r ib
+    volume: 4
+    page: 1264
+  - mnemonic: VINSERTI64X2 zmm1 {k}{z}, zmm2, xmm3/mem128, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.10.0.V'.aaa 38 /r ib
+    volume: 4
+    page: 1264
+  support:
+  - form: EVEX VINSERTI64X2 256-bit
+    subset: AVX512VL, AVX512DQ
+  - form: EVEX VINSERTI64X2 512-bit
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 1264
+    title: VINSERTI64X2
+  reference: Vol4[p. 1264]
+  related: VINSERTI32X4, VINSERTI32X8, VINSERTI64X4

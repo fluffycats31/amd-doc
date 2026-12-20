@@ -1,0 +1,45 @@
+- name: VEXTRACTF128
+  type: instruction
+  short_description: Extract Packed Floating-Point Values
+  description: 'Extracts 128 bits of packed data from a YMM register as specified by an immediate byte operand, and writes it to either an XMM register or a 128-bit memory location. Only bit [0] of the immediate operand is used. Operation is as follows. • When imm8[0] = 0, copy bits [127:0] of the source to the destination. • When imm8[0] = 1, copy bits [255:128] of the source to the destination. This extended-form instruction has a single 256-bit encoding: The source operand is a YMM register and the destination is an XMM register or a 128-bit memory location. There is a third immediate byte operand. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VEXTRACTF128 xmm/mem128, ymm, imm8
+    opcode: C4 RXB.03 0.1111.1.01 19 /r ib
+    volume: 4
+    page: 1054
+  support:
+  - form: VEX VEXTRACTF128
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1054
+    - 1055
+    title: VEXTRACTF128
+  reference: Vol4[pp. 1054-1055]
+  related: VBROADCASTF128, VINSERTF128

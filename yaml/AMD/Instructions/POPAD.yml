@@ -1,0 +1,40 @@
+- name: POPAD
+  type: instruction
+  short_description: POP All GPRs
+  description: 'Pops words or doublewords from the stack into the general-purpose registers in the following order: eDI, eSI, eBP, eSP (image is popped and discarded), eBX, eDX, eCX, and eAX. The instruction increments the stack pointer by 16 or 32, depending on the operand size. Using the POPA or POPAD instructions in 64-bit mode generates an invalid-opcode exception.'
+  forms:
+  - mnemonic: POPAD
+    opcode: '61'
+    description: Pop the EDI, ESI, EBP, ESP, EBX, EDX, ECX, and EAX registers. (Invalid in 64-bit mode.)
+    volume: 3
+    page: 325
+  exceptions:
+  - exception: Invalid opcode (#UD)
+    modes:
+      protected: X
+    cause: This instruction was executed in 64-bit mode.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - POPA
+  sources:
+  - volume: 3
+    pages:
+    - 325
+    title: POPA POPAD
+  reference: Vol3[p. 325]
+  related: PUSHA, PUSHAD

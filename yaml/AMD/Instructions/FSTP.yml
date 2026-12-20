@@ -1,0 +1,102 @@
+- name: FSTP
+  type: instruction
+  short_description: Floating-Point Store Stack Top
+  description: Copies the value in ST(0) to the specified floating-point register or memory location. The FSTP instruction pops the x87 stack after copying the value. The instruction FSTP ST(0) is the same as popping the stack with no data transfer. If the specified destination is a single-precision or double-precision memory location, the instruction converts the value to the appropriate precision format. It does this by rounding the significand of the source value as specified by the rounding mode determined by the RC field of the x87 control word and then converting to the format of destination. It also converts the exponent to the width and bias of the destination format. If the value is too large for the destination format, the instruction sets the overflow exception (OE) bit of the x87 status word. Then, if the overflow exception is unmasked (OM bit cleared to 0 in the x87 control word), the instruction does not perform the store. If the value is a denormal value, the instruction sets
+    the underflow exception (UE) bit in the x87 status word. If the value is ±0, ±∞, or a NaN, the instruction truncates the least significant bits of the significand and exponent to fit the destination location.
+  forms:
+  - mnemonic: FSTP ST(i)
+    opcode: DD D8+i
+    description: Copy the contents of ST(0) to ST(i) and pop the x87 register stack.
+    volume: 5
+    page: 332
+  - mnemonic: FSTP mem32real
+    opcode: D9 /3
+    description: Copy the contents of ST(0) to mem32real and pop the x87 register stack
+    volume: 5
+    page: 332
+  - mnemonic: FSTP mem64real
+    opcode: DD /3
+    description: Copy the contents of ST(0) to mem64real and pop the x87 register stack.
+    volume: 5
+    page: 332
+  - mnemonic: FSTP mem80real
+    opcode: DB /7
+    description: Copy the contents of ST(0) to mem80real and pop the x87 register stack.
+    volume: 5
+    page: 332
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) was set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Overflow exception (OE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too large to fit into the format of the destination operand.
+  - exception: Underflow exception (UE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too small to fit into the format of the destination operand.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - FST
+  sources:
+  - volume: 5
+    pages:
+    - 332
+    - 333
+    title: FST FSTP
+  reference: Vol5[pp. 332-333]
+  related: FFREE, FLD, FILD, FIST, FISTP, FBLD, FBSTP

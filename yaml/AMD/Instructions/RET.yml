@@ -1,0 +1,91 @@
+- name: RET
+  type: instruction
+  short_description: Near Return from Called Procedure
+  description: Returns from a procedure previously entered by a CALL near instruction. This form of the RET instruction returns to a calling procedure within the current code segment. This instruction pops the rIP from the stack, with the size of the pop determined by the operand size. The new rIP is then zero-extended to 64 bits. The RET instruction can accept an immediate value operand that it adds to the rSP after it pops the target rIP. This action skips over any parameters previously passed back to the subroutine that are no longer needed. In 64-bit mode, the operand size defaults to 64 bits (eight bytes) without the need for a REX prefix. No prefix is available to encode a 32-bit operand size in 64-bit mode. See RET (Far) for information on far returns-returns to procedures located outside of the current code segment. For details about control-flow instructions, see "Control Transfers" in APM Volume 1, and "Control-Transfer Privilege Checks" in APM Volume 2.
+  forms:
+  - mnemonic: RET
+    opcode: C3
+    description: Near return to the calling procedure.
+    volume: 3
+    page: 349
+  - mnemonic: RET imm16
+    opcode: C2 iw
+    description: Near return to the calling procedure then pop the specified number of bytes from the stack.
+    volume: 3
+    page: 349
+  - mnemonic: RETF
+    opcode: CB
+    description: Far return to the calling procedure.
+    volume: 3
+    page: 351
+  - mnemonic: RETF imm16
+    opcode: CA iw
+    description: Far return to the calling procedure, then pop the specified number of bytes from the stack.
+    volume: 3
+    page: 351
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The target offset exceeded the code segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'Control-protection, #CP'
+    modes:
+      protected: X
+    cause: The return address on the program stack did not match the address on the shadow stack.
+  - exception: 'Segment not present, #NP (selector)'
+    modes:
+      protected: X
+    cause: The return code segment was marked not present.
+  - exception: 'Stack, #SS (selector)'
+    modes:
+      protected: X
+    cause: The return stack segment was marked not present.
+  - exception: 'General protection, #GP (selector)'
+    modes:
+      protected: X
+    cause: The return code selector was a null selector.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned-memory reference was performed while alignment checking was enabled.
+  - exception: 'Control-protection, #CP'
+    modes:
+      protected: X
+    cause: The return address on the program stack did not match the address on the shadow stack, or the previous SSP is not 4 byte aligned.
+  aliases:
+  - RETF
+  sources:
+  - volume: 3
+    pages:
+    - 349
+    - 350
+    title: RET (Near)
+  - volume: 3
+    pages:
+    - 351
+    - 352
+    - 353
+    - 354
+    - 355
+    title: RET (Far)
+  reference: Vol3[pp. 349-350]; Vol3[pp. 351-355]
+  related: CALL (Near), CALL (Far), RET (Far)

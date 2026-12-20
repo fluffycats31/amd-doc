@@ -1,0 +1,59 @@
+- name: VMASKMOVDQU
+  type: instruction
+  short_description: Masked Move Double Quadword Unaligned
+  description: 'Moves bytes from the first source operand to a memory location specified by the DS:rDI register. Bytes are selected by mask bits in the second source operand. The memory location may be unaligned. The mask consists of the most significant bit of each byte of the second source register. When a mask bit = 1, the corresponding byte of the first source register is written to the destination; when a mask bit = 0, the corresponding byte is not written. Exception and trap behavior for elements not selected for storage to memory is implementation dependent. For instance, a given implementation may signal a data breakpoint or a page fault for bytes that are zero-masked and not actually written. The instruction implicitly uses weakly-ordered, write-combining buffering for the data, as described in "Buffering and Combining Memory Writes" in Volume 2. For data that is shared by multiple processors, this instruction should be used together with a fence instruction in order to ensure data
+    coherency (see "Cache and TLB Management" in Volume 2). There are legacy and extended forms of the instruction: MASKMOVDQU The first source operand is an XMM register. The second source operand is an XMM register. The destination is a 128-bit memory location. VMASKMOVDQU The extended form of the instruction has a 128-bit encoding only. The first source operand is an XMM register. The second source operand is an XMM register. The destination is a 128-bit memory location.'
+  forms:
+  - mnemonic: VMASKMOVDQU xmm1, xmm2
+    opcode: C4 RXB.00001 X.1111.0.01 F7 /r
+    volume: 4
+    page: 306
+  support:
+  - form: VEX VMASKMOVDQU
+    subset: AVX
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - MASKMOVDQU
+  sources:
+  - volume: 4
+    pages:
+    - 306
+    - 307
+    title: MASKMOVDQU VMASKMOVDQU
+  reference: Vol4[pp. 306-307]
+  related: VMASKMOVPD, VMASKMOVPS

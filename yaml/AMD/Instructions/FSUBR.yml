@@ -1,0 +1,109 @@
+- name: FSUBR
+  type: instruction
+  short_description: Floating-Point Subtract Reverse
+  description: Subtracts the value in a floating-point register from the value in another register or a memory location, and stores the result in the first specified register. Values in memory can be in single-precision or double-precision floating-point, word integer, or short integer format. If one operand is specified, the instruction subtracts the value in ST(0) from the value in memory and stores the result in ST(0). If two operands are specified, it subtracts the value in ST(0) from the value in another floating-point register or vice versa. The FSUBRP instruction pops the x87 register stack after performing the subtraction. The no-operand version of the instruction always pops the register stack. In some assemblers, the mnemonic for this instruction is FSUBR rather than FSUBRP. The FISUBR instruction converts a signed integer operand to double-extended-precision format before performing the subtraction. The FSUBR instructions perform the reverse operations of the FSUB instructions.
+  forms:
+  - mnemonic: FSUBR ST(0),ST(i)
+    opcode: D8 E8+i
+    description: Replace ST(0) with ST(i) - ST(0).
+    volume: 5
+    page: 343
+  - mnemonic: FSUBR ST(i),ST(0)
+    opcode: DC E0+i
+    description: Replace ST(i) with ST(0) - ST(i).
+    volume: 5
+    page: 343
+  - mnemonic: FSUBR mem32real
+    opcode: D8 /5
+    description: Replace ST(0) with mem32real - ST(0).
+    volume: 5
+    page: 343
+  - mnemonic: FSUBR mem64real
+    opcode: DC /5
+    description: Replace ST(0) with mem64real - ST(0).
+    volume: 5
+    page: 343
+  exceptions:
+  - exception: 'Device not available, #NM'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The emulate bit (EM) or the task switch bit (TS) of the control register (CR0) is set to 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  - exception: 'x87 floating-point exception pending, #MF'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An unmasked x87 floating-point exception was pending.
+  - exception: 'x87 Floating-Point Exception Generated, #MF'
+  - exception: Invalid-operation exception (IE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was an SNaN value or an unsupported format.
+  - exception: Invalid-operation exception (IE) with stack fault (SF)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: An x87 stack underflow occurred.
+  - exception: Denormalized-operand exception (DE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A source operand was a denormal value.
+  - exception: Overflow exception (OE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too large to fit into the format of the destination operand.
+  - exception: Underflow exception (UE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A rounded result was too small to fit into the format of the destination operand.
+  - exception: Precision exception (PE)
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A result could not be represented exactly in the destination format.
+  aliases:
+  - FISUBR
+  - FSUBRP
+  sources:
+  - volume: 5
+    pages:
+    - 343
+    - 344
+    - 345
+    title: FSUBR FSUBRP FISUBR
+  reference: Vol5[pp. 343-345]
+  related: FSUB, FSUBP, FISUB

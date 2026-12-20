@@ -1,0 +1,80 @@
+- name: VUNPCKLPD
+  type: instruction
+  short_description: Double-Precision Floating-Point
+  description: 'Unpacks the low-order double-precision floating-point values of the first and second source operands and interleaves the values into the destination. Bits [127:64] of the source operands are ignored. Values are interleaved in ascending order from the lsb of the sources and the destination. Bits [63:0] of the first source are written to bits [63:0] of the destination; bits [63:0] of the second source are written to bits [127:64] of the destination. For the 256-bit encoding, the process is repeated for bits [191:128] of the sources and bits [255:128] of the destination. For the 512-bit encoding, the process is repeated three additional times on each 128-bit block. There are legacy and extended forms of the instruction: UNPCKLPD Interleaves one pair of values. The first source operand is an XMM register. The second source operand is an XMM register or a 128-bit memory location. The first source register is also the destination. Bits above bit 127 of the ZMM/YMM register that
+    corresponds to the destination are not affected. VUNPCKLPD The extended form of the instruction has 128-bit and 256-bit encodings. XMM Encoding Interleaves one pair of values. The first source operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding Interleaves two pairs of values. The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. The destination is a third YMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VUNPCKLPD xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 14 /r
+    volume: 4
+    page: 855
+  - mnemonic: VUNPCKLPD ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.01 X.src1.1.01 14 /r
+    volume: 4
+    page: 855
+  - mnemonic: VUNPCKLPD xmm1 {k}{z}, xmm2, xmm3/mem128/mem64bcst
+    opcode: 62 RXBR'.1 1.vvvv.01 z.00.b.V'.aaa 14 /r
+    volume: 4
+    page: 855
+  - mnemonic: VUNPCKLPD ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst
+    opcode: 62 RXBR'.1 1.vvvv.01 z.01.b.V'.aaa 14 /r
+    volume: 4
+    page: 855
+  - mnemonic: VUNPCKLPD zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst
+    opcode: 62 RXBR'.1 1.vvvv.01 z.10.b.V'.aaa 14 /r
+    volume: 4
+    page: 855
+  support:
+  - form: VEX VUNPCKLPD
+    subset: AVX
+  - form: EVEX VUNPCKLPD 128-bit EVEX VUNPCKLPD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VUNPCKLPD 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - UNPCKLPD
+  sources:
+  - volume: 4
+    pages:
+    - 855
+    - 856
+    - 857
+    title: UNPCKLPD VUNPCKLPD
+  reference: Vol4[pp. 855-857]
+  related: (V)UNPCKHPD, (V)UNPCKHPS, (V)UNPCKLPS

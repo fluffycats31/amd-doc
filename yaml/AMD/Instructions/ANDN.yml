@@ -1,0 +1,55 @@
+- name: ANDN
+  type: instruction
+  short_description: Logical And-Not
+  description: 'Performs a bit-wise logical and of the second source operand and the one''s complement of the first source operand and stores the result into the destination operand. This instruction has three operands: ANDN dest, src1, src2 In 64-bit mode, the operand size is determined by the value of VEX.W. If VEX.W is 1, the operand size is 64-bit; if VEX.W is 0, the operand size is 32-bit. In 32-bit mode, VEX.W is ignored. 16-bit operands are not supported. The destination operand (dest) is always a general purpose register. The first source operand (src1) is a general purpose register and the second source operand (src2) is either a general purpose register or a memory operand. This instruction implements the following operation: not tmp, src1 and dest, tmp, src2 The flags are set according to the result of the and pseudo-operation. The ANDN instruction is a BMI1 instruction. Support for this instruction is indicated by CPUID Fn0000_0007_EBX_x0[BMI1] = 1. For more information on using
+    the CPUID instruction, see the instruction reference page for the CPUID instruction on page 171. For a description of all feature flags related to instruction subset support, see Appendix D, "Instruction Subsets and CPUID Feature Flags," on page 619.'
+  forms:
+  - mnemonic: ANDN reg32, reg32, reg/mem32
+    opcode: C4 RXB.02 0.src1.0.00 F2 /r
+    volume: 3
+    page: 133
+  - mnemonic: ANDN reg64, reg64, reg/mem64
+    opcode: C4 RXB.02 1.src1.0.00 F2 /r
+    volume: 3
+    page: 133
+  support:
+  - form: ANDN
+    subset: BMI1
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+    cause: BMI instructions are only recognized in protected mode.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 133
+    - 134
+    title: ANDN
+  reference: Vol3[pp. 133-134]
+  flags:
+    rflags:
+      OF: '0'
+      SF: M
+      ZF: M
+      AF: U
+      PF: U
+      CF: '0'
+  related: BEXTR, BLCI, BLCIC, BLCMSK, BLCS, BLSFILL, BLSI, BLSIC, BLSR, BLSMSK, BSF, BSR, LZCNT, POPCNT, T1MSKC, TZCNT, TZMSK

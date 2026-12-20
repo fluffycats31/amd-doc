@@ -1,0 +1,30 @@
+- name: VGETMANTSS
+  type: instruction
+  short_description: Extract Mantissa from Single Precision Floating Point Value and Convert to Single Precision Floating Point Value
+  description: 'Extract mantissa from the second source operand low order single precision floating point element, convert it to a single precision floating point value, and write it to a single precision floating point element. The extracted mantissa is mapped to the interval specified by imm[1:0] and a sign is assigned based on imm[3:2]. The interval mapped to is determined by imm[1:0] and whether the source exponent is even/odd as follows: imm[1:0] Exponent lsb Interval x [1, 2) [0.5, 1) [1, 2) x [0.5, 1) x [0.75, 1.5) Note that the ''exponent lsb'' in this table is the least significant bit of the exponent in the source data - a ''0'' means the exponent is odd, and a ''1'' means the exponent is even The destination mantissa will be equal to the source mantissa. The destination exponent will be set to place the destination value in the specified interval. The destination sign is determined by imm[3:2] and the source sign as follows: imm[3:2] Source Sign Dest. Sign x Source Sign x 1x qNaN
+    1x Special values are processed as specified by the following table: Source Value imm[3:2] Dest. Value NaN xx qNaN +Inf xx +1.0 +0 xx +1.0 -Inf -1.0 -Inf +1.0 -Inf 1x -qNaN -0 x0 -1.0 -0 x1 +1.0 There are only extended forms of this instruction: VGETMANTSS The extended form of the instruction has 128-bit, 256-bit, and 512-bit encodings:'
+  forms:
+  - mnemonic: VGETMANTSS xmm1 {k}{z}, xmm2, xmm3 {sae}, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.rc.1.V'.aaa 27 /r ib
+    volume: 4
+    page: 1251
+  - mnemonic: VGETMANTSS xmm1 {k}{z}, xmm2, xmm3/mem32, imm8
+    opcode: 62 RXBR'.3 0.vvvv.01 z.xx.0.V'.aaa 27 /r ib
+    volume: 4
+    page: 1251
+  support:
+  - form: EVEX VGETMANTSS
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1251
+    - 1252
+    - 1253
+    title: VGETMANTSS
+  reference: Vol4[pp. 1251-1253]
+  flags:
+    mxcsr:
+      DE: M
+      IE: M
+  related: VGETMANTSD, VGETMANTPS, VGETMANTPD, VGETEXPSS

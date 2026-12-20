@@ -1,0 +1,28 @@
+- name: VBITREV
+  type: instruction
+  short_description: Reverse Bits in each Byte
+  description: 'For each byte in the source, reverse the bits in that byte to generate the corresponding destination byte. There are only extended forms of this instruction: VBITREV The extended form of the instruction has 128-bit, 256-bit and 512-bit encodings: XMM Encoding The source operand is an XMM register or a 128-bit memory location. The destination is an XMM register. Bits above bit 127 of the YMM/ZMM register corresponding to the destination are cleared. YMM Encoding The source operand is a YMM register or a 256-bit memory location. The destination is a YMM reg-ister. Bits above bit 255 of the ZMM register corresponding to the destination are cleared. ZMM Encoding The source operand is a ZMM register or a 512-bit memory location. The destination is a ZMM regis-ter. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 8-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VBITREV xmm1 {k}{z}, xmm2/mem128
+    opcode: 62 RXBR'.6 0.1111.00 z.00.0.1.aaa 81 /r
+    volume: 4
+    page: 873
+  - mnemonic: VBITREV ymm1 {k}{z}, ymm2/mem256
+    opcode: 62 RXBR'.6 0.1111.00 z.01.0.1.aaa 81 /r
+    volume: 4
+    page: 873
+  - mnemonic: VBITREV zmm1 {k}{z}, zmm2/mem512
+    opcode: 62 RXBR'.6 0.1111.00 z.10.0.1.aaa 81 /r
+    volume: 4
+    page: 873
+  support:
+  - form: VBITREV
+    subset: AVX512 BMM
+  sources:
+  - volume: 4
+    pages:
+    - 873
+    - 874
+    title: VBITREV
+  reference: Vol4[pp. 873-874]
+  related: VBMACOR16X16X16 VBMACXOR16X16X16 VPOPCNTB

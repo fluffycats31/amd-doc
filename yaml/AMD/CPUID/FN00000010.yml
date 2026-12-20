@@ -1,0 +1,53 @@
+- name: FN00000010
+  type: definition
+  children_name_with_prefix: FN00000010
+  short_description: PQOS Enforcement (PQE)
+  description: PQOS Enforcement (PQE)
+  reference: Vol3[p. 682]
+  fields:
+  - name: X0_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L3Alloc
+      bit: 1
+      description: L3 Cache Allocation Enforcement Support.
+  - name: X1_EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CBM_LEN
+      bit: 0-4
+      description: L3 cache capacity bit mask length minus 1.
+  - name: X1_EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: L3ShareAllocMask
+      bit: 0-31
+      description: L3 cache allocation sharing mask.
+  - name: X1_ECX
+    type: bitfield
+    size: 32
+    fields:
+    - name: CDP
+      bit: 2
+      description: Code-Data Prioritization support.
+  - name: X1_EDX
+    type: bitfield
+    size: 32
+    fields:
+    - name: COS_MAX
+      bit: 0-15
+      description: Maximum COS supported by L3 cache allocation enforcement.
+  - name: SUBLEAF_X0
+    type: definition
+    value: 0
+    short_description: PQOS enforcement capability enumeration subleaf 0.
+    reference: Vol3[p. 682]
+  - name: SUBLEAF_X1
+    type: definition
+    value: 1
+    short_description: L3 cache allocation enforcement resource capabilities subleaf 1.
+    reference: Vol3[p. 682]
+  value: 16

@@ -1,0 +1,967 @@
+- name: DESCRIPTORS
+  type: group
+  description: 'Protected-mode segmentation: segment selectors, legacy and long-mode segment descriptors (LDT/TSS), call/interrupt/trap/task gate descriptors, and descriptor-table/task registers.'
+  reference: Vol2[pp. 143, 144, 149, 150, 152, 155, 157, 158, 160, 161, 162, 166, 167, 168, 436, 437]
+  fields:
+  - name: SEGMENT_SELECTOR
+    type: bitfield
+    size: 16
+    description: Segment selector.
+    reference: Vol2[p. 143]
+    fields:
+    - name: RPL
+      bit: 0-1
+      description: Requestor privilege level (CPL at selector creation).
+    - name: TI
+      bit: 2
+      description: 'Table indicator: 0 = GDT, 1 = LDT.'
+    - name: INDEX
+      bit: 3-15
+      description: Selector index (SI); scaled by 8 for the descriptor-table offset.
+  - name: SEGMENT_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: Generic legacy-mode segment descriptor (8 bytes, GDT/LDT entry); S selects user vs. system.
+    reference: Vol2[pp. 155-156]
+    fields:
+    - name: LIMIT_LOW
+      bit: 0-15
+      description: Segment limit bits 15:0.
+    - name: BASE_LOW
+      bit: 16-31
+      description: Segment base bits 15:0.
+    - name: BASE_MID
+      bit: 32-39
+      description: Segment base bits 23:16.
+    - name: TYPE
+      bit: 40-43
+      description: Descriptor type and access characteristics (S and Type fields).
+    - name: S
+      bit: 44
+      description: 'Descriptor type: 0 = system segment/gate, 1 = user (code/data) segment.'
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: 'Present bit: segment or gate is present in memory.'
+    - name: LIMIT_HIGH
+      bit: 48-51
+      description: Segment limit bits 19:16.
+    - name: AVL
+      bit: 52
+      description: Available for software use; not modified by the processor.
+    - name: L
+      bit: 53
+      description: Long attribute (code-segment descriptors in long mode); reserved in legacy mode.
+    - name: D_B
+      bit: 54
+      description: Default operand size (code/data) or big/stack-size (B) bit; reserved in system descriptors.
+    - name: G
+      bit: 55
+      description: 'Granularity: 0 = byte limit, 1 = 4-Kbyte limit scaling.'
+    - name: BASE_HIGH
+      bit: 56-63
+      description: Segment base bits 31:24.
+  - name: CODE_SEGMENT_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: Code-segment descriptor (legacy and long mode; Figure 4-20). In 64-bit mode (L=1) base, limit, G, and R/A attributes are ignored for memory references; D must be 0 (default operand size 32, address size 64). In compatibility mode (L=0) legacy behavior applies.
+    reference: Vol2[pp. 157, 163, 164, 169]
+    fields:
+    - name: LIMIT_LOW
+      bit: 0-15
+      description: Segment limit bits 15:0.
+    - name: BASE_LOW
+      bit: 16-31
+      description: Segment base bits 15:0.
+    - name: BASE_MID
+      bit: 32-39
+      description: Segment base bits 23:16.
+    - name: A
+      bit: 40
+      description: 'Accessed: set by the processor when loaded into CS; cleared only by software.'
+    - name: R
+      bit: 41
+      description: 'Readable: 1 = executable and readable as data; 0 = execute-only.'
+    - name: C
+      bit: 42
+      description: Conforming code segment.
+    - name: CODE
+      bit: 43
+      description: Code/data type bit, set to 1 for code-segment descriptors.
+    - name: S
+      bit: 44
+      description: Descriptor type, set to 1 for code/data (user) segments.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: LIMIT_HIGH
+      bit: 48-51
+      description: Segment limit bits 19:16.
+    - name: AVL
+      bit: 52
+      description: Available for software use.
+    - name: L
+      bit: 53
+      description: 'Long attribute: 1 = 64-bit mode, 0 = compatibility mode; reserved in legacy mode.'
+    - name: D
+      bit: 54
+      description: 'Default operand/address size: 0 = 16-bit, 1 = 32-bit (must be 0 when L=1).'
+    - name: G
+      bit: 55
+      description: 'Granularity: 0 = byte limit, 1 = 4-Kbyte limit scaling.'
+    - name: BASE_HIGH
+      bit: 56-63
+      description: Segment base bits 31:24.
+  - name: DATA_SEGMENT_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: Data-segment descriptor (legacy and long mode; Figure 4-21). In 64-bit mode, limit, granularity, D/B, E/W/A attributes and DPL are ignored for DS/ES/SS; FS/GS base can be expanded to 64 bits via MSRs/FSGSBASE. In compatibility mode legacy behavior applies.
+    reference: Vol2[pp. 158, 159, 164, 165, 169]
+    fields:
+    - name: LIMIT_LOW
+      bit: 0-15
+      description: Segment limit bits 15:0.
+    - name: BASE_LOW
+      bit: 16-31
+      description: Segment base bits 15:0.
+    - name: BASE_MID
+      bit: 32-39
+      description: Segment base bits 23:16.
+    - name: A
+      bit: 40
+      description: 'Accessed: set by the processor when loaded into a segment register; cleared only by software.'
+    - name: W
+      bit: 41
+      description: 'Writable: 1 = read/write, 0 = read-only.'
+    - name: E
+      bit: 42
+      description: 'Expand-down: 1 = expand-down segment (limit is lower bound), 0 = expand-up.'
+    - name: DATA
+      bit: 43
+      description: Code/data type bit, cleared to 0 for data-segment descriptors.
+    - name: S
+      bit: 44
+      description: Descriptor type, set to 1 for code/data (user) segments.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: LIMIT_HIGH
+      bit: 48-51
+      description: Segment limit bits 19:16.
+    - name: AVL
+      bit: 52
+      description: Available for software use.
+    - name: RESERVED
+      bit: 53
+      description: Reserved; should be cleared to 0.
+    - name: D_B
+      bit: 54
+      description: Default operand size (D) for expand-down bounds; B for stack segments (16/32-bit stack).
+    - name: G
+      bit: 55
+      description: 'Granularity: 0 = byte limit, 1 = 4-Kbyte limit scaling.'
+    - name: BASE_HIGH
+      bit: 56-63
+      description: Segment base bits 31:24.
+  - name: SYSTEM_SEGMENT_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: System-segment descriptor (LDT or TSS) in legacy/compatibility mode (Figure 4-16, 8 bytes).
+    reference: Vol2[p. 161]
+    fields:
+    - name: LIMIT_LOW
+      bit: 0-15
+      description: Segment limit bits 15:0.
+    - name: BASE_LOW
+      bit: 16-31
+      description: Segment base bits 15:0.
+    - name: BASE_MID
+      bit: 32-39
+      description: Segment base bits 23:16.
+    - name: TYPE
+      bit: 40-43
+      description: System-segment/gate type encoding (S=0).
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for system descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: LIMIT_HIGH
+      bit: 48-51
+      description: Segment limit bits 19:16.
+    - name: AVL
+      bit: 52
+      description: Available for software use.
+    - name: RESERVED
+      bit: 53-54
+      description: Reserved; ignored for system-segment descriptors.
+    - name: G
+      bit: 55
+      description: 'Granularity: 0 = byte limit, 1 = 4-Kbyte limit scaling.'
+    - name: BASE_HIGH
+      bit: 56-63
+      description: Segment base bits 31:24.
+  - name: LDT_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: Local descriptor table (LDT) system-segment descriptor, legacy/compatibility mode (8 bytes). In 64-bit mode the descriptor is expanded to 16 bytes (see SYSTEM_SEGMENT_DESCRIPTOR_64).
+    reference: Vol2[pp. 161, 165, 166]
+    fields:
+    - name: LIMIT_LOW
+      bit: 0-15
+      description: Segment limit bits 15:0.
+    - name: BASE_LOW
+      bit: 16-31
+      description: Segment base bits 15:0.
+    - name: BASE_MID
+      bit: 32-39
+      description: Segment base bits 23:16.
+    - name: TYPE
+      bit: 40-43
+      description: System-segment type field, set to 02h for an LDT (redefined as 64-bit LDT in long mode).
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for system descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: LIMIT_HIGH
+      bit: 48-51
+      description: Segment limit bits 19:16.
+    - name: AVL
+      bit: 52
+      description: Available for software use.
+    - name: RESERVED
+      bit: 53-54
+      description: Reserved; ignored for system-segment descriptors.
+    - name: G
+      bit: 55
+      description: 'Granularity: 0 = byte limit, 1 = 4-Kbyte limit scaling.'
+    - name: BASE_HIGH
+      bit: 56-63
+      description: Segment base bits 31:24.
+  - name: TSS_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: Task-state segment (TSS) system-segment descriptor, legacy/compatibility mode (8 bytes). Long mode requires the 64-bit TSS type (09h/0Bh) and the expanded 16-byte descriptor (see SYSTEM_SEGMENT_DESCRIPTOR_64).
+    reference: Vol2[pp. 160, 161, 165, 166, 436]
+    fields:
+    - name: LIMIT_LOW
+      bit: 0-15
+      description: Segment limit bits 15:0.
+    - name: BASE_LOW
+      bit: 16-31
+      description: Segment base bits 15:0.
+    - name: BASE_MID
+      bit: 32-39
+      description: Segment base bits 23:16.
+    - name: TYPE
+      bit: 40-43
+      description: 'System-segment type field: 01h/03h = available/busy 16-bit TSS; 09h/0Bh = available/busy 32-bit TSS in legacy mode (available/busy 64-bit TSS in long mode).'
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for system descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: LIMIT_HIGH
+      bit: 48-51
+      description: Segment limit bits 19:16.
+    - name: AVL
+      bit: 52
+      description: Available for software use.
+    - name: RESERVED
+      bit: 53-54
+      description: Reserved; ignored for system-segment descriptors.
+    - name: G
+      bit: 55
+      description: 'Granularity: 0 = byte limit, 1 = 4-Kbyte limit scaling.'
+    - name: BASE_HIGH
+      bit: 56-63
+      description: Segment base bits 31:24.
+  - name: SYSTEM_SEGMENT_DESCRIPTOR_64_LOW
+    type: bitfield
+    size: 64
+    description: Low 64 bits of the 64-bit-mode expanded LDT/TSS system-segment descriptor (Figure 4-22).
+    reference: Vol2[p. 166]
+    fields:
+    - name: LIMIT_LOW
+      bit: 0-15
+      description: Segment limit bits 15:0.
+    - name: BASE_LOW
+      bit: 16-31
+      description: Segment base bits 15:0.
+    - name: BASE_MID
+      bit: 32-39
+      description: Segment base bits 23:16.
+    - name: TYPE
+      bit: 40-43
+      description: 'System-segment type: 02h LDT, 09h/0Bh available/busy 64-bit TSS.'
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for system descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: LIMIT_HIGH
+      bit: 48-51
+      description: Segment limit bits 19:16.
+    - name: AVL
+      bit: 52
+      description: Available for software use.
+    - name: RESERVED
+      bit: 53-54
+      description: Reserved; ignored.
+    - name: G
+      bit: 55
+      description: 'Granularity: 0 = byte limit, 1 = 4-Kbyte limit scaling.'
+    - name: BASE_HIGH
+      bit: 56-63
+      description: Segment base bits 31:24.
+  - name: SYSTEM_SEGMENT_DESCRIPTOR_64_HIGH
+    type: bitfield
+    size: 64
+    description: High 64 bits of the 64-bit-mode expanded LDT/TSS system-segment descriptor (Figure 4-22).
+    reference: Vol2[p. 166]
+    fields:
+    - name: BASE_UPPER
+      bit: 0-31
+      description: Segment base bits 63:32.
+    - name: RESERVED0
+      bit: 32-39
+      description: Reserved; ignored.
+    - name: ZERO
+      bit: 40-44
+      description: Bits 12:8 of byte +12; must be cleared to 0 (legacy S/Type encoding).
+    - name: RESERVED1
+      bit: 45-63
+      description: Reserved; ignored.
+  - name: SYSTEM_SEGMENT_DESCRIPTOR_64
+    type: struct
+    size: 128
+    tag: Packed
+    description: 64-bit-mode expanded LDT/TSS system-segment descriptor (16 bytes; base expanded to 64 bits).
+    reference: Vol2[p. 166]
+    fields:
+    - name: LOW
+      type: struct_field
+      size: 64
+      description: Low 64-bit half (SYSTEM_SEGMENT_DESCRIPTOR_64_LOW).
+    - name: HIGH
+      type: struct_field
+      size: 64
+      description: High 64-bit half (SYSTEM_SEGMENT_DESCRIPTOR_64_HIGH).
+  - name: CALL_GATE_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: Legacy-mode call-gate descriptor (16-bit or 32-bit, 8 bytes; Figure 4-17).
+    reference: Vol2[pp. 162-163]
+    fields:
+    - name: OFFSET_LOW
+      bit: 0-15
+      description: Target code-segment offset bits 15:0.
+    - name: SELECTOR
+      bit: 16-31
+      description: Target code-segment selector.
+    - name: PARAM_COUNT
+      bit: 32-36
+      description: 'Parameter count copied on stack switch (32-bit gate: 4-byte params; 16-bit: 2-byte).'
+    - name: RESERVED
+      bit: 37-39
+      description: Reserved; ignored.
+    - name: TYPE
+      bit: 40-43
+      description: 'Gate type: 04h = 16-bit call gate, 0Ch = 32-bit call gate.'
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for gate descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: OFFSET_HIGH
+      bit: 48-63
+      description: Target code-segment offset bits 31:16.
+  - name: INTERRUPT_GATE_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: Legacy-mode interrupt-gate descriptor (16-bit or 32-bit, 8 bytes; Figure 4-18).
+    reference: Vol2[pp. 162, 160]
+    fields:
+    - name: OFFSET_LOW
+      bit: 0-15
+      description: Target code-segment offset bits 15:0.
+    - name: SELECTOR
+      bit: 16-31
+      description: Target code-segment selector.
+    - name: RESERVED
+      bit: 32-39
+      description: Reserved; ignored (legacy parameter-count field is not present in interrupt/trap gates).
+    - name: TYPE
+      bit: 40-43
+      description: 'Gate type: 06h = 16-bit interrupt gate, 0Eh = 32-bit interrupt gate.'
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for gate descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: OFFSET_HIGH
+      bit: 48-63
+      description: Target code-segment offset bits 31:16.
+  - name: TRAP_GATE_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: Legacy-mode trap-gate descriptor (16-bit or 32-bit, 8 bytes; Figure 4-18).
+    reference: Vol2[pp. 162, 160]
+    fields:
+    - name: OFFSET_LOW
+      bit: 0-15
+      description: Target code-segment offset bits 15:0.
+    - name: SELECTOR
+      bit: 16-31
+      description: Target code-segment selector.
+    - name: RESERVED
+      bit: 32-39
+      description: Reserved; ignored (legacy parameter-count field is not present in interrupt/trap gates).
+    - name: TYPE
+      bit: 40-43
+      description: 'Gate type: 07h = 16-bit trap gate, 0Fh = 32-bit trap gate.'
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for gate descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: OFFSET_HIGH
+      bit: 48-63
+      description: Target code-segment offset bits 31:16.
+  - name: TASK_GATE_DESCRIPTOR
+    type: bitfield
+    size: 64
+    description: Legacy-mode task-gate descriptor (8 bytes; Figure 4-19). Illegal in long mode.
+    reference: Vol2[pp. 162, 160]
+    fields:
+    - name: RESERVED_LOW
+      bit: 0-15
+      description: Reserved; ignored.
+    - name: TSS_SELECTOR
+      bit: 16-31
+      description: TSS selector (GDT, LDT, or IDT); type 05h.
+    - name: RESERVED0
+      bit: 32-39
+      description: Reserved; ignored.
+    - name: TYPE
+      bit: 40-43
+      description: 'Gate type: 05h = task gate.'
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for gate descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: RESERVED1
+      bit: 48-63
+      description: Reserved; ignored.
+  - name: CALL_GATE_DESCRIPTOR_64_LOW
+    type: bitfield
+    size: 64
+    description: Low 64 bits of the long-mode 64-bit call-gate descriptor (Figure 4-23).
+    reference: Vol2[pp. 167-168]
+    fields:
+    - name: OFFSET_LOW
+      bit: 0-15
+      description: Target offset bits 15:0.
+    - name: SELECTOR
+      bit: 16-31
+      description: Target code-segment selector.
+    - name: RESERVED_COUNT
+      bit: 32-36
+      description: Reserved (legacy parameter-count field is not supported; clear to 0).
+    - name: RESERVED
+      bit: 37-39
+      description: Reserved; ignored.
+    - name: TYPE
+      bit: 40-43
+      description: 'Gate type: 0Ch = 64-bit call gate.'
+    - name: S
+      bit: 44
+      description: Descriptor type bit; must be cleared to 0.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: OFFSET_MID
+      bit: 48-63
+      description: Target offset bits 31:16.
+  - name: CALL_GATE_DESCRIPTOR_64_HIGH
+    type: bitfield
+    size: 64
+    description: High 64 bits of the long-mode 64-bit call-gate descriptor (Figure 4-23).
+    reference: Vol2[pp. 167-168]
+    fields:
+    - name: OFFSET_HIGH
+      bit: 0-31
+      description: Target offset bits 63:32.
+    - name: RESERVED0
+      bit: 32-39
+      description: Reserved; ignored.
+    - name: ZERO
+      bit: 40-44
+      description: Bits 12:8 of byte +12; must be cleared to 0 (legacy S/Type encoding).
+    - name: RESERVED1
+      bit: 45-63
+      description: Reserved; ignored.
+  - name: CALL_GATE_DESCRIPTOR_64
+    type: struct
+    size: 128
+    tag: Packed
+    description: Long-mode 64-bit call-gate descriptor (16 bytes; offset expanded to 64 bits).
+    reference: Vol2[pp. 167-168]
+    fields:
+    - name: LOW
+      type: struct_field
+      size: 64
+      description: Low 64-bit half (CALL_GATE_DESCRIPTOR_64_LOW).
+    - name: HIGH
+      type: struct_field
+      size: 64
+      description: High 64-bit half (CALL_GATE_DESCRIPTOR_64_HIGH).
+  - name: INTERRUPT_GATE_DESCRIPTOR_64_LOW
+    type: bitfield
+    size: 64
+    description: Low 64 bits of the long-mode 64-bit interrupt-gate descriptor (Figure 4-24).
+    reference: Vol2[p. 168]
+    fields:
+    - name: OFFSET_LOW
+      bit: 0-15
+      description: Target offset bits 15:0.
+    - name: SELECTOR
+      bit: 16-31
+      description: Target code-segment selector.
+    - name: IST
+      bit: 32-34
+      description: Interrupt stack table index (0 = legacy stack switching).
+    - name: RESERVED0
+      bit: 35-39
+      description: Reserved; ignored.
+    - name: TYPE
+      bit: 40-43
+      description: 'Gate type: 0Eh = 64-bit interrupt gate.'
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for gate descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: OFFSET_MID
+      bit: 48-63
+      description: Target offset bits 31:16.
+  - name: INTERRUPT_GATE_DESCRIPTOR_64_HIGH
+    type: bitfield
+    size: 64
+    description: High 64 bits of the long-mode 64-bit interrupt-gate descriptor (Figure 4-24).
+    reference: Vol2[p. 168]
+    fields:
+    - name: OFFSET_HIGH
+      bit: 0-31
+      description: Target offset bits 63:32.
+    - name: RESERVED
+      bit: 32-63
+      description: Reserved; ignored.
+  - name: INTERRUPT_GATE_DESCRIPTOR_64
+    type: struct
+    size: 128
+    tag: Packed
+    description: Long-mode 64-bit interrupt-gate descriptor (16 bytes; includes IST field).
+    reference: Vol2[p. 168]
+    fields:
+    - name: LOW
+      type: struct_field
+      size: 64
+      description: Low 64-bit half (INTERRUPT_GATE_DESCRIPTOR_64_LOW).
+    - name: HIGH
+      type: struct_field
+      size: 64
+      description: High 64-bit half (INTERRUPT_GATE_DESCRIPTOR_64_HIGH).
+  - name: TRAP_GATE_DESCRIPTOR_64_LOW
+    type: bitfield
+    size: 64
+    description: Low 64 bits of the long-mode 64-bit trap-gate descriptor (Figure 4-24).
+    reference: Vol2[p. 168]
+    fields:
+    - name: OFFSET_LOW
+      bit: 0-15
+      description: Target offset bits 15:0.
+    - name: SELECTOR
+      bit: 16-31
+      description: Target code-segment selector.
+    - name: IST
+      bit: 32-34
+      description: Interrupt stack table index (0 = legacy stack switching).
+    - name: RESERVED0
+      bit: 35-39
+      description: Reserved; ignored.
+    - name: TYPE
+      bit: 40-43
+      description: 'Gate type: 0Fh = 64-bit trap gate.'
+    - name: S
+      bit: 44
+      description: Descriptor type, cleared to 0 for gate descriptors.
+    - name: DPL
+      bit: 45-46
+      description: Descriptor privilege level (0-3).
+    - name: P
+      bit: 47
+      description: Present bit.
+    - name: OFFSET_MID
+      bit: 48-63
+      description: Target offset bits 31:16.
+  - name: TRAP_GATE_DESCRIPTOR_64_HIGH
+    type: bitfield
+    size: 64
+    description: High 64 bits of the long-mode 64-bit trap-gate descriptor (Figure 4-24).
+    reference: Vol2[p. 168]
+    fields:
+    - name: OFFSET_HIGH
+      bit: 0-31
+      description: Target offset bits 63:32.
+    - name: RESERVED
+      bit: 32-63
+      description: Reserved; ignored.
+  - name: TRAP_GATE_DESCRIPTOR_64
+    type: struct
+    size: 128
+    tag: Packed
+    description: Long-mode 64-bit trap-gate descriptor (16 bytes; includes IST field).
+    reference: Vol2[p. 168]
+    fields:
+    - name: LOW
+      type: struct_field
+      size: 64
+      description: Low 64-bit half (TRAP_GATE_DESCRIPTOR_64_LOW).
+    - name: HIGH
+      type: struct_field
+      size: 64
+      description: High 64-bit half (TRAP_GATE_DESCRIPTOR_64_HIGH).
+  - name: GDTR
+    type: struct
+    size: 48
+    tag: Packed
+    description: Global descriptor-table register (GDTR) in legacy/compatibility mode (Figure 4-7).
+    reference: Vol2[p. 149]
+    fields:
+    - name: LIMIT
+      type: struct_field
+      size: 16
+      description: 16-bit descriptor-table limit in bytes.
+    - name: BASE
+      type: struct_field
+      size: 32
+      description: 32-bit descriptor-table base address (legacy/compatibility mode).
+  - name: GDTR64
+    type: struct
+    size: 80
+    tag: Packed
+    description: Global descriptor-table register (GDTR) in 64-bit mode (Figure 4-8).
+    reference: Vol2[p. 150]
+    fields:
+    - name: LIMIT
+      type: struct_field
+      size: 16
+      description: 16-bit descriptor-table limit in bytes (unchanged from legacy).
+    - name: BASE
+      type: struct_field
+      size: 64
+      description: 64-bit descriptor-table base address (64-bit mode).
+  - name: IDTR
+    type: struct
+    size: 48
+    tag: Packed
+    description: Interrupt descriptor-table register (IDTR) in legacy/compatibility mode (same format as GDTR).
+    reference: Vol2[pp. 149, 154]
+    fields:
+    - name: LIMIT
+      type: struct_field
+      size: 16
+      description: 16-bit descriptor-table limit in bytes.
+    - name: BASE
+      type: struct_field
+      size: 32
+      description: 32-bit descriptor-table base address (legacy/compatibility mode).
+  - name: IDTR64
+    type: struct
+    size: 80
+    tag: Packed
+    description: Interrupt descriptor-table register (IDTR) in 64-bit mode (same format as GDTR64).
+    reference: Vol2[pp. 150, 154]
+    fields:
+    - name: LIMIT
+      type: struct_field
+      size: 16
+      description: 16-bit descriptor-table limit in bytes (unchanged from legacy).
+    - name: BASE
+      type: struct_field
+      size: 64
+      description: 64-bit descriptor-table base address (64-bit mode).
+  - name: LDTR_LEGACY
+    type: struct
+    size: 96
+    tag: Packed
+    description: Local descriptor-table register (LDTR) in legacy mode (Figure 4-10).
+    reference: Vol2[pp. 152-153]
+    fields:
+    - name: SELECTOR
+      type: struct_field
+      size: 16
+      description: Visible LDT selector (must reference an LDT descriptor in the GDT).
+    - name: BASE
+      type: struct_field
+      size: 32
+      description: Hidden LDT base address (legacy/compatibility mode).
+    - name: LIMIT
+      type: struct_field
+      size: 32
+      description: Hidden LDT limit, expanded from the descriptor limit and scaled by G.
+    - name: ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: Hidden descriptor attributes (type, DPL, P, granularity, etc.).
+  - name: LDTR
+    type: struct
+    size: 128
+    tag: Packed
+    description: Local descriptor-table register (LDTR) in long mode (compatibility and 64-bit mode; Figure 4-11).
+    reference: Vol2[pp. 152-153]
+    fields:
+    - name: SELECTOR
+      type: struct_field
+      size: 16
+      description: Visible LDT selector (must reference an LDT descriptor in the GDT).
+    - name: BASE
+      type: struct_field
+      size: 64
+      description: Hidden LDT base address expanded to 64 bits (long mode).
+    - name: LIMIT
+      type: struct_field
+      size: 32
+      description: Hidden LDT limit, expanded from the descriptor limit and scaled by G.
+    - name: ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: Hidden descriptor attributes (type, DPL, P, granularity, etc.).
+  - name: TR_LEGACY
+    type: struct
+    size: 96
+    tag: Packed
+    description: Task register (TR) in legacy mode (Figure 12-3).
+    reference: Vol2[p. 436]
+    fields:
+    - name: SELECTOR
+      type: struct_field
+      size: 16
+      description: Visible TSS selector (must reference a TSS descriptor in the GDT).
+    - name: BASE
+      type: struct_field
+      size: 32
+      description: Hidden TSS base address (legacy mode).
+    - name: LIMIT
+      type: struct_field
+      size: 32
+      description: Hidden TSS limit, expanded from the descriptor limit and scaled by G.
+    - name: ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: Hidden descriptor attributes (type, DPL, P, granularity, etc.).
+  - name: TR
+    type: struct
+    size: 128
+    tag: Packed
+    description: Task register (TR) in long mode (compatibility and 64-bit mode; Figure 12-4).
+    reference: Vol2[p. 437]
+    fields:
+    - name: SELECTOR
+      type: struct_field
+      size: 16
+      description: Visible TSS selector (must reference a TSS descriptor in the GDT).
+    - name: BASE
+      type: struct_field
+      size: 64
+      description: Hidden TSS base address expanded to 64 bits (long mode).
+    - name: LIMIT
+      type: struct_field
+      size: 32
+      description: Hidden TSS limit, expanded from the descriptor limit and scaled by G.
+    - name: ATTRIBUTES
+      type: struct_field
+      size: 16
+      description: Hidden descriptor attributes (type, DPL, P, granularity, etc.).
+  - name: DESCRIPTOR_TYPE
+    type: enum
+    description: System-segment/gate descriptor Type-field encodings (S=0), Tables 4-5 and 4-6.
+    reference: Vol2[pp. 160, 165, 166]
+    fields:
+    - value: 0
+      name: DESCRIPTOR_TYPE_SYSTEM_RESERVED_0
+      description: Reserved (illegal).
+    - value: 1
+      name: DESCRIPTOR_TYPE_TSS_16_AVAILABLE
+      description: Available 16-bit TSS (illegal in long mode).
+    - value: 2
+      name: DESCRIPTOR_TYPE_LDT
+      description: LDT; redefined as 64-bit LDT in long mode (64-bit mode only).
+    - value: 3
+      name: DESCRIPTOR_TYPE_TSS_16_BUSY
+      description: Busy 16-bit TSS (illegal in long mode).
+    - value: 4
+      name: DESCRIPTOR_TYPE_CALL_GATE_16
+      description: 16-bit call gate (illegal in long mode).
+    - value: 5
+      name: DESCRIPTOR_TYPE_TASK_GATE
+      description: Task gate (illegal in long mode).
+    - value: 6
+      name: DESCRIPTOR_TYPE_INTERRUPT_GATE_16
+      description: 16-bit interrupt gate (illegal in long mode).
+    - value: 7
+      name: DESCRIPTOR_TYPE_TRAP_GATE_16
+      description: 16-bit trap gate (illegal in long mode).
+    - value: 8
+      name: DESCRIPTOR_TYPE_SYSTEM_RESERVED_8
+      description: Reserved (illegal).
+    - value: 9
+      name: DESCRIPTOR_TYPE_TSS_32_AVAILABLE
+      description: Available 32-bit TSS; redefined as available 64-bit TSS in long mode.
+    - value: 10
+      name: DESCRIPTOR_TYPE_SYSTEM_RESERVED_A
+      description: Reserved (illegal).
+    - value: 11
+      name: DESCRIPTOR_TYPE_TSS_32_BUSY
+      description: Busy 32-bit TSS; redefined as busy 64-bit TSS in long mode.
+    - value: 12
+      name: DESCRIPTOR_TYPE_CALL_GATE_32
+      description: 32-bit call gate; redefined as 64-bit call gate in long mode.
+    - value: 13
+      name: DESCRIPTOR_TYPE_SYSTEM_RESERVED_D
+      description: Reserved (illegal).
+    - value: 14
+      name: DESCRIPTOR_TYPE_INTERRUPT_GATE_32
+      description: 32-bit interrupt gate; redefined as 64-bit interrupt gate in long mode.
+    - value: 15
+      name: DESCRIPTOR_TYPE_TRAP_GATE_32
+      description: 32-bit trap gate; redefined as 64-bit trap gate in long mode.
+  - name: SEGMENT_TYPE
+    type: enum
+    description: User code/data segment descriptor Type-field encodings (S=1), Tables 4-3 and 4-4.
+    reference: Vol2[pp. 158-159]
+    fields:
+    - value: 0
+      name: SEGMENT_TYPE_DATA_READ_ONLY
+      description: 'Data: read-only.'
+    - value: 1
+      name: SEGMENT_TYPE_DATA_READ_ONLY_ACCESSED
+      description: 'Data: read-only, accessed.'
+    - value: 2
+      name: SEGMENT_TYPE_DATA_READ_WRITE
+      description: 'Data: read/write.'
+    - value: 3
+      name: SEGMENT_TYPE_DATA_READ_WRITE_ACCESSED
+      description: 'Data: read/write, accessed.'
+    - value: 4
+      name: SEGMENT_TYPE_DATA_EXPAND_DOWN_READ_ONLY
+      description: 'Data: expand-down, read-only.'
+    - value: 5
+      name: SEGMENT_TYPE_DATA_EXPAND_DOWN_READ_ONLY_ACCESSED
+      description: 'Data: expand-down, read-only, accessed.'
+    - value: 6
+      name: SEGMENT_TYPE_DATA_EXPAND_DOWN_READ_WRITE
+      description: 'Data: expand-down, read/write.'
+    - value: 7
+      name: SEGMENT_TYPE_DATA_EXPAND_DOWN_READ_WRITE_ACCESSED
+      description: 'Data: expand-down, read/write, accessed.'
+    - value: 8
+      name: SEGMENT_TYPE_CODE_EXECUTE_ONLY
+      description: 'Code: execute-only.'
+    - value: 9
+      name: SEGMENT_TYPE_CODE_EXECUTE_ONLY_ACCESSED
+      description: 'Code: execute-only, accessed.'
+    - value: 10
+      name: SEGMENT_TYPE_CODE_EXECUTE_READABLE
+      description: 'Code: execute/readable.'
+    - value: 11
+      name: SEGMENT_TYPE_CODE_EXECUTE_READABLE_ACCESSED
+      description: 'Code: execute/readable, accessed.'
+    - value: 12
+      name: SEGMENT_TYPE_CODE_CONFORMING_EXECUTE_ONLY
+      description: 'Code: conforming, execute-only.'
+    - value: 13
+      name: SEGMENT_TYPE_CODE_CONFORMING_EXECUTE_ONLY_ACCESSED
+      description: 'Code: conforming, execute-only, accessed.'
+    - value: 14
+      name: SEGMENT_TYPE_CODE_CONFORMING_EXECUTE_READABLE
+      description: 'Code: conforming, execute/readable.'
+    - value: 15
+      name: SEGMENT_TYPE_CODE_CONFORMING_EXECUTE_READABLE_ACCESSED
+      description: 'Code: conforming, execute/readable, accessed.'
+  - name: GATE_TYPE
+    type: enum
+    description: Gate descriptor Type-field encodings.
+    reference: Vol2[pp. 160, 165, 166, 167]
+    fields:
+    - value: 4
+      name: GATE_TYPE_CALL_GATE_16
+      description: 16-bit call gate (illegal in long mode).
+    - value: 5
+      name: GATE_TYPE_TASK_GATE
+      description: Task gate (illegal in long mode).
+    - value: 6
+      name: GATE_TYPE_INTERRUPT_GATE_16
+      description: 16-bit interrupt gate (illegal in long mode).
+    - value: 7
+      name: GATE_TYPE_TRAP_GATE_16
+      description: 16-bit trap gate (illegal in long mode).
+    - value: 12
+      name: GATE_TYPE_CALL_GATE_32_OR_64
+      description: 32-bit call gate (64-bit call gate in long mode).
+    - value: 14
+      name: GATE_TYPE_INTERRUPT_GATE_32_OR_64
+      description: 32-bit interrupt gate (64-bit interrupt gate in long mode).
+    - value: 15
+      name: GATE_TYPE_TRAP_GATE_32_OR_64
+      description: 32-bit trap gate (64-bit trap gate in long mode).

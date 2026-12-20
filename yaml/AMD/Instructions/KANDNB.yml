@@ -1,0 +1,19 @@
+- name: KANDNB
+  type: instruction
+  short_description: ANDN Mask Register Byte
+  description: Performs a bitwise AND of the NOT of the low byte value in the first source mask register with the corresponding value in the second source mask register and write the results to the low byte of the destination register. Bits above the low byte are set to zero.
+  forms:
+  - mnemonic: KANDNB k1, k2, k3
+    opcode: C4 RXB.1 0.vvvv.1.01 42 /r
+    volume: 4
+    page: 257
+  support:
+  - form: VEX KANDNB
+    subset: AVX512DQ
+  sources:
+  - volume: 4
+    pages:
+    - 257
+    title: KANDNB
+  reference: Vol4[p. 257]
+  related: KANDNQ, KANDND, KANDNW

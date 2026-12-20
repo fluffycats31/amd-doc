@@ -1,0 +1,25 @@
+- name: VBMACXOR16X16X16
+  type: instruction
+  short_description: Bit Matrix Multiply and Accumulate with XOR Reduction
+  description: 'Multiply two 16x16 bit matrices using XOR reduction and XOR the product into a third 16x16 bit matrix, which is also the destination. For the 256-bit YMM form, the source registers/memory each contain a single 16X16 (256) bit matrix in bits [255:0], and one matrix multiply/accumulate is performed. For the 512-bit ZMM form, the registers each contain two 16X16 (256) bit matrices in bits [255:0] and [511:255], and two independent matrix multiply/accumulates are performed. The exact functionality of a bit matrix multiply and accumulate is as follows: for i in 0 to 15 for j in 0 to 15 reduction_bit = src1[16*i+j] for k in 0 to 15 reduction_bit ^= src2[16*i+k] & src3[16*k+j] end for k dest[16*i+j] = reduction_bit end for j end for i There are only extended forms of this instruction: VBMACXOR16X16X16 The extended form of the instruction has 256-bit and 512-bit encodings: YMM Encoding The first source operand, which is also the destination, is a YMM register. The second source operand,
+    is a YMM register. The third source operand, is a YMM register or a 256-bit memory location. Bits above bit 255 of the ZMM register corresponding to the destination are cleared. ZMM Encoding The first source operand, which is also the destination, is a ZMM register. The second source operand, is a ZMM register. The third source operand, is a ZMM register or a 512-bit memory location. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VBMACXOR16X16X16 ymm1, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.6 1.vvvv.00 0.01.0.V'.000 80 /r
+    volume: 4
+    page: 881
+  - mnemonic: VBMACXOR16X16X16 zmm1, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.6 1.vvvv.00 0.10.0.V'.000 80 /r
+    volume: 4
+    page: 881
+  support:
+  - form: VBMACXOR16X16X16
+    subset: AVX512 BMM
+  sources:
+  - volume: 4
+    pages:
+    - 881
+    - 882
+    title: VBMACXOR16X16X16
+  reference: Vol4[pp. 881-882]
+  related: VBMACOR16X16X16 VBITREV

@@ -1,0 +1,713 @@
+- name: PAGING
+  type: group
+  description: AMD64 long-mode page-translation-table entries (4-level and 5-level paging), nested page-table (NPT) entries, and paging enums. For memory encryption (SME/SEV/SEV-SNP), the C-bit position is reported by CPUID Fn8000_001F[EBX] within the physical-address field.
+  reference: Vol2[pp. 210, 211, 215, 218, 219, 220, 221, 222, 637, 638, 639, 679, 680]
+  fields:
+  - name: PML5E
+    type: bitfield
+    size: 64
+    description: 4-Kbyte Page-Map Level-5 Entry (PML5E) for long-mode 5-level paging.
+    reference: Vol2[pp. 210, 218]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: Physical base address of the page-map level-4 table; 4-Kbyte aligned (bits 11:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-62
+      description: Available for software use; ignored by the processor when P=1.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: PML4E
+    type: bitfield
+    size: 64
+    description: 4-Kbyte Page-Map Level-4 Entry (PML4E) for long-mode 4-level and 5-level paging.
+    reference: Vol2[pp. 210, 218]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: Physical base address of the page-directory-pointer table; 4-Kbyte aligned (bits 11:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-62
+      description: Available for software use; ignored by the processor when P=1.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: PDPE_1G
+    type: bitfield
+    size: 64
+    description: 1-Gbyte Page-Directory-Pointer Entry (PDPE_1G) for long-mode paging.
+    reference: Vol2[p. 219]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: D
+      bit: 6
+      description: Dirty. Set to 1 by the processor on first write to the mapped physical page; never cleared by the processor.
+    - name: PS
+      bit: 7
+      description: Page size. Must be 1 for a 1-Gbyte page.
+    - name: G
+      bit: 8
+      description: Global page. TLB entry is not invalidated by of CR3 loads or task switches; requires CR4.PGE=1.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PAT
+      bit: 12
+      description: Page-attribute table index high bit (bit 12 in a 2-Mbyte or 1-Gbyte leaf entry).
+    - name: PHYSICAL_ADDRESS
+      bit: 30-51
+      description: Physical-page base address; 1-Gbyte aligned (bits 29:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-58
+      description: Available for software use; ignored by the processor when P=1.
+    - name: PROTECTION_KEY
+      bit: 59-62
+      description: Memory Protection Key (MPK) when CR4.PKE=1; available for software use when CR4.PKE=0.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: PDPE_TABLE
+    type: bitfield
+    size: 64
+    description: 4-Kbyte Page-Directory-Pointer Entry (PDPE_TABLE) pointing to a page directory.
+    reference: Vol2[p. 210]
+    fields:
+    - &id001
+      name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - &id002
+      name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - &id003
+      name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - &id004
+      name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - &id005
+      name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - &id006
+      name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - &id007
+      name: PS
+      bit: 7
+      description: Page size. Must be 0 for a 4-Kbyte PDPE (entry points to a page directory).
+    - &id008
+      name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - &id009
+      name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: Physical base address of the next-level paging structure; 4-Kbyte aligned (bits 11:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - &id010
+      name: AVAILABLE
+      bit: 52-62
+      description: Available for software use; ignored by the processor when P=1.
+    - &id011
+      name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: PDPE
+    type: bitfield
+    size: 64
+    description: 'Alias of PDPE_TABLE: 4-Kbyte Page-Directory-Pointer Entry pointing to a page directory.'
+    reference: Vol2[p. 210]
+    fields:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id010
+    - *id011
+  - name: PDE_2M
+    type: bitfield
+    size: 64
+    description: 2-Mbyte Page-Directory Entry (PDE_2M) for long-mode paging.
+    reference: Vol2[p. 215]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: D
+      bit: 6
+      description: Dirty. Set to 1 by the processor on first write to the mapped physical page; never cleared by the processor.
+    - name: PS
+      bit: 7
+      description: Page size. Must be 1 for a 2-Mbyte page.
+    - name: G
+      bit: 8
+      description: Global page. TLB entry is not invalidated by of CR3 loads or task switches; requires CR4.PGE=1.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PAT
+      bit: 12
+      description: Page-attribute table index high bit (bit 12 in a 2-Mbyte or 1-Gbyte leaf entry).
+    - name: PHYSICAL_ADDRESS
+      bit: 21-51
+      description: Physical-page base address; 2-Mbyte aligned (bits 20:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-58
+      description: Available for software use; ignored by the processor when P=1.
+    - name: PROTECTION_KEY
+      bit: 59-62
+      description: Memory Protection Key (MPK) when CR4.PKE=1; available for software use when CR4.PKE=0.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: PDE_TABLE
+    type: bitfield
+    size: 64
+    description: 4-Kbyte Page-Directory Entry (PDE_TABLE) pointing to a page table.
+    reference: Vol2[p. 210]
+    fields:
+    - &id012
+      name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - &id013
+      name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - &id014
+      name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - &id015
+      name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - &id016
+      name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - &id017
+      name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - &id018
+      name: PS
+      bit: 7
+      description: Page size. Must be 0 for a 4-Kbyte PDE (entry points to a page table).
+    - &id019
+      name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - &id020
+      name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: Physical base address of the next-level paging structure; 4-Kbyte aligned (bits 11:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - &id021
+      name: AVAILABLE
+      bit: 52-62
+      description: Available for software use; ignored by the processor when P=1.
+    - &id022
+      name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: PDE
+    type: bitfield
+    size: 64
+    description: 'Alias of PDE_TABLE: 4-Kbyte Page-Directory Entry pointing to a page table.'
+    reference: Vol2[p. 210]
+    fields:
+    - *id012
+    - *id013
+    - *id014
+    - *id015
+    - *id016
+    - *id017
+    - *id018
+    - *id019
+    - *id020
+    - *id021
+    - *id022
+  - name: PTE
+    type: bitfield
+    size: 64
+    description: 4-Kbyte Page-Table Entry (PTE) for long-mode paging.
+    reference: Vol2[p. 211]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: D
+      bit: 6
+      description: Dirty. Set to 1 by the processor on first write to the mapped physical page; never cleared by the processor.
+    - name: PAT
+      bit: 7
+      description: Page-attribute table index high bit (bit 7 in a PTE).
+    - name: G
+      bit: 8
+      description: Global page. TLB entry is not invalidated by CR3 loads or task switches; requires CR4.PGE=1.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: Physical-page base address; 4-Kbyte aligned (bits 11:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-58
+      description: Available for software use; ignored by the processor when P=1.
+    - name: PROTECTION_KEY
+      bit: 59-62
+      description: Memory Protection Key (MPK) when CR4.PKE=1; available for software use when CR4.PKE=0.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: NPT_PML5E
+    type: bitfield
+    size: 64
+    description: Nested page-table PML5E (5-level host paging). Nested paging uses the host paging mode and maps guest physical to system physical addresses.
+    reference: Vol2[pp. 210, 218, 637, 679]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: System physical base address of the nested page-map level-4 table; 4-Kbyte aligned. For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-62
+      description: Available for software use; ignored by the processor when P=1.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: NPT_PML4E
+    type: bitfield
+    size: 64
+    description: Nested page-table PML4E. Nested paging uses the host paging mode and maps guest physical to system physical addresses.
+    reference: Vol2[pp. 210, 637, 679]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: System physical base address of the nested page-directory-pointer table; 4-Kbyte aligned. For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-62
+      description: Available for software use; ignored by the processor when P=1.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: NPT_PDPE_1G
+    type: bitfield
+    size: 64
+    description: Nested page-table 1-Gbyte PDPE leaf entry, including VPW (bit 57) and PW (bit 58).
+    reference: Vol2[pp. 219, 637, 638, 639, 679, 680]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: D
+      bit: 6
+      description: Dirty. Set to 1 by the processor on first write to the mapped physical page; never cleared by the processor.
+    - name: PS
+      bit: 7
+      description: Page size. Must be 1 for a 1-Gbyte page.
+    - name: G
+      bit: 8
+      description: Global page. TLB entry is not invalidated by of CR3 loads or task switches; requires CR4.PGE=1.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PAT
+      bit: 12
+      description: Page-attribute table index high bit (bit 12 in a 2-Mbyte or 1-Gbyte leaf entry).
+    - name: PHYSICAL_ADDRESS
+      bit: 30-51
+      description: System-physical-page base address; 1-Gbyte aligned (bits 29:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-56
+      description: Available for software use; ignored by the processor when P=1.
+    - name: VPW
+      bit: 57
+      description: Verify Paging-Write (nested leaf entries only). Checked when VerifyPagingWriteEn=1 in the VMCB.
+    - name: PW
+      bit: 58
+      description: Paging-Write (nested leaf entries only). Permits paging-write accessed/dirty updates of guest page tables while nested RW=0.
+    - name: PROTECTION_KEY
+      bit: 59-62
+      description: Bits 62:59 in the nested leaf format; MPK when CR4.PKE=1, otherwise available.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: NPT_PDPE_TABLE
+    type: bitfield
+    size: 64
+    description: Nested page-table 4-Kbyte PDPE pointing to a nested page directory.
+    reference: Vol2[pp. 210, 637, 679]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: PS
+      bit: 7
+      description: Page size. Must be 0 for a 4-Kbyte nested PDPE (entry points to a nested page directory).
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: System physical base address of the nested page directory; 4-Kbyte aligned. For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-62
+      description: Available for software use; ignored by the processor when P=1.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: NPT_PDE_2M
+    type: bitfield
+    size: 64
+    description: Nested page-table 2-Mbyte PDE leaf entry, including VPW (bit 57) and PW (bit 58).
+    reference: Vol2[pp. 215, 637, 638, 639, 679, 680]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: D
+      bit: 6
+      description: Dirty. Set to 1 by the processor on first write to the mapped physical page; never cleared by the processor.
+    - name: PS
+      bit: 7
+      description: Page size. Must be 1 for a 2-Mbyte page.
+    - name: G
+      bit: 8
+      description: Global page. TLB entry is not invalidated by of CR3 loads or task switches; requires CR4.PGE=1.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PAT
+      bit: 12
+      description: Page-attribute table index high bit (bit 12 in a 2-Mbyte or 1-Gbyte leaf entry).
+    - name: PHYSICAL_ADDRESS
+      bit: 21-51
+      description: System-physical-page base address; 2-Mbyte aligned (bits 20:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-56
+      description: Available for software use; ignored by the processor when P=1.
+    - name: VPW
+      bit: 57
+      description: Verify Paging-Write (nested leaf entries only). Checked when VerifyPagingWriteEn=1 in the VMCB.
+    - name: PW
+      bit: 58
+      description: Paging-Write (nested leaf entries only). Permits paging-write accessed/dirty updates of guest page tables while nested RW=0.
+    - name: PROTECTION_KEY
+      bit: 59-62
+      description: Bits 62:59 in the nested leaf format; MPK when CR4.PKE=1, otherwise available.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: NPT_PDE_TABLE
+    type: bitfield
+    size: 64
+    description: Nested page-table 4-Kbyte PDE pointing to a nested page table.
+    reference: Vol2[pp. 210, 637, 679]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: PS
+      bit: 7
+      description: Page size. Must be 0 for a 4-Kbyte nested PDE (entry points to a nested page table).
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: System physical base address of the nested page table; 4-Kbyte aligned. For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-62
+      description: Available for software use; ignored by the processor when P=1.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: NPT_PTE
+    type: bitfield
+    size: 64
+    description: Nested page-table 4-Kbyte PTE leaf entry, including VPW (bit 57) and PW (bit 58).
+    reference: Vol2[pp. 211, 637, 638, 639, 679, 680]
+    fields:
+    - name: P
+      bit: 0
+      description: Present. 0 = paging structure or physical page is not present; 1 = present.
+    - name: RW
+      bit: 1
+      description: Read/write. 0 = read-only access; 1 = read/write access to mapped pages.
+    - name: US
+      bit: 2
+      description: User/supervisor. 0 = supervisor access only; 1 = user and supervisor access.
+    - name: PWT
+      bit: 3
+      description: Page-level writethrough. Also forms part of the PAT index with PCD and PAT.
+    - name: PCD
+      bit: 4
+      description: Page-level cache disable. Also forms part of the PAT index with PWT and PAT.
+    - name: A
+      bit: 5
+      description: Accessed. Set to 1 by the processor on first read or write; never cleared by the processor.
+    - name: D
+      bit: 6
+      description: Dirty. Set to 1 by the processor on first write to the mapped physical page; never cleared by the processor.
+    - name: PAT
+      bit: 7
+      description: Page-attribute table index high bit (bit 7 in a PTE).
+    - name: G
+      bit: 8
+      description: Global page. TLB entry is not invalidated by CR3 loads or task switches; requires CR4.PGE=1.
+    - name: SW
+      bit: 9-11
+      description: Available for software use (AVL bits 11:9). Bit 11 is the Restart (R) bit for GAAT paging and is otherwise available to software.
+    - name: PHYSICAL_ADDRESS
+      bit: 12-51
+      description: System-physical-page base address; 4-Kbyte aligned (bits 11:0 are assumed 0). For SME/SEV memory encryption (including SEV-SNP), the C-bit is the CPUID Fn8000_001F[EBX]-selected bit within the physical-address field, not a fixed bit position.
+    - name: AVAILABLE
+      bit: 52-56
+      description: Available for software use; ignored by the processor when P=1.
+    - name: VPW
+      bit: 57
+      description: Verify Paging-Write (nested leaf entries only). Checked when VerifyPagingWriteEn=1 in the VMCB.
+    - name: PW
+      bit: 58
+      description: Paging-Write (nested leaf entries only). Permits paging-write accessed/dirty updates of guest page tables while nested RW=0.
+    - name: PROTECTION_KEY
+      bit: 59-62
+      description: Bits 62:59 in the nested leaf format; MPK when CR4.PKE=1, otherwise available.
+    - name: NX
+      bit: 63
+      description: No-execute. 0 = executable; 1 = not executable (requires EFER.NXE=1; otherwise NX must be 0).
+  - name: PAGING_MODE
+    type: enum
+    description: AMD64 paging mode selection.
+    reference: Vol2[pp. 205, 206, 637]
+    fields:
+    - value: 0
+      name: LEGACY
+      description: Legacy non-PAE paging.
+    - value: 1
+      name: PAE
+      description: Legacy PAE paging.
+    - value: 2
+      name: LONG_4LEVEL
+      description: Long-mode 4-level paging (CR4.LA57=0).
+    - value: 3
+      name: LONG_5LEVEL
+      description: Long-mode 5-level paging (CR4.LA57=1).
+    - value: 4
+      name: NPT
+      description: Nested paging (uses the host paging mode).
+  - name: PAGE_SIZE
+    type: enum
+    description: AMD64 long-mode physical page sizes.
+    reference: Vol2[pp. 215, 219, 220, 221]
+    fields:
+    - value: 4096
+      name: PAGE_SIZE_SIZE_4K
+      description: 4-Kbyte page (PTE leaf).
+    - value: 2097152
+      name: PAGE_SIZE_SIZE_2M
+      description: 2-Mbyte page (PDE.PS=1 leaf).
+    - value: 1073741824
+      name: PAGE_SIZE_SIZE_1G
+      description: 1-Gbyte page (PDPE.PS=1 leaf).

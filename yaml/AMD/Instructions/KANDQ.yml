@@ -1,0 +1,19 @@
+- name: KANDQ
+  type: instruction
+  short_description: AND Mask Register Quadword
+  description: Performs a logical AND of the low quadword value in the first source mask register with the corresponding value in the second source mask register and write the results to the low quadword of the destination register.
+  forms:
+  - mnemonic: KANDQ k1, k2, k3
+    opcode: C4 RXB.1 1.vvvv.1.00 41 /r
+    volume: 4
+    page: 261
+  support:
+  - form: VEX KANDQ
+    subset: AVX512BW
+  sources:
+  - volume: 4
+    pages:
+    - 261
+    title: KANDQ
+  reference: Vol4[p. 261]
+  related: KANDB, KANDD, KANDW

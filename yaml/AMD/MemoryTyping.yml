@@ -1,0 +1,314 @@
+- name: MEMORY_TYPING
+  type: group
+  description: 'Memory typing definitions from AMD64 APM Volume 2, Chapter 7: Page-Attribute Table (PAT), MTRR capability and control registers, variable-range and fixed-range MTRR formats, extended fixed-range type-field encoding, I/O Range Registers (IORRs), and top-of-memory registers.'
+  reference: Vol2[pp. 284, 286, 288, 290, 291, 293, 294, 299, 300, 301, 302, 303, 304]
+  fields:
+  - name: PAT
+    type: bitfield
+    size: 64
+    description: 'Page-Attribute Table (PAT) register (MSR 0000_0277h). Contains eight page-attribute (PA0-PA7) fields holding MEMORY_TYPE encodings; the PAT type encodings match the MTRR encodings plus 07h (UC_MINUS). Each PA field occupies the low 3 bits of an 8-bit byte; the upper 5 bits of each byte are reserved and must be written as zero. Writing non-zero reserved bits or an unsupported type encoding causes a #GP exception. PA fields are selected by the PAT, PCD, and PWT page-table bits (Table 7-10); reset defaults are PA0=WB, PA1=WT, PA2=UC_MINUS, PA3=UC, PA4=WB, PA5=WT, PA6=UC_MINUS, PA7=UC.'
+    reference: Vol2[pp. 293-294]
+    fields:
+    - name: PA0
+      bit: 0-2
+      description: 'Page-attribute field PA0 (low 3 bits of byte 0; bits 7:3 of byte 0 are reserved). (Access: R/W)'
+      access: R/W
+    - name: PA1
+      bit: 8-10
+      description: 'Page-attribute field PA1 (low 3 bits of byte 1; bits 7:3 of byte 1 are reserved). (Access: R/W)'
+      access: R/W
+    - name: PA2
+      bit: 16-18
+      description: 'Page-attribute field PA2 (low 3 bits of byte 2; bits 7:3 of byte 2 are reserved). (Access: R/W)'
+      access: R/W
+    - name: PA3
+      bit: 24-26
+      description: 'Page-attribute field PA3 (low 3 bits of byte 3; bits 7:3 of byte 3 are reserved). (Access: R/W)'
+      access: R/W
+    - name: PA4
+      bit: 32-34
+      description: 'Page-attribute field PA4 (low 3 bits of byte 4; bits 7:3 of byte 4 are reserved). (Access: R/W)'
+      access: R/W
+    - name: PA5
+      bit: 40-42
+      description: 'Page-attribute field PA5 (low 3 bits of byte 5; bits 7:3 of byte 5 are reserved). (Access: R/W)'
+      access: R/W
+    - name: PA6
+      bit: 48-50
+      description: 'Page-attribute field PA6 (low 3 bits of byte 6; bits 7:3 of byte 6 are reserved). (Access: R/W)'
+      access: R/W
+    - name: PA7
+      bit: 56-58
+      description: 'Page-attribute field PA7 (low 3 bits of byte 7; bits 7:3 of byte 7 are reserved). (Access: R/W)'
+      access: R/W
+  - name: MEMORY_TYPE
+    type: enum
+    description: Memory-type encodings used in MTRR type fields and PAT PA fields (Table 7-6 and Table 7-9). Values 02h and 03h are not supported. UC_MINUS (07h) is defined only for the PAT register.
+    reference: Vol2[pp. 284, 294]
+    fields:
+    - value: 0
+      name: UC
+      description: 'Uncacheable: no caching, no write combining, no speculative reads.'
+    - value: 1
+      name: WC
+      description: 'Write-Combining: uncacheable, write combining allowed, speculative reads allowed.'
+    - value: 4
+      name: WT
+      description: Writethrough.
+    - value: 5
+      name: WP
+      description: Write-Protect.
+    - value: 6
+      name: WB
+      description: Writeback.
+    - value: 7
+      name: UC_MINUS
+      description: 'UC minus: identical to UC except that it can be overridden by an MTRR WC type (PAT only).'
+  - name: MTRR_CAP
+    type: bitfield
+    size: 64
+    description: 'MTRR capability register (MTRRcap, MSR 0000_00FEh), read-only. Writes cause a #GP exception. Bits 63:11 and bit 9 are reserved.'
+    reference: Vol2[p. 291]
+    fields:
+    - name: VCNT
+      bit: 0-7
+      description: Variable-range register pair count supported by the processor (e.g., 08h for eight pairs).
+      access: R
+    - name: FIX
+      bit: 8
+      description: Fixed-range registers supported when 1; none supported when 0.
+      access: R
+    - name: WC
+      bit: 10
+      description: Write-combining memory type supported when 1.
+      access: R
+  - name: MTRR_DEF_TYPE
+    type: bitfield
+    size: 64
+    description: Default-range MTRR register (MTRRdefType, MSR 0000_02FFh). Sets the default memory type for physical addresses not within fixed- or variable-range MTRRs. Bits 63:12 and bits 9:8 are reserved.
+    reference: Vol2[p. 290]
+    fields:
+    - name: TYPE
+      bit: 0-7
+      description: 'Default memory type for physical addresses not covered by any fixed- or variable-range MTRR (MEMORY_TYPE encodings; extended type encodings are not supported). (Access: R/W)'
+      access: R/W
+    - name: FE
+      bit: 10
+      description: 'Fixed-range enable: 1 enables all fixed-range MTRRs; 0 disables them. Has no effect unless E=1. (Access: R/W)'
+      access: R/W
+    - name: E
+      bit: 11
+      description: 'MTRR enable: 1 enables memory typing for all fixed- and variable-range MTRRs; 0 disables them and forces the default memory type to UC regardless of TYPE. Does not affect RdMem and WrMem. (Access: R/W)'
+      access: R/W
+  - name: MTRR_PHYS_BASE
+    type: bitfield
+    size: 64
+    description: Variable-range MTRR physical base register MTRRphysBasen (n=0..7, MSRs 0000_0200h-0000_020Eh even). Up to eight variable-range pairs are supported. Bits 63:52 and bits 11:8 are reserved (MBZ).
+    reference: Vol2[p. 288]
+    fields:
+    - name: TYPE
+      bit: 0-7
+      description: 'Memory type used to characterize the variable range (standard MEMORY_TYPE encodings; extended type encodings are not supported). (Access: R/W)'
+      access: R/W
+    - name: PHYS_BASE
+      bit: 12-51
+      description: 'Range physical base address bits 51:12 (most-significant 40 address bits; 4-Kbyte aligned, physical address bits 11:0 are assumed to be 0). (Access: R/W)'
+      access: R/W
+  - name: MTRR_PHYS_MASK
+    type: bitfield
+    size: 64
+    description: Variable-range MTRR physical mask register MTRRphysMaskn (n=0..7, MSRs 0000_0201h-0000_020Fh odd), paired with MTRRphysBasen. Bits 63:52 and bits 10:0 are reserved (MBZ).
+    reference: Vol2[p. 288]
+    fields:
+    - name: V
+      bit: 11
+      description: 'MTRR pair enable (valid): 1 enables the register pair; 0 disables it. (Access: R/W)'
+      access: R/W
+    - name: PHYS_MASK
+      bit: 12-51
+      description: 'Range physical mask bits 51:12 (4-Kbyte aligned; bits 11:0 of PhysMask are assumed to be 0). Anded with PhysBase and target address bits 51:12 to match the range. (Access: R/W)'
+      access: R/W
+  - name: MTRR_FIX64K
+    type: bitfield
+    size: 64
+    description: Fixed-range MTRR format for MTRRfix64K_00000 (MSR 0000_0250h), characterizing physical addresses 00000h-7FFFFh as eight 64-Kbyte ranges (one 8-bit type field per range; Table 7-7). The register holds eight type fields; bits 7:0 correspond to 00000h-0FFFFh through bits 63:56 for 70000h-7FFFFh.
+    reference: Vol2[pp. 286-287]
+    fields:
+    - name: TYPE0
+      bit: 0-7
+      description: 'Memory type for fixed-range field 0 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE1
+      bit: 8-15
+      description: 'Memory type for fixed-range field 1 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE2
+      bit: 16-23
+      description: 'Memory type for fixed-range field 2 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE3
+      bit: 24-31
+      description: 'Memory type for fixed-range field 3 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE4
+      bit: 32-39
+      description: 'Memory type for fixed-range field 4 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE5
+      bit: 40-47
+      description: 'Memory type for fixed-range field 5 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE6
+      bit: 48-55
+      description: 'Memory type for fixed-range field 6 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE7
+      bit: 56-63
+      description: 'Memory type for fixed-range field 7 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+  - name: MTRR_FIX16K
+    type: bitfield
+    size: 64
+    description: Fixed-range MTRR format for MTRRfix16K_80000 and MTRRfix16K_A0000 (MSRs 0000_0258h-0000_0259h), characterizing physical addresses 80000h-BFFFFh as sixteen 16-Kbyte ranges (eight 8-bit type fields per register; Table 7-7).
+    reference: Vol2[pp. 286-287]
+    fields:
+    - name: TYPE0
+      bit: 0-7
+      description: 'Memory type for fixed-range field 0 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE1
+      bit: 8-15
+      description: 'Memory type for fixed-range field 1 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE2
+      bit: 16-23
+      description: 'Memory type for fixed-range field 2 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE3
+      bit: 24-31
+      description: 'Memory type for fixed-range field 3 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE4
+      bit: 32-39
+      description: 'Memory type for fixed-range field 4 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE5
+      bit: 40-47
+      description: 'Memory type for fixed-range field 5 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE6
+      bit: 48-55
+      description: 'Memory type for fixed-range field 6 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE7
+      bit: 56-63
+      description: 'Memory type for fixed-range field 7 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+  - name: MTRR_FIX4K
+    type: bitfield
+    size: 64
+    description: Fixed-range MTRR format for MTRRfix4K_C0000 through MTRRfix4K_F8000 (MSRs 0000_0268h-0000_026Fh), characterizing physical addresses C0000h-FFFFFh as sixty-four 4-Kbyte ranges (eight 8-bit type fields per register; Table 7-7).
+    reference: Vol2[pp. 286-287]
+    fields:
+    - name: TYPE0
+      bit: 0-7
+      description: 'Memory type for fixed-range field 0 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE1
+      bit: 8-15
+      description: 'Memory type for fixed-range field 1 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE2
+      bit: 16-23
+      description: 'Memory type for fixed-range field 2 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE3
+      bit: 24-31
+      description: 'Memory type for fixed-range field 3 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE4
+      bit: 32-39
+      description: 'Memory type for fixed-range field 4 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE5
+      bit: 40-47
+      description: 'Memory type for fixed-range field 5 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE6
+      bit: 48-55
+      description: 'Memory type for fixed-range field 6 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+    - name: TYPE7
+      bit: 56-63
+      description: 'Memory type for fixed-range field 7 (extended fixed-range type encoding, see MTRR_FIX_TYPE). (Access: R/W)'
+      access: R/W
+  - name: MTRR_FIX_TYPE
+    type: bitfield
+    size: 8
+    description: Extended fixed-range MTRR type-field format (one 8-bit type field in a fixed-range MTRR). Bits 7:5 are reserved. RdMem and WrMem are enabled by SYSCFG[MtrrFixDramEn] (bit 18) and made writable by SYSCFG[MtrrFixDramModEn] (bit 19). Only fixed-range MTRRs support this extended encoding.
+    reference: Vol2[pp. 284, 299]
+    fields:
+    - name: TYPE
+      bit: 0-2
+      description: 'Memory type subfield (MEMORY_TYPE encodings, Table 7-6). (Access: R/W)'
+      access: R/W
+    - name: WR_MEM
+      bit: 3
+      description: 'WrMem: 1 directs write requests for this physical-address range to system memory; 0 directs them to memory-mapped I/O. (Access: R/W)'
+      access: R/W
+    - name: RD_MEM
+      bit: 4
+      description: 'RdMem: 1 directs read requests for this physical-address range to system memory; 0 directs them to memory-mapped I/O. (Access: R/W)'
+      access: R/W
+  - name: IORR_BASE
+    type: bitfield
+    size: 64
+    description: IORR base register IORRBasen (n=0..1, MSRs C001_0016h and C001_0018h). Up to two variable-size I/O ranges are controlled by IORRBase/IORRMask pairs. Bits 63:52, 11:5, and 2:0 are reserved (IGN).
+    reference: Vol2[p. 301]
+    fields:
+    - name: WR
+      bit: 3
+      description: 'WrMem enable: 1 directs write requests for this range to system memory; 0 directs them to memory-mapped I/O. (Access: R/W)'
+      access: R/W
+    - name: RD
+      bit: 4
+      description: 'RdMem enable: 1 directs read requests for this range to system memory; 0 directs them to memory-mapped I/O. (Access: R/W)'
+      access: R/W
+    - name: PHYS_BASE
+      bit: 12-51
+      description: 'Range physical base address bits 51:12 (most-significant 40 address bits; 4-Kbyte aligned, physical address bits 11:0 are assumed to be 0). (Access: R/W)'
+      access: R/W
+  - name: IORR_MASK
+    type: bitfield
+    size: 64
+    description: IORR mask register IORRMaskn (n=0..1, MSRs C001_0017h and C001_0019h), paired with IORRBasen. PhysMask/PhysBase operate identically to variable-range MTRRs. Bits 63:52 and bits 10:0 are reserved (IGN).
+    reference: Vol2[p. 302]
+    fields:
+    - name: V
+      bit: 11
+      description: 'I/O register pair enable (valid): 1 enables the pair for memory-mapped I/O control; 0 disables it. (Access: R/W)'
+      access: R/W
+    - name: PHYS_MASK
+      bit: 12-51
+      description: 'Range physical mask bits 51:12 (4-Kbyte aligned; bits 11:0 of PhysMask are assumed to be 0). (Access: R/W)'
+      access: R/W
+  - name: TOP_MEM
+    type: bitfield
+    size: 64
+    description: Top-of-memory register TOP_MEM (MSR C001_001Ah). Addresses from 0 to one less than TOP_MEM are directed to system memory; addresses from TOP_MEM to FFFF_FFFFh are directed to memory-mapped I/O. Enabled by SYSCFG[MtrrVarDramEn] (bit 20). Bits 63:52 and 22:0 are reserved (IGN).
+    reference: Vol2[pp. 303-304]
+    fields:
+    - name: TOP_OF_MEMORY
+      bit: 23-51
+      description: 'Top-of-memory physical address bits 51:23 (8-Mbyte aligned). (Access: R/W)'
+      access: R/W
+  - name: TOP_MEM2
+    type: bitfield
+    size: 64
+    description: Top-of-memory register TOP_MEM2 (MSR C001_001Dh). Addresses from 1_0000_0000h to one less than TOP_MEM2 are directed to system memory; addresses from TOP_MEM2 to the maximum supported physical address are directed to memory-mapped I/O. Enabled by SYSCFG[MtrrTom2En] (bit 21). Bits 63:52 and 22:0 are reserved (IGN).
+    reference: Vol2[pp. 303-304]
+    fields:
+    - name: TOP_OF_MEMORY
+      bit: 23-51
+      description: 'Top-of-memory physical address bits 51:23 (8-Mbyte aligned). (Access: R/W)'
+      access: R/W

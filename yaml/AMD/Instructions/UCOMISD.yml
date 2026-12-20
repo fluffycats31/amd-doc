@@ -1,0 +1,87 @@
+- name: UCOMISD
+  type: instruction
+  short_description: Unordered Compare Scalar Double-Precision Floating-Point
+  description: Performs an unordered comparison of a double-precision floating-point value in the low-order 64 bits of an XMM register with a double-precision floating-point value in the low-order 64 bits of an XMM register or a 64-bit memory location. The ZF, PF, and CF bits in the rFLAGS register reflect the result of the compare as follows. Result of Compare ZF PF CF Unordered Greater Than Less Than Equal The OF, AF, and SF bits in rFLAGS are cleared. If the instruction causes an unmasked SIMD floating-point exception (#XF), the rFLAGS bits are not updated. The result is unordered when one or both of the operand values is a NaN. UCOMISD signals a SIMD floating-point invalid operation exception (#I) only when a source operand is an SNaN. The legacy and extended forms of the instruction operate in the same way. The EVEX encoded versions of this instruction do not allow a k-mask to be specified and do not support memory fault suppression.
+  forms:
+  - mnemonic: UCOMISD xmm1, xmm2/mem64
+    opcode: 66 0F 2E /r
+    description: Compares scalar double-precision floating-point values in xmm1 and xmm2 or mem64. Sets rFLAGS.
+    volume: 4
+    page: 845
+  support:
+  - form: UCOMISD
+    subset: SSE2
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Unaligned memory reference when alignment checking enabled.
+  - exception: 'SIMD floating-point, #XF'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Unmasked SIMD floating-point exception while CR4.OSXMMEXCPT = 1, see SIMD Floating-Point Exceptions below for details.
+  - exception: Invalid operation, IE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was an SNaN value.
+  - exception: Denormalized operand, DE
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: A source operand was a denormal value.
+  aliases:
+  - VUCOMISD
+  sources:
+  - volume: 4
+    pages:
+    - 845
+    - 846
+    title: UCOMISD VUCOMISD
+  reference: Vol4[pp. 845-846]
+  flags:
+    rflags:
+      OF: '0'
+      SF: '0'
+      ZF: M
+      AF: '0'
+      PF: M
+      CF: M
+    mxcsr:
+      DE: M
+      IE: M
+  related: (V)CMPPD, (V)CMPPS, (V)CMPSD, (V)CMPSS, (V)COMISD, (V)COMISS, (V)UCOMISS

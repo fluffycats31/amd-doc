@@ -1,0 +1,83 @@
+- name: VPUNPCKLBW
+  type: instruction
+  short_description: Unpack and Interleave Low Bytes
+  description: 'Unpacks the 8 low-order bytes of each octword of the first and second source operands and interleaves the bytes as they are copied to the destination. The high-order bytes of each octword are ignored. Bytes are interleaved in ascending order from the least-significant byte of source operands with bytes from the first source operand occupying the lower byte of each pair copied to the destination. For the 128-bit form of the instruction, the following operations are performed: dest[7:0] = src1[7:0] dest[15:8] = src2[7:0] dest[23:16] = src1[15:8] dest[31:24] = src2[15:8] dest[39:32] = src1[23:16] dest[47:40] = src2[23:16] dest[55:48] = src1[31:24] dest[63:56] = src2[31:24] dest[71:64] = src1[39:32] dest[79:72] = src2[39:32] dest[87:80] = src1[47:40] dest[95:88] = src2[47:40] dest[103:96] = src1[55:48] dest[111:104] = src2[55:48] dest[119:112] = src1[63:56] dest[127:120] = src2[63:56] Additionally, for the 256-bit form of the instruction, the following operations are performed:
+    dest[135:128] = src1[135:128] dest[143:136] = src2[135:128] dest[151:144] = src1[143:136] dest[159:152] = src2[143:136] dest[167:160] = src1[151:144] dest[175:168] = src2[151:144] dest[183:176] = src1[159:152] dest[191:184] = src2[159:152] dest[199:192] = src1[167:160] dest[207:200] = src2[167:160] dest[215:208] = src1[175:168] dest[223:216] = src2[175:168] dest[231:224] = src1[183:176] dest[239:232] = src2[183:176] dest[247:240] = src1[191:184] dest[255:248] = src2[191:184] When the second source operand is all 0s, the destination effectively receives the eight low-order bytes from the first source operand or the eight low-order bytes from both octwords of the first source operand zero-extended to 16 bits. This operation is useful for expanding unsigned 8-bit values to unsigned 16-bit operands for subsequent processing that requires higher precision. There are legacy and extended forms of the instruction:'
+  forms:
+  - mnemonic: VPUNPCKLBW xmm1, xmm2, xmm3/mem128
+    opcode: C4 RXB.01 X.src1.0.01 60 /r
+    volume: 4
+    page: 765
+  - mnemonic: VPUNPCKLBW ymm1, ymm2, ymm3/mem256
+    opcode: C4 RXB.01 X.src1.1.01 60 /r
+    volume: 4
+    page: 765
+  - mnemonic: VPUNPCKLBW xmm1 {k}{z}, xmm2, xmm3/mem128
+    opcode: 62 RXBR'.1 x.vvvv.01 z.00.0.V'.aaa 60 /r
+    volume: 4
+    page: 765
+  - mnemonic: VPUNPCKLBW ymm1 {k}{z}, ymm2, ymm3/mem256
+    opcode: 62 RXBR'.1 x.vvvv.01 z.01.0.V'.aaa 60 /r
+    volume: 4
+    page: 765
+  - mnemonic: VPUNPCKLBW zmm1 {k}{z}, zmm2, zmm3/mem512
+    opcode: 62 RXBR'.1 x.vvvv.01 z.10.0.V'.aaa 60 /r
+    volume: 4
+    page: 765
+  support:
+  - form: VEX VPUNPCKLBW 128-bit
+    subset: AVX
+  - form: VEX VPUNPCKLBW 256-bit
+    subset: AVX2
+  - form: EVEX VPUNPCKLBW 128-bit EVEX VPUNPCKLBW 256-bit
+    subset: AVX512VL, AVX512BW
+  - form: EVEX VPUNPCKLBW 512-bit
+    subset: AVX512BW
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Alignment check, #AC'
+    modes:
+      real: S
+      virtual_8086: S
+      protected: S
+    cause: Memory operand not 16-byte aligned when alignment checking enabled and MXCSR.MM = 1.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: S
+      protected: X
+    cause: Instruction execution caused a page fault.
+  aliases:
+  - PUNPCKLBW
+  sources:
+  - volume: 4
+    pages:
+    - 765
+    - 766
+    - 767
+    - 768
+    title: PUNPCKLBW VPUNPCKLBW
+  reference: Vol4[pp. 765-768]
+  related: (V)PUNPCKHBW, (V)PUNPCKHDQ, (V)PUNPCKHQDQ, (V)PUNPCKHWD, (V)PUNPCKLDQ, (V)PUNPCKLQDQ, (V)PUNPCKLWD

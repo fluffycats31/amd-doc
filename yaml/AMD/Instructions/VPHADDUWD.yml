@@ -1,0 +1,45 @@
+- name: VPHADDUWD
+  type: instruction
+  short_description: Packed Horizontal Add Unsigned Word to Doubleword
+  description: 'Adds four adjacent pairs of 16-bit unsigned integer values of the source and packs the sums into the corresponding doubleword of the destination. There are two operands: VPHADDUWD dest, src The destination is an XMM register and the source is an XMM register or a 128-bit memory location. Bits [255:128] of the corresponding YMM register are cleared.'
+  forms:
+  - mnemonic: VPHADDUWD xmm1, xmm2/mem128
+    opcode: 8F RXB.09 0.1111.0.00 D6 /r
+    volume: 4
+    page: 1479
+  support:
+  - form: VPHADDUWD
+    subset: XOP
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: X
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: X
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: X
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: X
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: X
+    cause: Memory operand not 16-byte aligned when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 1479
+    - 1480
+    title: VPHADDUWD
+  reference: Vol4[pp. 1479-1480]
+  related: VPHADDUBW, VPHADDUBD, VPHADDUBQ, VPHADDUWQ, VPHADDUDQ

@@ -1,0 +1,64 @@
+- name: MUL
+  type: instruction
+  short_description: Unsigned Multiply
+  description: Multiplies the unsigned byte, word, doubleword, or quadword value in the specified register or memory location by the value in AL, AX, EAX, or RAX and stores the result in AX, DX:AX, EDX:EAX, or RDX:RAX (depending on the operand size). It puts the high-order bits of the product in AH, DX, EDX, or RDX. If the upper half of the product is non-zero, the instruction sets the carry flag (CF) and overflow flag (OF) both to 1. Otherwise, it clears CF and OF to 0. The other arithmetic flags (SF, ZF, AF, PF) are undefined.
+  forms:
+  - mnemonic: MUL reg/mem8
+    opcode: F6 /4
+    description: Multiplies an 8-bit register or memory operand by the contents of the AL register and stores the result in the AX register.
+    volume: 3
+    page: 302
+  - mnemonic: MUL reg/mem16
+    opcode: F7 /4
+    description: Multiplies a 16-bit register or memory operand by the contents of the AX register and stores the result in the DX:AX register.
+    volume: 3
+    page: 302
+  - mnemonic: MUL reg/mem32
+    opcode: F7 /4
+    description: Multiplies a 32-bit register or memory operand by the contents of the EAX register and stores the result in the EDX:EAX register.
+    volume: 3
+    page: 302
+  - mnemonic: MUL reg/mem64
+    opcode: F7 /4
+    description: Multiplies a 64-bit register or memory operand by the contents of the RAX register and stores the result in the RDX:RAX register.
+    volume: 3
+    page: 302
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded a data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference is performed while alignment checking was enabled.
+  sources:
+  - volume: 3
+    pages:
+    - 302
+    - 303
+    title: MUL
+  reference: Vol3[pp. 302-303]
+  flags:
+    rflags:
+      OF: M
+      SF: U
+      ZF: U
+      AF: U
+      PF: U
+      CF: M
+  related: DIV

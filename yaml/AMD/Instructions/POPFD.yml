@@ -1,0 +1,60 @@
+- name: POPFD
+  type: instruction
+  short_description: POP to rFLAGS
+  description: 'Pops a word, doubleword, or quadword from the stack into the rFLAGS register and then increments the stack pointer by 2, 4, or 8, depending on the operand size. In protected or real mode, all the non-reserved flags in the rFLAGS register can be modified, except the VIP, VIF, and VM flags, which are unchanged. In protected mode, at a privilege level greater than 0 the IOPL is also unchanged. The instruction alters the interrupt flag (IF) only when the CPL is less than or equal to the IOPL. In virtual-8086 mode, if IOPL field is less than 3, attempting to execute a POPFx or PUSHFx instruction while VME is not enabled, or the operand size is not 16-bit, generates a #GP exception. In 64-bit mode, this instruction defaults to a 64-bit operand size; there is no prefix available to encode a 32-bit operand size.'
+  forms:
+  - mnemonic: POPFD
+    opcode: 9D
+    description: Pop a double word from the stack into the EFLAGS register. (No prefix for encoding this in 64-bit mode.)
+    volume: 3
+    page: 328
+  exceptions:
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      virtual_8086: X
+    cause: 'The I/O privilege level was less than 3 and one of the following conditions was true: • CR4.VME was 0. • The effective operand size was 32-bit. • Both the original EFLAGS.VIP and the new EFLAGS.IF bits were set. • The new EFLAGS.TF bit was set.'
+  - exception: 'Page fault, #PF'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  - exception: 'Alignment check, #AC'
+    modes:
+      virtual_8086: X
+      protected: X
+    cause: An unaligned memory reference was performed while alignment checking was enabled.
+  aliases:
+  - POPF
+  - POPFQ
+  sources:
+  - volume: 3
+    pages:
+    - 328
+    - 329
+    - 330
+    title: POPF POPFD POPFQ
+  reference: Vol3[pp. 328-330]
+  flags:
+    rflags:
+      ID: M
+      VIF: M
+      AC: M
+      RF: '0'
+      NT: M
+      IOPL: M
+      OF: M
+      DF: M
+      IF: M
+      TF: M
+      SF: M
+      ZF: M
+      AF: M
+      PF: M
+      CF: M
+  related: PUSHF, PUSHFD, PUSHFQ

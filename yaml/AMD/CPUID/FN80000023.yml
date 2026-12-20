@@ -1,0 +1,22 @@
+- name: FN80000023
+  type: definition
+  children_name_with_prefix: FN80000023
+  short_description: Multi-Key Encrypted Memory Capabilities
+  description: Multi-Key Encrypted Memory Capabilities
+  reference: Vol3[p. 715]
+  fields:
+  - name: EAX
+    type: bitfield
+    size: 32
+    fields:
+    - name: MemHmk
+      bit: 0
+      description: Secure Host Multi-Key Memory (MEM-HMK) Encryption Mode Supported.
+  - name: EBX
+    type: bitfield
+    size: 32
+    fields:
+    - name: MaxMemHmkEncrKeyID
+      bit: 0-15
+      description: Number of simultaneously available host encryption key IDs in MEM-HMK encryption mode.
+  value: 2147483683

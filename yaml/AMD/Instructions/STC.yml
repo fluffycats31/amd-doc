@@ -1,0 +1,17 @@
+- name: STC
+  type: instruction
+  short_description: Set Carry Flag
+  description: Sets the carry flag (CF) in the rFLAGS register to one.
+  forms:
+  - mnemonic: STC
+    opcode: F9
+    description: Set the carry flag (CF) to one.
+    volume: 3
+    page: 390
+  sources:
+  - volume: 3
+    pages:
+    - 390
+    title: STC
+  reference: Vol3[p. 390]
+  related: CLC, CMC

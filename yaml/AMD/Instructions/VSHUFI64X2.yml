@@ -1,0 +1,27 @@
+- name: VSHUFI64X2
+  type: instruction
+  short_description: Shuffle Packed Quadword
+  description: 'Shuffle 128-bit packed quadword values from two sources selected by an immediate byte. For 256-bit encoding: Bit imm8[0] selects the lower or upper 128-bits from the first source and writes it to the lower 128-bits of the destination. Bit imm8[1] selects the lower or upper 128-bits from the second source and writes it to the upper 128-bits of the destination. For 512-bit encoding: Bits imm8[1:0] select one of four 128-bit packed values from the first source and write it to the first 128-bits of the destination. Bits imm8[3:2] select from the first source for the second 128-bits of the destination. Bits imm8[5:4] select from the second source for the third 128-bits of the destination. Bits imm8[7:6] select from the second source for the fourth 128-bits of the destination. This instruction has 256-bit and 512-bit forms. There is no 128-bit form. YMM Encoding The destination is a YMM register. The first source operand is a YMM register. The second source operand is a YMM register,
+    a 256-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. There is a fourth 8-bit immediate operand. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The destination is a ZMM register. The first source operand is a ZMM register and the second source operand is a ZMM register, a 512-bit memory location, or (for EVEX encodings) a broadcast 64-bit memory location. There is a fourth 8-bit immediate operand. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 64-bit element and do not support memory fault suppression.'
+  forms:
+  - mnemonic: VSHUFI64X2 ymm1 {k}{z}, ymm2, ymm3/mem256/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.01.b.V'.aaa 43 /r ib
+    volume: 4
+    page: 1799
+  - mnemonic: VSHUFI64X2 zmm1 {k}{z}, zmm2, zmm3/mem512/mem64bcst, imm8
+    opcode: 62 RXBR'.3 1.vvvv.01 z.10.b.V'.aaa 43 /r ib
+    volume: 4
+    page: 1799
+  support:
+  - form: EVEX VSHUFI64X2 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VSHUFI64X2 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1799
+    - 1800
+    title: VSHUFI64X2
+  reference: Vol4[pp. 1799-1800]
+  related: VSHUFI32X4, VSHUFF32X4, VSHUFF64X2

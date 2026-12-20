@@ -1,0 +1,45 @@
+- name: LIDT
+  type: instruction
+  short_description: Load Interrupt Descriptor Table Register
+  description: Loads the pseudo-descriptor specified by the source operand into the interrupt descriptor table register (IDTR). The pseudo-descriptor is a memory location containing the IDTR base and limit. In legacy and compatibility mode, the pseudo-descriptor is six bytes; in 64-bit mode, it is 10 bytes. If the operand size is 16 bits, the high-order byte of the 6-byte pseudo-descriptor is not used. The lower two bytes specify the 16-bit limit and the third, fourth, and fifth bytes specify the 24-bit base address. The high-order byte of the IDTR is filled with zeros. If the operand size is 32 bits, the lower two bytes specify the 16-bit limit and the upper four bytes specify a 32-bit base address. In 64-bit mode, the lower two bytes specify the 16-bit limit, and the upper eight bytes specify a 64-bit base address. In 64-bit mode, operand-size prefixes are ignored and the operand size is forced to 64-bits; therefore, the pseudo-descriptor is always 10 bytes. This instruction is only used
+    in operating system software and must be executed at CPL 0. It is normally executed once in real mode to initialize the processor before switching to protected mode. LIDT is a serializing instruction.
+  forms:
+  - mnemonic: LIDT mem16:32
+    opcode: 0F 01 /3
+    description: Loads mem16:32 into the interrupt descriptor table register.
+    volume: 3
+    page: 452
+  - mnemonic: LIDT mem16:64
+    opcode: 0F 01 /3
+    description: Loads mem16:64 into the interrupt descriptor table register.
+    volume: 3
+    page: 452
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: The operand was a register.
+  - exception: 'Stack, #SS'
+    modes:
+      real: X
+      protected: X
+    cause: A memory address exceeded the stack segment limit or was non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      real: X
+      protected: X
+    cause: A memory address exceeded the data segment limit or was non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: X
+    cause: A page fault resulted from the execution of the instruction.
+  sources:
+  - volume: 3
+    pages:
+    - 452
+    - 453
+    title: LIDT
+  reference: Vol3[pp. 452-453]
+  related: LGDT, LLDT, LTR, SGDT, SIDT, SLDT, STR

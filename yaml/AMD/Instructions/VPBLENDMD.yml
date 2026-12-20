@@ -1,0 +1,31 @@
+- name: VPBLENDMD
+  type: instruction
+  short_description: Blend Packed Doubleword Elements Based on Mask
+  description: 'Copies packed doubleword values from either of two sources to a destination, as specified by a mask operand. Each mask bit specifies a 32-bit element in a source location and a corresponding 32-bit element in the destination register. When a mask bit = 0, the specified element of the first source is copied to the corresponding element in the destination register. When a mask bit = 1, the specified element of the second source is copied to the corresponding element in the destination register. Note that this instruction does not use the k mask register (specified in EVEX.aaa) in the usual way. The k mask register bits are used to select between source input elements, not determine whether the result element is written. However, the EVEX.z bit maintains its function in that setting EVEX.z causes an output element to be 0 if its corresponding k mask bit is 0. This instruction has only extended forms and has 128-bit, 256-bit and 512-bit encodings: XMM Encoding The first source
+    operand is an XMM register. The second source operand is an XMM register, a 128-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are not affected. YMM Encoding The first source operand is a YMM register. The second source operand is a YMM register, a 256-bit memory location, or (for EVEX encodings) a broadcast 32-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are not affected. ZMM Encoding The first source operand is a ZMM register. The second source operand is a ZMM register or a 512-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VPBLENDMD xmm1 {k}{z}, xmm2, xmm3/mem128/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.00.b.V'.aaa 64 /r
+    volume: 4
+    page: 1301
+  - mnemonic: VPBLENDMD ymm1 {k}{z}, ymm2, ymm3/mem256/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.01.b.V'.aaa 64 /r
+    volume: 4
+    page: 1301
+  - mnemonic: VPBLENDMD zmm1 {k}{z}, zmm2, zmm3/mem512/mem32bcst
+    opcode: 62 RXBR'.2 0.vvvv.01 z.10.b.V'.aaa 64 /r
+    volume: 4
+    page: 1301
+  support:
+  - form: EVEX VPBLENDMD 128-bit EVEX VPBLENDMD 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VPBLENDMD 512-bit
+    subset: AVX512F
+  sources:
+  - volume: 4
+    pages:
+    - 1301
+    - 1302
+    title: VPBLENDMD
+  reference: Vol4[pp. 1301-1302]
+  related: VPBLENDMD, VPBLENDMQ, VPBLENDMW, VBLENDMPS, VBLENDMPD, VBLENDPS, VBLENDPD

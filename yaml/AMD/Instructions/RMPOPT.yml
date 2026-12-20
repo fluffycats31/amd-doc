@@ -1,0 +1,33 @@
+- name: RMPOPT
+  type: instruction
+  short_description: RMP Optimization
+  description: 'The RMPOPT instruction checks whether a region of memory is entirely hypervisor-owned and updates the RMPOPT table. RMPOPT takes two inputs: a starting system physical address in RAX, rounded down to the nearest Gbyte, and the operation type in RCX. It returns operation-specific information in rFLAGS.CF. If RCX is equal to 0, the processor verifies whether the entire 1 Gbyte region starting at the provided system physical address is hypervisor-owned, updates the RMPOPT table, and indicates to software in rFLAGS.CF whether the optimization was successful. An rFLAGS.CF value of 1 means that the region is optimized. If RCX is equal to 1, the processor returns the optimization status for the 1Gbyte region in rFLAGS.CF. An rFLAGS.CF value of 1 means that the region is optimized. This is a privileged instruction. Attempted execution at a privilege level other than CPL0 will result in a #GP(0) exception. In addition, this instruction is only valid in 64-bit mode with RMPOPT enabled;
+    in all other modes a #UD exception will be generated. Support for this instruction is indicated by CPUID Fn8000_0025_EDX[RmpOpt]=1. See Section 15.36.24, "RMPOPT," in APM Volume 2 for more information on the RMPOPT feature.'
+  forms:
+  - mnemonic: RMPOPT
+    opcode: F2 0F 01 FC
+    description: Manages RMPOPT table
+    volume: 3
+    page: 490
+  exceptions:
+  - exception: 'Invalid Opcode, #UD'
+    modes:
+      real: X
+      virtual_8086: X
+      protected: X
+    cause: Instruction not supported as indicated by CPUID Fn8000 0025 EDX[RmpOpt] = 0
+  - exception: 'General Protection, #GP'
+    modes:
+      protected: X
+    cause: CPL was not 0
+  sources:
+  - volume: 3
+    pages:
+    - 490
+    - 491
+    title: RMPOPT
+  reference: Vol3[pp. 490-491]
+  flags:
+    rflags:
+      CF: M
+  related: RMPUPDATE

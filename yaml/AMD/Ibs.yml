@@ -1,0 +1,786 @@
+- name: IBS
+  type: group
+  description: AMD Instruction-Based Sampling (IBS) fetch, execution, memory-profiler and buffering register layouts, buffer records, and enumerations defined in AMD64 APM Volume 2, Section 13.3.
+  reference: Vol2[pp. 490, 514, 517, 521]
+  fields:
+  - name: IBS_FETCH_CTL
+    type: bitfield
+    size: 64
+    description: IBS Fetch Control Register (IbsFetchCtl, MSR C001_1030h).
+    reference: Vol2[pp. 491-494]
+    fields:
+    - name: IbsFetchMaxCnt
+      bit: 0-15
+      description: Maximum count value for bits 19:4 of the fetch interval counter.
+      access: R/W
+    - name: IbsFetchCnt
+      bit: 16-31
+      description: Current value of bits 19:4 of the fetch interval counter.
+      access: R/W
+    - name: IbsFetchLat
+      bit: 32-47
+      description: Number of core clock cycles from fetch initiation to instruction-byte delivery or abortion.
+      access: R/W
+    - name: IbsFetchEn
+      bit: 48
+      description: Fetch sampling enable.
+      access: R/W
+    - name: IbsFetchVal
+      bit: 49
+      description: Fetch sample valid; set when tagged fetch completes or is aborted.
+      access: R/W
+    - name: IbsFetchComp
+      bit: 50
+      description: Tagged fetch completed and data is available to the instruction decoder.
+      access: R/W
+    - name: IbsIcMiss
+      bit: 51
+      description: Tagged fetch missed in the instruction cache.
+      access: R/W
+    - name: IbsPhyAddrValid
+      bit: 52
+      description: Physical address of the tagged fetch is valid.
+      access: R/W
+    - name: IbsL1TlbPgSz
+      bit: 53-54
+      description: L1 TLB translation page size (see IBS_L1_TLB_PAGE_SIZE).
+      access: R/W
+    - name: IbsL1TlbMiss
+      bit: 55
+      description: Tagged fetch missed in the L1 TLB.
+      access: R/W
+    - name: IbsFetchL2TlbMiss
+      bit: 56
+      description: Tagged fetch missed in the L2 TLB.
+      access: R/W
+    - name: IbsRandEn
+      bit: 57
+      description: Enable randomization of fetch tagging interval.
+      access: R/W
+    - name: IbsFetchL2Miss
+      bit: 58
+      description: Tagged fetch missed in the L2 cache.
+      access: R/W
+    - name: IbsL3MissOnly
+      bit: 59
+      description: Fetch L3 miss filtering enable.
+      access: R/W
+    - name: IbsFetchOcMiss
+      bit: 60
+      description: Tagged fetch missed in the op cache.
+      access: R/W
+    - name: IbsFetchL3Miss
+      bit: 61
+      description: Tagged fetch missed in the L3 cache.
+      access: R/W
+  - name: IBS_FETCH_LIN_AD
+    type: bitfield
+    size: 64
+    description: IBS Fetch Linear Address Register (IbsFetchLinAd, MSR C001_1031h).
+    reference: Vol2[p. 494]
+    fields:
+    - name: IbsFetchLinAd
+      bit: 0-63
+      description: Linear address of the tagged fetch; valid when IbsFetchVal is set.
+      access: R/W
+  - name: IBS_FETCH_PHYS_AD
+    type: bitfield
+    size: 64
+    description: IBS Fetch Physical Address Register (IbsFetchPhysAd, MSR C001_1032h).
+    reference: Vol2[pp. 494-495]
+    fields:
+    - name: IbsFetchPhysAd
+      bit: 0-51
+      description: Physical address of the tagged fetch; valid when IbsPhyAddrValid is set.
+      access: R/W
+  - name: IBS_FETCH_EXTD_CTL
+    type: bitfield
+    size: 64
+    description: IBS Fetch Extended Control Register (IbsFetchExtdCtl, MSR C001_103Ch).
+    reference: Vol2[p. 495]
+    fields:
+    - name: IbsFetchItlbRefillLat
+      bit: 0-15
+      description: Number of core clock cycles the fetch engine was stalled for an ITLB reload for the sampled fetch.
+      access: R/W
+  - name: IBS_FETCH_CTL2
+    type: bitfield
+    size: 64
+    description: IBS Fetch Control Register 2 (IbsFetchCtl2, MSR C001_103Fh).
+    reference: Vol2[pp. 496-497]
+    fields:
+    - name: IbsFetchDis
+      bit: 0
+      description: IBS fetch sampling disable; fetch sampling is enabled only when IbsFetchDis=0, IbsFetchEn=1, and IbsFetchVal=0.
+      access: R/W
+    - name: IbsFetchLatFilter
+      bit: 1-4
+      description: Fetch latency filter threshold; when nonzero, samples are reported only when IbsFetchLat >= field*128.
+      access: R/W
+    - name: IbsFetchExclAddr63Eq1
+      bit: 5
+      description: Exclude fetch samples when IbsFetchLinAd bit 63 is set.
+      access: R/W
+    - name: IbsFetchExclAddr63Eq0
+      bit: 6
+      description: Exclude fetch samples when IbsFetchLinAd bit 63 is cleared.
+      access: R/W
+  - name: IBS_CTL
+    type: bitfield
+    size: 64
+    description: 'IBS Control Register (IbsCtl, MSR C001_103Ah). Read-only; attempts to write generate #GP. Specifies the extended LVT entries used for IBS interrupts.'
+    reference: Vol2[pp. 497-498]
+    fields:
+    - name: IbsExtLvtOffset
+      bit: 0-3
+      description: Offset into the extended local APIC vector table used to deliver IBS Fetch and Execution Sampling interrupts.
+      access: RO
+    - name: IbsExtLvtOffsetVal
+      bit: 8
+      description: Valid bit for IbsExtLvtOffset.
+      access: RO
+    - name: IbsMemExtLvtOffset
+      bit: 16-19
+      description: Offset into the extended local APIC vector table used to deliver IBS Memory Profiler interrupts.
+      access: RO
+    - name: IbsMemExtLvtOffsetVal
+      bit: 24
+      description: Valid bit for IbsMemExtLvtOffset.
+      access: RO
+  - name: IBS_OP_CTL
+    type: bitfield
+    size: 64
+    description: IBS Execution Control Register (IbsOpCtl, MSR C001_1033h).
+    reference: Vol2[pp. 499-501]
+    fields:
+    - name: IbsOpMaxCnt_19_4
+      bit: 0-15
+      description: IbsOpMaxCnt bits 19:4 of the op interval counter.
+      access: R/W
+    - name: IbsOpL3MissOnly
+      bit: 16
+      description: Execution L3 miss filtering enable.
+      access: R/W
+    - name: IbsOpEn
+      bit: 17
+      description: Execution sampling enable.
+      access: R/W
+    - name: IbsOpVal
+      bit: 18
+      description: Execution sample valid; set when new sample data is available.
+      access: R/W
+    - name: IbsOpCntCtl
+      bit: 19
+      description: 'Op counter control: 0 = count core clocks, 1 = count dispatched ops.'
+      access: R/W
+    - name: IbsOpMaxCnt_26_20
+      bit: 20-26
+      description: IbsOpMaxCnt bits 26:20 of the op interval counter.
+      access: R/W
+    - name: IbsOpCurCnt
+      bit: 32-58
+      description: IbsOpCurCnt bits 26:0 of the current op interval counter.
+      access: R/W
+    - name: IbsOpLatThrsh
+      bit: 59-62
+      description: Load latency threshold filter value.
+      access: R/W
+    - name: IbsOpLatFltEn
+      bit: 63
+      description: Load latency filter enable.
+      access: R/W
+  - name: IBS_OP_RIP
+    type: bitfield
+    size: 64
+    description: IBS Execution RIP Register (IbsOpRip, MSR C001_1034h).
+    reference: Vol2[p. 501]
+    fields:
+    - name: IbsOpRip
+      bit: 0-63
+      description: RIP of the tagged/retired op; valid when IbsOpVal is set.
+      access: R/W
+  - name: IBS_OP_DATA1
+    type: bitfield
+    size: 64
+    description: IBS Execution Data 1 Register (IbsOpData1, MSR C001_1035h), branch performance data.
+    reference: Vol2[p. 502]
+    fields:
+    - name: IbsOpReturn
+      bit: 34
+      description: Tagged op performs a retired subroutine return (RET).
+      access: R/W
+    - name: IbsOpBrnTaken
+      bit: 35
+      description: Tagged op performs a retired taken branch.
+      access: R/W
+    - name: IbsOpBrnMisp
+      bit: 36
+      description: Tagged op performs a retired mispredicted branch.
+      access: R/W
+    - name: IbsOpBrnRet
+      bit: 37
+      description: Tagged op performs a branch that retired.
+      access: R/W
+    - name: IbsRipInvalid
+      bit: 38
+      description: IbsOpRip register contents are not valid.
+      access: R/W
+  - name: IBS_OP_DATA2
+    type: bitfield
+    size: 64
+    description: IBS Execution Data 2 Register (IbsOpData2, MSR C001_1036h). The APM does not define a bit layout for this implementation-dependent data register.
+    reference: Vol2[p. 503]
+    fields:
+    - name: DATA
+      bit: 0-63
+      description: Northbridge and system related performance data; layout is implementation-dependent (see the applicable PPR/BKDG).
+      access: R/W
+  - name: IBS_OP_DATA3
+    type: bitfield
+    size: 64
+    description: IBS Execution Data 3 Register (IbsOpData3, MSR C001_1037h). On older processors where IbsUpdtdDtlbStats=0, bits 5:4 are legacy IbsDcL1tlbHit2M (bit 4) and IbsDcL1tlbHit1G (bit 5).
+    reference: Vol2[pp. 504-506]
+    fields:
+    - name: IbsLdOp
+      bit: 0
+      description: Tagged op is a load.
+      access: R/W
+    - name: IbsStOp
+      bit: 1
+      description: Tagged op is a store.
+      access: R/W
+    - name: IbsDcL1tlbMiss
+      bit: 2
+      description: Data cache L1 TLB miss.
+      access: R/W
+    - name: IbsDcL2TlbMiss
+      bit: 3
+      description: Data cache L2 TLB miss.
+      access: R/W
+    - name: IbsDcPageSize
+      bit: 4-5
+      description: Data cache page size (see IBS_DC_PAGE_SIZE).
+      access: R/W
+    - name: IbsDcMiss
+      bit: 7
+      description: Data cache miss.
+      access: R/W
+    - name: IbsDcMisAcc
+      bit: 8
+      description: Misaligned access penalty.
+      access: R/W
+    - name: IbsDcWcMemAcc
+      bit: 13
+      description: Write-combining memory access.
+      access: R/W
+    - name: IbsDcUcMemAcc
+      bit: 14
+      description: Uncacheable memory access.
+      access: R/W
+    - name: IbsDcLockedOp
+      bit: 15
+      description: Locked operation.
+      access: R/W
+    - name: IbsDcMissNoMabAlloc
+      bit: 16
+      description: Data cache miss without MAB allocation.
+      access: R/W
+    - name: IbsDcLinAddrValid
+      bit: 17
+      description: Data cache linear address valid.
+      access: R/W
+    - name: IbsDcPhyAddrValid
+      bit: 18
+      description: Data cache physical address valid.
+      access: R/W
+    - name: IbsDcL2Miss
+      bit: 20
+      description: Data cache L2 miss.
+      access: R/W
+    - name: IbsDcSwPf
+      bit: 21
+      description: Software prefetch.
+      access: R/W
+    - name: IbsDcMemWidth
+      bit: 22-25
+      description: Data cache memory access width (see IBS_DC_MEM_WIDTH).
+      access: R/W
+    - name: IbsDcMissOpenMemReqs
+      bit: 26-31
+      description: Outstanding memory requests when data cache fill data is received (0 = no information).
+      access: R/W
+    - name: IbsDcMissLat
+      bit: 32-47
+      description: Data cache miss latency in core clock cycles.
+      access: R/W
+    - name: IbsDCTlbRefillLat
+      bit: 48-63
+      description: Data cache TLB refill latency.
+      access: R/W
+  - name: IBS_DC_LIN_AD
+    type: bitfield
+    size: 64
+    description: IBS Data Cache Linear Address Register (IbsDcLinAd, MSR C001_1038h).
+    reference: Vol2[p. 506]
+    fields:
+    - name: IbsDcLinAd
+      bit: 0-63
+      description: Linear address of the tagged op's memory operand; valid when IbsDcLinAddrValid is set.
+      access: R/W
+  - name: IBS_DC_PHYS_AD
+    type: bitfield
+    size: 64
+    description: IBS Data Cache Physical Address Register (IbsDcPhysAd, MSR C001_1039h).
+    reference: Vol2[p. 507]
+    fields:
+    - name: IbsDcPhysAd
+      bit: 0-51
+      description: Physical address of the tagged op's memory operand; valid when IbsDcPhyAddrValid is set.
+      access: R/W
+  - name: IBS_BR_TARGET
+    type: bitfield
+    size: 64
+    description: IBS Branch Target Address Register (IbsBrTarget, MSR C001_103Bh).
+    reference: Vol2[pp. 507-508]
+    fields:
+    - name: IbsBrTarget
+      bit: 0-63
+      description: Linear address of the branch target for the tagged branch op; valid when IbsOpBrnRet is set.
+      access: R/W
+  - name: IBS_OP_CTL2
+    type: bitfield
+    size: 64
+    description: IBS Execution Control Register 2 (IbsOpCtl2, MSR C001_103Eh).
+    reference: Vol2[p. 508]
+    fields:
+    - name: IbsOpDis
+      bit: 0
+      description: IBS execution sampling disable; sampling is enabled only when IbsOpDis=0, IbsOpEn=1, and IbsOpVal=0.
+      access: R/W
+    - name: IbsOpExclRip63Eq0
+      bit: 1
+      description: Exclude execution samples when RIP bit 63 is cleared.
+      access: R/W
+    - name: IbsOpExclRip63Eq1
+      bit: 2
+      description: Exclude execution samples when RIP bit 63 is set.
+      access: R/W
+    - name: IbsOpStrmStFilter
+      bit: 3
+      description: Controls IBS execution filtering for streaming stores.
+      access: R/W
+  - name: IBS_BUFFER_BASE
+    type: bitfield
+    size: 64
+    description: IBS Buffer Base Register (IbsBufferBase, MSR C001_0390h).
+    reference: Vol2[p. 514]
+    fields:
+    - name: IbsBufferEn
+      bit: 0
+      description: IBS Buffering enable.
+      access: R/W
+    - name: TscRecordEn
+      bit: 1
+      description: 'TSC Record Enable: write a TSC record before Fetch/Execution sample records.'
+      access: R/W
+    - name: IbsBufferLinAddr
+      bit: 12-63
+      description: Linear starting address bits 63:12 of the IBS buffer (4K aligned).
+      access: R/W
+  - name: IBS_BUFFER_SIZE
+    type: bitfield
+    size: 64
+    description: IBS Buffer Size Register (IbsBufferSize, MSR C001_0391h).
+    reference: Vol2[p. 515]
+    fields:
+    - name: IbsBufferSize
+      bit: 3-19
+      description: Size of the IBS memory buffer in quadwords.
+      access: R/W
+  - name: IBS_BUFFER_TAIL
+    type: bitfield
+    size: 64
+    description: IBS Buffer Tail Register (IbsBufferTail, MSR C001_0392h).
+    reference: Vol2[pp. 515-516]
+    fields:
+    - name: IbsBufferFull
+      bit: 0
+      description: IBS buffer full indication.
+      access: R/W
+    - name: IbsBufferFail
+      bit: 1
+      description: IBS buffer write fail indication.
+      access: R/W
+    - name: IbsBufferTail
+      bit: 3-19
+      description: IBS buffer tail pointer (quadword index within the IBS buffer).
+      access: R/W
+  - name: IBS_MEM_CTL
+    type: bitfield
+    size: 64
+    description: IBS Memory Profiler Control Register (IbsMemCtl, MSR C001_0380h).
+    reference: Vol2[pp. 518-519]
+    fields:
+    - name: IbsMemMaxCnt_19_4
+      bit: 0-15
+      description: IbsMemMaxCnt bits 19:4 of the memory profiler op interval counter.
+      access: R/W
+    - name: IbsMemL3MissOnly
+      bit: 16
+      description: Memory L3 miss filtering enable.
+      access: R/W
+    - name: IbsMemEn
+      bit: 17
+      description: Memory profiler sampling enable.
+      access: R/W
+    - name: IbsMemVal
+      bit: 18
+      description: Memory profiler sample valid.
+      access: R/W
+    - name: IbsMemCntCtl
+      bit: 19
+      description: 'Memory op counter control: 0 = count core clocks, 1 = count dispatched ops.'
+      access: R/W
+    - name: IbsMemMaxCnt_26_20
+      bit: 20-26
+      description: IbsMemMaxCnt bits 26:20 of the memory profiler op interval counter.
+      access: R/W
+    - name: IbsMemCurCnt
+      bit: 32-58
+      description: IbsMemCurCnt bits 26:0 of the current memory profiler op interval counter.
+      access: R/W
+    - name: IbsMemLatThrsh
+      bit: 59-62
+      description: Memory load latency threshold filter value.
+      access: R/W
+    - name: IbsMemLatFltEn
+      bit: 63
+      description: Memory load latency filter enable.
+      access: R/W
+  - name: IBS_MEM_CTL2
+    type: bitfield
+    size: 64
+    description: IBS Memory Profiler Control Register 2 (IbsMemCtl2, MSR C001_0381h).
+    reference: Vol2[pp. 519-520]
+    fields:
+    - name: IbsMemDis
+      bit: 0
+      description: IBS Memory Profiler sampling disable.
+      access: R/W
+    - name: IbsMemExclRip63Eq0
+      bit: 1
+      description: Exclude memory samples when RIP bit 63 is cleared.
+      access: R/W
+    - name: IbsMemExclRip63Eq1
+      bit: 2
+      description: Exclude memory samples when RIP bit 63 is set.
+      access: R/W
+    - name: IbsMemStrmStFilter
+      bit: 3
+      description: Controls Memory Profiler IBS Filtering for streaming stores.
+      access: R/W
+  - name: IBS_MEM_DATA2
+    type: bitfield
+    size: 64
+    description: IBS Memory Profiler Data 2 Register (IbsMemData2, MSR C001_0382h). The APM does not define a bit layout for this implementation-dependent data register.
+    reference: Vol2[p. 521]
+    fields:
+    - name: DATA
+      bit: 0-63
+      description: Northbridge and system related performance data; layout is implementation-dependent (see the applicable PPR/BKDG).
+      access: R/W
+  - name: IBS_MEM_DATA3
+    type: bitfield
+    size: 64
+    description: IBS Memory Profiler Data 3 Register (IbsMemData3, MSR C001_0383h).
+    reference: Vol2[pp. 521-523]
+    fields:
+    - name: IbsMemLdOp
+      bit: 0
+      description: Tagged memory op is a load.
+      access: R/W
+    - name: IbsMemStOp
+      bit: 1
+      description: Tagged memory op is a store.
+      access: R/W
+    - name: IbsMemDcMiss
+      bit: 7
+      description: Data cache miss.
+      access: R/W
+    - name: IbsMemMisAcc
+      bit: 8
+      description: Misaligned access penalty.
+      access: R/W
+    - name: IbsMemWcMemAcc
+      bit: 13
+      description: Write-combining memory access.
+      access: R/W
+    - name: IbsMemUcMemAcc
+      bit: 14
+      description: Uncacheable memory access.
+      access: R/W
+    - name: IbsMemLockedOp
+      bit: 15
+      description: Locked operation.
+      access: R/W
+    - name: IbsMemMissNoMabAlloc
+      bit: 16
+      description: No miss buffer allocation.
+      access: R/W
+    - name: IbsMemDcLinAddrValid
+      bit: 17
+      description: Data cache linear address valid.
+      access: R/W
+    - name: IbsMemDcPhyAddrValid
+      bit: 18
+      description: Data cache physical address valid.
+      access: R/W
+    - name: IbsMemL2Miss
+      bit: 20
+      description: Data cache L2 miss.
+      access: R/W
+    - name: IbsMemSwPf
+      bit: 21
+      description: Software prefetch.
+      access: R/W
+    - name: IbsMemWidth
+      bit: 22-25
+      description: Memory access width (see IBS_MEM_WIDTH).
+      access: R/W
+    - name: IbsMemDcMissOpenReqs
+      bit: 26-31
+      description: Outstanding memory requests when data cache fill data is received (0 = no information).
+      access: R/W
+    - name: IbsMemDcMissLat
+      bit: 32-47
+      description: Data cache miss latency in core clock cycles (not valid for stores).
+      access: R/W
+  - name: IBS_MEM_RIP
+    type: bitfield
+    size: 64
+    description: IBS Memory Profiler RIP Register (IbsMemRip, MSR C001_0386h).
+    reference: Vol2[pp. 520-521]
+    fields:
+    - name: IbsMemRip
+      bit: 0-63
+      description: Linear address of the instruction that issued the tagged memory op; valid when IbsMemVal is set.
+      access: R/W
+  - name: IBS_MEM_LIN_AD
+    type: bitfield
+    size: 64
+    description: IBS Memory Profiler Linear Address Register (IbsMemLinAd, MSR C001_0384h).
+    reference: Vol2[p. 523]
+    fields:
+    - name: IbsMemLinAd
+      bit: 0-63
+      description: Linear address of the tagged memory operand; valid when IbsMemDcLinAddrValid is set.
+      access: R/W
+  - name: IBS_MEM_PHYS_AD
+    type: bitfield
+    size: 64
+    description: IBS Memory Profiler Physical Address Register (IbsMemPhysAd, MSR C001_0385h).
+    reference: Vol2[pp. 523-524]
+    fields:
+    - name: IbsMemPhysAd
+      bit: 0-51
+      description: Physical address of the tagged memory operand; valid when IbsMemDcPhyAddrValid is set.
+      access: R/W
+  - name: IBS_BUFFER_RECORD_HEADER
+    type: bitfield
+    size: 64
+    description: 'First quadword of an IBS Buffer record: record type and total record size in bytes.'
+    reference: Vol2[pp. 516-517]
+    fields:
+    - name: Type
+      bit: 0-7
+      description: Buffer record type (see IBS_BUFFER_RECORD_TYPE).
+    - name: Size
+      bit: 8-15
+      description: Size of the buffer record in bytes, including this header.
+  - name: IBS_FETCH_RECORD
+    type: struct
+    size: 320
+    tag: Packed
+    description: 'IBS Fetch Buffer record: 40 bytes (320 bits) per Table 13-8.'
+    reference: Vol2[p. 517]
+    fields:
+    - name: HEADER
+      type: struct_field
+      size: 64
+      description: 'Record header: Type=1, Size=40.'
+    - name: IBS_FETCH_CTL
+      type: struct_field
+      size: 64
+      description: IbsFetchCtl value (IBS_FETCH_CTL).
+    - name: IBS_FETCH_LIN_AD
+      type: struct_field
+      size: 64
+      description: IbsFetchLinAd value (IBS_FETCH_LIN_AD).
+    - name: IBS_FETCH_PHYS_AD
+      type: struct_field
+      size: 64
+      description: IbsFetchPhysAd value (IBS_FETCH_PHYS_AD).
+    - name: IBS_FETCH_EXTD_CTL
+      type: struct_field
+      size: 64
+      description: IbsFetchCtlExt value (MSR C001_103Ch, layout IBS_FETCH_EXTD_CTL).
+  - name: IBS_OP_RECORD
+    type: struct
+    size: 512
+    tag: Packed
+    description: 'IBS Execution Buffer record: 64 bytes (512 bits) per Table 13-9.'
+    reference: Vol2[p. 517]
+    fields:
+    - name: HEADER
+      type: struct_field
+      size: 64
+      description: 'Record header: Type=2, Size=64.'
+    - name: IBS_OP_RIP
+      type: struct_field
+      size: 64
+      description: IbsOpRip value (IBS_OP_RIP).
+    - name: IBS_OP_DATA1
+      type: struct_field
+      size: 64
+      description: IbsOpData1 value (IBS_OP_DATA1).
+    - name: IBS_OP_DATA2
+      type: struct_field
+      size: 64
+      description: IbsOpData2 value (IBS_OP_DATA2).
+    - name: IBS_OP_DATA3
+      type: struct_field
+      size: 64
+      description: IbsOpData3 value (IBS_OP_DATA3).
+    - name: IBS_DC_LIN_AD
+      type: struct_field
+      size: 64
+      description: IbsDcLinAd value (IBS_DC_LIN_AD).
+    - name: IBS_DC_PHYS_AD
+      type: struct_field
+      size: 64
+      description: IbsDcPhysAd value (IBS_DC_PHYS_AD).
+    - name: IBS_BR_TARGET
+      type: struct_field
+      size: 64
+      description: IbsBrTarget value (IBS_BR_TARGET).
+  - name: IBS_TSC_RECORD
+    type: struct
+    size: 128
+    tag: Packed
+    description: 'IBS TSC Buffer record: 16 bytes (128 bits) per Table 13-10.'
+    reference: Vol2[p. 518]
+    fields:
+    - name: HEADER
+      type: struct_field
+      size: 64
+      description: 'Record header: Type=3, Size=16.'
+    - name: TSC
+      type: struct_field
+      size: 64
+      description: Time Stamp Counter value (MSR 0000_0010h).
+  - name: IBS_L1_TLB_PAGE_SIZE
+    type: enum
+    description: Encoding of IbsL1TlbPgSz in IBS_FETCH_CTL.
+    reference: Vol2[p. 493]
+    fields:
+    - value: 0
+      name: IBS_L1_TLB_PAGE_SIZE_SIZE_4K
+      description: 4 Kbyte page.
+    - value: 1
+      name: IBS_L1_TLB_PAGE_SIZE_SIZE_2M
+      description: 2 Mbyte page.
+    - value: 2
+      name: IBS_L1_TLB_PAGE_SIZE_SIZE_1G
+      description: 1 Gbyte page.
+    - value: 3
+      name: IBS_L1_TLB_PAGE_SIZE_SIZE_4K_COALESCED
+      description: 4 Kbyte coalesced page.
+  - name: IBS_DC_PAGE_SIZE
+    type: enum
+    description: Encoding of IbsDcPageSize in IBS_OP_DATA3.
+    reference: Vol2[pp. 505-506]
+    fields:
+    - value: 0
+      name: IBS_DC_PAGE_SIZE_SIZE_4K
+      description: 4 Kbyte page.
+    - value: 1
+      name: IBS_DC_PAGE_SIZE_SIZE_2M
+      description: 2 Mbyte page.
+    - value: 2
+      name: IBS_DC_PAGE_SIZE_SIZE_1G
+      description: 1 Gbyte page.
+    - value: 3
+      name: IBS_DC_PAGE_SIZE_RESERVED_3
+      description: Reserved.
+  - name: IBS_DC_MEM_WIDTH
+    type: enum
+    description: Encoding of IbsDcMemWidth in IBS_OP_DATA3 (values 8h-Fh reserved).
+    reference: Vol2[p. 505]
+    fields:
+    - value: 0
+      name: IBS_DC_MEM_WIDTH_NO_INFO
+      description: No information provided.
+    - value: 1
+      name: IBS_DC_MEM_WIDTH_BYTE
+      description: 1 byte.
+    - value: 2
+      name: IBS_DC_MEM_WIDTH_WORD
+      description: 2 bytes.
+    - value: 3
+      name: IBS_DC_MEM_WIDTH_DWORD
+      description: 4 bytes.
+    - value: 4
+      name: IBS_DC_MEM_WIDTH_QWORD
+      description: 8 bytes.
+    - value: 5
+      name: IBS_DC_MEM_WIDTH_OCTWORD
+      description: 16 bytes.
+    - value: 6
+      name: IBS_DC_MEM_WIDTH_SIZE_32
+      description: 32 bytes.
+    - value: 7
+      name: IBS_DC_MEM_WIDTH_SIZE_64
+      description: 64 bytes.
+  - name: IBS_MEM_WIDTH
+    type: enum
+    description: Encoding of IbsMemWidth in IBS_MEM_DATA3 (values 8h-Fh reserved).
+    reference: Vol2[p. 522]
+    fields:
+    - value: 0
+      name: IBS_MEM_WIDTH_NO_INFO
+      description: No information provided.
+    - value: 1
+      name: IBS_MEM_WIDTH_BYTE
+      description: 1 byte.
+    - value: 2
+      name: IBS_MEM_WIDTH_WORD
+      description: 2 bytes.
+    - value: 3
+      name: IBS_MEM_WIDTH_DWORD
+      description: 4 bytes.
+    - value: 4
+      name: IBS_MEM_WIDTH_QWORD
+      description: 8 bytes.
+    - value: 5
+      name: IBS_MEM_WIDTH_OCTWORD
+      description: 16 bytes.
+    - value: 6
+      name: IBS_MEM_WIDTH_SIZE_32
+      description: 32 bytes.
+    - value: 7
+      name: IBS_MEM_WIDTH_SIZE_64
+      description: 64 bytes.
+  - name: IBS_BUFFER_RECORD_TYPE
+    type: enum
+    description: IBS Buffer record type values stored in IBS_BUFFER_RECORD_HEADER.Type.
+    reference: Vol2[pp. 516-517]
+    fields:
+    - value: 1
+      name: FETCH
+      description: Fetch sample record.
+    - value: 2
+      name: EXECUTION
+      description: Execution sample record.
+    - value: 3
+      name: TSC
+      description: Time Stamp Counter record.

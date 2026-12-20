@@ -1,0 +1,134 @@
+- name: CET
+  type: group
+  description: Control-flow Enforcement Technology (CET) shadow stack registers, pointers, and tokens from AMD64 APM Volume 2, Chapter 18. U_CET and S_CET in this manual define only SH_STK_EN (bit 0) and WR_SHSTK_EN (bit 1); bits 63:2 are reserved MBZ.
+  reference: Vol2[pp. 775, 786]
+  fields:
+  - name: U_CET
+    type: bitfield
+    size: 64
+    description: User-mode CET shadow stack controls (MSR 0x6A0). Bits 63:2 are reserved MBZ. Defined when CPUID Fn0000_0007_0 ECX[CET_SS] (bit 7) = 1.
+    reference: Vol2[p. 786]
+    fields:
+    - name: SH_STK_EN
+      bit: 0
+      description: User-mode shadow stack enable. When set to 1, enables shadow stacks in user mode.
+    - name: WR_SHSTK_EN
+      bit: 1
+      description: User-mode WRSS enable. When set to 1, enables the WRSS instruction in user mode.
+    - name: RESERVED
+      bit: 2-63
+      description: Reserved, must be zero (MBZ).
+  - name: S_CET
+    type: bitfield
+    size: 64
+    description: Supervisor-mode CET shadow stack controls (MSR 0x6A2). Bits 63:2 are reserved MBZ. Defined when CPUID Fn0000_0007_0 ECX[CET_SS] (bit 7) = 1.
+    reference: Vol2[p. 786]
+    fields:
+    - name: SH_STK_EN
+      bit: 0
+      description: Supervisor-mode shadow stack enable. When set to 1, enables shadow stacks in supervisor mode.
+    - name: WR_SHSTK_EN
+      bit: 1
+      description: Supervisor-mode WRSS enable. When set to 1, enables the WRSS instruction in supervisor mode.
+    - name: RESERVED
+      bit: 2-63
+      description: Reserved, must be zero (MBZ).
+  - name: SSP
+    type: bitfield
+    size: 64
+    description: Shadow Stack Pointer (SSP) register. Contains the address of the current top of the shadow stack; width and address size are 64 bits in 64-bit mode and 32 bits in legacy and compatibility modes. Accessible only through shadow stack management instructions.
+    reference: Vol2[p. 775]
+    fields:
+    - name: LINEAR_ADDRESS
+      bit: 0-63
+      description: Current shadow stack top linear address. 64 bits in 64-bit mode; 32 bits in legacy and compatibility modes.
+  - name: PL0_SSP
+    type: bitfield
+    size: 64
+    description: Privilege-level 0 shadow stack pointer (MSR 0x6A4). Specifies the linear address loaded into SSP on the next transition to CPL=0.
+    reference: Vol2[p. 786]
+    fields:
+    - name: LINEAR_ADDRESS
+      bit: 0-63
+      description: Linear address loaded into SSP on the next transition to CPL=0. Must be in canonical format and aligned to 4 bytes when initializing this register.
+  - name: PL1_SSP
+    type: bitfield
+    size: 64
+    description: Privilege-level 1 shadow stack pointer (MSR 0x6A5). Specifies the linear address loaded into SSP on the next transition to CPL=1.
+    reference: Vol2[p. 786]
+    fields:
+    - name: LINEAR_ADDRESS
+      bit: 0-63
+      description: Linear address loaded into SSP on the next transition to CPL=1. Must be in canonical format and aligned to 4 bytes when initializing this register.
+  - name: PL2_SSP
+    type: bitfield
+    size: 64
+    description: Privilege-level 2 shadow stack pointer (MSR 0x6A6). Specifies the linear address loaded into SSP on the next transition to CPL=2.
+    reference: Vol2[p. 786]
+    fields:
+    - name: LINEAR_ADDRESS
+      bit: 0-63
+      description: Linear address loaded into SSP on the next transition to CPL=2. Must be in canonical format and aligned to 4 bytes when initializing this register.
+  - name: PL3_SSP
+    type: bitfield
+    size: 64
+    description: Privilege-level 3 shadow stack pointer (MSR 0x6A7). User-mode SSP is saved to and restored from this register.
+    reference: Vol2[p. 786]
+    fields:
+    - name: LINEAR_ADDRESS
+      bit: 0-63
+      description: Linear address of the user-mode SSP saved to and restored from this register. Must be in canonical format and aligned to 4 bytes when initializing this register.
+  - name: ISST_ADDR
+    type: bitfield
+    size: 64
+    description: Interrupt Shadow Stack Table base address (MSR 0x6A8). The ISST is an 8-entry table of supervisor shadow stack pointers; the IDT IST field (when non-zero) indexes the ISST in long mode.
+    reference: Vol2[pp. 777, 786]
+    fields:
+    - name: LINEAR_ADDRESS
+      bit: 0-63
+      description: Linear address of the Interrupt Shadow Stack Table (ISST). Must be in canonical format.
+  - name: SHADOW_STACK_SUPERVISOR_TOKEN
+    type: bitfield
+    size: 64
+    description: Supervisor Shadow Stack Token (Figure 18-3), a 64-bit value placed at the base of each supervisor shadow stack for privilege levels 0, 1, and 2. Tokens are not used for PL3 shadow stacks.
+    reference: Vol2[pp. 778-780]
+    fields:
+    - name: BUSY
+      bit: 0
+      description: Busy bit. 0 = not in use by any logical processor; 1 = currently in use by a logical processor. Set when switching to a supervisor shadow stack and cleared when switching away from it.
+    - name: RSVD
+      bit: 1-2
+      description: Reserved, must be zero.
+    - name: LINEAR_ADDRESS
+      bit: 3-63
+      description: Linear address of this token; required to be 8-byte aligned.
+  - name: SHADOW_STACK_RESTORE_TOKEN
+    type: bitfield
+    size: 64
+    description: Shadow Stack Restore Token (Figure 18-4) used by RSTORSSP to switch shadow stacks; located at the top of the proposed new shadow stack.
+    reference: Vol2[pp. 782, 783, 785]
+    fields:
+    - name: MODE
+      bit: 0
+      description: 0 = restore token for legacy or compatibility mode; 1 = restore token for 64-bit mode.
+    - name: BUSY
+      bit: 1
+      description: Initially must be 0. Set to 1 upon successful completion of RSTORSSP.
+    - name: SSP_RESTORE_VALUE
+      bit: 2-63
+      description: Bits 63:2 of the linear address of this token. Replaced by the previous SSP upon successful completion of the RSTORSSP instruction.
+  - name: SHADOW_STACK_PREVIOUS_SSP
+    type: bitfield
+    size: 64
+    description: Previous SSP Token (Figure 18-5) used by SAVEPREVSSP, which copies it back to the previous shadow stack for later use by RSTORSSP.
+    reference: Vol2[pp. 783, 785]
+    fields:
+    - name: MODE
+      bit: 0
+      description: 0 = previous SSP token for legacy or compatibility mode; 1 = previous SSP token for 64-bit mode.
+    - name: BUSY
+      bit: 1
+      description: Must be set to 1 initially. Cleared to 0 upon successful completion of SAVEPREVSSP.
+    - name: PREVIOUS_SSP
+      bit: 2-63
+      description: Bits 63:2 of the previous SSP. Upon successful completion, SAVEPREVSSP copies the token to this address.

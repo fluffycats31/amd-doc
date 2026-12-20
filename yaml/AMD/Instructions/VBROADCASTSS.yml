@@ -1,0 +1,67 @@
+- name: VBROADCASTSS
+  type: instruction
+  short_description: Load With Broadcast Scalar Single
+  description: 'Loads a single-precision floating-point value from a register or memory and writes it to all 8, 16, or 32doublewords of an XMM, YMM, or ZMM register. This extended-form instruction has 128-bit, 256-bit, and 512-bit encodings: XMM Encoding The source operand is the least-significant 32 bits of an XMM register or a 32-bit memory location. The destination is an XMM register. Bits above bit 127 of the ZMM/YMM register that corresponds to the destination are cleared. YMM Encoding The source operand is the least-significant 32 bits of an XMM register or a 32-bit memory location. The destination is a YMM register. Bits above bit 255 of the ZMM register that corresponds to the destination are cleared. ZMM Encoding The source operand is a 32-bit memory location. The destination is a ZMM register. The EVEX encoded versions of this instruction write to the destination based on the supplied k mask per 32-bit element and support memory fault suppression.'
+  forms:
+  - mnemonic: VBROADCASTSS xmm1, xmm2/mem32
+    opcode: C4 RXB.02 0.1111.0.01 18 /r
+    volume: 4
+    page: 900
+  - mnemonic: VBROADCASTSS ymm1, xmm2/mem32
+    opcode: C4 RXB.02 0.1111.1.01 18 /r
+    volume: 4
+    page: 900
+  - mnemonic: VBROADCASTSS xmm1 {k}{z}, xmm2/mem32
+    opcode: 62 RXBR'.2 0.1111.01 z.00.0.1.aaa 18 /r
+    volume: 4
+    page: 900
+  - mnemonic: VBROADCASTSS ymm1 {k}{z}, xmm2/mem32
+    opcode: 62 RXBR'.2 0.1111.01 z.01.0.1.aaa 18 /r
+    volume: 4
+    page: 900
+  - mnemonic: VBROADCASTSS zmm1 {k}{z}, xmm2/mem32
+    opcode: 62 RXBR'.2 0.1111.01 z.10.0.1.aaa 18 /r
+    volume: 4
+    page: 900
+  support:
+  - form: VEX VBROADCASTSS 128-bit
+    subset: AVX
+  - form: VEX VBROADCASTSS 256-bit
+    subset: AVX2
+  - form: EVEX VBROADCASTSS 128-bit EVEX VBROADCASTSS 256-bit
+    subset: AVX512VL, AVX512F
+  - form: EVEX VBROADCASTSS 512-bit
+    subset: AVX512F
+  exceptions:
+  - exception: 'Invalid opcode, #UD'
+    modes:
+      protected: A
+    cause: Instruction not supported, as indicated by CPUID feature identifier.
+  - exception: 'Device not available, #NM'
+    modes:
+      protected: A
+    cause: CR0.TS = 1.
+  - exception: 'Stack, #SS'
+    modes:
+      protected: A
+    cause: Memory address exceeding stack segment limit or non-canonical.
+  - exception: 'General protection, #GP'
+    modes:
+      protected: A
+    cause: Memory address exceeding data segment limit or non-canonical.
+  - exception: 'Page fault, #PF'
+    modes:
+      protected: A
+    cause: Instruction execution caused a page fault.
+  - exception: 'Alignment check, #AC'
+    modes:
+      protected: A
+    cause: Unaligned memory reference when alignment checking enabled.
+  sources:
+  - volume: 4
+    pages:
+    - 900
+    - 901
+    title: VBROADCASTSS
+  reference: Vol4[pp. 900-901]
+  related: VBROADCASTF32X2, VBROADCASTF32X4, VBROADCASTF32X8, VBROADCASTF64X2, VBROADCASTF64X4, VBROADCASTI32X2, VBROADCASTI32X4, VBROADCASTI32X8,
