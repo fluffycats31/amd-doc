@@ -1743,6 +1743,7 @@
     - name: APIC_ID
       type: struct_field
       size: 32
+      type_ref: APIC_ID
       description: APIC ID register.
     - name: RESERVED1
       type: struct_field
@@ -1750,6 +1751,7 @@
     - name: APIC_VERSION
       type: struct_field
       size: 32
+      type_ref: APIC_VERSION
       description: APIC version register.
     - name: RESERVED2
       type: struct_field
@@ -1757,6 +1759,7 @@
     - name: TPR
       type: struct_field
       size: 32
+      type_ref: APIC_TPR
       description: Task priority register.
     - name: RESERVED3
       type: struct_field
@@ -1764,6 +1767,7 @@
     - name: APR
       type: struct_field
       size: 32
+      type_ref: APIC_APR
       description: Arbitration priority register.
     - name: RESERVED4
       type: struct_field
@@ -1771,6 +1775,7 @@
     - name: PPR
       type: struct_field
       size: 32
+      type_ref: APIC_PPR
       description: Processor priority register.
     - name: RESERVED5
       type: struct_field
@@ -1778,6 +1783,7 @@
     - name: EOI
       type: struct_field
       size: 32
+      type_ref: APIC_EOI
       description: End of interrupt register.
     - name: RESERVED6
       type: struct_field
@@ -1785,6 +1791,7 @@
     - name: RRD
       type: struct_field
       size: 32
+      type_ref: APIC_REMOTE_READ
       description: Remote read register.
     - name: RESERVED7
       type: struct_field
@@ -1792,6 +1799,7 @@
     - name: LDR
       type: struct_field
       size: 32
+      type_ref: APIC_LDR
       description: Logical destination register.
     - name: RESERVED8
       type: struct_field
@@ -1799,6 +1807,7 @@
     - name: DFR
       type: struct_field
       size: 32
+      type_ref: APIC_DFR
       description: Destination format register.
     - name: RESERVED9
       type: struct_field
@@ -1806,6 +1815,7 @@
     - name: SVR
       type: struct_field
       size: 32
+      type_ref: APIC_SVR
       description: Spurious interrupt vector register.
     - name: RESERVED10
       type: struct_field
@@ -1988,6 +1998,7 @@
     - name: ESR
       type: struct_field
       size: 32
+      type_ref: APIC_ESR
       description: Error status register.
     - name: RESERVED36
       type: struct_field
@@ -1995,6 +2006,7 @@
     - name: ICRL
       type: struct_field
       size: 32
+      type_ref: APIC_ICR_LOW
       description: Interrupt command register low.
     - name: RESERVED37
       type: struct_field
@@ -2002,6 +2014,7 @@
     - name: ICRH
       type: struct_field
       size: 32
+      type_ref: APIC_ICR_HIGH
       description: Interrupt command register high.
     - name: RESERVED38
       type: struct_field
@@ -2009,6 +2022,7 @@
     - name: LVT_TIMER
       type: struct_field
       size: 32
+      type_ref: APIC_LVT_TIMER
       description: Local vector table timer register.
     - name: RESERVED39
       type: struct_field
@@ -2016,6 +2030,7 @@
     - name: LVT_THERMAL
       type: struct_field
       size: 32
+      type_ref: APIC_LVT_THERMAL
       description: Local vector table thermal sensor register.
     - name: RESERVED40
       type: struct_field
@@ -2023,6 +2038,7 @@
     - name: LVT_PERF
       type: struct_field
       size: 32
+      type_ref: APIC_LVT_PERF
       description: Local vector table performance counter register.
     - name: RESERVED41
       type: struct_field
@@ -2030,6 +2046,7 @@
     - name: LVT_LINT0
       type: struct_field
       size: 32
+      type_ref: APIC_LVT_LINT0
       description: Local vector table LINT0 register.
     - name: RESERVED42
       type: struct_field
@@ -2037,6 +2054,7 @@
     - name: LVT_LINT1
       type: struct_field
       size: 32
+      type_ref: APIC_LVT_LINT1
       description: Local vector table LINT1 register.
     - name: RESERVED43
       type: struct_field
@@ -2044,6 +2062,7 @@
     - name: LVT_ERROR
       type: struct_field
       size: 32
+      type_ref: APIC_LVT_ERROR
       description: Local vector table error register.
     - name: RESERVED44
       type: struct_field
@@ -2051,6 +2070,7 @@
     - name: TIMER_INITIAL_COUNT
       type: struct_field
       size: 32
+      type_ref: APIC_TIMER_ICR
       description: Timer initial count register.
     - name: RESERVED45
       type: struct_field
@@ -2058,6 +2078,7 @@
     - name: TIMER_CURRENT_COUNT
       type: struct_field
       size: 32
+      type_ref: APIC_TIMER_CCR
       description: Timer current count register.
     - name: RESERVED46
       type: struct_field
@@ -2065,6 +2086,7 @@
     - name: TIMER_DIVIDE_CONFIG
       type: struct_field
       size: 32
+      type_ref: APIC_TIMER_DIVIDE_CONFIG
       description: Timer divide configuration register.
     - name: RESERVED47
       type: struct_field
@@ -2072,6 +2094,7 @@
     - name: EXT_APIC_FEATURE
       type: struct_field
       size: 32
+      type_ref: APIC_EXT_FEATURE
       description: Extended APIC feature register.
     - name: RESERVED48
       type: struct_field
@@ -2079,6 +2102,7 @@
     - name: EXT_APIC_CONTROL
       type: struct_field
       size: 32
+      type_ref: APIC_EXT_CONTROL
       description: Extended APIC control register.
     - name: RESERVED49
       type: struct_field
@@ -2086,6 +2110,7 @@
     - name: SEOI
       type: struct_field
       size: 32
+      type_ref: APIC_SEOI
       description: Specific end of interrupt register.
     - name: RESERVED50
       type: struct_field
@@ -2212,26 +2237,32 @@
     - name: INTERCEPT_VECTOR0
       type: struct_field
       size: 32
+      type_ref: VMCB_INTERCEPT_VECTOR0
       description: Intercept vector 0; see VMCB_INTERCEPT_VECTOR0.
     - name: INTERCEPT_VECTOR1
       type: struct_field
       size: 32
+      type_ref: VMCB_INTERCEPT_VECTOR1
       description: Intercept vector 1; see VMCB_INTERCEPT_VECTOR1.
     - name: INTERCEPT_VECTOR2
       type: struct_field
       size: 32
+      type_ref: VMCB_INTERCEPT_VECTOR2
       description: Intercept vector 2; see VMCB_INTERCEPT_VECTOR2.
     - name: INTERCEPT_VECTOR3
       type: struct_field
       size: 32
+      type_ref: VMCB_INTERCEPT_VECTOR3
       description: Intercept vector 3; see VMCB_INTERCEPT_VECTOR3.
     - name: INTERCEPT_VECTOR4
       type: struct_field
       size: 32
+      type_ref: VMCB_INTERCEPT_VECTOR4
       description: Intercept vector 4; see VMCB_INTERCEPT_VECTOR4.
     - name: INTERCEPT_VECTOR5
       type: struct_field
       size: 32
+      type_ref: VMCB_INTERCEPT_VECTOR5
       description: Intercept vector 5; see VMCB_INTERCEPT_VECTOR5.
     - name: RESERVED0
       type: struct_field
@@ -2259,14 +2290,17 @@
     - name: ASID_TLB_CONTROL
       type: struct_field
       size: 64
+      type_ref: VMCB_ASID_TLB_CONTROL
       description: ASID and TLB control; see VMCB_ASID_TLB_CONTROL.
     - name: VIRQ
       type: struct_field
       size: 64
+      type_ref: VMCB_VIRQ
       description: Virtual interrupt control; see VMCB_VIRQ.
     - name: CONTROL_FLAGS
       type: struct_field
       size: 64
+      type_ref: VMCB_CONTROL_FLAGS
       description: Control flags; see VMCB_CONTROL_FLAGS.
     - name: EXITCODE
       type: struct_field
@@ -2283,14 +2317,17 @@
     - name: EXITINTINFO
       type: struct_field
       size: 64
+      type_ref: VMCB_EXITINTINFO
       description: Exit interrupt information; see VMCB_EXITINTINFO.
     - name: NP_FLAGS
       type: struct_field
       size: 64
+      type_ref: VMCB_NP_FLAGS
       description: Nested paging flags; see VMCB_NP_FLAGS.
     - name: AVIC_APIC_BAR
       type: struct_field
       size: 64
+      type_ref: VMCB_AVIC_BAR
       description: AVIC APIC base address; see VMCB_AVIC_BAR.
     - name: GHCB_PA
       type: struct_field
@@ -2299,6 +2336,7 @@
     - name: EVENTINJ
       type: struct_field
       size: 64
+      type_ref: VMCB_EVENTINJ
       description: Event injection; see VMCB_EVENTINJ.
     - name: N_CR3
       type: struct_field
@@ -2307,10 +2345,12 @@
     - name: MISC_FLAGS
       type: struct_field
       size: 64
+      type_ref: VMCB_MISC_FLAGS
       description: Miscellaneous flags; see VMCB_MISC_FLAGS.
     - name: CLEAN_BITS
       type: struct_field
       size: 64
+      type_ref: VMCB_CLEAN
       description: VMCB clean bits; see VMCB_CLEAN.
     - name: N_RIP
       type: struct_field
@@ -2323,6 +2363,7 @@
     - name: AVIC_APIC_BACKING_PAGE
       type: struct_field
       size: 64
+      type_ref: VMCB_AVIC_APIC_BACKING_PAGE
       description: AVIC backing page; see VMCB_AVIC_APIC_BACKING_PAGE.
     - name: RESERVED1
       type: struct_field
@@ -2330,10 +2371,12 @@
     - name: AVIC_LOGICAL_TABLE
       type: struct_field
       size: 64
+      type_ref: VMCB_AVIC_LOGICAL_TABLE
       description: AVIC logical table; see VMCB_AVIC_LOGICAL_TABLE.
     - name: AVIC_PHYSICAL_TABLE
       type: struct_field
       size: 64
+      type_ref: VMCB_AVIC_PHYSICAL_TABLE
       description: AVIC physical table; see VMCB_AVIC_PHYSICAL_TABLE.
     - name: RESERVED2
       type: struct_field
@@ -2341,6 +2384,7 @@
     - name: VMSA_POINTER
       type: struct_field
       size: 64
+      type_ref: VMCB_VMSA_POINTER
       description: VMSA pointer; see VMCB_VMSA_POINTER.
     - name: VMGEXIT_RAX
       type: struct_field
@@ -2349,14 +2393,17 @@
     - name: VMGEXIT_CPL
       type: struct_field
       size: 64
+      type_ref: VMCB_VMGEXIT_CPL
       description: Guest CPL at VMGEXIT; see VMCB_VMGEXIT_CPL.
     - name: BUS_LOCK_THRESHOLD_COUNTER
       type: struct_field
       size: 64
+      type_ref: VMCB_BUS_LOCK_THRESHOLD_COUNTER
       description: Bus lock threshold counter; see VMCB_BUS_LOCK_THRESHOLD_COUNTER.
     - name: GAAT_POINTER
       type: struct_field
       size: 64
+      type_ref: VMCB_GAAT_POINTER
       description: GAAT pointer; see VMCB_GAAT_POINTER.
     - name: GAAT_PREFIX
       type: struct_field
@@ -2365,14 +2412,17 @@
     - name: UPDATE_IRR
       type: struct_field
       size: 32
+      type_ref: VMCB_UPDATE_IRR
       description: Update IRR; see VMCB_UPDATE_IRR.
     - name: ALLOWED_SEV_FEATURES
       type: struct_field
       size: 64
+      type_ref: VMCB_ALLOWED_SEV_FEATURES
       description: Allowed SEV features; see VMCB_ALLOWED_SEV_FEATURES.
     - name: GUEST_SEV_FEATURES
       type: struct_field
       size: 64
+      type_ref: VMCB_GUEST_SEV_FEATURES
       description: Guest SEV features; see VMCB_GUEST_SEV_FEATURES.
     - name: ESMTP_TIMEOUT_CTL
       type: struct_field
@@ -2445,164 +2495,54 @@
     fields:
     - name: ES
       type: struct_field
-      size: 16
-      description: ES
-    - name: ES_ATTRIB
-      type: struct_field
-      size: 16
-      description: ES attrib
-    - name: ES_LIMIT
-      type: struct_field
-      size: 32
-      description: ES limit
-    - name: ES_BASE
-      type: struct_field
-      size: 64
-      description: ES base
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: ES segment register.
     - name: CS
       type: struct_field
-      size: 16
-      description: CS
-    - name: CS_ATTRIB
-      type: struct_field
-      size: 16
-      description: CS attrib
-    - name: CS_LIMIT
-      type: struct_field
-      size: 32
-      description: CS limit
-    - name: CS_BASE
-      type: struct_field
-      size: 64
-      description: CS base
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: CS segment register.
     - name: SS
       type: struct_field
-      size: 16
-      description: SS
-    - name: SS_ATTRIB
-      type: struct_field
-      size: 16
-      description: SS attrib
-    - name: SS_LIMIT
-      type: struct_field
-      size: 32
-      description: SS limit
-    - name: SS_BASE
-      type: struct_field
-      size: 64
-      description: SS base
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: SS segment register.
     - name: DS
       type: struct_field
-      size: 16
-      description: DS
-    - name: DS_ATTRIB
-      type: struct_field
-      size: 16
-      description: DS attrib
-    - name: DS_LIMIT
-      type: struct_field
-      size: 32
-      description: DS limit
-    - name: DS_BASE
-      type: struct_field
-      size: 64
-      description: DS base
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: DS segment register.
     - name: FS
       type: struct_field
-      size: 16
-      description: FS
-    - name: FS_ATTRIB
-      type: struct_field
-      size: 16
-      description: FS attrib
-    - name: FS_LIMIT
-      type: struct_field
-      size: 32
-      description: FS limit
-    - name: FS_BASE
-      type: struct_field
-      size: 64
-      description: FS base
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: FS segment register.
     - name: GS
       type: struct_field
-      size: 16
-      description: GS
-    - name: GS_ATTRIB
-      type: struct_field
-      size: 16
-      description: GS attrib
-    - name: GS_LIMIT
-      type: struct_field
-      size: 32
-      description: GS limit
-    - name: GS_BASE
-      type: struct_field
-      size: 64
-      description: GS base
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: GS segment register.
     - name: GDTR
       type: struct_field
-      size: 16
-      description: GDTR
-    - name: GDTR_ATTRIB
-      type: struct_field
-      size: 16
-      description: GDTR attrib
-    - name: GDTR_LIMIT
-      type: struct_field
-      size: 32
-      description: GDTR limit
-    - name: GDTR_BASE
-      type: struct_field
-      size: 64
-      description: GDTR base
+      size: 128
+      type_ref: VMCB_DTR
+      description: GDTR descriptor table register.
     - name: LDTR
       type: struct_field
-      size: 16
-      description: LDTR
-    - name: LDTR_ATTRIB
-      type: struct_field
-      size: 16
-      description: LDTR attrib
-    - name: LDTR_LIMIT
-      type: struct_field
-      size: 32
-      description: LDTR limit
-    - name: LDTR_BASE
-      type: struct_field
-      size: 64
-      description: LDTR base
+      size: 128
+      type_ref: VMCB_DTR
+      description: LDTR descriptor table register.
     - name: IDTR
       type: struct_field
-      size: 16
-      description: IDTR
-    - name: IDTR_ATTRIB
-      type: struct_field
-      size: 16
-      description: IDTR attrib
-    - name: IDTR_LIMIT
-      type: struct_field
-      size: 32
-      description: IDTR limit
-    - name: IDTR_BASE
-      type: struct_field
-      size: 64
-      description: IDTR base
+      size: 128
+      type_ref: VMCB_DTR
+      description: IDTR descriptor table register.
     - name: TR
       type: struct_field
-      size: 16
-      description: TR
-    - name: TR_ATTRIB
-      type: struct_field
-      size: 16
-      description: TR attrib
-    - name: TR_LIMIT
-      type: struct_field
-      size: 32
-      description: TR limit
-    - name: TR_BASE
-      type: struct_field
-      size: 64
-      description: TR base
+      size: 128
+      type_ref: VMCB_DTR
+      description: TR task register.
     - name: RESERVED0
       type: struct_field
       size: 344
@@ -2627,6 +2567,7 @@
     - name: PERF_CTR0
       type: struct_field
       size: 64
+      type_ref: PERF_CTR0
       description: PERF CTR0
     - name: PERF_CTL1
       type: struct_field
@@ -2635,6 +2576,7 @@
     - name: PERF_CTR1
       type: struct_field
       size: 64
+      type_ref: PERF_CTR1
       description: PERF CTR1
     - name: PERF_CTL2
       type: struct_field
@@ -2643,6 +2585,7 @@
     - name: PERF_CTR2
       type: struct_field
       size: 64
+      type_ref: PERF_CTR2
       description: PERF CTR2
     - name: PERF_CTL3
       type: struct_field
@@ -2651,6 +2594,7 @@
     - name: PERF_CTR3
       type: struct_field
       size: 64
+      type_ref: PERF_CTR3
       description: PERF CTR3
     - name: PERF_CTL4
       type: struct_field
@@ -2659,6 +2603,7 @@
     - name: PERF_CTR4
       type: struct_field
       size: 64
+      type_ref: PERF_CTR4
       description: PERF CTR4
     - name: PERF_CTL5
       type: struct_field
@@ -2667,6 +2612,7 @@
     - name: PERF_CTR5
       type: struct_field
       size: 64
+      type_ref: PERF_CTR5
       description: PERF CTR5
     - name: RESERVED3
       type: struct_field
@@ -2674,26 +2620,32 @@
     - name: CR4
       type: struct_field
       size: 64
+      type_ref: CR4
       description: CR4
     - name: CR3
       type: struct_field
       size: 64
+      type_ref: CR3
       description: CR3
     - name: CR0
       type: struct_field
       size: 64
+      type_ref: CR0
       description: CR0
     - name: DR7
       type: struct_field
       size: 64
+      type_ref: DR7
       description: DR7
     - name: DR6
       type: struct_field
       size: 64
+      type_ref: DR6
       description: DR6
     - name: RFLAGS
       type: struct_field
       size: 64
+      type_ref: RFLAGS
       description: RFLAGS
     - name: RIP
       type: struct_field
@@ -2721,14 +2673,17 @@
     - name: S_CET
       type: struct_field
       size: 64
+      type_ref: S_CET
       description: S CET
     - name: SSP
       type: struct_field
       size: 64
+      type_ref: SSP
       description: SSP
     - name: ISST_ADDR
       type: struct_field
       size: 64
+      type_ref: ISST_ADDR
       description: ISST ADDR
     - name: RAX
       type: struct_field
@@ -2769,6 +2724,7 @@
     - name: CR2
       type: struct_field
       size: 64
+      type_ref: CR2
       description: CR2
     - name: RESERVED5
       type: struct_field
@@ -2776,6 +2732,7 @@
     - name: G_PAT
       type: struct_field
       size: 64
+      type_ref: PAT
       description: G PAT
     - name: DBGCTL
       type: struct_field
@@ -2826,6 +2783,7 @@
     - name: IBS_FETCH_CTL
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_CTL
       description: IBS FETCH CTL
     - name: IBS_FETCH_LINADDR
       type: struct_field
@@ -2834,10 +2792,12 @@
     - name: IBS_OP_CTL
       type: struct_field
       size: 64
+      type_ref: IBS_OP_CTL
       description: IBS OP CTL
     - name: IBS_OP_RIP
       type: struct_field
       size: 64
+      type_ref: IBS_OP_RIP
       description: IBS OP RIP
     - name: IBS_OP_DATA
       type: struct_field
@@ -2846,10 +2806,12 @@
     - name: IBS_OP_DATA2
       type: struct_field
       size: 64
+      type_ref: IBS_OP_DATA2
       description: IBS OP DATA2
     - name: IBS_OP_DATA3
       type: struct_field
       size: 64
+      type_ref: IBS_OP_DATA3
       description: IBS OP DATA3
     - name: IBS_DC_LINADDR
       type: struct_field
@@ -2862,18 +2824,22 @@
     - name: IBS_FETCH_EXTD_CTL
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_EXTD_CTL
       description: IBS FETCH EXTD CTL
     - name: IBS_FETCH_CTL2
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_CTL2
       description: IBS FETCH CTL2
     - name: IBS_OP_CTL2
       type: struct_field
       size: 64
+      type_ref: IBS_OP_CTL2
       description: IBS OP CTL2
     - name: IBS_BUFFER_BASE
       type: struct_field
       size: 64
+      type_ref: IBS_BUFFER_BASE
       description: IBS BUFFER BASE
     - name: IBS_BUFFER_SIZE
       type: struct_field
@@ -2928,185 +2894,80 @@
     description: SEV-ES/SEV-SNP Virtual Machine Save Area (VMSA) page layout.
     reference: Vol2[pp. 854-860]
     fields:
-    - name: ES_SELECTOR
+    - name: ES
       type: struct_field
-      size: 16
-      description: ES selector.
-    - name: ES_ATTRIBUTES
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: ES segment register.
+    - name: CS
       type: struct_field
-      size: 16
-      description: ES attributes.
-    - name: ES_LIMIT
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: CS segment register.
+    - name: SS
       type: struct_field
-      size: 32
-      description: ES limit.
-    - name: ES_BASE
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: SS segment register.
+    - name: DS
       type: struct_field
-      size: 64
-      description: ES base.
-    - name: CS_SELECTOR
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: DS segment register.
+    - name: FS
       type: struct_field
-      size: 16
-      description: CS selector.
-    - name: CS_ATTRIBUTES
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: FS segment register.
+    - name: GS
       type: struct_field
-      size: 16
-      description: CS attributes.
-    - name: CS_LIMIT
+      size: 128
+      type_ref: VMCB_SEGMENT
+      description: GS segment register.
+    - name: GDTR
       type: struct_field
-      size: 32
-      description: CS limit.
-    - name: CS_BASE
+      size: 128
+      type_ref: VMCB_DTR
+      description: GDTR descriptor table register.
+    - name: LDTR
       type: struct_field
-      size: 64
-      description: CS base.
-    - name: SS_SELECTOR
+      size: 128
+      type_ref: VMCB_DTR
+      description: LDTR descriptor table register.
+    - name: IDTR
       type: struct_field
-      size: 16
-      description: SS selector.
-    - name: SS_ATTRIBUTES
+      size: 128
+      type_ref: VMCB_DTR
+      description: IDTR descriptor table register.
+    - name: TR
       type: struct_field
-      size: 16
-      description: SS attributes.
-    - name: SS_LIMIT
-      type: struct_field
-      size: 32
-      description: SS limit.
-    - name: SS_BASE
-      type: struct_field
-      size: 64
-      description: SS base.
-    - name: DS_SELECTOR
-      type: struct_field
-      size: 16
-      description: DS selector.
-    - name: DS_ATTRIBUTES
-      type: struct_field
-      size: 16
-      description: DS attributes.
-    - name: DS_LIMIT
-      type: struct_field
-      size: 32
-      description: DS limit.
-    - name: DS_BASE
-      type: struct_field
-      size: 64
-      description: DS base.
-    - name: FS_SELECTOR
-      type: struct_field
-      size: 16
-      description: FS selector.
-    - name: FS_ATTRIBUTES
-      type: struct_field
-      size: 16
-      description: FS attributes.
-    - name: FS_LIMIT
-      type: struct_field
-      size: 32
-      description: FS limit.
-    - name: FS_BASE
-      type: struct_field
-      size: 64
-      description: FS base.
-    - name: GS_SELECTOR
-      type: struct_field
-      size: 16
-      description: GS selector.
-    - name: GS_ATTRIBUTES
-      type: struct_field
-      size: 16
-      description: GS attributes.
-    - name: GS_LIMIT
-      type: struct_field
-      size: 32
-      description: GS limit.
-    - name: GS_BASE
-      type: struct_field
-      size: 64
-      description: GS base.
-    - name: GDTR_SELECTOR
-      type: struct_field
-      size: 16
-      description: GDTR selector.
-    - name: GDTR_ATTRIBUTES
-      type: struct_field
-      size: 16
-      description: GDTR attributes.
-    - name: GDTR_LIMIT
-      type: struct_field
-      size: 32
-      description: GDTR limit.
-    - name: GDTR_BASE
-      type: struct_field
-      size: 64
-      description: GDTR base.
-    - name: LDTR_SELECTOR
-      type: struct_field
-      size: 16
-      description: LDTR selector.
-    - name: LDTR_ATTRIBUTES
-      type: struct_field
-      size: 16
-      description: LDTR attributes.
-    - name: LDTR_LIMIT
-      type: struct_field
-      size: 32
-      description: LDTR limit.
-    - name: LDTR_BASE
-      type: struct_field
-      size: 64
-      description: LDTR base.
-    - name: IDTR_SELECTOR
-      type: struct_field
-      size: 16
-      description: IDTR selector.
-    - name: IDTR_ATTRIBUTES
-      type: struct_field
-      size: 16
-      description: IDTR attributes.
-    - name: IDTR_LIMIT
-      type: struct_field
-      size: 32
-      description: IDTR limit.
-    - name: IDTR_BASE
-      type: struct_field
-      size: 64
-      description: IDTR base.
-    - name: TR_SELECTOR
-      type: struct_field
-      size: 16
-      description: TR selector.
-    - name: TR_ATTRIBUTES
-      type: struct_field
-      size: 16
-      description: TR attributes.
-    - name: TR_LIMIT
-      type: struct_field
-      size: 32
-      description: TR limit.
-    - name: TR_BASE
-      type: struct_field
-      size: 64
-      description: TR base.
+      size: 128
+      type_ref: VMCB_DTR
+      description: TR task register.
     - name: PL0_SSP
       type: struct_field
       size: 64
+      type_ref: PL0_SSP
       description: PL0 SSP
     - name: PL1_SSP
       type: struct_field
       size: 64
+      type_ref: PL1_SSP
       description: PL1 SSP
     - name: PL2_SSP
       type: struct_field
       size: 64
+      type_ref: PL2_SSP
       description: PL2 SSP
     - name: PL3_SSP
       type: struct_field
       size: 64
+      type_ref: PL3_SSP
       description: PL3 SSP
     - name: U_CET
       type: struct_field
       size: 64
+      type_ref: U_CET
       description: U CET
     - name: RESERVED0
       type: struct_field
@@ -3114,6 +2975,7 @@
     - name: VMPL
       type: struct_field
       size: 8
+      type_ref: VMPL
       description: VMPL
     - name: CPL
       type: struct_field
@@ -3136,6 +2998,7 @@
     - name: PERF_CTR0
       type: struct_field
       size: 64
+      type_ref: PERF_CTR0
       description: PERF CTR0
     - name: PERF_CTL1
       type: struct_field
@@ -3144,6 +3007,7 @@
     - name: PERF_CTR1
       type: struct_field
       size: 64
+      type_ref: PERF_CTR1
       description: PERF CTR1
     - name: PERF_CTL2
       type: struct_field
@@ -3152,6 +3016,7 @@
     - name: PERF_CTR2
       type: struct_field
       size: 64
+      type_ref: PERF_CTR2
       description: PERF CTR2
     - name: PERF_CTL3
       type: struct_field
@@ -3160,6 +3025,7 @@
     - name: PERF_CTR3
       type: struct_field
       size: 64
+      type_ref: PERF_CTR3
       description: PERF CTR3
     - name: PERF_CTL4
       type: struct_field
@@ -3168,6 +3034,7 @@
     - name: PERF_CTR4
       type: struct_field
       size: 64
+      type_ref: PERF_CTR4
       description: PERF CTR4
     - name: PERF_CTL5
       type: struct_field
@@ -3176,6 +3043,7 @@
     - name: PERF_CTR5
       type: struct_field
       size: 64
+      type_ref: PERF_CTR5
       description: PERF CTR5
     - name: XSS
       type: struct_field
@@ -3184,26 +3052,32 @@
     - name: CR4
       type: struct_field
       size: 64
+      type_ref: CR4
       description: CR4
     - name: CR3
       type: struct_field
       size: 64
+      type_ref: CR3
       description: CR3
     - name: CR0
       type: struct_field
       size: 64
+      type_ref: CR0
       description: CR0
     - name: DR7
       type: struct_field
       size: 64
+      type_ref: DR7
       description: DR7
     - name: DR6
       type: struct_field
       size: 64
+      type_ref: DR6
       description: DR6
     - name: RFLAGS
       type: struct_field
       size: 64
+      type_ref: RFLAGS
       description: RFLAGS
     - name: RIP
       type: struct_field
@@ -3212,18 +3086,22 @@
     - name: DR0
       type: struct_field
       size: 64
+      type_ref: DR0
       description: DR0
     - name: DR1
       type: struct_field
       size: 64
+      type_ref: DR1
       description: DR1
     - name: DR2
       type: struct_field
       size: 64
+      type_ref: DR2
       description: DR2
     - name: DR3
       type: struct_field
       size: 64
+      type_ref: DR3
       description: DR3
     - name: DR0_ADDR_MASK
       type: struct_field
@@ -3260,14 +3138,17 @@
     - name: S_CET
       type: struct_field
       size: 64
+      type_ref: S_CET
       description: S CET
     - name: SSP
       type: struct_field
       size: 64
+      type_ref: SSP
       description: SSP
     - name: ISST_ADDR
       type: struct_field
       size: 64
+      type_ref: ISST_ADDR
       description: ISST ADDR
     - name: RAX
       type: struct_field
@@ -3308,6 +3189,7 @@
     - name: CR2
       type: struct_field
       size: 64
+      type_ref: CR2
       description: CR2
     - name: RESERVED3
       type: struct_field
@@ -3315,6 +3197,7 @@
     - name: G_PAT
       type: struct_field
       size: 64
+      type_ref: PAT
       description: G PAT
     - name: DBGCTL
       type: struct_field
@@ -3449,6 +3332,7 @@
     - name: SEV_FEATURES
       type: struct_field
       size: 64
+      type_ref: SEV_FEATURES
       description: SEV FEATURES
     - name: VINTR_CTRL
       type: struct_field
@@ -3477,6 +3361,7 @@
     - name: XCR0
       type: struct_field
       size: 64
+      type_ref: XCR0
       description: XCR0
     - name: RESERVED6
       type: struct_field
@@ -3488,30 +3373,37 @@
     - name: MXCSR
       type: struct_field
       size: 32
+      type_ref: MXCSR
       description: MXCSR
     - name: X87_FTW
       type: struct_field
       size: 16
+      type_ref: FTW
       description: X87 FTW
     - name: X87_FSW
       type: struct_field
       size: 16
+      type_ref: FSW
       description: X87 FSW
     - name: X87_FCW
       type: struct_field
       size: 16
+      type_ref: FCW
       description: X87 FCW
     - name: X87_FOP
       type: struct_field
       size: 16
+      type_ref: FOP
       description: X87 FOP
     - name: X87_DS
       type: struct_field
       size: 16
+      type_ref: FDS
       description: X87 DS
     - name: X87_CS
       type: struct_field
       size: 16
+      type_ref: FCS
       description: X87 CS
     - name: X87_RIP
       type: struct_field
@@ -3542,6 +3434,7 @@
     - name: IBS_FETCH_CTL
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_CTL
       description: IBS FETCH CTL
     - name: IBS_FETCH_LINADDR
       type: struct_field
@@ -3550,10 +3443,12 @@
     - name: IBS_OP_CTL
       type: struct_field
       size: 64
+      type_ref: IBS_OP_CTL
       description: IBS OP CTL
     - name: IBS_OP_RIP
       type: struct_field
       size: 64
+      type_ref: IBS_OP_RIP
       description: IBS OP RIP
     - name: IBS_OP_DATA
       type: struct_field
@@ -3562,10 +3457,12 @@
     - name: IBS_OP_DATA2
       type: struct_field
       size: 64
+      type_ref: IBS_OP_DATA2
       description: IBS OP DATA2
     - name: IBS_OP_DATA3
       type: struct_field
       size: 64
+      type_ref: IBS_OP_DATA3
       description: IBS OP DATA3
     - name: IBS_DC_LINADDR
       type: struct_field
@@ -3578,18 +3475,22 @@
     - name: IBS_FETCH_EXTD_CTL
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_EXTD_CTL
       description: IBS FETCH EXTD CTL
     - name: IBS_FETCH_CTL2
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_CTL2
       description: IBS FETCH CTL2
     - name: IBS_OP_CTL2
       type: struct_field
       size: 64
+      type_ref: IBS_OP_CTL2
       description: IBS OP CTL2
     - name: IBS_BUFFER_BASE
       type: struct_field
       size: 64
+      type_ref: IBS_BUFFER_BASE
       description: IBS BUFFER BASE
     - name: IBS_BUFFER_SIZE
       type: struct_field
@@ -3730,10 +3631,12 @@
     - name: CONTROL_AREA
       type: struct_field
       size: 8192
+      type_ref: VMCB_CONTROL_AREA
       description: VMCB control area (see VMCB_CONTROL_AREA).
     - name: STATE_SAVE_AREA
       type: struct_field
       size: 24576
+      type_ref: VMCB_STATE_SAVE_AREA
       description: VMCB state save area (see VMCB_STATE_SAVE_AREA).
   - name: SVM_EXIT_CODE
     type: enum

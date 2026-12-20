@@ -945,5 +945,190 @@ class TestGeneratorRegressions(_GeneratorTestCase):
         self.assertEqual(int(enum_match.group(1), 0), -5)
 
 
+class TestTypeRef(_GeneratorTestCase):
+    def _type_ref_docs(self, field_size=64):
+        return [
+            {
+                'name': 'INNER_STRUCT',
+                'type': 'struct',
+                'size': 64,
+                'tag': 'Packed',
+                'fields': [
+                    {'name': 'LOW', 'type': 'struct_field', 'size': 32},
+                    {'name': 'HIGH', 'type': 'struct_field', 'size': 32},
+                ],
+            },
+            {
+                'name': 'FLAG_REGISTER',
+                'type': 'bitfield',
+                'size': 64,
+                'fields': [
+                    {'name': 'ENABLE', 'type': 'bitfield_field', 'bit': 0},
+                ],
+            },
+            {
+                'name': 'OUTER_STRUCT',
+                'type': 'struct',
+                'size': field_size * 2,
+                'tag': 'Packed',
+                'fields': [
+                    {
+                        'name': 'INNER',
+                        'type': 'struct_field',
+                        'size': field_size,
+                        'type_ref': 'INNER_STRUCT',
+                    },
+                    {
+                        'name': 'FLAGS',
+                        'type': 'struct_field',
+                        'size': 64,
+                        'type_ref': 'FLAG_REGISTER',
+                    },
+                ],
+            },
+        ]
+
+    def test_type_ref_default_and_compact_output(self):
+        output = _run_generator(self, self._type_ref_docs(), _clean_opts())
+        self.assertIn('INNER_STRUCT Inner;', output)
+        self.assertIn('FLAG_REGISTER Flags;', output)
+        self.assertNotIn('UINT8 Inner[', output)
+        outer_end = output.index('} OUTER_STRUCT;')
+        outer = output[output.rindex('typedef struct', 0, outer_end):outer_end]
+        self.assertIn('INNER_STRUCT Inner;', outer)
+        self.assertIn('FLAG_REGISTER Flags;', outer)
+        self.assertNotIn('UINT64 Flags;', outer)
+        self.assertNotIn('UINT8 Inner[', outer)
+
+        compact = _run_generator(self, self._type_ref_docs(), _clean_opts(
+            struct_name_letter_case='snake_case',
+            bitfield_name_letter_case='snake_case',
+            struct_field_name_letter_case='snake_case',
+        ))
+        self.assertIn('inner_struct inner;', compact)
+        self.assertIn('flag_register flags;', compact)
+        self.assertNotIn('uint8_t inner[', compact)
+
+    def test_type_ref_original_case(self):
+        output = _run_generator(self, self._type_ref_docs(), _clean_opts(
+            original_names=True,
+        ))
+        self.assertIn('INNER_STRUCT INNER;', output)
+        self.assertIn('FLAG_REGISTER FLAGS;', output)
+
+    def test_type_ref_size_mismatch_raises(self):
+        docs = self._type_ref_docs()
+        docs[-1]['fields'][0]['size'] = 32
+        docs[-1]['size'] = 96
+        with self.assertRaises(Exception) as ctx:
+            _run_generator(self, docs, _clean_opts())
+        self.assertIn('size mismatch', str(ctx.exception))
+        self.assertIn('INNER_STRUCT', str(ctx.exception))
+
+    def test_struct_layout_size_mismatch_raises(self):
+        docs = [
+            {
+                'name': 'BAD_STRUCT',
+                'type': 'struct',
+                'size': 128,
+                'fields': [
+                    {'name': 'ONLY_FIELD', 'type': 'struct_field', 'size': 64},
+                ],
+            },
+        ]
+        with self.assertRaises(Exception) as ctx:
+            _run_generator(self, docs, _clean_opts())
+        self.assertIn('Struct "BAD_STRUCT"', str(ctx.exception))
+        self.assertIn('declared 128 bits, fields total 64 bits', str(ctx.exception))
+
+    def test_type_ref_forward_reference_raises(self):
+        docs = self._type_ref_docs()
+        # Move the referenced struct after the containing struct.
+        docs = [docs[1], docs[2], docs[0]]
+        with self.assertRaises(Exception) as ctx:
+            _run_generator(self, docs, _clean_opts())
+        self.assertIn('must be declared before the containing struct', str(ctx.exception))
+        self.assertIn('INNER_STRUCT', str(ctx.exception))
+
+    def test_ambiguous_type_ref_raises(self):
+        docs = [
+            {
+                'name': 'GROUP_A',
+                'type': 'group',
+                'children_name_with_prefix': 'A',
+                'fields': [
+                    {
+                        'name': 'INNER',
+                        'type': 'struct',
+                        'size': 64,
+                        'fields': [
+                            {'name': 'VALUE', 'type': 'struct_field', 'size': 64},
+                        ],
+                    },
+                ],
+            },
+            {
+                'name': 'GROUP_B',
+                'type': 'group',
+                'children_name_with_prefix': 'B',
+                'fields': [
+                    {
+                        'name': 'INNER',
+                        'type': 'struct',
+                        'size': 64,
+                        'fields': [
+                            {'name': 'VALUE', 'type': 'struct_field', 'size': 64},
+                        ],
+                    },
+                ],
+            },
+            {
+                'name': 'OUTER',
+                'type': 'struct',
+                'size': 64,
+                'fields': [
+                    {
+                        'name': 'FIELD',
+                        'type': 'struct_field',
+                        'size': 64,
+                        'type_ref': 'INNER',
+                    },
+                ],
+            },
+        ]
+        with self.assertRaises(Exception) as ctx:
+            _run_generator(self, docs, _clean_opts())
+        self.assertIn('Ambiguous type_ref', str(ctx.exception))
+        self.assertIn('INNER', str(ctx.exception))
+
+    def test_type_ref_unknown_type_raises(self):
+        docs = self._type_ref_docs()
+        docs[-1]['fields'][0]['type_ref'] = 'MISSING_STRUCT'
+        with self.assertRaises(Exception) as ctx:
+            _run_generator(self, docs, _clean_opts())
+        self.assertIn('Unknown type_ref', str(ctx.exception))
+        self.assertIn('MISSING_STRUCT', str(ctx.exception))
+
+    def test_type_ref_self_reference_raises(self):
+        docs = [
+            {
+                'name': 'SELF_STRUCT',
+                'type': 'struct',
+                'size': 64,
+                'fields': [
+                    {
+                        'name': 'ITSELF',
+                        'type': 'struct_field',
+                        'size': 64,
+                        'type_ref': 'SELF_STRUCT',
+                    },
+                ],
+            },
+        ]
+        with self.assertRaises(Exception) as ctx:
+            _run_generator(self, docs, _clean_opts())
+        self.assertIn('cannot reference its containing struct', str(ctx.exception))
+
+
 if __name__ == '__main__':
     unittest.main()

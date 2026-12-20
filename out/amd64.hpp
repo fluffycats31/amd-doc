@@ -5079,12 +5079,12 @@ typedef struct
   /**
    * Low 64-bit half (SYSTEM_SEGMENT_DESCRIPTOR_64_LOW).
    */
-  uint64_t low;
+  system_segment_descriptor_64_low low;
 
   /**
    * High 64-bit half (SYSTEM_SEGMENT_DESCRIPTOR_64_HIGH).
    */
-  uint64_t high;
+  system_segment_descriptor_64_high high;
 } system_segment_descriptor_64;
 #pragma pack(pop)
 
@@ -5591,12 +5591,12 @@ typedef struct
   /**
    * Low 64-bit half (CALL_GATE_DESCRIPTOR_64_LOW).
    */
-  uint64_t low;
+  call_gate_descriptor_64_low low;
 
   /**
    * High 64-bit half (CALL_GATE_DESCRIPTOR_64_HIGH).
    */
-  uint64_t high;
+  call_gate_descriptor_64_high high;
 } call_gate_descriptor_64;
 #pragma pack(pop)
 
@@ -5736,12 +5736,12 @@ typedef struct
   /**
    * Low 64-bit half (INTERRUPT_GATE_DESCRIPTOR_64_LOW).
    */
-  uint64_t low;
+  interrupt_gate_descriptor_64_low low;
 
   /**
    * High 64-bit half (INTERRUPT_GATE_DESCRIPTOR_64_HIGH).
    */
-  uint64_t high;
+  interrupt_gate_descriptor_64_high high;
 } interrupt_gate_descriptor_64;
 #pragma pack(pop)
 
@@ -5881,12 +5881,12 @@ typedef struct
   /**
    * Low 64-bit half (TRAP_GATE_DESCRIPTOR_64_LOW).
    */
-  uint64_t low;
+  trap_gate_descriptor_64_low low;
 
   /**
    * High 64-bit half (TRAP_GATE_DESCRIPTOR_64_HIGH).
    */
-  uint64_t high;
+  trap_gate_descriptor_64_high high;
 } trap_gate_descriptor_64;
 #pragma pack(pop)
 
@@ -6827,7 +6827,7 @@ typedef struct
   /**
    * Return RFLAGS at RSP+16 (upper 32 bits written as zero).
    */
-  uint64_t rflags;
+  rflags rflags;
 
   /**
    * Return RSP at RSP+24 (always pushed in long mode).
@@ -6868,7 +6868,7 @@ typedef struct
   /**
    * Return RFLAGS at RSP+24 (upper 32 bits written as zero).
    */
-  uint64_t rflags;
+  rflags rflags;
 
   /**
    * Return RSP at RSP+32 (always pushed in long mode).
@@ -9833,7 +9833,7 @@ typedef struct
   /**
    * T (trap) bit and reserved bits at bytes +64h-+65h; see TSS32_DEBUG_TRAP_WORD.
    */
-  uint16_t debug_trap_word;
+  tss32_debug_trap_word debug_trap_word;
 
   /**
    * 16-bit offset from the TSS base to the I/O-permission bitmap, at bytes +66h-+67h. Also marks the end of the
@@ -10407,7 +10407,7 @@ typedef struct
   /**
    * Offset 0xFF20h from SMBASE: SVM guest PAT (Read-only)
    */
-  uint64_t svm_guest_pat;
+  pat svm_guest_pat;
 
   /**
    * Offset 0xFF28h from SMBASE: SVM host EFER (Read-only)
@@ -10417,32 +10417,32 @@ typedef struct
   /**
    * Offset 0xFF30h from SMBASE: SVM host CR4 (Read-only)
    */
-  uint64_t svm_host_cr4;
+  cr4 svm_host_cr4;
 
   /**
    * Offset 0xFF38h from SMBASE: SVM host CR3 (Read-only)
    */
-  uint64_t svm_host_cr3;
+  cr3 svm_host_cr3;
 
   /**
    * Offset 0xFF40h from SMBASE: SVM host CR0 (Read-only)
    */
-  uint64_t svm_host_cr0;
+  cr0 svm_host_cr0;
 
   /**
    * Offset 0xFF48h from SMBASE: CR4 (Read-only)
    */
-  uint64_t cr4;
+  cr4 cr4;
 
   /**
    * Offset 0xFF50h from SMBASE: CR3 (Read-only)
    */
-  uint64_t cr3;
+  cr3 cr3;
 
   /**
    * Offset 0xFF58h from SMBASE: CR0 (Read-only)
    */
-  uint64_t cr0;
+  cr0 cr0;
 
   /**
    * Offset 0xFF60h from SMBASE: DR7 (Read-only)
@@ -10457,7 +10457,7 @@ typedef struct
   /**
    * Offset 0xFF70h from SMBASE: RFLAGS (Read/write)
    */
-  uint64_t rflags;
+  rflags rflags;
 
   /**
    * Offset 0xFF78h from SMBASE: RIP (Read/write)
@@ -11019,7 +11019,7 @@ typedef struct
   /**
    * Offset 0xFF20h from SMBASE: SVM guest PAT (Read-only)
    */
-  uint64_t svm_guest_pat;
+  pat svm_guest_pat;
 
   /**
    * Offset 0xFF28h from SMBASE: SVM host EFER (Read-only)
@@ -11029,32 +11029,32 @@ typedef struct
   /**
    * Offset 0xFF30h from SMBASE: SVM host CR4 (Read-only)
    */
-  uint64_t svm_host_cr4;
+  cr4 svm_host_cr4;
 
   /**
    * Offset 0xFF38h from SMBASE: SVM host CR3 (Read-only)
    */
-  uint64_t svm_host_cr3;
+  cr3 svm_host_cr3;
 
   /**
    * Offset 0xFF40h from SMBASE: SVM host CR0 (Read-only)
    */
-  uint64_t svm_host_cr0;
+  cr0 svm_host_cr0;
 
   /**
    * Offset 0xFF48h from SMBASE: CR4 (Read-only)
    */
-  uint64_t cr4;
+  cr4 cr4;
 
   /**
    * Offset 0xFF50h from SMBASE: CR3 (Read-only)
    */
-  uint64_t cr3;
+  cr3 cr3;
 
   /**
    * Offset 0xFF58h from SMBASE: CR0 (Read-only)
    */
-  uint64_t cr0;
+  cr0 cr0;
 
   /**
    * Offset 0xFF60h from SMBASE: DR7 (Read-only)
@@ -11069,7 +11069,7 @@ typedef struct
   /**
    * Offset 0xFF70h from SMBASE: RFLAGS (Read/write)
    */
-  uint64_t rflags;
+  rflags rflags;
 
   /**
    * Offset 0xFF78h from SMBASE: RIP (Read/write)
@@ -18132,12 +18132,12 @@ typedef struct
   /**
    * x87 control word (offset 00h).
    */
-  uint16_t fcw;
+  fcw fcw;
 
   /**
    * x87 status word (offset 02h).
    */
-  uint16_t fsw;
+  fsw fsw;
 
   /**
    * x87 tag word encoded as one byte: 1 = register holds a value, 0 = empty (offset 04h).
@@ -18152,19 +18152,19 @@ typedef struct
   /**
    * Last x87 opcode, bits 10:0 defined (offset 06h).
    */
-  uint16_t fop;
+  fop fop;
 
   /**
    * Last x87 instruction pointer, 64-bit RIP offset (RIP, offset 08h). In 32-bit format this area is EIP[31:0], FCS[47:32],
    * reserved[63:48].
    */
-  uint64_t fip;
+  fip fip;
 
   /**
    * Last x87 data pointer, 64-bit offset (RDP, offset 10h). In 32-bit format this area is DP[31:0], FDS[47:32],
    * reserved[63:48].
    */
-  uint64_t fdp;
+  fdp fdp;
 
   /**
    * MXCSR (offset 18h); saved only if CR4.OSFXSR=1.
@@ -19163,13 +19163,13 @@ typedef struct
   /**
    * Bytes 512-519 of the save area (offset 0 in header): bitmap of state components present in the save area; see XSTATE_BV.
    */
-  uint64_t xstate_bv;
+  xstate_bv xstate_bv;
 
   /**
    * Bytes 520-527 of the save area (offset 8 in header): bit 63 selects compacted format; bits 62:0 are the requested
    * feature bitmap when compacted; see XCOMP_BV.
    */
-  uint64_t xcomp_bv;
+  xcomp_bv xcomp_bv;
 
   /**
    * Bytes 528-575 of the save area (header bytes 16-63, 48 bytes). Must be zero; XRSTOR/XRSTORS cause \#GP if bytes 63:16 of
@@ -19192,12 +19192,12 @@ typedef struct
   /**
    * x87 control word, bytes 01h-00h.
    */
-  uint16_t fcw;
+  fcw fcw;
 
   /**
    * x87 status word, bytes 03h-02h.
    */
-  uint16_t fsw;
+  fsw fsw;
 
   /**
    * x87 tag word (encoded), byte 04h.
@@ -19212,19 +19212,19 @@ typedef struct
   /**
    * Last x87 opcode, bytes 07h-06h.
    */
-  uint16_t fop;
+  fop fop;
 
   /**
    * x87 instruction pointer offset, bytes 0Bh-08h (EIP in 32-bit format). In 64-bit mode bytes 0Fh-08h hold the 64-bit RIP
    * offset (used without a CS selector), overlaying the FIP/FCS/RESERVED_0E fields.
    */
-  uint32_t fip;
+  eip fip;
 
   /**
    * x87 instruction pointer CS selector, bytes 0Dh-0Ch (32-bit format only; not stored in 64-bit format, where bytes 0Dh-0Ch
    * are RIP[47:32]).
    */
-  uint16_t fcs;
+  fcs fcs;
 
   /**
    * Reserved bytes 0Fh-0Eh in 32-bit format (RIP[63:48] in 64-bit format).
@@ -19235,13 +19235,13 @@ typedef struct
    * x87 data pointer offset, bytes 13h-10h (DP in 32-bit format). In 64-bit mode bytes 17h-10h hold the 64-bit RDP offset
    * (used without a DS selector), overlaying the FDP/FDS/RESERVED_16 fields.
    */
-  uint32_t fdp;
+  dp fdp;
 
   /**
    * x87 data pointer DS selector, bytes 15h-14h (32-bit format only; not stored in 64-bit format, where bytes 15h-14h are
    * RDP[47:32]).
    */
-  uint16_t fds;
+  fds fds;
 
   /**
    * Reserved bytes 17h-16h in 32-bit format (RDP[63:48] in 64-bit format).
@@ -19251,12 +19251,12 @@ typedef struct
   /**
    * MXCSR register, bytes 1Bh-18h.
    */
-  uint32_t mxcsr;
+  mxcsr mxcsr;
 
   /**
    * MXCSR_MASK, bytes 1Fh-1Ch.
    */
-  uint32_t mxcsr_mask;
+  mxcsr_mask mxcsr_mask;
 
   /**
    * x87/MMX register ST(0) / MMX0, bytes 29h-20h (80-bit value in the low 10 bytes of the 16-byte slot).
@@ -19439,12 +19439,12 @@ typedef struct
   /**
    * Bytes 0-511 of the save area: FPU/SSE legacy area; see XSAVE_LEGACY_AREA.
    */
-  uint8_t legacy_area[512];
+  xsave_legacy_area legacy_area;
 
   /**
    * Bytes 512-575 of the save area: XSAVE header; see XSAVE_HEADER.
    */
-  uint8_t header[64];
+  xsave_header header;
 } xsave_area;
 #pragma pack(pop)
 
@@ -21128,12 +21128,12 @@ typedef struct
   /**
    * Bytes 0-3: LWPCB Flags (see LWPCB_FLAGS).
    */
-  uint32_t flags;
+  lwpcb_flags flags;
 
   /**
    * Bytes 4-7: buffer size (bits 27:0) and randomization (bits 31:28); see LWPCB_BUFFER_SIZE_RANDOM.
    */
-  uint32_t buffer_size_random;
+  lwpcb_buffer_size_random buffer_size_random;
 
   /**
    * Bytes 8-15: linear address of the event ring buffer.
@@ -21163,7 +21163,7 @@ typedef struct
   /**
    * Bytes 36-39: profiling filters (see LWPCB_FILTERS).
    */
-  uint32_t filters;
+  lwpcb_filters filters;
 
   /**
    * Bytes 40-47: lower inclusive instruction-pointer bound for profiling.
@@ -21208,32 +21208,32 @@ typedef struct
   /**
    * Event specifier 1 (EventInterval1/EventCounter1); see LWPCB_EVENT_SPEC.
    */
-  uint64_t event_spec1;
+  lwpcb_event_spec event_spec1;
 
   /**
    * Event specifier 2; see LWPCB_EVENT_SPEC.
    */
-  uint64_t event_spec2;
+  lwpcb_event_spec event_spec2;
 
   /**
    * Event specifier 3; see LWPCB_EVENT_SPEC.
    */
-  uint64_t event_spec3;
+  lwpcb_event_spec event_spec3;
 
   /**
    * Event specifier 4; see LWPCB_EVENT_SPEC.
    */
-  uint64_t event_spec4;
+  lwpcb_event_spec event_spec4;
 
   /**
    * Event specifier 5; see LWPCB_EVENT_SPEC.
    */
-  uint64_t event_spec5;
+  lwpcb_event_spec event_spec5;
 
   /**
    * Event specifier 6; see LWPCB_EVENT_SPEC.
    */
-  uint64_t event_spec6;
+  lwpcb_event_spec event_spec6;
 } lwpcb;
 #pragma pack(pop)
 
@@ -21285,7 +21285,7 @@ typedef struct
   /**
    * Bytes 8-9: counter flags (see LWP_XSAVE_CNTR_FLAGS).
    */
-  uint16_t cntr_flags;
+  lwp_xsave_cntr_flags cntr_flags;
 
   /**
    * Bytes 10-11: reserved.
@@ -21305,12 +21305,12 @@ typedef struct
   /**
    * Bytes 24-27: buffer size (bits 27:0) and reserved bits 31:28; see LWP_XSAVE_BUFFER_SIZE_RESERVED.
    */
-  uint32_t buffer_size_reserved;
+  lwp_xsave_buffer_size_reserved buffer_size_reserved;
 
   /**
    * Bytes 28-31: profiling filters (same as LWPCB.Filters).
    */
-  uint32_t filters;
+  lwpcb_filters filters;
 
   /**
    * Bytes 32-63: pending event record data; zero EventId means no record pending.
@@ -21505,7 +21505,7 @@ typedef struct
   /**
    * Bytes 2-3: branch flags (see LWP_BRANCH_FLAGS).
    */
-  uint16_t flags;
+  lwp_branch_flags flags;
 
   /**
    * Bytes 4-7: reserved.
@@ -21550,7 +21550,7 @@ typedef struct
   /**
    * Bytes 2-3: data-cache flags (see LWP_DCACHE_FLAGS).
    */
-  uint16_t flags;
+  lwp_dcache_flags flags;
 
   /**
    * Bytes 4-7: total latency of the cache miss in cycles.
@@ -23188,22 +23188,22 @@ typedef struct
   /**
    * IbsFetchCtl value (IBS_FETCH_CTL).
    */
-  uint64_t ibs_fetch_ctl;
+  ibs_fetch_ctl ibs_fetch_ctl;
 
   /**
    * IbsFetchLinAd value (IBS_FETCH_LIN_AD).
    */
-  uint64_t ibs_fetch_lin_ad;
+  ibs_fetch_lin_ad ibs_fetch_lin_ad;
 
   /**
    * IbsFetchPhysAd value (IBS_FETCH_PHYS_AD).
    */
-  uint64_t ibs_fetch_phys_ad;
+  ibs_fetch_phys_ad ibs_fetch_phys_ad;
 
   /**
    * IbsFetchCtlExt value (MSR C001_103Ch, layout IBS_FETCH_EXTD_CTL).
    */
-  uint64_t ibs_fetch_extd_ctl;
+  ibs_fetch_extd_ctl ibs_fetch_extd_ctl;
 } ibs_fetch_record;
 #pragma pack(pop)
 
@@ -23223,37 +23223,37 @@ typedef struct
   /**
    * IbsOpRip value (IBS_OP_RIP).
    */
-  uint64_t ibs_op_rip;
+  ibs_op_rip ibs_op_rip;
 
   /**
    * IbsOpData1 value (IBS_OP_DATA1).
    */
-  uint64_t ibs_op_data1;
+  ibs_op_data1 ibs_op_data1;
 
   /**
    * IbsOpData2 value (IBS_OP_DATA2).
    */
-  uint64_t ibs_op_data2;
+  ibs_op_data2 ibs_op_data2;
 
   /**
    * IbsOpData3 value (IBS_OP_DATA3).
    */
-  uint64_t ibs_op_data3;
+  ibs_op_data3 ibs_op_data3;
 
   /**
    * IbsDcLinAd value (IBS_DC_LIN_AD).
    */
-  uint64_t ibs_dc_lin_ad;
+  ibs_dc_lin_ad ibs_dc_lin_ad;
 
   /**
    * IbsDcPhysAd value (IBS_DC_PHYS_AD).
    */
-  uint64_t ibs_dc_phys_ad;
+  ibs_dc_phys_ad ibs_dc_phys_ad;
 
   /**
    * IbsBrTarget value (IBS_BR_TARGET).
    */
-  uint64_t ibs_br_target;
+  ibs_br_target ibs_br_target;
 } ibs_op_record;
 #pragma pack(pop)
 
@@ -28387,61 +28387,61 @@ typedef struct
   /**
    * APIC ID register.
    */
-  uint32_t apic_id;
+  apic_id apic_id;
   uint8_t reserved1[12];
 
   /**
    * APIC version register.
    */
-  uint32_t apic_version;
+  apic_version apic_version;
   uint8_t reserved2[76];
 
   /**
    * Task priority register.
    */
-  uint32_t tpr;
+  apic_tpr tpr;
   uint8_t reserved3[12];
 
   /**
    * Arbitration priority register.
    */
-  uint32_t apr;
+  apic_apr apr;
   uint8_t reserved4[12];
 
   /**
    * Processor priority register.
    */
-  uint32_t ppr;
+  apic_ppr ppr;
   uint8_t reserved5[12];
 
   /**
    * End of interrupt register.
    */
-  uint32_t eoi;
+  apic_eoi eoi;
   uint8_t reserved6[12];
 
   /**
    * Remote read register.
    */
-  uint32_t rrd;
+  apic_remote_read rrd;
   uint8_t reserved7[12];
 
   /**
    * Logical destination register.
    */
-  uint32_t ldr;
+  apic_ldr ldr;
   uint8_t reserved8[12];
 
   /**
    * Destination format register.
    */
-  uint32_t dfr;
+  apic_dfr dfr;
   uint8_t reserved9[12];
 
   /**
    * Spurious interrupt vector register.
    */
-  uint32_t svr;
+  apic_svr svr;
   uint8_t reserved10[12];
 
   /**
@@ -28597,91 +28597,91 @@ typedef struct
   /**
    * Error status register.
    */
-  uint32_t esr;
+  apic_esr esr;
   uint8_t reserved36[124];
 
   /**
    * Interrupt command register low.
    */
-  uint32_t icrl;
+  apic_icr_low icrl;
   uint8_t reserved37[12];
 
   /**
    * Interrupt command register high.
    */
-  uint32_t icrh;
+  apic_icr_high icrh;
   uint8_t reserved38[12];
 
   /**
    * Local vector table timer register.
    */
-  uint32_t lvt_timer;
+  apic_lvt_timer lvt_timer;
   uint8_t reserved39[12];
 
   /**
    * Local vector table thermal sensor register.
    */
-  uint32_t lvt_thermal;
+  apic_lvt_thermal lvt_thermal;
   uint8_t reserved40[12];
 
   /**
    * Local vector table performance counter register.
    */
-  uint32_t lvt_perf;
+  apic_lvt_perf lvt_perf;
   uint8_t reserved41[12];
 
   /**
    * Local vector table LINT0 register.
    */
-  uint32_t lvt_lint0;
+  apic_lvt_lint0 lvt_lint0;
   uint8_t reserved42[12];
 
   /**
    * Local vector table LINT1 register.
    */
-  uint32_t lvt_lint1;
+  apic_lvt_lint1 lvt_lint1;
   uint8_t reserved43[12];
 
   /**
    * Local vector table error register.
    */
-  uint32_t lvt_error;
+  apic_lvt_error lvt_error;
   uint8_t reserved44[12];
 
   /**
    * Timer initial count register.
    */
-  uint32_t timer_initial_count;
+  apic_timer_icr timer_initial_count;
   uint8_t reserved45[12];
 
   /**
    * Timer current count register.
    */
-  uint32_t timer_current_count;
+  apic_timer_ccr timer_current_count;
   uint8_t reserved46[76];
 
   /**
    * Timer divide configuration register.
    */
-  uint32_t timer_divide_config;
+  apic_timer_divide_config timer_divide_config;
   uint8_t reserved47[28];
 
   /**
    * Extended APIC feature register.
    */
-  uint32_t ext_apic_feature;
+  apic_ext_feature ext_apic_feature;
   uint8_t reserved48[12];
 
   /**
    * Extended APIC control register.
    */
-  uint32_t ext_apic_control;
+  apic_ext_control ext_apic_control;
   uint8_t reserved49[12];
 
   /**
    * Specific end of interrupt register.
    */
-  uint32_t seoi;
+  apic_seoi seoi;
   uint8_t reserved50[92];
 
   /**
@@ -28793,32 +28793,32 @@ typedef struct
   /**
    * Intercept vector 0; see VMCB_INTERCEPT_VECTOR0.
    */
-  uint32_t intercept_vector0;
+  vmcb_intercept_vector0 intercept_vector0;
 
   /**
    * Intercept vector 1; see VMCB_INTERCEPT_VECTOR1.
    */
-  uint32_t intercept_vector1;
+  vmcb_intercept_vector1 intercept_vector1;
 
   /**
    * Intercept vector 2; see VMCB_INTERCEPT_VECTOR2.
    */
-  uint32_t intercept_vector2;
+  vmcb_intercept_vector2 intercept_vector2;
 
   /**
    * Intercept vector 3; see VMCB_INTERCEPT_VECTOR3.
    */
-  uint32_t intercept_vector3;
+  vmcb_intercept_vector3 intercept_vector3;
 
   /**
    * Intercept vector 4; see VMCB_INTERCEPT_VECTOR4.
    */
-  uint32_t intercept_vector4;
+  vmcb_intercept_vector4 intercept_vector4;
 
   /**
    * Intercept vector 5; see VMCB_INTERCEPT_VECTOR5.
    */
-  uint32_t intercept_vector5;
+  vmcb_intercept_vector5 intercept_vector5;
   uint8_t reserved0[36];
 
   /**
@@ -28849,17 +28849,17 @@ typedef struct
   /**
    * ASID and TLB control; see VMCB_ASID_TLB_CONTROL.
    */
-  uint64_t asid_tlb_control;
+  vmcb_asid_tlb_control asid_tlb_control;
 
   /**
    * Virtual interrupt control; see VMCB_VIRQ.
    */
-  uint64_t virq;
+  vmcb_virq virq;
 
   /**
    * Control flags; see VMCB_CONTROL_FLAGS.
    */
-  uint64_t control_flags;
+  vmcb_control_flags control_flags;
 
   /**
    * VMEXIT code; see SVM_EXIT_CODE.
@@ -28879,17 +28879,17 @@ typedef struct
   /**
    * Exit interrupt information; see VMCB_EXITINTINFO.
    */
-  uint64_t exitintinfo;
+  vmcb_exitintinfo exitintinfo;
 
   /**
    * Nested paging flags; see VMCB_NP_FLAGS.
    */
-  uint64_t np_flags;
+  vmcb_np_flags np_flags;
 
   /**
    * AVIC APIC base address; see VMCB_AVIC_BAR.
    */
-  uint64_t avic_apic_bar;
+  vmcb_avic_bar avic_apic_bar;
 
   /**
    * GHCB physical address.
@@ -28899,7 +28899,7 @@ typedef struct
   /**
    * Event injection; see VMCB_EVENTINJ.
    */
-  uint64_t eventinj;
+  vmcb_eventinj eventinj;
 
   /**
    * Nested page table CR3.
@@ -28909,12 +28909,12 @@ typedef struct
   /**
    * Miscellaneous flags; see VMCB_MISC_FLAGS.
    */
-  uint64_t misc_flags;
+  vmcb_misc_flags misc_flags;
 
   /**
    * VMCB clean bits; see VMCB_CLEAN.
    */
-  uint64_t clean_bits;
+  vmcb_clean clean_bits;
 
   /**
    * Nested page fault guest RIP.
@@ -28929,24 +28929,24 @@ typedef struct
   /**
    * AVIC backing page; see VMCB_AVIC_APIC_BACKING_PAGE.
    */
-  uint64_t avic_apic_backing_page;
+  vmcb_avic_apic_backing_page avic_apic_backing_page;
   uint64_t reserved1;
 
   /**
    * AVIC logical table; see VMCB_AVIC_LOGICAL_TABLE.
    */
-  uint64_t avic_logical_table;
+  vmcb_avic_logical_table avic_logical_table;
 
   /**
    * AVIC physical table; see VMCB_AVIC_PHYSICAL_TABLE.
    */
-  uint64_t avic_physical_table;
+  vmcb_avic_physical_table avic_physical_table;
   uint64_t reserved2;
 
   /**
    * VMSA pointer; see VMCB_VMSA_POINTER.
    */
-  uint64_t vmsa_pointer;
+  vmcb_vmsa_pointer vmsa_pointer;
 
   /**
    * Guest RAX at VMGEXIT.
@@ -28956,17 +28956,17 @@ typedef struct
   /**
    * Guest CPL at VMGEXIT; see VMCB_VMGEXIT_CPL.
    */
-  uint64_t vmgexit_cpl;
+  vmcb_vmgexit_cpl vmgexit_cpl;
 
   /**
    * Bus lock threshold counter; see VMCB_BUS_LOCK_THRESHOLD_COUNTER.
    */
-  uint64_t bus_lock_threshold_counter;
+  vmcb_bus_lock_threshold_counter bus_lock_threshold_counter;
 
   /**
    * GAAT pointer; see VMCB_GAAT_POINTER.
    */
-  uint64_t gaat_pointer;
+  vmcb_gaat_pointer gaat_pointer;
 
   /**
    * GAAT prefix; see VMCB_GAAT_PREFIX.
@@ -28976,17 +28976,17 @@ typedef struct
   /**
    * Update IRR; see VMCB_UPDATE_IRR.
    */
-  uint32_t update_irr;
+  vmcb_update_irr update_irr;
 
   /**
    * Allowed SEV features; see VMCB_ALLOWED_SEV_FEATURES.
    */
-  uint64_t allowed_sev_features;
+  vmcb_allowed_sev_features allowed_sev_features;
 
   /**
    * Guest SEV features; see VMCB_GUEST_SEV_FEATURES.
    */
-  uint64_t guest_sev_features;
+  vmcb_guest_sev_features guest_sev_features;
 
   /**
    * ESMTP timeout control.
@@ -29071,204 +29071,54 @@ typedef struct
 typedef struct
 {
   /**
-   * ES
+   * ES segment register.
    */
-  uint16_t es;
+  vmcb_segment es;
 
   /**
-   * ES attrib
+   * CS segment register.
    */
-  uint16_t es_attrib;
+  vmcb_segment cs;
 
   /**
-   * ES limit
+   * SS segment register.
    */
-  uint32_t es_limit;
+  vmcb_segment ss;
 
   /**
-   * ES base
+   * DS segment register.
    */
-  uint64_t es_base;
+  vmcb_segment ds;
 
   /**
-   * CS
+   * FS segment register.
    */
-  uint16_t cs;
+  vmcb_segment fs;
 
   /**
-   * CS attrib
+   * GS segment register.
    */
-  uint16_t cs_attrib;
+  vmcb_segment gs;
 
   /**
-   * CS limit
+   * GDTR descriptor table register.
    */
-  uint32_t cs_limit;
+  vmcb_dtr gdtr;
 
   /**
-   * CS base
+   * LDTR descriptor table register.
    */
-  uint64_t cs_base;
+  vmcb_dtr ldtr;
 
   /**
-   * SS
+   * IDTR descriptor table register.
    */
-  uint16_t ss;
+  vmcb_dtr idtr;
 
   /**
-   * SS attrib
+   * TR task register.
    */
-  uint16_t ss_attrib;
-
-  /**
-   * SS limit
-   */
-  uint32_t ss_limit;
-
-  /**
-   * SS base
-   */
-  uint64_t ss_base;
-
-  /**
-   * DS
-   */
-  uint16_t ds;
-
-  /**
-   * DS attrib
-   */
-  uint16_t ds_attrib;
-
-  /**
-   * DS limit
-   */
-  uint32_t ds_limit;
-
-  /**
-   * DS base
-   */
-  uint64_t ds_base;
-
-  /**
-   * FS
-   */
-  uint16_t fs;
-
-  /**
-   * FS attrib
-   */
-  uint16_t fs_attrib;
-
-  /**
-   * FS limit
-   */
-  uint32_t fs_limit;
-
-  /**
-   * FS base
-   */
-  uint64_t fs_base;
-
-  /**
-   * GS
-   */
-  uint16_t gs;
-
-  /**
-   * GS attrib
-   */
-  uint16_t gs_attrib;
-
-  /**
-   * GS limit
-   */
-  uint32_t gs_limit;
-
-  /**
-   * GS base
-   */
-  uint64_t gs_base;
-
-  /**
-   * GDTR
-   */
-  uint16_t gdtr;
-
-  /**
-   * GDTR attrib
-   */
-  uint16_t gdtr_attrib;
-
-  /**
-   * GDTR limit
-   */
-  uint32_t gdtr_limit;
-
-  /**
-   * GDTR base
-   */
-  uint64_t gdtr_base;
-
-  /**
-   * LDTR
-   */
-  uint16_t ldtr;
-
-  /**
-   * LDTR attrib
-   */
-  uint16_t ldtr_attrib;
-
-  /**
-   * LDTR limit
-   */
-  uint32_t ldtr_limit;
-
-  /**
-   * LDTR base
-   */
-  uint64_t ldtr_base;
-
-  /**
-   * IDTR
-   */
-  uint16_t idtr;
-
-  /**
-   * IDTR attrib
-   */
-  uint16_t idtr_attrib;
-
-  /**
-   * IDTR limit
-   */
-  uint32_t idtr_limit;
-
-  /**
-   * IDTR base
-   */
-  uint64_t idtr_base;
-
-  /**
-   * TR
-   */
-  uint16_t tr;
-
-  /**
-   * TR attrib
-   */
-  uint16_t tr_attrib;
-
-  /**
-   * TR limit
-   */
-  uint32_t tr_limit;
-
-  /**
-   * TR base
-   */
-  uint64_t tr_base;
+  vmcb_dtr tr;
   uint8_t reserved0[43];
 
   /**
@@ -29291,7 +29141,7 @@ typedef struct
   /**
    * PERF CTR0
    */
-  uint64_t perf_ctr0;
+  perf_ctr0 perf_ctr0;
 
   /**
    * PERF CTL1
@@ -29301,7 +29151,7 @@ typedef struct
   /**
    * PERF CTR1
    */
-  uint64_t perf_ctr1;
+  perf_ctr1 perf_ctr1;
 
   /**
    * PERF CTL2
@@ -29311,7 +29161,7 @@ typedef struct
   /**
    * PERF CTR2
    */
-  uint64_t perf_ctr2;
+  perf_ctr2 perf_ctr2;
 
   /**
    * PERF CTL3
@@ -29321,7 +29171,7 @@ typedef struct
   /**
    * PERF CTR3
    */
-  uint64_t perf_ctr3;
+  perf_ctr3 perf_ctr3;
 
   /**
    * PERF CTL4
@@ -29331,7 +29181,7 @@ typedef struct
   /**
    * PERF CTR4
    */
-  uint64_t perf_ctr4;
+  perf_ctr4 perf_ctr4;
 
   /**
    * PERF CTL5
@@ -29341,38 +29191,38 @@ typedef struct
   /**
    * PERF CTR5
    */
-  uint64_t perf_ctr5;
+  perf_ctr5 perf_ctr5;
   uint64_t reserved3;
 
   /**
    * CR4
    */
-  uint64_t cr4;
+  cr4 cr4;
 
   /**
    * CR3
    */
-  uint64_t cr3;
+  cr3 cr3;
 
   /**
    * CR0
    */
-  uint64_t cr0;
+  cr0 cr0;
 
   /**
    * DR7
    */
-  uint64_t dr7;
+  dr7 dr7;
 
   /**
    * DR6
    */
-  uint64_t dr6;
+  dr6 dr6;
 
   /**
    * RFLAGS
    */
-  uint64_t rflags;
+  rflags rflags;
 
   /**
    * RIP
@@ -29403,17 +29253,17 @@ typedef struct
   /**
    * S CET
    */
-  uint64_t s_cet;
+  s_cet s_cet;
 
   /**
    * SSP
    */
-  uint64_t ssp;
+  ssp ssp;
 
   /**
    * ISST ADDR
    */
-  uint64_t isst_addr;
+  isst_addr isst_addr;
 
   /**
    * RAX
@@ -29463,13 +29313,13 @@ typedef struct
   /**
    * CR2
    */
-  uint64_t cr2;
+  cr2 cr2;
   uint8_t reserved5[32];
 
   /**
    * G PAT
    */
-  uint64_t g_pat;
+  pat g_pat;
 
   /**
    * DBGCTL
@@ -29526,7 +29376,7 @@ typedef struct
   /**
    * IBS FETCH CTL
    */
-  uint64_t ibs_fetch_ctl;
+  ibs_fetch_ctl ibs_fetch_ctl;
 
   /**
    * IBS FETCH LINADDR
@@ -29536,12 +29386,12 @@ typedef struct
   /**
    * IBS OP CTL
    */
-  uint64_t ibs_op_ctl;
+  ibs_op_ctl ibs_op_ctl;
 
   /**
    * IBS OP RIP
    */
-  uint64_t ibs_op_rip;
+  ibs_op_rip ibs_op_rip;
 
   /**
    * IBS OP DATA
@@ -29551,12 +29401,12 @@ typedef struct
   /**
    * IBS OP DATA2
    */
-  uint64_t ibs_op_data2;
+  ibs_op_data2 ibs_op_data2;
 
   /**
    * IBS OP DATA3
    */
-  uint64_t ibs_op_data3;
+  ibs_op_data3 ibs_op_data3;
 
   /**
    * IBS DC LINADDR
@@ -29571,22 +29421,22 @@ typedef struct
   /**
    * IBS FETCH EXTD CTL
    */
-  uint64_t ibs_fetch_extd_ctl;
+  ibs_fetch_extd_ctl ibs_fetch_extd_ctl;
 
   /**
    * IBS FETCH CTL2
    */
-  uint64_t ibs_fetch_ctl2;
+  ibs_fetch_ctl2 ibs_fetch_ctl2;
 
   /**
    * IBS OP CTL2
    */
-  uint64_t ibs_op_ctl2;
+  ibs_op_ctl2 ibs_op_ctl2;
 
   /**
    * IBS BUFFER BASE
    */
-  uint64_t ibs_buffer_base;
+  ibs_buffer_base ibs_buffer_base;
 
   /**
    * IBS BUFFER SIZE
@@ -29651,235 +29501,85 @@ typedef struct
 typedef struct
 {
   /**
-   * ES selector.
+   * ES segment register.
    */
-  uint16_t es_selector;
+  vmcb_segment es;
 
   /**
-   * ES attributes.
+   * CS segment register.
    */
-  uint16_t es_attributes;
+  vmcb_segment cs;
 
   /**
-   * ES limit.
+   * SS segment register.
    */
-  uint32_t es_limit;
+  vmcb_segment ss;
 
   /**
-   * ES base.
+   * DS segment register.
    */
-  uint64_t es_base;
+  vmcb_segment ds;
 
   /**
-   * CS selector.
+   * FS segment register.
    */
-  uint16_t cs_selector;
+  vmcb_segment fs;
 
   /**
-   * CS attributes.
+   * GS segment register.
    */
-  uint16_t cs_attributes;
+  vmcb_segment gs;
 
   /**
-   * CS limit.
+   * GDTR descriptor table register.
    */
-  uint32_t cs_limit;
+  vmcb_dtr gdtr;
 
   /**
-   * CS base.
+   * LDTR descriptor table register.
    */
-  uint64_t cs_base;
+  vmcb_dtr ldtr;
 
   /**
-   * SS selector.
+   * IDTR descriptor table register.
    */
-  uint16_t ss_selector;
+  vmcb_dtr idtr;
 
   /**
-   * SS attributes.
+   * TR task register.
    */
-  uint16_t ss_attributes;
-
-  /**
-   * SS limit.
-   */
-  uint32_t ss_limit;
-
-  /**
-   * SS base.
-   */
-  uint64_t ss_base;
-
-  /**
-   * DS selector.
-   */
-  uint16_t ds_selector;
-
-  /**
-   * DS attributes.
-   */
-  uint16_t ds_attributes;
-
-  /**
-   * DS limit.
-   */
-  uint32_t ds_limit;
-
-  /**
-   * DS base.
-   */
-  uint64_t ds_base;
-
-  /**
-   * FS selector.
-   */
-  uint16_t fs_selector;
-
-  /**
-   * FS attributes.
-   */
-  uint16_t fs_attributes;
-
-  /**
-   * FS limit.
-   */
-  uint32_t fs_limit;
-
-  /**
-   * FS base.
-   */
-  uint64_t fs_base;
-
-  /**
-   * GS selector.
-   */
-  uint16_t gs_selector;
-
-  /**
-   * GS attributes.
-   */
-  uint16_t gs_attributes;
-
-  /**
-   * GS limit.
-   */
-  uint32_t gs_limit;
-
-  /**
-   * GS base.
-   */
-  uint64_t gs_base;
-
-  /**
-   * GDTR selector.
-   */
-  uint16_t gdtr_selector;
-
-  /**
-   * GDTR attributes.
-   */
-  uint16_t gdtr_attributes;
-
-  /**
-   * GDTR limit.
-   */
-  uint32_t gdtr_limit;
-
-  /**
-   * GDTR base.
-   */
-  uint64_t gdtr_base;
-
-  /**
-   * LDTR selector.
-   */
-  uint16_t ldtr_selector;
-
-  /**
-   * LDTR attributes.
-   */
-  uint16_t ldtr_attributes;
-
-  /**
-   * LDTR limit.
-   */
-  uint32_t ldtr_limit;
-
-  /**
-   * LDTR base.
-   */
-  uint64_t ldtr_base;
-
-  /**
-   * IDTR selector.
-   */
-  uint16_t idtr_selector;
-
-  /**
-   * IDTR attributes.
-   */
-  uint16_t idtr_attributes;
-
-  /**
-   * IDTR limit.
-   */
-  uint32_t idtr_limit;
-
-  /**
-   * IDTR base.
-   */
-  uint64_t idtr_base;
-
-  /**
-   * TR selector.
-   */
-  uint16_t tr_selector;
-
-  /**
-   * TR attributes.
-   */
-  uint16_t tr_attributes;
-
-  /**
-   * TR limit.
-   */
-  uint32_t tr_limit;
-
-  /**
-   * TR base.
-   */
-  uint64_t tr_base;
+  vmcb_dtr tr;
 
   /**
    * PL0 SSP
    */
-  uint64_t pl0_ssp;
+  pl0_ssp pl0_ssp;
 
   /**
    * PL1 SSP
    */
-  uint64_t pl1_ssp;
+  pl1_ssp pl1_ssp;
 
   /**
    * PL2 SSP
    */
-  uint64_t pl2_ssp;
+  pl2_ssp pl2_ssp;
 
   /**
    * PL3 SSP
    */
-  uint64_t pl3_ssp;
+  pl3_ssp pl3_ssp;
 
   /**
    * U CET
    */
-  uint64_t u_cet;
+  u_cet u_cet;
   uint16_t reserved0;
 
   /**
    * VMPL
    */
-  uint8_t vmpl;
+  vmpl vmpl;
 
   /**
    * CPL
@@ -29901,7 +29601,7 @@ typedef struct
   /**
    * PERF CTR0
    */
-  uint64_t perf_ctr0;
+  perf_ctr0 perf_ctr0;
 
   /**
    * PERF CTL1
@@ -29911,7 +29611,7 @@ typedef struct
   /**
    * PERF CTR1
    */
-  uint64_t perf_ctr1;
+  perf_ctr1 perf_ctr1;
 
   /**
    * PERF CTL2
@@ -29921,7 +29621,7 @@ typedef struct
   /**
    * PERF CTR2
    */
-  uint64_t perf_ctr2;
+  perf_ctr2 perf_ctr2;
 
   /**
    * PERF CTL3
@@ -29931,7 +29631,7 @@ typedef struct
   /**
    * PERF CTR3
    */
-  uint64_t perf_ctr3;
+  perf_ctr3 perf_ctr3;
 
   /**
    * PERF CTL4
@@ -29941,7 +29641,7 @@ typedef struct
   /**
    * PERF CTR4
    */
-  uint64_t perf_ctr4;
+  perf_ctr4 perf_ctr4;
 
   /**
    * PERF CTL5
@@ -29951,7 +29651,7 @@ typedef struct
   /**
    * PERF CTR5
    */
-  uint64_t perf_ctr5;
+  perf_ctr5 perf_ctr5;
 
   /**
    * XSS
@@ -29961,32 +29661,32 @@ typedef struct
   /**
    * CR4
    */
-  uint64_t cr4;
+  cr4 cr4;
 
   /**
    * CR3
    */
-  uint64_t cr3;
+  cr3 cr3;
 
   /**
    * CR0
    */
-  uint64_t cr0;
+  cr0 cr0;
 
   /**
    * DR7
    */
-  uint64_t dr7;
+  dr7 dr7;
 
   /**
    * DR6
    */
-  uint64_t dr6;
+  dr6 dr6;
 
   /**
    * RFLAGS
    */
-  uint64_t rflags;
+  rflags rflags;
 
   /**
    * RIP
@@ -29996,22 +29696,22 @@ typedef struct
   /**
    * DR0
    */
-  uint64_t dr0;
+  dr0 dr0;
 
   /**
    * DR1
    */
-  uint64_t dr1;
+  dr1 dr1;
 
   /**
    * DR2
    */
-  uint64_t dr2;
+  dr2 dr2;
 
   /**
    * DR3
    */
-  uint64_t dr3;
+  dr3 dr3;
 
   /**
    * DR0 ADDR MASK
@@ -30056,17 +29756,17 @@ typedef struct
   /**
    * S CET
    */
-  uint64_t s_cet;
+  s_cet s_cet;
 
   /**
    * SSP
    */
-  uint64_t ssp;
+  ssp ssp;
 
   /**
    * ISST ADDR
    */
-  uint64_t isst_addr;
+  isst_addr isst_addr;
 
   /**
    * RAX
@@ -30116,13 +29816,13 @@ typedef struct
   /**
    * CR2
    */
-  uint64_t cr2;
+  cr2 cr2;
   uint8_t reserved3[32];
 
   /**
    * G PAT
    */
-  uint64_t g_pat;
+  pat g_pat;
 
   /**
    * DBGCTL
@@ -30284,7 +29984,7 @@ typedef struct
   /**
    * SEV FEATURES
    */
-  uint64_t sev_features;
+  sev_features sev_features;
 
   /**
    * VINTR CTRL
@@ -30319,7 +30019,7 @@ typedef struct
   /**
    * XCR0
    */
-  uint64_t xcr0;
+  xcr0 xcr0;
   uint8_t reserved6[16];
 
   /**
@@ -30330,37 +30030,37 @@ typedef struct
   /**
    * MXCSR
    */
-  uint32_t mxcsr;
+  mxcsr mxcsr;
 
   /**
    * X87 FTW
    */
-  uint16_t x87_ftw;
+  ftw x87_ftw;
 
   /**
    * X87 FSW
    */
-  uint16_t x87_fsw;
+  fsw x87_fsw;
 
   /**
    * X87 FCW
    */
-  uint16_t x87_fcw;
+  fcw x87_fcw;
 
   /**
    * X87 FOP
    */
-  uint16_t x87_fop;
+  fop x87_fop;
 
   /**
    * X87 DS
    */
-  uint16_t x87_ds;
+  fds x87_ds;
 
   /**
    * X87 CS
    */
-  uint16_t x87_cs;
+  fcs x87_cs;
 
   /**
    * X87 RIP
@@ -30392,7 +30092,7 @@ typedef struct
   /**
    * IBS FETCH CTL
    */
-  uint64_t ibs_fetch_ctl;
+  ibs_fetch_ctl ibs_fetch_ctl;
 
   /**
    * IBS FETCH LINADDR
@@ -30402,12 +30102,12 @@ typedef struct
   /**
    * IBS OP CTL
    */
-  uint64_t ibs_op_ctl;
+  ibs_op_ctl ibs_op_ctl;
 
   /**
    * IBS OP RIP
    */
-  uint64_t ibs_op_rip;
+  ibs_op_rip ibs_op_rip;
 
   /**
    * IBS OP DATA
@@ -30417,12 +30117,12 @@ typedef struct
   /**
    * IBS OP DATA2
    */
-  uint64_t ibs_op_data2;
+  ibs_op_data2 ibs_op_data2;
 
   /**
    * IBS OP DATA3
    */
-  uint64_t ibs_op_data3;
+  ibs_op_data3 ibs_op_data3;
 
   /**
    * IBS DC LINADDR
@@ -30437,22 +30137,22 @@ typedef struct
   /**
    * IBS FETCH EXTD CTL
    */
-  uint64_t ibs_fetch_extd_ctl;
+  ibs_fetch_extd_ctl ibs_fetch_extd_ctl;
 
   /**
    * IBS FETCH CTL2
    */
-  uint64_t ibs_fetch_ctl2;
+  ibs_fetch_ctl2 ibs_fetch_ctl2;
 
   /**
    * IBS OP CTL2
    */
-  uint64_t ibs_op_ctl2;
+  ibs_op_ctl2 ibs_op_ctl2;
 
   /**
    * IBS BUFFER BASE
    */
-  uint64_t ibs_buffer_base;
+  ibs_buffer_base ibs_buffer_base;
 
   /**
    * IBS BUFFER SIZE
@@ -30620,12 +30320,12 @@ typedef struct
   /**
    * VMCB control area (see VMCB_CONTROL_AREA).
    */
-  uint8_t control_area[1024];
+  vmcb_control_area control_area;
 
   /**
    * VMCB state save area (see VMCB_STATE_SAVE_AREA).
    */
-  uint8_t state_save_area[3072];
+  vmcb_state_save_area state_save_area;
 } vmcb;
 #pragma pack(pop)
 

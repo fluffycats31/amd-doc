@@ -48,11 +48,19 @@ class DocCProcessor(DocProcessor):
         self._macro_names = set()
         self._reserved_c_names = set()
         self._prefixed_enum_fields = set()
+        self._type_refs = {}
+        self._ambiguous_type_refs = set()
+        self._resolved_type_refs = {}
+        self._doc_order = {}
 
     def run(self, doc_list) -> None:
         self._macro_names = set()
         self._reserved_c_names = set()
         self._prefixed_enum_fields = set()
+        self._type_refs = {}
+        self._ambiguous_type_refs = set()
+        self._resolved_type_refs = {}
+        self._doc_order = {}
         self._prepare_names(doc_list)
         super().run(doc_list)
 
@@ -66,6 +74,7 @@ class DocCProcessor(DocProcessor):
 
     def _prepare_names(self, doc_list) -> None:
         docs = list(self._walk_docs(doc_list))
+        self._doc_order = {id(doc): index for index, doc in enumerate(docs)}
 
         #
         # Collect typedef names first: enums, structs, and bitfields not
@@ -75,7 +84,19 @@ class DocCProcessor(DocProcessor):
             if isinstance(doc, (DocEnum, DocStruct, DocBitfield)):
                 if isinstance(doc.parent, DocStruct):
                     continue
-                self._reserved_c_names.add(self.make_name(doc))
+                emitted_name = self.make_name(doc)
+                self._reserved_c_names.add(emitted_name)
+
+                if isinstance(doc, (DocStruct, DocBitfield)):
+                    self._register_type_ref_target(doc, emitted_name)
+
+        #
+        # Validate every struct layout and resolve struct fields that embed a
+        # named struct/bitfield type. Referenced types must have a matching
+        # declared bit size and be emitted before the containing struct.
+        #
+        self._validate_struct_layouts(docs)
+        self._resolve_type_refs(docs)
 
         #
         # Collect enum constants. C enum constants share the ordinary
@@ -104,6 +125,108 @@ class DocCProcessor(DocProcessor):
                 self._macro_names.add(
                     self.make_name(doc, override_name_letter_case=self.opt.definition_name_letter_case)
                 )
+
+    def _register_type_ref_target(self, doc, emitted_name: str) -> None:
+        keys = [
+            doc._doc.get('name'),
+            doc._doc.get('short_name'),
+            doc._doc.get('long_name'),
+            doc.short_name_original_standalone,
+            doc.long_name_original_standalone,
+            emitted_name,
+        ]
+        for key in keys:
+            if not isinstance(key, str) or not key:
+                continue
+            if key in self._ambiguous_type_refs:
+                continue
+            existing = self._type_refs.get(key)
+            if existing is None:
+                self._type_refs[key] = (doc, emitted_name)
+            elif existing[0] is not doc:
+                del self._type_refs[key]
+                self._ambiguous_type_refs.add(key)
+
+    def _validate_struct_layouts(self, docs) -> None:
+        for doc in docs:
+            if not isinstance(doc, DocStruct):
+                continue
+
+            total_size = 0
+            for field in doc.fields:
+                if isinstance(field, DocStructField):
+                    total_size += field.size
+                elif isinstance(field, (DocStruct, DocBitfield)):
+                    field_size = getattr(field, 'size', None)
+                    if not isinstance(field_size, int) or field_size <= 0:
+                        raise Exception(
+                            f'Struct "{doc.short_name_raw_original}" in "{doc.path}" '
+                            f'has a nested field without a valid bit size'
+                        )
+                    total_size += field_size
+                else:
+                    raise Exception(
+                        f'Struct "{doc.short_name_raw_original}" in "{doc.path}" '
+                        f'contains unsupported field type "{field.type}"'
+                    )
+
+            declared_size = doc.size
+            if declared_size <= 0 or total_size != declared_size:
+                raise Exception(
+                    f'Struct "{doc.short_name_raw_original}" in "{doc.path}" size mismatch: '
+                    f'declared {declared_size} bits, fields total {total_size} bits'
+                )
+
+    def _resolve_type_refs(self, docs) -> None:
+        for doc in docs:
+            if not isinstance(doc, DocStructField):
+                continue
+            type_ref = doc.type_ref
+            if not type_ref:
+                continue
+
+            target = self._type_refs.get(type_ref)
+            if target is None:
+                if type_ref in self._ambiguous_type_refs:
+                    raise Exception(
+                        f'Ambiguous type_ref "{type_ref}" on field '
+                        f'"{doc.short_name_raw_original}" in "{doc.path}"'
+                    )
+                raise Exception(
+                    f'Unknown type_ref "{type_ref}" on field "{doc.short_name_raw_original}" '
+                    f'in "{doc.path}"'
+                )
+
+            target_doc, target_name = target
+            if target_doc is doc.parent:
+                raise Exception(
+                    f'type_ref "{type_ref}" on field "{doc.short_name_raw_original}" '
+                    f'in "{doc.path}" cannot reference its containing struct'
+                )
+
+            target_order = self._doc_order.get(id(target_doc))
+            parent_order = self._doc_order.get(id(doc.parent))
+            if target_order is not None and parent_order is not None and target_order >= parent_order:
+                raise Exception(
+                    f'type_ref "{type_ref}" on field "{doc.short_name_raw_original}" '
+                    f'in "{doc.path}" must be declared before the containing struct'
+                )
+
+            field_size = doc.size
+            target_size = getattr(target_doc, 'size', None)
+            if not isinstance(target_size, int) or target_size <= 0:
+                raise Exception(
+                    f'type_ref "{type_ref}" on field "{doc.short_name_raw_original}" '
+                    f'in "{doc.path}" references a type without a valid bit size'
+                )
+            if field_size != target_size:
+                raise Exception(
+                    f'type_ref "{type_ref}" size mismatch on field "{doc.short_name_raw_original}" '
+                    f'in "{doc.path}": field declares {field_size} bits, '
+                    f'referenced type declares {target_size} bits'
+                )
+
+            self._resolved_type_refs[id(doc)] = target_name
 
     def _unique_macro_name(self, name: str, getter: bool=False) -> str:
         collision = name in self._macro_names
@@ -324,8 +447,17 @@ class DocCProcessor(DocProcessor):
             self.print_details(doc)
             self.print(f' */')
 
-        size_type, size_type_array = self.make_size_type(doc.size)
-        self.print(f'{size_type} {self.make_name(doc)}{size_type_array};')
+        if doc.type_ref:
+            type_name = self._resolved_type_refs.get(id(doc))
+            if type_name is None:
+                raise Exception(
+                    f'Unresolved type_ref "{doc.type_ref}" on field '
+                    f'"{doc.short_name_raw_original}" in "{doc.path}"'
+                )
+            self.print(f'{type_name} {self.make_name(doc)};')
+        else:
+            size_type, size_type_array = self.make_size_type(doc.size)
+            self.print(f'{size_type} {self.make_name(doc)}{size_type_array};')
 
         if doc.fields:
             self.print(f'')

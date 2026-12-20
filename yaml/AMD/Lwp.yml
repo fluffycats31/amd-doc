@@ -226,10 +226,12 @@
     - name: FLAGS
       type: struct_field
       size: 32
+      type_ref: LWPCB_FLAGS
       description: 'Bytes 0-3: LWPCB Flags (see LWPCB_FLAGS).'
     - name: BUFFER_SIZE_RANDOM
       type: struct_field
       size: 32
+      type_ref: LWPCB_BUFFER_SIZE_RANDOM
       description: 'Bytes 4-7: buffer size (bits 27:0) and randomization (bits 31:28); see LWPCB_BUFFER_SIZE_RANDOM.'
     - name: BUFFER_BASE
       type: struct_field
@@ -254,6 +256,7 @@
     - name: FILTERS
       type: struct_field
       size: 32
+      type_ref: LWPCB_FILTERS
       description: 'Bytes 36-39: profiling filters (see LWPCB_FILTERS).'
     - name: BASE_IP
       type: struct_field
@@ -290,26 +293,32 @@
     - name: EVENT_SPEC1
       type: struct_field
       size: 64
+      type_ref: LWPCB_EVENT_SPEC
       description: Event specifier 1 (EventInterval1/EventCounter1); see LWPCB_EVENT_SPEC.
     - name: EVENT_SPEC2
       type: struct_field
       size: 64
+      type_ref: LWPCB_EVENT_SPEC
       description: Event specifier 2; see LWPCB_EVENT_SPEC.
     - name: EVENT_SPEC3
       type: struct_field
       size: 64
+      type_ref: LWPCB_EVENT_SPEC
       description: Event specifier 3; see LWPCB_EVENT_SPEC.
     - name: EVENT_SPEC4
       type: struct_field
       size: 64
+      type_ref: LWPCB_EVENT_SPEC
       description: Event specifier 4; see LWPCB_EVENT_SPEC.
     - name: EVENT_SPEC5
       type: struct_field
       size: 64
+      type_ref: LWPCB_EVENT_SPEC
       description: Event specifier 5; see LWPCB_EVENT_SPEC.
     - name: EVENT_SPEC6
       type: struct_field
       size: 64
+      type_ref: LWPCB_EVENT_SPEC
       description: Event specifier 6; see LWPCB_EVENT_SPEC.
   - name: LWP_XSAVE_BUFFER_SIZE_RESERVED
     type: bitfield
@@ -337,6 +346,7 @@
     - name: CNTR_FLAGS
       type: struct_field
       size: 16
+      type_ref: LWP_XSAVE_CNTR_FLAGS
       description: 'Bytes 8-9: counter flags (see LWP_XSAVE_CNTR_FLAGS).'
     - name: RESERVED_10
       type: struct_field
@@ -353,10 +363,12 @@
     - name: BUFFER_SIZE_RESERVED
       type: struct_field
       size: 32
+      type_ref: LWP_XSAVE_BUFFER_SIZE_RESERVED
       description: 'Bytes 24-27: buffer size (bits 27:0) and reserved bits 31:28; see LWP_XSAVE_BUFFER_SIZE_RESERVED.'
     - name: FILTERS
       type: struct_field
       size: 32
+      type_ref: LWPCB_FILTERS
       description: 'Bytes 28-31: profiling filters (same as LWPCB.Filters).'
     - name: SAVED_EVENT_RECORD
       type: struct_field
@@ -509,6 +521,7 @@
     - name: FLAGS
       type: struct_field
       size: 16
+      type_ref: LWP_BRANCH_FLAGS
       description: 'Bytes 2-3: branch flags (see LWP_BRANCH_FLAGS).'
     - name: RESERVED_4_7
       type: struct_field
@@ -544,6 +557,7 @@
     - name: FLAGS
       type: struct_field
       size: 16
+      type_ref: LWP_DCACHE_FLAGS
       description: 'Bytes 2-3: data-cache flags (see LWP_DCACHE_FLAGS).'
     - name: LATENCY
       type: struct_field

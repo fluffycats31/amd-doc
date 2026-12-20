@@ -168,10 +168,12 @@
     - name: XSTATE_BV
       type: struct_field
       size: 64
+      type_ref: XSTATE_BV
       description: 'Bytes 512-519 of the save area (offset 0 in header): bitmap of state components present in the save area; see XSTATE_BV.'
     - name: XCOMP_BV
       type: struct_field
       size: 64
+      type_ref: XCOMP_BV
       description: 'Bytes 520-527 of the save area (offset 8 in header): bit 63 selects compacted format; bits 62:0 are the requested feature bitmap when compacted; see XCOMP_BV.'
     - name: RESERVED
       type: struct_field
@@ -187,10 +189,12 @@
     - name: FCW
       type: struct_field
       size: 16
+      type_ref: FCW
       description: x87 control word, bytes 01h-00h.
     - name: FSW
       type: struct_field
       size: 16
+      type_ref: FSW
       description: x87 status word, bytes 03h-02h.
     - name: FTW
       type: struct_field
@@ -203,14 +207,17 @@
     - name: FOP
       type: struct_field
       size: 16
+      type_ref: FOP
       description: Last x87 opcode, bytes 07h-06h.
     - name: FIP
       type: struct_field
       size: 32
+      type_ref: EIP
       description: x87 instruction pointer offset, bytes 0Bh-08h (EIP in 32-bit format). In 64-bit mode bytes 0Fh-08h hold the 64-bit RIP offset (used without a CS selector), overlaying the FIP/FCS/RESERVED_0E fields.
     - name: FCS
       type: struct_field
       size: 16
+      type_ref: FCS
       description: x87 instruction pointer CS selector, bytes 0Dh-0Ch (32-bit format only; not stored in 64-bit format, where bytes 0Dh-0Ch are RIP[47:32]).
     - name: RESERVED_0E
       type: struct_field
@@ -219,10 +226,12 @@
     - name: FDP
       type: struct_field
       size: 32
+      type_ref: DP
       description: x87 data pointer offset, bytes 13h-10h (DP in 32-bit format). In 64-bit mode bytes 17h-10h hold the 64-bit RDP offset (used without a DS selector), overlaying the FDP/FDS/RESERVED_16 fields.
     - name: FDS
       type: struct_field
       size: 16
+      type_ref: FDS
       description: x87 data pointer DS selector, bytes 15h-14h (32-bit format only; not stored in 64-bit format, where bytes 15h-14h are RDP[47:32]).
     - name: RESERVED_16
       type: struct_field
@@ -231,10 +240,12 @@
     - name: MXCSR
       type: struct_field
       size: 32
+      type_ref: MXCSR
       description: MXCSR register, bytes 1Bh-18h.
     - name: MXCSR_MASK
       type: struct_field
       size: 32
+      type_ref: MXCSR_MASK
       description: MXCSR_MASK, bytes 1Fh-1Ch.
     - name: ST0
       type: struct_field
@@ -378,10 +389,12 @@
     - name: LEGACY_AREA
       type: struct_field
       size: 4096
+      type_ref: XSAVE_LEGACY_AREA
       description: 'Bytes 0-511 of the save area: FPU/SSE legacy area; see XSAVE_LEGACY_AREA.'
     - name: HEADER
       type: struct_field
       size: 512
+      type_ref: XSAVE_HEADER
       description: 'Bytes 512-575 of the save area: XSAVE header; see XSAVE_HEADER.'
   - name: XCR0_INITIAL_VALUE
     type: definition

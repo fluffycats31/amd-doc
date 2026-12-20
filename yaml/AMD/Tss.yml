@@ -169,6 +169,7 @@
     - name: DEBUG_TRAP_WORD
       type: struct_field
       size: 16
+      type_ref: TSS32_DEBUG_TRAP_WORD
       description: T (trap) bit and reserved bits at bytes +64h-+65h; see TSS32_DEBUG_TRAP_WORD.
     - name: IO_MAP_BASE
       type: struct_field

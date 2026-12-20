@@ -332,7 +332,12 @@ class DocBase(object):
 
     @property
     def path(self) -> str:
-        return self._doc['path']
+        node = self
+        while node is not None:
+            if 'path' in node._doc:
+                return node._doc['path']
+            node = node.parent
+        return ''
 
     def _make_name(self, name: str, original: bool=False) -> str:
         candidate_types_for_affix = [ DOC_DEFINITION, DOC_GROUP, DOC_STRUCT, DOC_BITFIELD, DOC_ENUM, DOC_ENUM_FIELD ]
@@ -476,6 +481,17 @@ class DocStruct(DocBase):
 class DocStructField(DocBase):
     def __init__(self, doc: dict, parent: DocBase=None):
         super().__init__(doc, parent)
+
+    @property
+    def type_ref(self) -> str:
+        if 'type_ref' not in self._doc:
+            return ''
+        value = self._doc['type_ref']
+        if not isinstance(value, str) or not value.strip():
+            raise Exception(
+                f'Invalid type_ref on field "{self.short_name_raw_original}" in "{self.path}"'
+            )
+        return value.strip()
 
     @property
     def size(self) -> int:

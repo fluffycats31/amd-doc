@@ -238,10 +238,12 @@
     - name: FCW
       type: struct_field
       size: 16
+      type_ref: FCW
       description: x87 control word (offset 00h).
     - name: FSW
       type: struct_field
       size: 16
+      type_ref: FSW
       description: x87 status word (offset 02h).
     - name: FTW
       type: struct_field
@@ -254,14 +256,17 @@
     - name: FOP
       type: struct_field
       size: 16
+      type_ref: FOP
       description: Last x87 opcode, bits 10:0 defined (offset 06h).
     - name: FIP
       type: struct_field
       size: 64
+      type_ref: FIP
       description: Last x87 instruction pointer, 64-bit RIP offset (RIP, offset 08h). In 32-bit format this area is EIP[31:0], FCS[47:32], reserved[63:48].
     - name: FDP
       type: struct_field
       size: 64
+      type_ref: FDP
       description: Last x87 data pointer, 64-bit offset (RDP, offset 10h). In 32-bit format this area is DP[31:0], FDS[47:32], reserved[63:48].
     - name: MXCSR
       type: struct_field

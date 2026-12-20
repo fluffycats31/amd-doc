@@ -255,6 +255,7 @@
     - name: RFLAGS
       type: struct_field
       size: 64
+      type_ref: RFLAGS
       description: Return RFLAGS at RSP+16 (upper 32 bits written as zero).
     - name: RSP
       type: struct_field
@@ -286,6 +287,7 @@
     - name: RFLAGS
       type: struct_field
       size: 64
+      type_ref: RFLAGS
       description: Return RFLAGS at RSP+24 (upper 32 bits written as zero).
     - name: RSP
       type: struct_field

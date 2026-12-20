@@ -611,18 +611,22 @@
     - name: IBS_FETCH_CTL
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_CTL
       description: IbsFetchCtl value (IBS_FETCH_CTL).
     - name: IBS_FETCH_LIN_AD
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_LIN_AD
       description: IbsFetchLinAd value (IBS_FETCH_LIN_AD).
     - name: IBS_FETCH_PHYS_AD
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_PHYS_AD
       description: IbsFetchPhysAd value (IBS_FETCH_PHYS_AD).
     - name: IBS_FETCH_EXTD_CTL
       type: struct_field
       size: 64
+      type_ref: IBS_FETCH_EXTD_CTL
       description: IbsFetchCtlExt value (MSR C001_103Ch, layout IBS_FETCH_EXTD_CTL).
   - name: IBS_OP_RECORD
     type: struct
@@ -638,30 +642,37 @@
     - name: IBS_OP_RIP
       type: struct_field
       size: 64
+      type_ref: IBS_OP_RIP
       description: IbsOpRip value (IBS_OP_RIP).
     - name: IBS_OP_DATA1
       type: struct_field
       size: 64
+      type_ref: IBS_OP_DATA1
       description: IbsOpData1 value (IBS_OP_DATA1).
     - name: IBS_OP_DATA2
       type: struct_field
       size: 64
+      type_ref: IBS_OP_DATA2
       description: IbsOpData2 value (IBS_OP_DATA2).
     - name: IBS_OP_DATA3
       type: struct_field
       size: 64
+      type_ref: IBS_OP_DATA3
       description: IbsOpData3 value (IBS_OP_DATA3).
     - name: IBS_DC_LIN_AD
       type: struct_field
       size: 64
+      type_ref: IBS_DC_LIN_AD
       description: IbsDcLinAd value (IBS_DC_LIN_AD).
     - name: IBS_DC_PHYS_AD
       type: struct_field
       size: 64
+      type_ref: IBS_DC_PHYS_AD
       description: IbsDcPhysAd value (IBS_DC_PHYS_AD).
     - name: IBS_BR_TARGET
       type: struct_field
       size: 64
+      type_ref: IBS_BR_TARGET
       description: IbsBrTarget value (IBS_BR_TARGET).
   - name: IBS_TSC_RECORD
     type: struct

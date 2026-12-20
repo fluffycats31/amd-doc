@@ -69,6 +69,14 @@
 #   emitted as byte arrays. The last field may use size: '?' to fill the
 #   remaining size of the parent struct.
 #
+#   A struct field may instead embed another named top-level struct or bitfield
+#   typedef with type_ref: NAME. The reference uses the authored YAML name and
+#   is converted using the configured type naming options; the emitted field is
+#   a direct TYPE field declaration instead of a raw byte array. The field
+#   size must match the referenced type's declared bit size, the referenced type
+#   must be declared before the containing struct, and every struct's field
+#   sizes must sum exactly to its declared size.
+#
 #   tag: Packed wraps a struct in #pragma pack(push, 1) / #pragma pack(pop).
 #
 #   split_32bit: true can be set on a bitfield or an ancestor (nearest explicit

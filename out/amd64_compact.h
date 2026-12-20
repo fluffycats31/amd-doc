@@ -950,8 +950,8 @@ typedef union {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint64_t low;
-  uint64_t high;
+  system_segment_descriptor_64_low low;
+  system_segment_descriptor_64_high high;
 } system_segment_descriptor_64;
 #pragma pack(pop)
 
@@ -1045,8 +1045,8 @@ typedef union {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint64_t low;
-  uint64_t high;
+  call_gate_descriptor_64_low low;
+  call_gate_descriptor_64_high high;
 } call_gate_descriptor_64;
 #pragma pack(pop)
 
@@ -1077,8 +1077,8 @@ typedef union {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint64_t low;
-  uint64_t high;
+  interrupt_gate_descriptor_64_low low;
+  interrupt_gate_descriptor_64_high high;
 } interrupt_gate_descriptor_64;
 #pragma pack(pop)
 
@@ -1109,8 +1109,8 @@ typedef union {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint64_t low;
-  uint64_t high;
+  trap_gate_descriptor_64_low low;
+  trap_gate_descriptor_64_high high;
 } trap_gate_descriptor_64;
 #pragma pack(pop)
 
@@ -1349,7 +1349,7 @@ typedef union {
 typedef struct {
   uint64_t rip;
   uint64_t cs;
-  uint64_t rflags;
+  rflags rflags;
   uint64_t rsp;
   uint64_t ss;
 } interrupt_stack_frame;
@@ -1360,7 +1360,7 @@ typedef struct {
   uint64_t error_code;
   uint64_t rip;
   uint64_t cs;
-  uint64_t rflags;
+  rflags rflags;
   uint64_t rsp;
   uint64_t ss;
 } exception_stack_frame;
@@ -2107,7 +2107,7 @@ typedef struct {
   uint16_t reserved10;
   uint16_t ldtr;
   uint16_t reserved11;
-  uint16_t debug_trap_word;
+  tss32_debug_trap_word debug_trap_word;
   uint16_t io_map_base;
   uint32_t ssp;
 } tss32;
@@ -2242,17 +2242,17 @@ typedef struct {
   uint32_t smbase;
   uint8_t reserved_20[20];
   uint64_t ssp;
-  uint64_t svm_guest_pat;
+  pat svm_guest_pat;
   uint64_t svm_host_efer;
-  uint64_t svm_host_cr4;
-  uint64_t svm_host_cr3;
-  uint64_t svm_host_cr0;
-  uint64_t cr4;
-  uint64_t cr3;
-  uint64_t cr0;
+  cr4 svm_host_cr4;
+  cr3 svm_host_cr3;
+  cr0 svm_host_cr0;
+  cr4 cr4;
+  cr3 cr3;
+  cr0 cr0;
   uint64_t dr7;
   uint64_t dr6;
-  uint64_t rflags;
+  rflags rflags;
   uint64_t rip;
   uint64_t r15;
   uint64_t r14;
@@ -2370,17 +2370,17 @@ typedef struct {
   uint32_t smbase;
   uint8_t reserved_20[20];
   uint64_t ssp;
-  uint64_t svm_guest_pat;
+  pat svm_guest_pat;
   uint64_t svm_host_efer;
-  uint64_t svm_host_cr4;
-  uint64_t svm_host_cr3;
-  uint64_t svm_host_cr0;
-  uint64_t cr4;
-  uint64_t cr3;
-  uint64_t cr0;
+  cr4 svm_host_cr4;
+  cr3 svm_host_cr3;
+  cr0 svm_host_cr0;
+  cr4 cr4;
+  cr3 cr3;
+  cr0 cr0;
   uint64_t dr7;
   uint64_t dr6;
-  uint64_t rflags;
+  rflags rflags;
   uint64_t rip;
   uint64_t r15;
   uint64_t r14;
@@ -3758,13 +3758,13 @@ typedef enum {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint16_t fcw;
-  uint16_t fsw;
+  fcw fcw;
+  fsw fsw;
   uint8_t ftw;
   uint8_t reserved;
-  uint16_t fop;
-  uint64_t fip;
-  uint64_t fdp;
+  fop fop;
+  fip fip;
+  fdp fdp;
   uint32_t mxcsr;
   uint32_t mxcsr_mask;
   uint8_t st0[10];
@@ -3965,27 +3965,27 @@ typedef enum {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint64_t xstate_bv;
-  uint64_t xcomp_bv;
+  xstate_bv xstate_bv;
+  xcomp_bv xcomp_bv;
   uint8_t reserved[48];
 } xsave_header;
 #pragma pack(pop)
 
 #pragma pack(push, 1)
 typedef struct {
-  uint16_t fcw;
-  uint16_t fsw;
+  fcw fcw;
+  fsw fsw;
   uint8_t ftw;
   uint8_t reserved_05;
-  uint16_t fop;
-  uint32_t fip;
-  uint16_t fcs;
+  fop fop;
+  eip fip;
+  fcs fcs;
   uint16_t reserved_0e;
-  uint32_t fdp;
-  uint16_t fds;
+  dp fdp;
+  fds fds;
   uint16_t reserved_16;
-  uint32_t mxcsr;
-  uint32_t mxcsr_mask;
+  mxcsr mxcsr;
+  mxcsr_mask mxcsr_mask;
   uint8_t st0[10];
   uint8_t reserved_st0[6];
   uint8_t st1[10];
@@ -4024,8 +4024,8 @@ typedef struct {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint8_t legacy_area[512];
-  uint8_t header[64];
+  xsave_legacy_area legacy_area;
+  xsave_header header;
 } xsave_area;
 #pragma pack(pop)
 
@@ -4444,14 +4444,14 @@ typedef union {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint32_t flags;
-  uint32_t buffer_size_random;
+  lwpcb_flags flags;
+  lwpcb_buffer_size_random buffer_size_random;
   uint64_t buffer_base;
   uint32_t buffer_head_offset;
   uint32_t reserved_20;
   uint64_t missed_events;
   uint32_t threshold;
-  uint32_t filters;
+  lwpcb_filters filters;
   uint64_t base_ip;
   uint64_t limit_ip;
   uint64_t reserved_56;
@@ -4460,12 +4460,12 @@ typedef struct {
   uint64_t reserved_sw_72;
   uint64_t reserved_sw_80;
   uint8_t reserved_gap[40];
-  uint64_t event_spec1;
-  uint64_t event_spec2;
-  uint64_t event_spec3;
-  uint64_t event_spec4;
-  uint64_t event_spec5;
-  uint64_t event_spec6;
+  lwpcb_event_spec event_spec1;
+  lwpcb_event_spec event_spec2;
+  lwpcb_event_spec event_spec3;
+  lwpcb_event_spec event_spec4;
+  lwpcb_event_spec event_spec5;
+  lwpcb_event_spec event_spec6;
 } lwpcb;
 #pragma pack(pop)
 
@@ -4481,12 +4481,12 @@ typedef union {
 #pragma pack(push, 1)
 typedef struct {
   uint64_t lwpcb_address;
-  uint16_t cntr_flags;
+  lwp_xsave_cntr_flags cntr_flags;
   uint16_t reserved_10;
   uint32_t buffer_head_offset;
   uint64_t buffer_base;
-  uint32_t buffer_size_reserved;
-  uint32_t filters;
+  lwp_xsave_buffer_size_reserved buffer_size_reserved;
+  lwpcb_filters filters;
   uint8_t saved_event_record[32];
   uint32_t event_counter1;
   uint32_t event_counter2;
@@ -4537,7 +4537,7 @@ typedef struct {
 typedef struct {
   uint8_t event_id;
   uint8_t core_id;
-  uint16_t flags;
+  lwp_branch_flags flags;
   uint32_t reserved_4_7;
   uint64_t instruction_address;
   uint64_t target_address;
@@ -4549,7 +4549,7 @@ typedef struct {
 typedef struct {
   uint8_t event_id;
   uint8_t core_id;
-  uint16_t flags;
+  lwp_dcache_flags flags;
   uint32_t latency;
   uint64_t instruction_address;
   uint64_t data_address;
@@ -4933,23 +4933,23 @@ typedef union {
 #pragma pack(push, 1)
 typedef struct {
   uint64_t header;
-  uint64_t ibs_fetch_ctl;
-  uint64_t ibs_fetch_lin_ad;
-  uint64_t ibs_fetch_phys_ad;
-  uint64_t ibs_fetch_extd_ctl;
+  ibs_fetch_ctl ibs_fetch_ctl;
+  ibs_fetch_lin_ad ibs_fetch_lin_ad;
+  ibs_fetch_phys_ad ibs_fetch_phys_ad;
+  ibs_fetch_extd_ctl ibs_fetch_extd_ctl;
 } ibs_fetch_record;
 #pragma pack(pop)
 
 #pragma pack(push, 1)
 typedef struct {
   uint64_t header;
-  uint64_t ibs_op_rip;
-  uint64_t ibs_op_data1;
-  uint64_t ibs_op_data2;
-  uint64_t ibs_op_data3;
-  uint64_t ibs_dc_lin_ad;
-  uint64_t ibs_dc_phys_ad;
-  uint64_t ibs_br_target;
+  ibs_op_rip ibs_op_rip;
+  ibs_op_data1 ibs_op_data1;
+  ibs_op_data2 ibs_op_data2;
+  ibs_op_data3 ibs_op_data3;
+  ibs_dc_lin_ad ibs_dc_lin_ad;
+  ibs_dc_phys_ad ibs_dc_phys_ad;
+  ibs_br_target ibs_br_target;
 } ibs_op_record;
 #pragma pack(pop)
 
@@ -5844,25 +5844,25 @@ typedef struct {
 #pragma pack(push, 1)
 typedef struct {
   uint8_t reserved0[32];
-  uint32_t apic_id;
+  apic_id apic_id;
   uint8_t reserved1[12];
-  uint32_t apic_version;
+  apic_version apic_version;
   uint8_t reserved2[76];
-  uint32_t tpr;
+  apic_tpr tpr;
   uint8_t reserved3[12];
-  uint32_t apr;
+  apic_apr apr;
   uint8_t reserved4[12];
-  uint32_t ppr;
+  apic_ppr ppr;
   uint8_t reserved5[12];
-  uint32_t eoi;
+  apic_eoi eoi;
   uint8_t reserved6[12];
-  uint32_t rrd;
+  apic_remote_read rrd;
   uint8_t reserved7[12];
-  uint32_t ldr;
+  apic_ldr ldr;
   uint8_t reserved8[12];
-  uint32_t dfr;
+  apic_dfr dfr;
   uint8_t reserved9[12];
-  uint32_t svr;
+  apic_svr svr;
   uint8_t reserved10[12];
   uint32_t isr0;
   uint8_t reserved11[12];
@@ -5914,35 +5914,35 @@ typedef struct {
   uint32_t reserved34;
   uint32_t nmi_req;
   uint32_t reserved35;
-  uint32_t esr;
+  apic_esr esr;
   uint8_t reserved36[124];
-  uint32_t icrl;
+  apic_icr_low icrl;
   uint8_t reserved37[12];
-  uint32_t icrh;
+  apic_icr_high icrh;
   uint8_t reserved38[12];
-  uint32_t lvt_timer;
+  apic_lvt_timer lvt_timer;
   uint8_t reserved39[12];
-  uint32_t lvt_thermal;
+  apic_lvt_thermal lvt_thermal;
   uint8_t reserved40[12];
-  uint32_t lvt_perf;
+  apic_lvt_perf lvt_perf;
   uint8_t reserved41[12];
-  uint32_t lvt_lint0;
+  apic_lvt_lint0 lvt_lint0;
   uint8_t reserved42[12];
-  uint32_t lvt_lint1;
+  apic_lvt_lint1 lvt_lint1;
   uint8_t reserved43[12];
-  uint32_t lvt_error;
+  apic_lvt_error lvt_error;
   uint8_t reserved44[12];
-  uint32_t timer_initial_count;
+  apic_timer_icr timer_initial_count;
   uint8_t reserved45[12];
-  uint32_t timer_current_count;
+  apic_timer_ccr timer_current_count;
   uint8_t reserved46[76];
-  uint32_t timer_divide_config;
+  apic_timer_divide_config timer_divide_config;
   uint8_t reserved47[28];
-  uint32_t ext_apic_feature;
+  apic_ext_feature ext_apic_feature;
   uint8_t reserved48[12];
-  uint32_t ext_apic_control;
+  apic_ext_control ext_apic_control;
   uint8_t reserved49[12];
-  uint32_t seoi;
+  apic_seoi seoi;
   uint8_t reserved50[92];
   uint32_t ier0;
   uint8_t reserved51[12];
@@ -5981,48 +5981,48 @@ typedef struct {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint32_t intercept_vector0;
-  uint32_t intercept_vector1;
-  uint32_t intercept_vector2;
-  uint32_t intercept_vector3;
-  uint32_t intercept_vector4;
-  uint32_t intercept_vector5;
+  vmcb_intercept_vector0 intercept_vector0;
+  vmcb_intercept_vector1 intercept_vector1;
+  vmcb_intercept_vector2 intercept_vector2;
+  vmcb_intercept_vector3 intercept_vector3;
+  vmcb_intercept_vector4 intercept_vector4;
+  vmcb_intercept_vector5 intercept_vector5;
   uint8_t reserved0[36];
   uint16_t pause_filter_threshold;
   uint16_t pause_filter_count;
   uint64_t iopm_base_pa;
   uint64_t msrpm_base_pa;
   uint64_t tsc_offset;
-  uint64_t asid_tlb_control;
-  uint64_t virq;
-  uint64_t control_flags;
+  vmcb_asid_tlb_control asid_tlb_control;
+  vmcb_virq virq;
+  vmcb_control_flags control_flags;
   uint64_t exitcode;
   uint64_t exitinfo1;
   uint64_t exitinfo2;
-  uint64_t exitintinfo;
-  uint64_t np_flags;
-  uint64_t avic_apic_bar;
+  vmcb_exitintinfo exitintinfo;
+  vmcb_np_flags np_flags;
+  vmcb_avic_bar avic_apic_bar;
   uint64_t ghcb_pa;
-  uint64_t eventinj;
+  vmcb_eventinj eventinj;
   uint64_t n_cr3;
-  uint64_t misc_flags;
-  uint64_t clean_bits;
+  vmcb_misc_flags misc_flags;
+  vmcb_clean clean_bits;
   uint64_t n_rip;
   uint8_t instruction_bytes[16];
-  uint64_t avic_apic_backing_page;
+  vmcb_avic_apic_backing_page avic_apic_backing_page;
   uint64_t reserved1;
-  uint64_t avic_logical_table;
-  uint64_t avic_physical_table;
+  vmcb_avic_logical_table avic_logical_table;
+  vmcb_avic_physical_table avic_physical_table;
   uint64_t reserved2;
-  uint64_t vmsa_pointer;
+  vmcb_vmsa_pointer vmsa_pointer;
   uint64_t vmgexit_rax;
-  uint64_t vmgexit_cpl;
-  uint64_t bus_lock_threshold_counter;
-  uint64_t gaat_pointer;
+  vmcb_vmgexit_cpl vmgexit_cpl;
+  vmcb_bus_lock_threshold_counter bus_lock_threshold_counter;
+  vmcb_gaat_pointer gaat_pointer;
   uint32_t gaat_prefix;
-  uint32_t update_irr;
-  uint64_t allowed_sev_features;
-  uint64_t guest_sev_features;
+  vmcb_update_irr update_irr;
+  vmcb_allowed_sev_features allowed_sev_features;
+  vmcb_guest_sev_features guest_sev_features;
   uint64_t esmtp_timeout_ctl;
   uint8_t requested_irr[32];
   uint64_t exitintdata;
@@ -6044,79 +6044,49 @@ typedef struct {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint16_t es;
-  uint16_t es_attrib;
-  uint32_t es_limit;
-  uint64_t es_base;
-  uint16_t cs;
-  uint16_t cs_attrib;
-  uint32_t cs_limit;
-  uint64_t cs_base;
-  uint16_t ss;
-  uint16_t ss_attrib;
-  uint32_t ss_limit;
-  uint64_t ss_base;
-  uint16_t ds;
-  uint16_t ds_attrib;
-  uint32_t ds_limit;
-  uint64_t ds_base;
-  uint16_t fs;
-  uint16_t fs_attrib;
-  uint32_t fs_limit;
-  uint64_t fs_base;
-  uint16_t gs;
-  uint16_t gs_attrib;
-  uint32_t gs_limit;
-  uint64_t gs_base;
-  uint16_t gdtr;
-  uint16_t gdtr_attrib;
-  uint32_t gdtr_limit;
-  uint64_t gdtr_base;
-  uint16_t ldtr;
-  uint16_t ldtr_attrib;
-  uint32_t ldtr_limit;
-  uint64_t ldtr_base;
-  uint16_t idtr;
-  uint16_t idtr_attrib;
-  uint32_t idtr_limit;
-  uint64_t idtr_base;
-  uint16_t tr;
-  uint16_t tr_attrib;
-  uint32_t tr_limit;
-  uint64_t tr_base;
+  vmcb_segment es;
+  vmcb_segment cs;
+  vmcb_segment ss;
+  vmcb_segment ds;
+  vmcb_segment fs;
+  vmcb_segment gs;
+  vmcb_dtr gdtr;
+  vmcb_dtr ldtr;
+  vmcb_dtr idtr;
+  vmcb_dtr tr;
   uint8_t reserved0[43];
   uint8_t cpl;
   uint32_t reserved1;
   uint64_t efer;
   uint64_t reserved2;
   uint64_t perf_ctl0;
-  uint64_t perf_ctr0;
+  perf_ctr0 perf_ctr0;
   uint64_t perf_ctl1;
-  uint64_t perf_ctr1;
+  perf_ctr1 perf_ctr1;
   uint64_t perf_ctl2;
-  uint64_t perf_ctr2;
+  perf_ctr2 perf_ctr2;
   uint64_t perf_ctl3;
-  uint64_t perf_ctr3;
+  perf_ctr3 perf_ctr3;
   uint64_t perf_ctl4;
-  uint64_t perf_ctr4;
+  perf_ctr4 perf_ctr4;
   uint64_t perf_ctl5;
-  uint64_t perf_ctr5;
+  perf_ctr5 perf_ctr5;
   uint64_t reserved3;
-  uint64_t cr4;
-  uint64_t cr3;
-  uint64_t cr0;
-  uint64_t dr7;
-  uint64_t dr6;
-  uint64_t rflags;
+  cr4 cr4;
+  cr3 cr3;
+  cr0 cr0;
+  dr7 dr7;
+  dr6 dr6;
+  rflags rflags;
   uint64_t rip;
   uint8_t reserved4[64];
   uint64_t instr_retired_ctr;
   uint64_t perf_ctr_global_sts;
   uint64_t perf_ctr_global_ctl;
   uint64_t rsp;
-  uint64_t s_cet;
-  uint64_t ssp;
-  uint64_t isst_addr;
+  s_cet s_cet;
+  ssp ssp;
+  isst_addr isst_addr;
   uint64_t rax;
   uint64_t star;
   uint64_t lstar;
@@ -6126,9 +6096,9 @@ typedef struct {
   uint64_t sysenter_cs;
   uint64_t sysenter_esp;
   uint64_t sysenter_eip;
-  uint64_t cr2;
+  cr2 cr2;
   uint8_t reserved5[32];
-  uint64_t g_pat;
+  pat g_pat;
   uint64_t dbgctl;
   uint64_t br_from;
   uint64_t br_to;
@@ -6141,19 +6111,19 @@ typedef struct {
   uint8_t lbr_stack_from[128];
   uint8_t lbr_stack_to[128];
   uint64_t lbr_select;
-  uint64_t ibs_fetch_ctl;
+  ibs_fetch_ctl ibs_fetch_ctl;
   uint64_t ibs_fetch_linaddr;
-  uint64_t ibs_op_ctl;
-  uint64_t ibs_op_rip;
+  ibs_op_ctl ibs_op_ctl;
+  ibs_op_rip ibs_op_rip;
   uint64_t ibs_op_data;
-  uint64_t ibs_op_data2;
-  uint64_t ibs_op_data3;
+  ibs_op_data2 ibs_op_data2;
+  ibs_op_data3 ibs_op_data3;
   uint64_t ibs_dc_linaddr;
   uint64_t ibs_brtgt_rip;
-  uint64_t ibs_fetch_extd_ctl;
-  uint64_t ibs_fetch_ctl2;
-  uint64_t ibs_op_ctl2;
-  uint64_t ibs_buffer_base;
+  ibs_fetch_extd_ctl ibs_fetch_extd_ctl;
+  ibs_fetch_ctl2 ibs_fetch_ctl2;
+  ibs_op_ctl2 ibs_op_ctl2;
+  ibs_buffer_base ibs_buffer_base;
   uint32_t ibs_buffer_size;
   uint32_t ibs_buffer_tail;
   uint8_t reserved8[216];
@@ -6171,81 +6141,51 @@ typedef struct {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint16_t es_selector;
-  uint16_t es_attributes;
-  uint32_t es_limit;
-  uint64_t es_base;
-  uint16_t cs_selector;
-  uint16_t cs_attributes;
-  uint32_t cs_limit;
-  uint64_t cs_base;
-  uint16_t ss_selector;
-  uint16_t ss_attributes;
-  uint32_t ss_limit;
-  uint64_t ss_base;
-  uint16_t ds_selector;
-  uint16_t ds_attributes;
-  uint32_t ds_limit;
-  uint64_t ds_base;
-  uint16_t fs_selector;
-  uint16_t fs_attributes;
-  uint32_t fs_limit;
-  uint64_t fs_base;
-  uint16_t gs_selector;
-  uint16_t gs_attributes;
-  uint32_t gs_limit;
-  uint64_t gs_base;
-  uint16_t gdtr_selector;
-  uint16_t gdtr_attributes;
-  uint32_t gdtr_limit;
-  uint64_t gdtr_base;
-  uint16_t ldtr_selector;
-  uint16_t ldtr_attributes;
-  uint32_t ldtr_limit;
-  uint64_t ldtr_base;
-  uint16_t idtr_selector;
-  uint16_t idtr_attributes;
-  uint32_t idtr_limit;
-  uint64_t idtr_base;
-  uint16_t tr_selector;
-  uint16_t tr_attributes;
-  uint32_t tr_limit;
-  uint64_t tr_base;
-  uint64_t pl0_ssp;
-  uint64_t pl1_ssp;
-  uint64_t pl2_ssp;
-  uint64_t pl3_ssp;
-  uint64_t u_cet;
+  vmcb_segment es;
+  vmcb_segment cs;
+  vmcb_segment ss;
+  vmcb_segment ds;
+  vmcb_segment fs;
+  vmcb_segment gs;
+  vmcb_dtr gdtr;
+  vmcb_dtr ldtr;
+  vmcb_dtr idtr;
+  vmcb_dtr tr;
+  pl0_ssp pl0_ssp;
+  pl1_ssp pl1_ssp;
+  pl2_ssp pl2_ssp;
+  pl3_ssp pl3_ssp;
+  u_cet u_cet;
   uint16_t reserved0;
-  uint8_t vmpl;
+  vmpl vmpl;
   uint8_t cpl;
   uint32_t reserved1;
   uint64_t efer;
   uint64_t reserved2;
   uint64_t perf_ctl0;
-  uint64_t perf_ctr0;
+  perf_ctr0 perf_ctr0;
   uint64_t perf_ctl1;
-  uint64_t perf_ctr1;
+  perf_ctr1 perf_ctr1;
   uint64_t perf_ctl2;
-  uint64_t perf_ctr2;
+  perf_ctr2 perf_ctr2;
   uint64_t perf_ctl3;
-  uint64_t perf_ctr3;
+  perf_ctr3 perf_ctr3;
   uint64_t perf_ctl4;
-  uint64_t perf_ctr4;
+  perf_ctr4 perf_ctr4;
   uint64_t perf_ctl5;
-  uint64_t perf_ctr5;
+  perf_ctr5 perf_ctr5;
   uint64_t xss;
-  uint64_t cr4;
-  uint64_t cr3;
-  uint64_t cr0;
-  uint64_t dr7;
-  uint64_t dr6;
-  uint64_t rflags;
+  cr4 cr4;
+  cr3 cr3;
+  cr0 cr0;
+  dr7 dr7;
+  dr6 dr6;
+  rflags rflags;
   uint64_t rip;
-  uint64_t dr0;
-  uint64_t dr1;
-  uint64_t dr2;
-  uint64_t dr3;
+  dr0 dr0;
+  dr1 dr1;
+  dr2 dr2;
+  dr3 dr3;
   uint64_t dr0_addr_mask;
   uint64_t dr1_addr_mask;
   uint64_t dr2_addr_mask;
@@ -6254,9 +6194,9 @@ typedef struct {
   uint64_t perf_ctr_global_sts;
   uint64_t perf_ctr_global_ctl;
   uint64_t rsp;
-  uint64_t s_cet;
-  uint64_t ssp;
-  uint64_t isst_addr;
+  s_cet s_cet;
+  ssp ssp;
+  isst_addr isst_addr;
   uint64_t rax;
   uint64_t star;
   uint64_t lstar;
@@ -6266,9 +6206,9 @@ typedef struct {
   uint64_t sysenter_cs;
   uint64_t sysenter_esp;
   uint64_t sysenter_eip;
-  uint64_t cr2;
+  cr2 cr2;
   uint8_t reserved3[32];
-  uint64_t g_pat;
+  pat g_pat;
   uint64_t dbgctl;
   uint64_t br_from;
   uint64_t br_to;
@@ -6302,23 +6242,23 @@ typedef struct {
   uint64_t guest_exitinfo2;
   uint64_t guest_exitintinfo;
   uint64_t guest_nrip;
-  uint64_t sev_features;
+  sev_features sev_features;
   uint64_t vintr_ctrl;
   uint64_t guest_exitcode;
   uint64_t virtual_tom;
   uint64_t tlb_id;
   uint64_t pcpu_id;
   uint64_t eventinj;
-  uint64_t xcr0;
+  xcr0 xcr0;
   uint8_t reserved6[16];
   uint64_t x87_dp;
-  uint32_t mxcsr;
-  uint16_t x87_ftw;
-  uint16_t x87_fsw;
-  uint16_t x87_fcw;
-  uint16_t x87_fop;
-  uint16_t x87_ds;
-  uint16_t x87_cs;
+  mxcsr mxcsr;
+  ftw x87_ftw;
+  fsw x87_fsw;
+  fcw x87_fcw;
+  fop x87_fop;
+  fds x87_ds;
+  fcs x87_cs;
   uint64_t x87_rip;
   uint8_t x87_reg[80];
   uint8_t xmm_reg[256];
@@ -6326,19 +6266,19 @@ typedef struct {
   uint8_t lbr_stack_from[128];
   uint8_t lbr_stack_to[128];
   uint64_t lbr_select;
-  uint64_t ibs_fetch_ctl;
+  ibs_fetch_ctl ibs_fetch_ctl;
   uint64_t ibs_fetch_linaddr;
-  uint64_t ibs_op_ctl;
-  uint64_t ibs_op_rip;
+  ibs_op_ctl ibs_op_ctl;
+  ibs_op_rip ibs_op_rip;
   uint64_t ibs_op_data;
-  uint64_t ibs_op_data2;
-  uint64_t ibs_op_data3;
+  ibs_op_data2 ibs_op_data2;
+  ibs_op_data3 ibs_op_data3;
   uint64_t ibs_dc_linaddr;
   uint64_t ibs_brtgt_rip;
-  uint64_t ibs_fetch_extd_ctl;
-  uint64_t ibs_fetch_ctl2;
-  uint64_t ibs_op_ctl2;
-  uint64_t ibs_buffer_base;
+  ibs_fetch_extd_ctl ibs_fetch_extd_ctl;
+  ibs_fetch_ctl2 ibs_fetch_ctl2;
+  ibs_op_ctl2 ibs_op_ctl2;
+  ibs_buffer_base ibs_buffer_base;
   uint32_t ibs_buffer_size;
   uint32_t ibs_buffer_tail;
   uint8_t reserved7[184];
@@ -6377,8 +6317,8 @@ typedef struct {
 
 #pragma pack(push, 1)
 typedef struct {
-  uint8_t control_area[1024];
-  uint8_t state_save_area[3072];
+  vmcb_control_area control_area;
+  vmcb_state_save_area state_save_area;
 } vmcb;
 #pragma pack(pop)
 

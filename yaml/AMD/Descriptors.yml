@@ -367,10 +367,12 @@
     - name: LOW
       type: struct_field
       size: 64
+      type_ref: SYSTEM_SEGMENT_DESCRIPTOR_64_LOW
       description: Low 64-bit half (SYSTEM_SEGMENT_DESCRIPTOR_64_LOW).
     - name: HIGH
       type: struct_field
       size: 64
+      type_ref: SYSTEM_SEGMENT_DESCRIPTOR_64_HIGH
       description: High 64-bit half (SYSTEM_SEGMENT_DESCRIPTOR_64_HIGH).
   - name: CALL_GATE_DESCRIPTOR
     type: bitfield
@@ -556,10 +558,12 @@
     - name: LOW
       type: struct_field
       size: 64
+      type_ref: CALL_GATE_DESCRIPTOR_64_LOW
       description: Low 64-bit half (CALL_GATE_DESCRIPTOR_64_LOW).
     - name: HIGH
       type: struct_field
       size: 64
+      type_ref: CALL_GATE_DESCRIPTOR_64_HIGH
       description: High 64-bit half (CALL_GATE_DESCRIPTOR_64_HIGH).
   - name: INTERRUPT_GATE_DESCRIPTOR_64_LOW
     type: bitfield
@@ -616,10 +620,12 @@
     - name: LOW
       type: struct_field
       size: 64
+      type_ref: INTERRUPT_GATE_DESCRIPTOR_64_LOW
       description: Low 64-bit half (INTERRUPT_GATE_DESCRIPTOR_64_LOW).
     - name: HIGH
       type: struct_field
       size: 64
+      type_ref: INTERRUPT_GATE_DESCRIPTOR_64_HIGH
       description: High 64-bit half (INTERRUPT_GATE_DESCRIPTOR_64_HIGH).
   - name: TRAP_GATE_DESCRIPTOR_64_LOW
     type: bitfield
@@ -676,10 +682,12 @@
     - name: LOW
       type: struct_field
       size: 64
+      type_ref: TRAP_GATE_DESCRIPTOR_64_LOW
       description: Low 64-bit half (TRAP_GATE_DESCRIPTOR_64_LOW).
     - name: HIGH
       type: struct_field
       size: 64
+      type_ref: TRAP_GATE_DESCRIPTOR_64_HIGH
       description: High 64-bit half (TRAP_GATE_DESCRIPTOR_64_HIGH).
   - name: GDTR
     type: struct

@@ -245,6 +245,7 @@
     - name: SVM_GUEST_PAT
       type: struct_field
       size: 64
+      type_ref: PAT
       description: 'Offset 0xFF20h from SMBASE: SVM guest PAT (Read-only)'
     - name: SVM_HOST_EFER
       type: struct_field
@@ -253,26 +254,32 @@
     - name: SVM_HOST_CR4
       type: struct_field
       size: 64
+      type_ref: CR4
       description: 'Offset 0xFF30h from SMBASE: SVM host CR4 (Read-only)'
     - name: SVM_HOST_CR3
       type: struct_field
       size: 64
+      type_ref: CR3
       description: 'Offset 0xFF38h from SMBASE: SVM host CR3 (Read-only)'
     - name: SVM_HOST_CR0
       type: struct_field
       size: 64
+      type_ref: CR0
       description: 'Offset 0xFF40h from SMBASE: SVM host CR0 (Read-only)'
     - name: CR4
       type: struct_field
       size: 64
+      type_ref: CR4
       description: 'Offset 0xFF48h from SMBASE: CR4 (Read-only)'
     - name: CR3
       type: struct_field
       size: 64
+      type_ref: CR3
       description: 'Offset 0xFF50h from SMBASE: CR3 (Read-only)'
     - name: CR0
       type: struct_field
       size: 64
+      type_ref: CR0
       description: 'Offset 0xFF58h from SMBASE: CR0 (Read-only)'
     - name: DR7
       type: struct_field
@@ -285,6 +292,7 @@
     - name: RFLAGS
       type: struct_field
       size: 64
+      type_ref: RFLAGS
       description: 'Offset 0xFF70h from SMBASE: RFLAGS (Read/write)'
     - name: RIP
       type: struct_field
@@ -731,6 +739,7 @@
     - name: SVM_GUEST_PAT
       type: struct_field
       size: 64
+      type_ref: PAT
       description: 'Offset 0xFF20h from SMBASE: SVM guest PAT (Read-only)'
     - name: SVM_HOST_EFER
       type: struct_field
@@ -739,26 +748,32 @@
     - name: SVM_HOST_CR4
       type: struct_field
       size: 64
+      type_ref: CR4
       description: 'Offset 0xFF30h from SMBASE: SVM host CR4 (Read-only)'
     - name: SVM_HOST_CR3
       type: struct_field
       size: 64
+      type_ref: CR3
       description: 'Offset 0xFF38h from SMBASE: SVM host CR3 (Read-only)'
     - name: SVM_HOST_CR0
       type: struct_field
       size: 64
+      type_ref: CR0
       description: 'Offset 0xFF40h from SMBASE: SVM host CR0 (Read-only)'
     - name: CR4
       type: struct_field
       size: 64
+      type_ref: CR4
       description: 'Offset 0xFF48h from SMBASE: CR4 (Read-only)'
     - name: CR3
       type: struct_field
       size: 64
+      type_ref: CR3
       description: 'Offset 0xFF50h from SMBASE: CR3 (Read-only)'
     - name: CR0
       type: struct_field
       size: 64
+      type_ref: CR0
       description: 'Offset 0xFF58h from SMBASE: CR0 (Read-only)'
     - name: DR7
       type: struct_field
@@ -771,6 +786,7 @@
     - name: RFLAGS
       type: struct_field
       size: 64
+      type_ref: RFLAGS
       description: 'Offset 0xFF70h from SMBASE: RFLAGS (Read/write)'
     - name: RIP
       type: struct_field
